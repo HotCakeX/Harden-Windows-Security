@@ -729,7 +729,14 @@ internal sealed partial class WinGetManagementVM : ViewModelBase, IDisposable
 		catch (Exception ex)
 		{
 			Logger.Write(ex);
-			RefreshPackageSearchSourceOptions([]);
+			try
+			{
+				RefreshPackageSearchSourceOptions([]);
+			}
+			catch (Exception ex2)
+			{
+				Logger.Write(ex2);
+			}
 		}
 	}
 

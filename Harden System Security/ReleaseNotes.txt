@@ -1,0 +1,1 @@
+* Improved the WinGet Management's resiliency. Related issue: https://github.com/HotCakeX/Harden-Windows-Security/issues/1263

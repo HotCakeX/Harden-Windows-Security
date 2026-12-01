@@ -3482,7 +3482,7 @@ internal static partial class QR
 			}
 		}
 
-		private static void AppendEscapedByte(StringBuilder output, int value) => output.Append("\\x").Append(value.ToString("X2", System.Globalization.CultureInfo.InvariantCulture));
+		private static void AppendEscapedByte(StringBuilder output, int value) => output.Append("\\x").Append(value.ToString("X2", CultureInfo.InvariantCulture));
 	}
 
 	private sealed class BitReader(byte[] data)

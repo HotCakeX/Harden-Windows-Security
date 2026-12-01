@@ -472,7 +472,7 @@ internal struct POINT
 }
 
 /// <summary>
-/// Win32 RECT: https://learn.microsoft.com/en-us/windows/win32/api/windef/ns-windef-rect
+/// Win32 RECT: https://learn.microsoft.com/windows/win32/api/windef/ns-windef-rect
 /// The Width and Height are computed unchecked because a checked subtraction of two large screen
 /// coordinates could throw an OverflowException.
 /// </summary>
@@ -1803,7 +1803,7 @@ internal partial interface ISecurityInformation2
 }
 
 /// <summary>
-/// https://learn.microsoft.com/en-us/windows/win32/api/aclui/nn-aclui-isecurityinformation3
+/// https://learn.microsoft.com/windows/win32/api/aclui/nn-aclui-isecurityinformation3
 /// </summary>
 [GeneratedComInterface]
 [Guid("E2CDC9CC-31BD-4f8f-8C8B-B641AF516A1A")]
@@ -2122,6 +2122,16 @@ internal enum WM_SYSCOMMAND : int
 	SC_TASKLIST = 0xF130,
 	SC_VSCROLL = 0xF070,
 	SCF_ISSECURE = 0x0001
+}
+
+/// <summary>
+/// https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-lastinputinfo
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct LASTINPUTINFO
+{
+	internal uint cbSize;
+	internal uint dwTime;
 }
 
 [StructLayout(LayoutKind.Sequential)]
@@ -2610,7 +2620,7 @@ internal struct WINRE_CONFIG
 }
 
 /// <summary>
-/// https://learn.microsoft.com/en-us/windows/win32/api/amsi/ne-amsi-amsi_result
+/// https://learn.microsoft.com/windows/win32/api/amsi/ne-amsi-amsi_result
 /// </summary>
 internal enum AMSI_RESULT
 {

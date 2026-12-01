@@ -63,7 +63,6 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		refreshTimer = DispatcherQueue.CreateTimer();
 		refreshTimer.Interval = TimeSpan.FromMilliseconds(RefreshIntervalMilliseconds);
 		refreshTimer.Tick += RefreshTimer_Tick;
-		VaultContentPanel.AddHandler(PointerPressedEvent, new PointerEventHandler(VaultContentPanel_PointerPressed), true);
 	}
 
 	string CommonCore.UI.IPageHeaderProvider.HeaderTitle => Atlas.GetStr("SecureVaultNavigationViewItem/ToolTipService/ToolTip");
@@ -80,7 +79,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 	private const int VaultVersion = 1;
 	private const int RefreshIntervalMilliseconds = 1000;
 	internal const string TotpQrImagePickerFilter = "Image files|*.bmp;*.gif;*.heif;*.heic;*.ico;*.jpeg;*.jpg;*.png;*.svg;*.tif;*.tiff;*.webp";
-	private static readonly TimeSpan AutoLockAfterOneMinuteDuration = TimeSpan.FromMinutes(1D);
+	private const uint AutoLockIdleTimeoutMilliseconds = 60_000U;
 	private const int SaltSizeInBytes = 32;
 	private const int VaultIdSizeInBytes = 32;
 	private const int AesKeySizeInBytes = 32;
@@ -119,7 +118,6 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 	// Stores the vault data key protected in-place with CryptProtectMemory and only accessible to the current process while the vault remains unlocked.
 	// The key is only unprotected for the shortest possible duration immediately around cryptographic operations that require it.
 	private byte[]? currentVaultDataKey;
-	private DateTimeOffset? lastVaultInteractionUtc;
 	internal readonly InfoBarSettings MainInfoBar = new();
 	internal readonly InfoBarSettings LockedInfoBar = new();
 
@@ -165,7 +163,6 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 			{
 				RaisePropertyChanged(nameof(IsAddButtonEnabled));
 				RaisePropertyChanged(nameof(IsCurrentTotpInputAddEnabled));
-				RecordVaultInteraction();
 			}
 		}
 	}
@@ -186,7 +183,6 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 				}
 				RaisePropertyChanged(nameof(IsAddButtonEnabled));
 				RaisePropertyChanged(nameof(IsCurrentTotpInputAddEnabled));
-				RecordVaultInteraction();
 			}
 		}
 	}
@@ -196,10 +192,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		get; set
 		{
 			if (this.SP(ref field, value))
-			{
 				RaisePropertyChanged(nameof(IsCurrentTotpInputAddEnabled));
-				RecordVaultInteraction();
-			}
 		}
 	}
 
@@ -208,51 +201,24 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		get; set
 		{
 			if (this.SP(ref field, value))
-			{
 				RaisePropertyChanged(nameof(IsCurrentTotpInputAddEnabled));
-				RecordVaultInteraction();
-			}
 		}
 	} = string.Empty;
 
-	private string ManualAccountText
-	{
-		get; set
-		{
-			if (this.SP(ref field, value))
-				RecordVaultInteraction();
-		}
-	} = string.Empty;
+	private string ManualAccountText { get; set => this.SP(ref field, value); } = string.Empty;
 
-	private string ManualIssuerText
-	{
-		get; set
-		{
-			if (this.SP(ref field, value))
-				RecordVaultInteraction();
-		}
-	} = string.Empty;
+	private string ManualIssuerText { get; set => this.SP(ref field, value); } = string.Empty;
 
 	private string SearchText
 	{
 		get; set
 		{
 			if (this.SP(ref field, value))
-			{
 				RefreshFilteredTokens();
-				RecordVaultInteraction();
-			}
 		}
 	} = string.Empty;
 
-	private bool IsAutoLockAfterOneMinuteEnabled
-	{
-		get; set
-		{
-			if (this.SP(ref field, value))
-				HandleAutoLockAfterOneMinuteSettingChanged();
-		}
-	} = true;
+	private bool IsAutoLockAfterOneMinuteEnabled { get; set => this.SP(ref field, value); } = true;
 
 	private double PasswordStrengthMaximum => PasswordStrengthMaximumScore;
 	private Brush NewVaultPasswordStrengthBrush { get; set => this.SP(ref field, value); } = new SolidColorBrush(PasswordStrengthNeutralColor);
@@ -298,7 +264,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 
 	private static bool TryHandleEnterKey(KeyRoutedEventArgs args, Action action)
 	{
-		if (args.Key != Windows.System.VirtualKey.Enter)
+		if (args.Key != VirtualKey.Enter)
 			return false;
 
 		args.Handled = true;
@@ -308,7 +274,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 
 	private static bool TryHandlePlainEnterKey(KeyRoutedEventArgs args, Action action)
 	{
-		if (args.Key != Windows.System.VirtualKey.Enter || (InputKeyboardSource.GetKeyStateForCurrentThread(Windows.System.VirtualKey.Shift) & CoreVirtualKeyStates.Down) == CoreVirtualKeyStates.Down)
+		if (args.Key != VirtualKey.Enter || (InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Shift) & CoreVirtualKeyStates.Down) == CoreVirtualKeyStates.Down)
 			return false;
 
 		args.Handled = true;
@@ -347,61 +313,34 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 
 	private void RefreshTimer_Tick(Microsoft.UI.Dispatching.DispatcherQueueTimer sender, object args)
 	{
-		RefreshAllTokens();
+		// Check before refreshing codes. RefreshAllTokens does nothing once the vault is locked.
 		EvaluateAutoLockAfterInactivity();
-	}
-
-	private void VaultContentPanel_PointerPressed(object sender, PointerRoutedEventArgs args) => RecordVaultInteraction();
-
-	private void HandleAutoLockAfterOneMinuteSettingChanged()
-	{
-		if (IsAutoLockAfterOneMinuteEnabled)
-		{
-			RecordVaultInteraction();
-			return;
-		}
-
-		lastVaultInteractionUtc = null;
-	}
-
-	private void RecordVaultInteraction()
-	{
-		if (!IsVaultUnlocked || !IsAutoLockAfterOneMinuteEnabled)
-			return;
-
-		lastVaultInteractionUtc = DateTimeOffset.UtcNow;
+		RefreshAllTokens();
 	}
 
 	private void EvaluateAutoLockAfterInactivity()
 	{
-		if (!IsVaultUnlocked || !IsAutoLockAfterOneMinuteEnabled || lastVaultInteractionUtc is null)
+		if (!IsVaultUnlocked || !IsAutoLockAfterOneMinuteEnabled)
 			return;
 
-		if ((DateTimeOffset.UtcNow - lastVaultInteractionUtc.Value) < AutoLockAfterOneMinuteDuration)
+		bool idleTimeAvailable = NativeMethods.TryGetSessionIdleMilliseconds(out uint idleMilliseconds);
+		if (idleTimeAvailable && idleMilliseconds < AutoLockIdleTimeoutMilliseconds)
 			return;
 
-		AutoLockVaultAfterInactivity();
-	}
-
-	private void AutoLockVaultAfterInactivity()
-	{
-		if (!IsVaultUnlocked)
-			return;
-
+		// If Windows cannot report an input time, lock rather than silently disabling auto-lock.
 		ApplyLockedState();
 		ClearPasswordInputs();
 		WriteLockedStateGuidance();
-		LockedInfoBar.WriteInfo("Vault was automatically locked after 1 minute of inactivity.");
+		if (idleTimeAvailable)
+			LockedInfoBar.WriteInfo("Vault was automatically locked after 1 minute of inactivity.");
+		else
+			LockedInfoBar.WriteWarning("Vault locked because Windows could not report the last input time for this session.");
 	}
 
-	private void FocusPrimaryVaultInput()
-	{
-		RecordVaultInteraction();
-		// If vault is unlocked, focus on the search box to make it easy for user to start typing for token name immediately.
-		_ = IsVaultUnlocked
-			? TokenSearchBox.Focus(FocusState.Programmatic)
-			: HasVaultFile ? UnlockVaultPasswordBox.Focus(FocusState.Programmatic) : NewVaultPasswordBox.Focus(FocusState.Programmatic);
-	}
+	// If vault is unlocked, focus on the search box to make it easy for user to start typing for token name immediately.
+	private void FocusPrimaryVaultInput() => _ = IsVaultUnlocked
+		? TokenSearchBox.Focus(FocusState.Programmatic)
+		: HasVaultFile ? UnlockVaultPasswordBox.Focus(FocusState.Programmatic) : NewVaultPasswordBox.Focus(FocusState.Programmatic);
 
 	private void LockVault()
 	{
@@ -499,7 +438,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 	{
 		try
 		{
-			bool result = await Windows.System.Launcher.LaunchUriAsync(new Uri("ms-settings:dateandtime"));
+			bool result = await Launcher.LaunchUriAsync(new Uri("ms-settings:dateandtime"));
 			if (!result)
 				MainInfoBar.WriteWarning("Could not open Windows Date & time settings.");
 		}
@@ -596,7 +535,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 	{
 		try
 		{
-			bool result = await Windows.System.Launcher.LaunchFolderPathAsync(TokenStorageFolder);
+			bool result = await Launcher.LaunchFolderPathAsync(TokenStorageFolder);
 			if (!result)
 				MainInfoBar.WriteWarning("Could not open the current vault location.");
 		}
@@ -734,13 +673,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 				CryptographicOperations.ZeroMemory(passwordBytes);
 			}
 		}
-		newPasswordBox.PasswordChanged += (sender, args) =>
-		{
-			RefreshPasswordStrengthMeter();
-			RecordVaultInteraction();
-		};
-
-		confirmPasswordBox.PasswordChanged += (sender, args) => RecordVaultInteraction();
+		newPasswordBox.PasswordChanged += (sender, args) => RefreshPasswordStrengthMeter();
 		newPasswordBox.KeyDown += (sender, args) => _ = TryHandleEnterKey(args, () => CommitPasswordChange());
 		confirmPasswordBox.KeyDown += (sender, args) => _ = TryHandleEnterKey(args, () => CommitPasswordChange());
 		changePasswordDialog.PrimaryButtonClick += (sender, args) => CommitPasswordChange();
@@ -1109,7 +1042,6 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 				LoadStoredTokens();
 			LockedInfoBar.IsOpen = false;
 			IsVaultUnlocked = true;
-			RecordVaultInteraction();
 			RaiseVaultStateProperties();
 			RefreshAllTokens();
 			RefreshFilteredTokens();
@@ -1720,11 +1652,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 			Text = tokenItem.Notes,
 			TextWrapping = TextWrapping.Wrap
 		};
-		noteTextBox.TextChanged += (sender, args) =>
-		{
-			noteTextBox.Header = GetTokenNoteHeaderText(noteTextBox.Text);
-			RecordVaultInteraction();
-		};
+		noteTextBox.TextChanged += (sender, args) => noteTextBox.Header = GetTokenNoteHeaderText(noteTextBox.Text);
 		TextBlock hintTextBlock = new()
 		{
 			Text = "Press Enter to save. Press Shift+Enter for a new line.",
@@ -2808,7 +2736,6 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 			currentVaultDataKey = null;
 		}
 
-		lastVaultInteractionUtc = null;
 		SearchText = string.Empty;
 		_ = (PasteInputTextBox?.Text = string.Empty);
 		IsVaultUnlocked = false;

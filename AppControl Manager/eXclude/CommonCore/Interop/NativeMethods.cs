@@ -3426,6 +3426,41 @@ internal static unsafe partial class NativeMethods
 	internal static partial uint SendInput(uint cInputs, [In] INPUT[] pInputs, int cbSize);
 
 
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getlastinputinfo
+	/// </summary>
+	[LibraryImport("USER32")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial int GetLastInputInfo(LASTINPUTINFO* plii);
+
+
+	/// <summary>
+	/// Reads the same 32-bit Windows uptime clock used by LASTINPUTINFO.dwTime.
+	/// https://learn.microsoft.com/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount
+	/// </summary>
+	[LibraryImport("kernel32.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint GetTickCount();
+
+
+	/// <summary>
+	/// Reads the elapsed time since the last input in this Windows session, regardless of which app received it.
+	/// </summary>
+	internal static bool TryGetSessionIdleMilliseconds(out uint idleMilliseconds)
+	{
+		LASTINPUTINFO lastInput = new() { cbSize = (uint)sizeof(LASTINPUTINFO) };
+		if (GetLastInputInfo(&lastInput) == 0)
+		{
+			idleMilliseconds = 0;
+			return false;
+		}
+
+		// Sample uptime after the input snapshot. Unsigned subtraction handles a 32-bit tick rollover.
+		idleMilliseconds = unchecked(GetTickCount() - lastInput.dwTime);
+		return true;
+	}
+
+
 	internal const int ERROR_INSUFFICIENT_BUFFER = 122;
 	internal const int ERROR_NONE_MAPPED = 1332;
 	internal const int ERROR_TRUSTED_RELATIONSHIP_FAILURE = 1789;
@@ -3715,7 +3750,7 @@ internal static unsafe partial class NativeMethods
 		IntPtr pszUPN);
 
 
-	// https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptupdateprotectedstate
+	// https://learn.microsoft.com/windows/win32/api/dpapi/nf-dpapi-cryptupdateprotectedstate
 	[LibraryImport("crypt32.dll", SetLastError = true)]
 	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
 	internal static partial int CryptProtectMemory(nint pDataIn, uint cbDataIn, uint dwFlags);

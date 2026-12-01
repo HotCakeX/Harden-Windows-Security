@@ -26,27 +26,17 @@ using System.Threading;
 namespace HardenSystemSecurity.DNS;
 
 /// <summary>
-/// Counts how many times each domain name was queried through a DNS server of the DNS page and keeps the
-/// counts in a file. The file is a JSON object that maps every domain name to its count, for example
-/// <c>{ "example.com": 12, "www.example.org": 3 }</c>, ordered from the most to the least queried domain.
-/// An existing file is loaded when the log is opened, so the counts keep growing across runs.
-/// When only root domains are logged, every name is counted under its registrable domain, for example
-/// <c>azure.homefront.microsoft.com</c> under <c>microsoft.com</c>.
+/// Keeps cumulative domain counts and a bounded completed-query history in one JSON file.
 /// </summary>
 internal sealed partial class DnsDomainLog : IDisposable
 {
-	/// <summary>
-	/// The most distinct domain names that are kept. It bounds the memory and the file size when clients
-	/// query endless random names; names beyond the limit are not counted.
-	/// </summary>
-	private const int MaximumDomains = 200000;
-
-	/// <summary>
-	/// How often the counts are written to the file while they are changing.
-	/// </summary>
+	internal const int DefaultMaximumEntries = 50_000;
+	internal const int MinimumEntries = 1;
+	internal const int MaximumEntries = 500_000;
+	private const int MaximumDomains = 200_000;
+	private const long MaximumFileBytes = 800L * 1024 * 1024;
+	private const int FileFormatVersion = 1;
 	private static readonly TimeSpan SaveInterval = TimeSpan.FromSeconds(5);
-
-	private static readonly JsonWriterOptions WriterOptions = new() { Indented = true };
 
 	/// <summary>
 	/// Second-level labels that country code top-level domains commonly use for registrations, such as <c>co.uk</c> or <c>com.au</c>.
@@ -58,23 +48,22 @@ internal sealed partial class DnsDomainLog : IDisposable
 
 	private static readonly FrozenSet<string>.AlternateLookup<ReadOnlySpan<char>> CountrySecondLevelLabelsLookup = CountrySecondLevelLabels.GetAlternateLookup<ReadOnlySpan<char>>();
 
+	private static readonly ConcurrentDictionary<string, WeakReference<DnsDomainLog>> ActiveLogs = new(StringComparer.OrdinalIgnoreCase);
+	private static readonly ConcurrentDictionary<string, Lock> FileLocks = new(StringComparer.OrdinalIgnoreCase);
 	private readonly ConcurrentDictionary<string, long> Counts = new(StringComparer.OrdinalIgnoreCase);
+	private readonly Queue<DnsDetailedEntry> Queries;
 	private readonly Action<string> WriteLine;
-	private readonly Lock SaveLock = new();
+	private readonly Lock StateLock = new();
+	private readonly Lock SaveLock;
 	private readonly Timer SaveTimer;
-
-	// Whether every name is counted under its root domain instead of the full name.
 	private readonly bool RootDomainsOnly;
-
-	// 1 when the counts changed since they were last written to the file.
+	private int RetentionLimit;
 	private int HasUnsavedChanges;
-
-	// 1 once the domain limit was reported in the logs, so it is reported only once.
 	private int LimitReported;
 	private int Disposed;
 
 	/// <summary>
-	/// The file that the counts are saved to.
+	/// The file that the domain logs are saved to.
 	/// </summary>
 	internal string FilePath { get; }
 
@@ -83,6 +72,14 @@ internal sealed partial class DnsDomainLog : IDisposable
 		FilePath = filePath;
 		RootDomainsOnly = rootDomainsOnly;
 		WriteLine = writeLine;
+		SaveLock = FileLocks.GetOrAdd(filePath, static _ => new Lock());
+		DnsDomainLogSnapshot snapshot = ReadSnapshot(filePath);
+		RetentionLimit = snapshot.MaximumEntries;
+		Queries = new(RetentionLimit);
+		foreach (KeyValuePair<string, long> count in snapshot.Counts)
+			Counts[count.Key] = count.Value;
+		foreach (DnsDetailedEntry query in snapshot.Queries)
+			Queries.Enqueue(query);
 		SaveTimer = new Timer(static state => ((DnsDomainLog)state!).Save(), this, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
 	}
 
@@ -97,8 +94,7 @@ internal sealed partial class DnsDomainLog : IDisposable
 		DnsDomainLog log = new(fullPath, rootDomainsOnly, writeLine);
 		try
 		{
-			log.Load();
-
+			ActiveLogs[fullPath] = new(log);
 			// Writing the file right away proves that the location is writable before the server starts.
 			log.Save(force: true);
 			_ = log.SaveTimer.Change(SaveInterval, SaveInterval);
@@ -106,57 +102,103 @@ internal sealed partial class DnsDomainLog : IDisposable
 		}
 		catch
 		{
+			_ = ActiveLogs.TryRemove(KeyValuePair.Create(fullPath, new WeakReference<DnsDomainLog>(log)));
 			log.SaveTimer.Dispose();
 			throw;
 		}
 	}
 
 	/// <summary>
-	/// Counts one query for the domain name. Called by the servers from any thread.
+	/// Counts a query and returns the exact key used by the cumulative count table.
 	/// </summary>
-	internal void Record(string domain)
+	internal string Record(string domain)
 	{
-		// A trailing dot only marks the name as fully qualified, and the root name itself is not a domain.
-		// The names are stored in lower case, which is how the same domain is written by every client.
-		string name = DnsMessage.ToLowerCaseName(domain.TrimEnd('.'));
-		if (name.Length == 0)
-		{
-			return;
-		}
-		if (RootDomainsOnly)
-		{
-			name = GetRootDomain(name);
-		}
-		if (!Counts.ContainsKey(name) && Counts.Count >= MaximumDomains)
+		string name = NormalizeDomain(domain);
+		string countDomain = RootDomainsOnly ? GetRootDomain(name) : name;
+		if (countDomain.Length == 0) return string.Empty;
+		if (!Counts.ContainsKey(countDomain) && Counts.Count >= MaximumDomains)
 		{
 			if (Interlocked.Exchange(ref LimitReported, 1) == 0)
 			{
 				WriteLine($"DOMAIN LOG LIMIT REACHED file={FilePath} domains={MaximumDomains}; new domain names are no longer counted");
 			}
-			return;
+			return countDomain;
 		}
-		_ = Counts.AddOrUpdate(name, 1, static (_, count) => count + 1);
+		_ = Counts.AddOrUpdate(countDomain, 1, static (_, count) => count + 1);
 		_ = Interlocked.Exchange(ref HasUnsavedChanges, 1);
+		return countDomain;
 	}
 
 	/// <summary>
-	/// Returns the root (registrable) domain of a name: its last two labels, or its last three labels under a common
-	/// second-level domain of a country code top-level domain, such as <c>bbc.co.uk</c> for <c>www.bbc.co.uk</c>.
-	/// Names with fewer labels and IP addresses are returned unchanged.
+	/// Appends the completed-query details to the same file that owns the cumulative counts.
 	/// </summary>
+	internal void RecordDetails(DateTimeOffset time, ushort type, string domain, string countDomain, IPAddress? client, TimeSpan duration)
+	{
+		IPAddress? address = client is { IsIPv4MappedToIPv6: true } ? client.MapToIPv4() : client;
+		DnsDetailedEntry entry = new(
+			time,
+			DnsMessage.GetTypeName(type),
+			NormalizeDomain(domain),
+			countDomain,
+			address?.ToString() ?? "unknown",
+			duration.TotalMilliseconds,
+			0);
+		lock (StateLock)
+		{
+			while (Queries.Count >= RetentionLimit) _ = Queries.Dequeue();
+			Queries.Enqueue(entry);
+		}
+		_ = Interlocked.Exchange(ref HasUnsavedChanges, 1);
+	}
+
+	internal static DnsDomainLogSnapshot ReadSnapshot(string filePath)
+	{
+		string fullPath = Path.GetFullPath(filePath);
+		Lock fileLock = FileLocks.GetOrAdd(fullPath, static _ => new Lock());
+		lock (fileLock)
+		{
+			return ReadSnapshotCore(fullPath);
+		}
+	}
+
+	/// <summary>
+	/// Changes the limit in memory for a running log, or rewrites the selected file when it is idle.
+	/// </summary>
+	internal static void SetMaximumEntries(string filePath, int maximumEntries)
+	{
+		ValidateMaximumEntries(maximumEntries);
+		string fullPath = Path.GetFullPath(filePath);
+		if (ActiveLogs.TryGetValue(fullPath, out WeakReference<DnsDomainLog>? reference) && reference.TryGetTarget(out DnsDomainLog? active))
+		{
+			active.SetMaximumEntries(maximumEntries);
+			active.Save(force: true);
+			return;
+		}
+		Lock fileLock = FileLocks.GetOrAdd(fullPath, static _ => new Lock());
+		lock (fileLock)
+		{
+			DnsDomainLogSnapshot snapshot = ReadSnapshotCore(fullPath);
+			List<DnsDetailedEntry> retained = KeepNewest(snapshot.Queries, maximumEntries);
+			WriteSnapshot(fullPath, maximumEntries, snapshot.Counts, retained);
+		}
+	}
+
+	private void SetMaximumEntries(int maximumEntries)
+	{
+		lock (StateLock)
+		{
+			RetentionLimit = maximumEntries;
+			while (Queries.Count > RetentionLimit) _ = Queries.Dequeue();
+		}
+		_ = Interlocked.Exchange(ref HasUnsavedChanges, 1);
+	}
+
 	internal static string GetRootDomain(string name)
 	{
-		// Searching a prefix span returns the same index the dot has in the whole name.
 		int lastDot = name.AsSpan().LastIndexOf('.');
-		if (lastDot <= 0)
-		{
-			return name;
-		}
+		if (lastDot <= 0) return name;
 		int secondLastDot = name.AsSpan(0, lastDot).LastIndexOf('.');
-		if (secondLastDot < 0 || IPAddress.TryParse(name, out _))
-		{
-			return name;
-		}
+		if (secondLastDot < 0 || IPAddress.TryParse(name, out _)) return name;
 		ReadOnlySpan<char> topLevelLabel = name.AsSpan(lastDot + 1);
 		ReadOnlySpan<char> secondLevelLabel = name.AsSpan(secondLastDot + 1, lastDot - secondLastDot - 1);
 		if (topLevelLabel.Length == 2 && CountrySecondLevelLabelsLookup.Contains(secondLevelLabel))
@@ -167,105 +209,177 @@ internal sealed partial class DnsDomainLog : IDisposable
 		return name[(secondLastDot + 1)..];
 	}
 
-	private void Load()
+	private static DnsDomainLogSnapshot ReadSnapshotCore(string filePath)
 	{
-		if (!File.Exists(FilePath))
-		{
-			return;
-		}
-		byte[] content = File.ReadAllBytes(FilePath);
-
-		// A UTF-8 byte order mark is not part of the JSON text, and a file that only has white space is treated as empty.
-		ReadOnlyMemory<byte> json = content.AsSpan().StartsWith("\uFEFF"u8) ? content.AsMemory(3) : content;
-		if (json.Span.Trim(" \t\r\n"u8).IsEmpty)
-		{
-			return;
-		}
+		Dictionary<string, long> counts = new(StringComparer.OrdinalIgnoreCase);
+		List<DnsDetailedEntry> queries = [];
+		if (!File.Exists(filePath)) return new(DefaultMaximumEntries, queries, counts);
 		try
 		{
-			using JsonDocument document = JsonDocument.Parse(json);
-			if (document.RootElement.ValueKind != JsonValueKind.Object)
+			using FileStream stream = new(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+			if (stream.Length == 0) return new(DefaultMaximumEntries, queries, counts);
+			if (stream.Length > MaximumFileBytes) throw InvalidLog(filePath);
+			using JsonDocument document = JsonDocument.Parse(stream);
+			JsonElement root = document.RootElement;
+			if (root.ValueKind != JsonValueKind.Object) throw InvalidLog(filePath);
+			if (!root.TryGetProperty("version", out JsonElement versionElement) ||
+				!versionElement.TryGetInt32(out int version) || version != FileFormatVersion ||
+				!root.TryGetProperty("maximumEntries", out JsonElement maximumElement) ||
+				!maximumElement.TryGetInt32(out int maximumEntries)) throw InvalidLog(filePath);
+			if (maximumEntries is < MinimumEntries or > MaximumEntries) throw InvalidLog(filePath);
+			if (!root.TryGetProperty("counts", out JsonElement countsElement)) throw InvalidLog(filePath);
+			ReadCounts(countsElement, counts, filePath);
+			if (!root.TryGetProperty("queries", out JsonElement queriesElement) || queriesElement.ValueKind != JsonValueKind.Array ||
+				queriesElement.GetArrayLength() > MaximumEntries) throw InvalidLog(filePath);
+			int firstRetainedIndex = Math.Max(0, queriesElement.GetArrayLength() - maximumEntries);
+			int index = 0;
+			queries = new(Math.Min(queriesElement.GetArrayLength(), maximumEntries));
+			foreach (JsonElement element in queriesElement.EnumerateArray())
 			{
-				throw new InvalidDataException($"'{FilePath}' is not a domain log. Select a new file or a file that the Harden System Security app created.");
+				if (index++ < firstRetainedIndex) continue;
+				double duration = element.GetProperty("durationMs").GetDouble();
+				if (!double.IsFinite(duration) || duration < 0) throw InvalidLog(filePath);
+				string countDomain = ReadText(element, "countDomain", 1024, filePath);
+				_ = counts.TryGetValue(countDomain, out long count);
+				queries.Add(new(
+					element.GetProperty("time").GetDateTimeOffset(),
+					ReadText(element, "type", 32, filePath),
+					ReadText(element, "domain", 1024, filePath),
+					countDomain,
+					ReadText(element, "client", 128, filePath),
+					duration,
+					count));
 			}
-			foreach (JsonProperty property in document.RootElement.EnumerateObject())
-			{
-				if (property.Value.ValueKind != JsonValueKind.Number || !property.Value.TryGetInt64(out long count) || count < 0)
-				{
-					throw new InvalidDataException($"'{FilePath}' is not a domain log. Select a new file or a file that the Harden System Security app created.");
-				}
-				Counts[property.Name] = count;
-			}
+			return new(maximumEntries, queries, counts);
 		}
-		catch (JsonException exception)
+		catch (Exception exception) when (exception is JsonException or InvalidDataException or KeyNotFoundException or FormatException ||
+			exception is InvalidOperationException and not ObjectDisposedException)
 		{
-			throw new InvalidDataException($"'{FilePath}' is not a domain log. Select a new file or a file that the Harden System Security app created.", exception);
+			// Replace invalid or incompatible contents instead of stopping the server or failing the history view.
+			// The input is closed before this catch, and the caller holds the per-file lock.
+			// Discard partially read records too: this is a fresh log, not a migration or a partial recovery.
+			counts.Clear();
+			queries.Clear();
+			// Use the existing temporary-file replacement. Access and I/O failures must still reach the caller.
+			WriteSnapshot(filePath, DefaultMaximumEntries, counts, queries);
+			return new(DefaultMaximumEntries, queries, counts);
 		}
 	}
 
-	// Called by the timer. A failure is logged and the next tick tries again, because the counts stay in memory.
+	private static void ReadCounts(JsonElement element, Dictionary<string, long> counts, string filePath)
+	{
+		if (element.ValueKind != JsonValueKind.Object || element.GetPropertyCount() > MaximumDomains) throw InvalidLog(filePath);
+		foreach (JsonProperty property in element.EnumerateObject())
+		{
+			if (property.Name.Length == 0 || property.Name.Length > 1024 || property.Value.ValueKind != JsonValueKind.Number ||
+				!property.Value.TryGetInt64(out long count) || count < 0) throw InvalidLog(filePath);
+			counts[property.Name] = count;
+		}
+	}
+
+	private static string ReadText(JsonElement element, string property, int maximumLength, string filePath)
+	{
+		string? value = element.GetProperty(property).GetString();
+		return value is not null && value.Length <= maximumLength ? value : throw InvalidLog(filePath);
+	}
+
+	private static InvalidDataException InvalidLog(string filePath)
+		=> new($"'{filePath}' is not a DNS domain log created by the Harden System Security app.");
+
+	private static string NormalizeDomain(string domain)
+		=> DnsMessage.ToLowerCaseName(domain.TrimEnd('.'));
+
 	private void Save() => Save(force: false);
 
 	private void Save(bool force)
 	{
 		lock (SaveLock)
 		{
-			if (Interlocked.Exchange(ref HasUnsavedChanges, 0) == 0 && !force)
-			{
-				return;
-			}
+			if (Interlocked.Exchange(ref HasUnsavedChanges, 0) == 0 && !force) return;
 			try
 			{
-				List<KeyValuePair<string, long>> entries = [.. Counts];
-
-				// The most queried domains come first; domains with the same count are ordered by name.
-				entries.Sort(static (left, right) =>
+				DnsDetailedEntry[] querySnapshot;
+				int maximumEntries;
+				lock (StateLock)
 				{
-					int byCount = right.Value.CompareTo(left.Value);
-					return byCount != 0 ? byCount : StringComparer.OrdinalIgnoreCase.Compare(left.Key, right.Key);
-				});
-
-				// The new content is written next to the file and then swapped in, so the file is never left half written.
-				string temporaryPath = FilePath + ".tmp";
-				using (FileStream stream = new(temporaryPath, FileMode.Create, FileAccess.Write, FileShare.None))
-				using (Utf8JsonWriter writer = new(stream, WriterOptions))
-				{
-					writer.WriteStartObject();
-					foreach (KeyValuePair<string, long> entry in entries)
-					{
-						writer.WriteNumber(entry.Key, entry.Value);
-					}
-					writer.WriteEndObject();
+					maximumEntries = RetentionLimit;
+					querySnapshot = Queries.ToArray();
 				}
-				File.Move(temporaryPath, FilePath, true);
+				Dictionary<string, long> countSnapshot = new(Counts, StringComparer.OrdinalIgnoreCase);
+				WriteSnapshot(FilePath, maximumEntries, countSnapshot, querySnapshot);
 			}
 			catch (Exception exception)
 			{
-				// The changes are still unsaved, so the next save writes them. An exception must not escape
-				// from the timer's thread, where it would end the whole app.
 				_ = Interlocked.Exchange(ref HasUnsavedChanges, 1);
-				if (force)
-				{
-					throw;
-				}
+				if (force) throw;
 				WriteLine($"DOMAIN LOG SAVE FAILURE file={FilePath} error:{exception.Message}");
 			}
 		}
 	}
 
-	/// <summary>
-	/// Stops the periodic saving and writes the latest counts to the file.
-	/// </summary>
+	private static void WriteSnapshot(string filePath, int maximumEntries, IReadOnlyDictionary<string, long> counts, IReadOnlyCollection<DnsDetailedEntry> queries)
+	{
+		string temporaryPath = filePath + ".tmp";
+		using (FileStream stream = new(temporaryPath, FileMode.Create, FileAccess.Write, FileShare.None))
+		using (Utf8JsonWriter writer = new(stream))
+		{
+			writer.WriteStartObject();
+			writer.WriteNumber("version", FileFormatVersion);
+			writer.WriteNumber("maximumEntries", maximumEntries);
+			writer.WritePropertyName("counts");
+			writer.WriteStartObject();
+			List<KeyValuePair<string, long>> orderedCounts = [.. counts];
+			orderedCounts.Sort(static (left, right) =>
+			{
+				int byCount = right.Value.CompareTo(left.Value);
+				return byCount != 0 ? byCount : StringComparer.OrdinalIgnoreCase.Compare(left.Key, right.Key);
+			});
+			foreach (KeyValuePair<string, long> count in orderedCounts) writer.WriteNumber(count.Key, count.Value);
+			writer.WriteEndObject();
+			writer.WritePropertyName("queries");
+			writer.WriteStartArray();
+			foreach (DnsDetailedEntry query in queries)
+			{
+				writer.WriteStartObject();
+				writer.WriteString("time", query.Time);
+				writer.WriteString("type", query.Type);
+				writer.WriteString("domain", query.Domain);
+				writer.WriteString("countDomain", query.CountDomain);
+				writer.WriteString("client", query.Client);
+				writer.WriteNumber("durationMs", query.DurationMs);
+				writer.WriteEndObject();
+			}
+			writer.WriteEndArray();
+			writer.WriteEndObject();
+		}
+		File.Move(temporaryPath, filePath, true);
+	}
+
+	private static List<DnsDetailedEntry> KeepNewest(List<DnsDetailedEntry> queries, int maximumEntries)
+	{
+		if (queries.Count <= maximumEntries) return queries;
+		return queries.GetRange(queries.Count - maximumEntries, maximumEntries);
+	}
+
+	private static void ValidateMaximumEntries(int maximumEntries)
+	{
+		if (maximumEntries is < MinimumEntries or > MaximumEntries)
+		{
+			throw new ArgumentOutOfRangeException(nameof(maximumEntries), maximumEntries,
+				"The query limit must be from 1 to 500,000.");
+		}
+	}
+
 	public void Dispose()
 	{
-		if (Interlocked.Exchange(ref Disposed, 1) != 0)
-		{
-			return;
-		}
-
-		// A save that the timer already started finishes first, because every save takes the same lock.
+		if (Interlocked.Exchange(ref Disposed, 1) != 0) return;
 		SaveTimer.Dispose();
 		Save(force: false);
-		WriteLine($"DOMAIN LOG SAVED file={FilePath} domains={Counts.Count}");
+		if (ActiveLogs.TryGetValue(FilePath, out WeakReference<DnsDomainLog>? reference) &&
+			reference.TryGetTarget(out DnsDomainLog? active) && ReferenceEquals(active, this))
+		{
+			_ = ActiveLogs.TryRemove(KeyValuePair.Create(FilePath, reference));
+		}
+		WriteLine($"DOMAIN LOG SAVED file={FilePath} domains={Counts.Count} queries={Queries.Count}");
 	}
 }

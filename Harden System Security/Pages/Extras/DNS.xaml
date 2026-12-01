@@ -187,13 +187,14 @@
         <DataTemplate x:Key="DNSDomainLogTemplate"
                       x:DataType="vm:DNSVM">
             <CCToolKit:SettingsExpander x:Uid="DNSDomainLogSettingsExpander"
-                                        IsExpanded="{x:Bind DomainLogSettingsExpanderIsExpanded, Mode=TwoWay}">
+                                        IsExpanded="True">
                 <CCToolKit:SettingsExpander.HeaderIcon>
                     <FontIcon Glyph="&#xE81C;"/>
                 </CCToolKit:SettingsExpander.HeaderIcon>
 
+                <!-- Bound directly to the app settings so the state of the log is remembered -->
                 <ToggleSwitch x:Uid="ToggleSwitchGeneral"
-                              IsOn="{x:Bind DomainLogIsEnabled, Mode=TwoWay}"
+                              IsOn="{x:Bind AppSettings.DNSDomainLogIsEnabled, Mode=TwoWay}"
                               IsEnabled="{x:Bind ElementsAreEnabled, Mode=OneWay}"/>
 
                 <CCToolKit:SettingsExpander.Items>
@@ -221,10 +222,17 @@
                         </StackPanel>
                     </customUI:SettingsCardV2>
 
-                    <!-- Whether only the root domains are saved, such as microsoft.com for azure.homefront.microsoft.com -->
+                    <CCToolKit:SettingsCard Header="Detailed DNS queries"
+                                            Description="View query time, type, domain, client, resolution duration and cumulative count."
+                                            IsClickEnabled="True"
+                                            Click="{x:Bind OpenDetailedQueries_Click}"
+                                            AutomationProperties.Name="Detailed DNS queries"/>
+
+                    <!-- Whether only the root domains are saved, such as microsoft.com for azure.homefront.microsoft.com.
+                         Bound directly to the app settings so the option is remembered. -->
                     <customUI:SettingsCardV2 x:Uid="DNSDomainLogRootDomainsSettingsCard">
                         <CheckBox MinWidth="0"
-                                  IsChecked="{x:Bind DomainLogRootDomainsOnly, Mode=TwoWay}"
+                                  IsChecked="{x:Bind AppSettings.DNSDomainLogRootDomainsOnly, Mode=TwoWay}"
                                   IsEnabled="{x:Bind ElementsAreEnabled, Mode=OneWay}"/>
                     </customUI:SettingsCardV2>
 
@@ -366,21 +374,27 @@
             </Grid.ColumnDefinitions>
 
             <!-- Section selector. It stays in place because every section scrolls on its own below it.
-                 The order of the items matches the section indexes of the ViewModel. -->
+                 The order of the items matches the section indexes of the ViewModel.
+                 The items are selected from the ViewModel so the page opens on the section the user left it on.
+                 These bindings must stay OneTime: the SelectorBar owns the selection after the page is created, and pushing
+                 IsSelected values into it (including into the SelectorBars of previously visited DNS pages that are still alive)
+                 Re-raises SelectionChanged and makes the SelectorBars select each other's sections endlessly. -->
             <SelectorBar Grid.Column="1"
                          SelectionChanged="{x:Bind ViewModel.SectionSelectorBar_SelectionChanged}">
                 <SelectorBarItem Text="Smart DNS"
-                                 IsSelected="True">
+                                 IsSelected="{x:Bind ViewModel.SmartDnsSectionIsSelected, Mode=OneTime}">
                     <SelectorBarItem.Icon>
                         <FontIcon Glyph="&#xEABC;"/>
                     </SelectorBarItem.Icon>
                 </SelectorBarItem>
-                <SelectorBarItem Text="DNS over HTTPS">
+                <SelectorBarItem Text="DNS over HTTPS"
+                                 IsSelected="{x:Bind ViewModel.DohSectionIsSelected, Mode=OneTime}">
                     <SelectorBarItem.Icon>
                         <FontIcon Glyph="&#xE72E;"/>
                     </SelectorBarItem.Icon>
                 </SelectorBarItem>
-                <SelectorBarItem Text="DNS">
+                <SelectorBarItem Text="DNS"
+                                 IsSelected="{x:Bind ViewModel.DnsSectionIsSelected, Mode=OneTime}">
                     <SelectorBarItem.Icon>
                         <FontIcon Glyph="&#xF081;"/>
                     </SelectorBarItem.Icon>

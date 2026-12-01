@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page x:Class="HardenSystemSecurity.Pages.Extras.DNSDetailedQueries"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:dns="using:HardenSystemSecurity.DNS">
+    <!-- A page-local model, not a singleton. The typed template binds directly to it. -->
+    <ContentPresenter Content="{x:Bind dns:DNSDetailedQueriesVM.Create(), Mode=OneTime}"
+                      HorizontalContentAlignment="Stretch"
+                      VerticalContentAlignment="Stretch">
+        <ContentPresenter.ContentTemplate>
+            <DataTemplate x:DataType="dns:DNSDetailedQueriesVM">
+                <Grid RowSpacing="12"
+                      Padding="12"
+                      Loaded="{x:Bind OnLoaded}"
+                      Unloaded="{x:Bind OnUnloaded}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <CheckBox Content="Live update"
+                                  IsChecked="{x:Bind LiveUpdates, Mode=TwoWay}"/>
+                        <Button x:Uid="RefreshButton"
+                                Click="{x:Bind Refresh_Click}"/>
+                        <ToggleButton Content="Domain totals"
+                                      IsThreeState="False"
+                                      IsChecked="{x:Bind ShowTotals, Mode=OneWay}"
+                                      Click="{x:Bind ToggleTotals_Click}"
+                                      ToolTipService.ToolTip="Switch between individual queries and cumulative domain counts"/>
+                    </StackPanel>
+                    <TextBox Grid.Row="1"
+                             Header="{x:Bind FilterHeader, Mode=OneWay}"
+                             TextChanged="{x:Bind Filter_TextChanged}"/>
+                    <Grid Grid.Row="2"
+                          ColumnSpacing="12"
+                          Visibility="{x:Bind QueryVisibility, Mode=OneWay}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <NumberBox Header="Maximum retained queries"
+                                   VerticalAlignment="Center"
+                                   AutomationProperties.Name="Maximum retained queries, 1 to 500000"
+                                   Minimum="1"
+                                   Maximum="500000"
+                                   Value="{x:Bind QueryLimit, Mode=OneWay}"
+                                   SmallChange="1000"
+                                   LargeChange="10000"
+                                   MinWidth="220"
+                                   IsEnabled="{x:Bind CanEditLimit, Mode=OneWay}"
+                                   SpinButtonPlacementMode="Inline"
+                                   ValueChanged="{x:Bind QueryLimit_ValueChanged}"/>
+                        <TextBlock Grid.Column="1"
+                                   VerticalAlignment="Center"
+                                   Text="Default: 50,000. Maximum: 500,000. The limit is stored in this JSON file. A running server applies changes immediately; lowering the limit removes the oldest records."
+                                   TextWrapping="Wrap"/>
+                    </Grid>
+                    <ListView AutomationProperties.Name="Individual DNS queries"
+                              Grid.Row="3"
+                              ItemsSource="{x:Bind QueryRows, Mode=OneWay}"
+                              Visibility="{x:Bind QueryVisibility, Mode=OneWay}"
+                              Loaded="{x:Bind QueryViewport.Attach}"
+                              Unloaded="{x:Bind QueryViewport.Detach}"
+                              SelectionMode="Single"
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                              ScrollViewer.HorizontalScrollMode="Enabled">
+                        <ListView.Header>
+                            <Grid ColumnSpacing="12" Padding="12,0" MinWidth="850">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="180"/>
+                                    <ColumnDefinition Width="75"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="140"/>
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0"
+                                        Content="Time"
+                                        Tag="0"
+                                        Click="{x:Bind Sort_Click}"/>
+                                <Button Grid.Column="1"
+                                        Content="Type"
+                                        Tag="1"
+                                        Click="{x:Bind Sort_Click}"/>
+                                <Button Grid.Column="2"
+                                        Content="Domain"
+                                        Tag="2"
+                                        Click="{x:Bind Sort_Click}"/>
+                                <Button Grid.Column="3"
+                                        Content="Client"
+                                        Tag="3"
+                                        Click="{x:Bind Sort_Click}"/>
+                                <Button Grid.Column="4"
+                                        Content="Resolution time"
+                                        Tag="4"
+                                        Click="{x:Bind Sort_Click}"/>
+                            </Grid>
+                        </ListView.Header>
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="MinWidth" Value="850"/>
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="dns:DnsDetailedEntry">
+                                <Grid ColumnSpacing="12" Padding="0,8" MinWidth="826">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="180"/>
+                                        <ColumnDefinition Width="75"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="140"/>
+                                        <ColumnDefinition Width="140"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0"
+                                               Text="{x:Bind LocalTime}"
+                                               TextTrimming="CharacterEllipsis"
+                                               ToolTipService.ToolTip="{x:Bind LocalTime}"/>
+                                    <TextBlock Grid.Column="1"
+                                               Text="{x:Bind Type}"
+                                               TextTrimming="CharacterEllipsis"
+                                               ToolTipService.ToolTip="{x:Bind Type}"/>
+                                    <TextBlock Grid.Column="2"
+                                               Text="{x:Bind Domain}"
+                                               TextTrimming="CharacterEllipsis"
+                                               ToolTipService.ToolTip="{x:Bind Domain}"/>
+                                    <TextBlock Grid.Column="3"
+                                               Text="{x:Bind Client}"
+                                               TextTrimming="CharacterEllipsis"
+                                               ToolTipService.ToolTip="{x:Bind Client}"/>
+                                    <TextBlock Grid.Column="4"
+                                               Text="{x:Bind Duration}"
+                                               TextTrimming="CharacterEllipsis"
+                                               ToolTipService.ToolTip="{x:Bind Duration}"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                    <ListView Grid.Row="3"
+                              AutomationProperties.Name="Cumulative DNS domain counts"
+                              Visibility="{x:Bind TotalsVisibility, Mode=OneWay}"
+                              ItemsSource="{x:Bind DomainRows, Mode=OneWay}"
+                              Loaded="{x:Bind DomainViewport.Attach}"
+                              Unloaded="{x:Bind DomainViewport.Detach}"
+                              SelectionMode="Single">
+                        <ListView.Header>
+                            <Grid Padding="12,0" ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="130"/>
+                                </Grid.ColumnDefinitions>
+                                <Button Content="Domain"
+                                        Tag="2"
+                                        HorizontalAlignment="Left"
+                                        Click="{x:Bind Sort_Click}"/>
+                                <Button Grid.Column="1"
+                                        Content="Count"
+                                        Tag="5"
+                                        HorizontalAlignment="Right"
+                                        Click="{x:Bind Sort_Click}"/>
+                            </Grid>
+                        </ListView.Header>
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="dns:DnsDomainTotal">
+                                <Grid Padding="0,8" ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="130"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{x:Bind Domain}"
+                                               TextTrimming="CharacterEllipsis"
+                                               ToolTipService.ToolTip="{x:Bind Domain}"/>
+                                    <TextBlock Grid.Column="1"
+                                               Text="{x:Bind CountText}"
+                                               HorizontalAlignment="Right"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                    <TextBlock Grid.Row="4"
+                               Text="{x:Bind Status, Mode=OneWay}"
+                               TextWrapping="Wrap"/>
+                </Grid>
+            </DataTemplate>
+        </ContentPresenter.ContentTemplate>
+    </ContentPresenter>
+</Page>

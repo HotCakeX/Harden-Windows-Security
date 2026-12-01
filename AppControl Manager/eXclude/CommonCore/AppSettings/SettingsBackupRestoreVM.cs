@@ -448,6 +448,10 @@ internal static class SettingsBackupRestoreSerializer
 		CreateStringWithCustomValidation(nameof(Main.DNSDomainLogFilePath), "Fully qualified path or empty string", static settings => settings.DNSDomainLogFilePath, static (settings, value) => settings.DNSDomainLogFilePath = value,
 			static value => string.IsNullOrEmpty(value) || Path.IsPathFullyQualified(value),
 			$"'{nameof(Main.DNSDomainLogFilePath)}' must be empty or a fully qualified path."),
+
+		CreateBoolean(nameof(Main.DNSDomainLogIsEnabled), static settings => settings.DNSDomainLogIsEnabled, static (settings, value) => settings.DNSDomainLogIsEnabled = value),
+
+		CreateBoolean(nameof(Main.DNSDomainLogRootDomainsOnly), static settings => settings.DNSDomainLogRootDomainsOnly, static (settings, value) => settings.DNSDomainLogRootDomainsOnly = value),
 		];
 
 	internal static byte[] Export(Main settings)

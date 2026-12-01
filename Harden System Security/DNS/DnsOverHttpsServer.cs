@@ -216,10 +216,13 @@ internal static class DnsOverHttpsServer
 				await WriteHttpErrorAsync(context, StatusCodes.Status400BadRequest, "Bad Request");
 				return;
 			}
+			DateTimeOffset queryTime = DateTimeOffset.UtcNow;
+			long queryStarted = Stopwatch.GetTimestamp();
 			string typeName = DnsMessage.GetTypeName(query.Type);
 			queryDescription = $"name={query.Name} type={typeName}";
 			Statistics.RecordQuery(context.Connection.RemoteIpAddress);
-			domainLog?.Record(query.Name);
+			// The domain log counts the query immediately; the same count key is kept for the completed-query details below.
+			string countDomain = domainLog?.Record(query.Name) ?? string.Empty;
 
 			byte[] dnsResponse;
 			TimeSpan freshness;
@@ -262,6 +265,8 @@ internal static class DnsOverHttpsServer
 				}
 				cacheResult = cacheKey is null ? "bypass" : "miss";
 			}
+			// Record answer creation, not the subsequent HTTP response delivery.
+			domainLog?.RecordDetails(queryTime, query.Type, query.Name, countDomain, context.Connection.RemoteIpAddress, Stopwatch.GetElapsedTime(queryStarted));
 			int responseCode = DnsMessage.GetResponseCode(dnsResponse);
 
 			// NXDOMAIN is a valid answer; every other error code means that the client did not get an answer.

@@ -171,23 +171,62 @@ The same Tor session is shared by all 3 tabs, so it is only initialized once. Us
 
 ## Domain Log
 
-The **DNS over HTTPS** and **DNS** tabs can save the domain names that are queried through them. Turn the **Domain log** on with its switch and select a JSON file in its **Log file** setting. Selecting a file turns the log on as well.
+The **DNS over HTTPS** and **DNS** tabs can save the domain names that are queried through them. Turn the **Domain log** on with its switch and select a JSON file in its **Log file** setting. Selecting a file turns the log on as well. The app remembers the selected file. The log settings can only be changed while the server is stopped.
 
-The file contains every queried domain name along with the number of times it was queried:
+The log is a single JSON file that holds 2 kinds of information:
+
+* **Domain counts:** Every queried domain name along with the total number of times it was queried. An existing file is continued, so the counts keep growing across runs.
+* **Query details:** The most recent completed queries, each with its time, record type, domain name, client IP address and resolution time. The resolution time covers the cache lookup and the upstream resolution, but not the delivery of the answer to the device.
 
 ```json
 {
-  "example.com": 12,
-  "Microsoft.com": 3
+  "version": 1,
+  "maximumEntries": 50000,
+  "counts": {
+    "example.com": 12,
+    "microsoft.com": 3
+  },
+  "queries": [
+    {
+      "time": "2026-12-01T12:00:00.123+02:00",
+      "type": "A",
+      "domain": "www.example.com",
+      "countDomain": "example.com",
+      "client": "192.168.1.20",
+      "durationMs": 14.82
+    }
+  ]
 }
 ```
 
-An existing file is continued, so the counts keep growing across runs.
+* Domain names are saved in lowercase and without the trailing dot. The counts are sorted from the most queried domain to the least queried one.
+* `countDomain` is the name the query was counted under in `counts`. It differs from `domain` when **Root domains only** is on.
+* The file is saved every 5 seconds while the server is running, and once more when the server stops.
+* The file keeps the details of the latest **50,000** queries by default. When the limit is reached, the oldest queries are removed first. The counts are not affected by this limit, so they also include the queries whose details were removed.
+* Up to **200,000** different domain names are counted. When that limit is reached, the logs pane displays a message and new domain names are no longer counted, while the domains that are already in the file keep being counted.
 
-Turn on **Root domains only** to count every name under its root domain instead of the full name. For example, `azure.homefront.microsoft.com` is then counted as `microsoft.com`. Names under common second-level domains of country code domains, such as `co.uk`, keep one more label, so `www.bbc.co.uk` is counted as `bbc.co.uk`.
+> [!IMPORTANT]\
+> The domain log file uses its own format. If the selected file is not empty and is not a domain log created by the app, its contents are replaced with a new, empty domain log.
+
+Turn on **Root domains only** to count every name under its root domain instead of the full name. For example, `azure.homefront.microsoft.com` is then counted as `microsoft.com`. Names under common second-level domains of country code domains, such as `co.uk`, keep one more label, so `www.bbc.co.uk` is counted as `bbc.co.uk`. The query details always keep the full domain name.
 
 > [!TIP]\
 > The domain log is useful for finding out which domains a device or an app contacts, for example to build a block list or an allow list.
+
+### Detailed DNS Queries
+
+Select the **Detailed DNS queries** card in the Domain Log settings to open a dedicated page that displays the contents of the selected domain log file.
+
+* **Queries view:** Lists the saved queries with their **Time**, **Type**, **Domain**, **Client** and **Resolution time** columns. The time is displayed in your local time zone.
+* **Domain totals:** Press the **Domain totals** button to switch to the total query count of every domain in the file. Press it again to return to the queries.
+* **Sorting:** Select a column header to sort by it, and select it again to reverse the order. The queries are sorted from the newest by default, and the domain totals are sorted from the most queried domain. Domains that have the same count are sorted alphabetically.
+* **Filtering:** Type in the filter box to find queries by their domain name, client IP address or record type. In the domain totals view, the filter matches the domain names.
+* **Live update:** When it is checked, the page checks the file every second and displays the new queries as soon as the file is saved. Uncheck it to pause the updates, and use the **Refresh** button to reload the file manually. The scroll position and the selected row are kept during the updates.
+* **Maximum retained queries:** Sets how many query details the file keeps, from **1** to **500,000**. The limit is stored in the JSON file itself. A running server applies a new limit immediately, and when no server is using the file, the file is updated right away. Lowering the limit removes the oldest queries, while the domain counts remain unchanged.
+
+The bar at the bottom of the page displays how many rows match the filter, how many queries or domains the file contains and the current sort order.
+
+The page displays the file that is currently selected in the Domain Log settings. Select a log file on the DNS page first if no file is selected.
 
 <br>
 

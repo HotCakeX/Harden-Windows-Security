@@ -364,8 +364,11 @@ internal static class DnsServer
 			}
 			return errorResponse;
 		}
+		DateTimeOffset queryTime = DateTimeOffset.UtcNow;
+		long queryStarted = Stopwatch.GetTimestamp();
 		Statistics.RecordQuery(client.Address);
-		DomainLog?.Record(query.Name);
+		// The domain log counts the query immediately; the same count key is kept for the completed-query details below.
+		string countDomain = DomainLog?.Record(query.Name) ?? string.Empty;
 		byte[] response = UseTor
 			? await ResolveThroughTorAsync(request, query, client, cancellationToken)
 			: await ResolveDirectAsync(request, query, client, tcp, cancellationToken);
@@ -375,6 +378,8 @@ internal static class DnsServer
 		{
 			Statistics.RecordFailure();
 		}
+		// Includes cache lookups and upstream resolution, excluding delivery and persistence.
+		DomainLog?.RecordDetails(queryTime, query.Type, query.Name, countDomain, client.Address, Stopwatch.GetElapsedTime(queryStarted));
 		return FitUdpResponse(request, query, response, tcp);
 	}
 

@@ -299,7 +299,7 @@ internal static class DnsOverHttpsCertificateManager
 /// <summary>
 /// A certificate with a private key that can be used by the DoH server.
 /// </summary>
-internal sealed record DohCertificateOption(string Thumbprint, StoreLocation StoreLocation, string Subject, DateTime NotAfter)
+internal sealed partial record DohCertificateOption(string Thumbprint, StoreLocation StoreLocation, string Subject, DateTime NotAfter)
 {
 	internal string DisplayName => $"{Subject} | {StoreLocation} | {NotAfter:d}";
 	public override string ToString() => DisplayName;

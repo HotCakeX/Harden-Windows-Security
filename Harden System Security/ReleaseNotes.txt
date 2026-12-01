@@ -1,1 +1,13 @@
+# What's New
+
+## DNS Page
+
+* Detailed DNS query history: You can now view a detailed log of every DNS query resolved by your locally hosted DNS servers directly in the app. Each entry shows the query time, record type, domain, requesting client, and resolution time. The log updates live and can be sorted and filtered. You can retain up to 500,000 records in the log file.
+* Domain totals view: A dedicated view now shows the cumulative query count for each contacted domain.
+* Persistent domain log setting: The app now remembers whether DNS queries are recorded to your selected log file.
+* Persistent root domain setting: The app now remembers whether the log records root domains only or full domain names.
+* Remembered section selection: The DNS page now remembers the last selected section, so you return to the same section after navigating to another page.
+
+## Other Changes
+
 * Improved the WinGet Management's resiliency. Related issue: https://github.com/HotCakeX/Harden-Windows-Security/issues/1263

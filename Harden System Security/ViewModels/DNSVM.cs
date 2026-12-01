@@ -225,8 +225,20 @@ internal sealed partial class DNSVM : ViewModelBase, IDisposable
 
 	/// <summary>
 	/// The section that is displayed, one of the section index constants.
+	/// It lives in the ViewModel, which outlives the page, so the selected section is restored when the user navigates back to the page.
 	/// </summary>
-	private int SelectedSectionIndex;
+	private int SelectedSectionIndex
+	{
+		get; set
+		{
+			if (SP(ref field, value))
+			{
+				OnPropertyChanged(nameof(SmartDnsSectionIsSelected));
+				OnPropertyChanged(nameof(DohSectionIsSelected));
+				OnPropertyChanged(nameof(DnsSectionIsSelected));
+			}
+		}
+	}
 
 	#region Sections
 
@@ -238,6 +250,11 @@ internal sealed partial class DNSVM : ViewModelBase, IDisposable
 		SelectedSectionIndex = sender.SelectedItem is null ? SmartDnsSectionIndex : sender.Items.IndexOf(sender.SelectedItem);
 		UpdateModeControls();
 	}
+
+	// Bound to the IsSelected property of the SelectorBar items, so that the page selects the remembered section when it is created again.
+	internal bool SmartDnsSectionIsSelected => SelectedSectionIndex == SmartDnsSectionIndex;
+	internal bool DohSectionIsSelected => SelectedSectionIndex == DohSectionIndex;
+	internal bool DnsSectionIsSelected => SelectedSectionIndex == DnsSectionIndex;
 
 	#endregion
 
@@ -372,22 +389,22 @@ internal sealed partial class DNSVM : ViewModelBase, IDisposable
 
 	#endregion
 
-	#region Domain log
-
 	/// <summary>
-	/// Whether the DNS over HTTPS server and the DNS server count the queried domain names in the domain log file.
+	/// Opens the history without stopping the running DNS server.
 	/// </summary>
-	internal bool DomainLogIsEnabled
+	internal async void OpenDetailedQueries_Click()
 	{
-		get; set
+		try
 		{
-			// The file and the options of the log are displayed when it is turned on.
-			if (SP(ref field, value) && field)
-			{
-				DomainLogSettingsExpanderIsExpanded = true;
-			}
+			await ViewModelProvider.NavigationService.Navigate(typeof(Pages.Extras.DNSDetailedQueries));
+		}
+		catch (Exception exception)
+		{
+			MainInfoBar.WriteError(exception);
 		}
 	}
+
+	#region Domain log
 
 	/// <summary>
 	/// The file in which the DNS over HTTPS server and the DNS server count the queried domain names.
@@ -405,16 +422,6 @@ internal sealed partial class DNSVM : ViewModelBase, IDisposable
 	} = Atlas.Settings.DNSDomainLogFilePath;
 
 	/// <summary>
-	/// Whether only the root domains are counted, such as <c>microsoft.com</c> for <c>azure.homefront.microsoft.com</c>, instead of the full names.
-	/// </summary>
-	internal bool DomainLogRootDomainsOnly { get; set => SP(ref field, value); }
-
-	/// <summary>
-	/// Whether the settings expander of the domain log is expanded.
-	/// </summary>
-	internal bool DomainLogSettingsExpanderIsExpanded { get; set => SP(ref field, value); }
-
-	/// <summary>
 	/// Event handler for the button that selects the file of the domain log. Selecting a file turns the log on.
 	/// </summary>
 	internal void SelectDomainLogFile_Click()
@@ -425,7 +432,7 @@ internal sealed partial class DNSVM : ViewModelBase, IDisposable
 			if (!string.IsNullOrWhiteSpace(selectedFile))
 			{
 				DomainLogPath = selectedFile;
-				DomainLogIsEnabled = true;
+				Atlas.Settings.DNSDomainLogIsEnabled = true;
 			}
 		}
 		catch (Exception ex)
@@ -783,14 +790,14 @@ internal sealed partial class DNSVM : ViewModelBase, IDisposable
 		}
 
 		// Only the DNS over HTTPS server and the DNS server count the queried domain names.
-		bool useDomainLog = !useSmartDns && DomainLogIsEnabled;
+		bool useDomainLog = !useSmartDns && Atlas.Settings.DNSDomainLogIsEnabled;
 		if (useDomainLog && DomainLogPath.Length == 0)
 		{
 			MainInfoBar.WriteWarning(Atlas.GetStr("DNSSelectDomainLogFile"));
 			return;
 		}
 		string? domainLogPath = useDomainLog ? DomainLogPath : null;
-		bool domainLogRootDomainsOnly = DomainLogRootDomainsOnly;
+		bool domainLogRootDomainsOnly = Atlas.Settings.DNSDomainLogRootDomainsOnly;
 
 		// UDP can't be relayed through Tor, so it's only enabled for the destination adapter route.
 		bool enableUdp = !useTor && EnableUdp;

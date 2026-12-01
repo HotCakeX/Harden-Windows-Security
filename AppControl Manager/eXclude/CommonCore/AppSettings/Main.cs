@@ -148,6 +148,8 @@ internal sealed partial class Main : ViewModelBase
 		AppControlManagerOnlyIncludeSelectedItemsInPolicyCreation = ReadValue(nameof(AppControlManagerOnlyIncludeSelectedItemsInPolicyCreation), AppControlManagerOnlyIncludeSelectedItemsInPolicyCreation);
 		DNSTorBundleDirectory = ReadValue(nameof(DNSTorBundleDirectory), DNSTorBundleDirectory);
 		DNSDomainLogFilePath = ReadValue(nameof(DNSDomainLogFilePath), DNSDomainLogFilePath);
+		DNSDomainLogIsEnabled = ReadValue(nameof(DNSDomainLogIsEnabled), DNSDomainLogIsEnabled);
+		DNSDomainLogRootDomainsOnly = ReadValue(nameof(DNSDomainLogRootDomainsOnly), DNSDomainLogRootDomainsOnly);
 	}
 
 	/// <summary>
@@ -1490,5 +1492,35 @@ internal sealed partial class Main : ViewModelBase
 			}
 		}
 	} = string.Empty;
+
+	/// <summary>
+	/// Harden System Security app only.
+	/// Whether the DNS over HTTPS server and the DNS server of the DNS page log the queried domain names in the domain log file.
+	/// </summary>
+	internal bool DNSDomainLogIsEnabled
+	{
+		get; set
+		{
+			if (SP(ref field, value))
+			{
+				SaveValue(nameof(DNSDomainLogIsEnabled), field);
+			}
+		}
+	}
+
+	/// <summary>
+	/// Harden System Security app only.
+	/// Whether the domain log of the DNS page only counts the root domains, such as microsoft.com for azure.homefront.microsoft.com, instead of the full names.
+	/// </summary>
+	internal bool DNSDomainLogRootDomainsOnly
+	{
+		get; set
+		{
+			if (SP(ref field, value))
+			{
+				SaveValue(nameof(DNSDomainLogRootDomainsOnly), field);
+			}
+		}
+	}
 
 }

@@ -355,6 +355,12 @@ internal sealed partial class MainWindowVM : ViewModelBase
 			titles: [Atlas.GetStr("DNSNavigationViewItem/Content")],
 			pages: [typeof(Pages.Extras.DNS)]
 		);
+		breadCrumbMappingsV2[typeof(Pages.Extras.DNSDetailedQueries)] = new PageTitleMap
+		(
+			titles: [Atlas.GetStr("DNSNavigationViewItem/Content"), "Detailed DNS queries"],
+			pages: [typeof(Pages.Extras.DNS), typeof(Pages.Extras.DNSDetailedQueries)]
+		);
+
 	}
 
 	// This collection is bound to the BreadCrumbBar's ItemsSource in the XAML

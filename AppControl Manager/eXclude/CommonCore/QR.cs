@@ -17,12 +17,16 @@
 
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.Graphics.Canvas;
+using Microsoft.Graphics.Canvas.Svg;
+using Microsoft.UI;
 using Windows.Graphics.Capture;
 using Windows.Graphics.DirectX;
 using Windows.Graphics.DirectX.Direct3D11;
@@ -395,6 +399,9 @@ internal static partial class QR
 		{
 			StorageFile file = await StorageFile.GetFileFromPathAsync(path);
 			using IRandomAccessStream stream = await file.OpenAsync(FileAccessMode.Read);
+			if (path.EndsWith(".svg", StringComparison.OrdinalIgnoreCase))
+				return await LoadSvgAsync(stream);
+
 			BitmapDecoder decoder = await BitmapDecoder.CreateAsync(stream);
 			PixelDataProvider provider = await decoder.GetPixelDataAsync(
 				BitmapPixelFormat.Rgba8,
@@ -406,6 +413,80 @@ internal static partial class QR
 			int sourceWidth = (int)decoder.OrientedPixelWidth;
 			int sourceHeight = (int)decoder.OrientedPixelHeight;
 			return CreateGrayImage(pixels, sourceWidth, sourceHeight);
+		}
+
+		/// <summary>
+		/// Renders a static SVG offscreen and feeds its opaque RGBA pixels to the ordinary QR decoder.
+		/// </summary>
+		private static async Task<GrayImage> LoadSvgAsync(IRandomAccessStream stream)
+		{
+			const int RasterLongEdge = 1024;
+			const int MaximumSvgBytes = 8 * 1024 * 1024;
+			if (stream.Size is 0 or > MaximumSvgBytes)
+				throw new InvalidDataException("The selected SVG is empty or exceeds the 8 MiB QR import limit.");
+
+			// Do not dispose the shared device. Only the document and render target belong to this scan.
+			CanvasDevice device = CanvasDevice.GetSharedDevice();
+			using CanvasSvgDocument document = await CanvasSvgDocument.LoadAsync(device, stream);
+			using CanvasSvgNamedElement root = document.Root;
+			bool hasViewBox = root.IsAttributeSpecified("viewBox");
+			// An SVG without intrinsic dimensions uses a 300 by 150 reference viewport. Percentages resolve against it.
+			double? declaredWidth = GetSvgLength(root, "width", hasViewBox ? null : 300d);
+			double? declaredHeight = GetSvgLength(root, "height", hasViewBox ? null : 150d);
+			double width = declaredWidth ?? 300;
+			double height = declaredHeight ?? 150;
+			if (hasViewBox)
+			{
+				Windows.Foundation.Rect box = root.GetRectangleAttribute("viewBox");
+				if (!double.IsFinite(box.Width) || !double.IsFinite(box.Height) || box.Width <= 0 || box.Height <= 0)
+					throw new InvalidDataException("The SVG viewBox must have a positive, finite size.");
+				// When one or both intrinsic dimensions are absent, the viewBox supplies the aspect ratio.
+				if (declaredWidth is null || declaredHeight is null) (width, height) = (box.Width, box.Height);
+			}
+			else
+			{
+				// Without a viewBox, preserve the original coordinate system when scaling the QR symbol.
+				root.SetRectangleAttribute("viewBox", new(0, 0, width, height));
+			}
+
+			double longEdge = Math.Max(width, height);
+			int pixelWidth = Math.Max(1, (int)Math.Round(width / longEdge * RasterLongEdge));
+			int pixelHeight = Math.Max(1, (int)Math.Round(height / longEdge * RasterLongEdge));
+			// Override only the in-memory outer viewport. The original viewBox origin and preserveAspectRatio still apply.
+			root.SetStringAttribute("width", "100%");
+			root.SetStringAttribute("height", "100%");
+			using CanvasRenderTarget target = new(device, pixelWidth, pixelHeight, 96, DirectXPixelFormat.R8G8B8A8UIntNormalized, CanvasAlphaMode.Premultiplied);
+			using (CanvasDrawingSession drawing = target.CreateDrawingSession())
+			{
+				drawing.Clear(Colors.White);
+				drawing.DrawSvg(document, new(pixelWidth, pixelHeight));
+			}
+			// Closing the drawing session commits the draw before reading the pixels. White makes every alpha byte opaque.
+			return CreateGrayImage(target.GetPixelBytes(), pixelWidth, pixelHeight);
+		}
+
+		// Win2D owns SVG parsing and rendering. Only the two root viewport lengths need conversion to CSS pixels.
+		private static double? GetSvgLength(CanvasSvgNamedElement root, string name, double? percentageBase)
+		{
+			if (!root.IsAttributeSpecified(name)) return null;
+			ReadOnlySpan<char> text = root.GetStringAttribute(name).AsSpan().Trim();
+			if (text.Equals("auto", StringComparison.OrdinalIgnoreCase)) return null;
+			int end = text.Length;
+			while (end > 0 && (char.IsAsciiLetter(text[end - 1]) || text[end - 1] == '%')) end--;
+			if (!double.TryParse(text[..end], NumberStyles.Float, CultureInfo.InvariantCulture, out double value) || !double.IsFinite(value) || value <= 0)
+				throw new InvalidDataException($"The SVG {name} must be a positive, finite length.");
+
+			ReadOnlySpan<char> unit = text[end..];
+			double pixels;
+			if (unit.IsEmpty || unit.Equals("px", StringComparison.OrdinalIgnoreCase)) pixels = value;
+			else if (unit.Equals("in", StringComparison.OrdinalIgnoreCase)) pixels = value * 96;
+			else if (unit.Equals("cm", StringComparison.OrdinalIgnoreCase)) pixels = value * (96 / 2.54);
+			else if (unit.Equals("mm", StringComparison.OrdinalIgnoreCase)) pixels = value * (96 / 25.4);
+			else if (unit.Equals("pt", StringComparison.OrdinalIgnoreCase)) pixels = value * (96d / 72);
+			else if (unit.Equals("pc", StringComparison.OrdinalIgnoreCase)) pixels = value * 16;
+			else if (unit.Equals("%", StringComparison.OrdinalIgnoreCase) && percentageBase is double reference) pixels = value / 100 * reference;
+			else return null; // No absolute dimension for the standalone image.
+			return pixels is > 0 and <= float.MaxValue ? pixels : throw new InvalidDataException($"The SVG {name} is out of range.");
 		}
 
 		private static GrayImage CreateGrayImage(byte[] pixels, int sourceWidth, int sourceHeight)

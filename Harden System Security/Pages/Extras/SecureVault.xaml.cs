@@ -79,7 +79,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 	private const string VaultPasswordUnlockFailureMessage = "The vault password is incorrect, or the vault file was modified or corrupted.";
 	private const int VaultVersion = 1;
 	private const int RefreshIntervalMilliseconds = 1000;
-	internal const string TotpQrImagePickerFilter = "Image files|*.bmp;*.gif;*.heif;*.heic;*.ico;*.jpeg;*.jpg;*.png;*.tif;*.tiff;*.webp";
+	internal const string TotpQrImagePickerFilter = "Image files|*.bmp;*.gif;*.heif;*.heic;*.ico;*.jpeg;*.jpg;*.png;*.svg;*.tif;*.tiff;*.webp";
 	private static readonly TimeSpan AutoLockAfterOneMinuteDuration = TimeSpan.FromMinutes(1D);
 	private const int SaltSizeInBytes = 32;
 	private const int VaultIdSizeInBytes = 32;
@@ -1323,8 +1323,6 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 			}
 
 			AddTotpEntries(decodedText.ToString(), clearPasteInput: false);
-
-			MainInfoBar.WriteSuccess("Successfully processed the selected QR images for TOTP tokens.");
 		}
 		catch (Exception ex)
 		{

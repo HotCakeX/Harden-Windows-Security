@@ -711,6 +711,12 @@ internal sealed partial class QRCodeManagerWindow : Window, IDisposable
 		MainInfoBar.WriteInfo("Camera scanning stopped.");
 	}
 
+	// Mirrors only the live camera preview. Decode frames stay unflipped.
+	private void MirrorCameraPreviewToggle_Toggled()
+	{
+		if (isUiInitialized) CameraPreviewScaleTransform.ScaleX = MirrorCameraPreviewToggle.IsOn ? -1D : 1D;
+	}
+
 	private async void CameraFrameReader_FrameArrived(MediaFrameReader sender, MediaFrameArrivedEventArgs args)
 	{
 		long now = Stopwatch.GetTimestamp();

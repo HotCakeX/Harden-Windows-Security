@@ -11,3 +11,5 @@
 ## Other Changes
 
 * Improved the WinGet Management's resiliency. Related issue: https://github.com/HotCakeX/Harden-Windows-Security/issues/1263
+
+* When scanning for QR codes via your device's camera (feature available in the Sidebar), you can now choose to mirror the camera preview.

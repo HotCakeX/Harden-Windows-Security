@@ -125,6 +125,11 @@
                         </DataTemplate>
                     </Button.ContentTemplate>
                 </Button>
+                <ToggleSwitch x:Name="MirrorCameraPreviewToggle"
+                              OffContent="Mirror preview"
+                              OnContent="Mirror preview"
+                              Toggled="{x:Bind MirrorCameraPreviewToggle_Toggled}"
+                              VerticalAlignment="Center"/>
             </CCToolKit:WrapPanel>
             <Grid Grid.Row="2">
                 <Border x:Name="CameraPreviewBorder"
@@ -136,10 +141,16 @@
                         SizeChanged="{x:Bind CameraPreviewBorder_SizeChanged}"
                         Visibility="Collapsed">
                     <Grid>
-                        <MediaPlayerElement x:Name="CameraPreviewElement"
-                                            AreTransportControlsEnabled="False"
-                                            AutoPlay="True"
-                                            Stretch="Uniform"/>
+                        <Grid RenderTransformOrigin="0.5,0.5">
+                            <Grid.RenderTransform>
+                                <ScaleTransform x:Name="CameraPreviewScaleTransform"
+                                                ScaleX="1"/>
+                            </Grid.RenderTransform>
+                            <MediaPlayerElement x:Name="CameraPreviewElement"
+                                                AreTransportControlsEnabled="False"
+                                                AutoPlay="True"
+                                                Stretch="Uniform"/>
+                        </Grid>
                         <Rectangle x:Name="CameraScanGuide"
                                    HorizontalAlignment="Center"
                                    IsHitTestVisible="False"

@@ -17,3 +17,5 @@
 * You can now select SVG files when importing TOTPs in the Secure Vault page or when trying to decode QR codes by browsing for image files in the Sidebar.
 
 * Improved the auto-lock functionality of the Secure Vault.
+
+* Updated dependencies to the latest versions.

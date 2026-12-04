@@ -150,6 +150,9 @@ internal sealed partial class Main : ViewModelBase
 		DNSDomainLogFilePath = ReadValue(nameof(DNSDomainLogFilePath), DNSDomainLogFilePath);
 		DNSDomainLogIsEnabled = ReadValue(nameof(DNSDomainLogIsEnabled), DNSDomainLogIsEnabled);
 		DNSDomainLogRootDomainsOnly = ReadValue(nameof(DNSDomainLogRootDomainsOnly), DNSDomainLogRootDomainsOnly);
+		SecureVaultSiloPaths = ReadValue(nameof(SecureVaultSiloPaths), SecureVaultSiloPaths);
+		SecureVaultSiloDeleteOriginalFiles = ReadValue(nameof(SecureVaultSiloDeleteOriginalFiles), SecureVaultSiloDeleteOriginalFiles);
+		SecureVaultSiloGridLayout = ReadValue(nameof(SecureVaultSiloGridLayout), SecureVaultSiloGridLayout);
 	}
 
 	/// <summary>
@@ -1519,6 +1522,52 @@ internal sealed partial class Main : ViewModelBase
 			if (SP(ref field, value))
 			{
 				SaveValue(nameof(DNSDomainLogRootDomainsOnly), field);
+			}
+		}
+	}
+
+	/// <summary>
+	/// Harden System Security app only.
+	/// The full paths of the encrypted silos listed in the Silos section of the Secure Vault page, separated by '|'.
+	/// The '|' character can't be part of a Windows path, so it can never split a path.
+	/// </summary>
+	internal string SecureVaultSiloPaths
+	{
+		get; set
+		{
+			if (SP(ref field, value))
+			{
+				SaveValue(nameof(SecureVaultSiloPaths), field);
+			}
+		}
+	} = string.Empty;
+
+	/// <summary>
+	/// Harden System Security app only.
+	/// Whether the original files are deleted after they were added to a silo in the Silos section of the Secure Vault page.
+	/// </summary>
+	internal bool SecureVaultSiloDeleteOriginalFiles
+	{
+		get; set
+		{
+			if (SP(ref field, value))
+			{
+				SaveValue(nameof(SecureVaultSiloDeleteOriginalFiles), field);
+			}
+		}
+	}
+
+	/// <summary>
+	/// Harden System Security app only.
+	/// Whether the content of an opened silo is shown as a grid with large thumbnails instead of a list.
+	/// </summary>
+	internal bool SecureVaultSiloGridLayout
+	{
+		get; set
+		{
+			if (SP(ref field, value))
+			{
+				SaveValue(nameof(SecureVaultSiloGridLayout), field);
 			}
 		}
 	}

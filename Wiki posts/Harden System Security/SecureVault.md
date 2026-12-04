@@ -1,6 +1,6 @@
 # Secure Vault
 
-Secure Vault is a feature in the Harden System Security app that lets you create portable encrypted vaults anywhere you choose in order to store secrets and safely access them whenever you want. At the moment, it only supports TOTP (Time-based One-Time Password) secrets, but it will be expanded in the near future to support more types of secrets. TOTPs are tokens that you receive from websites or services when you enable two-factor authentication.
+Secure Vault is a feature in the Harden System Security app that lets you create portable encrypted vaults anywhere you choose in order to store secrets and safely access them whenever you want. Use **Tokens** to store TOTP (Time-based One-Time Password) secrets and generate two-factor authentication codes. Use **Silos** to store files and folders in portable encrypted containers.
 
 ## Vault Cryptographic Architecture
 
@@ -63,7 +63,7 @@ Each TOTP secret is also held in protected memory while the vault is unlocked. T
 This creates a tactical runtime posture:
 
 1. The encrypted vault file protects secrets at rest.
-2. The vault data key unlocks the encrypted vault records only after the correct password is supplied.
+2. Secure Vault recovers the vault data key using the correct password or a registered passkey before decrypting records.
 3. The vault data key is then protected in memory while the vault remains unlocked.
 4. Each TOTP secret is also protected in memory between active use windows.
 5. Sensitive buffers are cleared when tokens are removed, the vault is locked, the page unloads, or temporary cryptographic material is no longer needed.
@@ -92,6 +92,14 @@ Spaces and symbols are treated as strength bonuses. They are not required, but t
 
 > [!IMPORTANT]
 > Even though the minimum required password length is `6`, it is strongly recommended to use a longer password for better security. A longer password increases the time and effort required for brute-force attacks.
+
+### Unlocking the Tokens vault with a passkey
+
+You can register up to **five passkeys** for a Tokens vault, including an existing vault. Unlock the vault with its password, open **Manage passkeys**, and follow the Windows prompt to add one. The next time the vault is locked, choose **Unlock with passkey** and verify with Windows Hello using your face, fingerprint, or PIN, depending on how Windows Hello is set up.
+
+Passkey unlock requires a provider that supports the **WebAuthn PRF** extension. Windows Hello is the only provider tested for this feature. If your passkey is unavailable, you can still unlock with the vault password.
+
+Use **Manage passkeys** to view, rename, or remove registrations. Passkeys provide another way to unlock the same vault data key; adding or removing one does not re-encrypt your tokens or change how their codes are generated. Changing the vault password does not revoke registered passkeys. Remove any you no longer want to trust.
 
 ### Importing an Existing Vault
 
@@ -138,7 +146,7 @@ Vault-level actions are grouped separately from token-level actions. These contr
 
 <br>
 
-Auto-lock provides an additional safety layer by returning the vault to the locked state after inactivity. When the vault locks, the workspace becomes inaccessible until the correct vault password is entered again.
+Auto-lock provides an additional safety layer by returning the vault to the locked state after inactivity. When the vault locks, unlock it again with the vault password or a registered passkey.
 
 Together, these controls keep the interface direct and operationally focused: unlock the vault, find the token, use the code, manage secrets when needed, and lock the vault when finished.
 
@@ -157,3 +165,59 @@ They control mitigation behaviors related to side-channel attack surfaces, inclu
 | Restrict core sharing | Requests scheduler isolation so threads in the process are not scheduled on the same physical core as threads from another security domain. This policy cannot be enabled on systems where the scheduler cannot provide that guarantee, such as certain virtual machine environments unless the hypervisor reports the absence of non-architectural core sharing. |
 
 These options are designed for high-isolation workloads where the process should reduce exposure to cross-thread, cross-process, or cross-security-domain side-channel vectors. Keep in mind that enabling these mitigations may have performance implications, so they should be used based on the specific security requirements of your environment.
+
+---
+
+## Silos: an encrypted home for your files
+
+Keep tax documents, personal photos, highly sensitive material or an entire project together without leaving loose copies on your drive. A silo is a single `.HSSEncryptedSilo` file that you can store where you choose. Inside Secure Vault, it opens into a familiar folder view. When you lock it, the contents stay encrypted on disk.
+
+### Create, open, and lock a silo
+
+In **Secure Vault > Silos**, choose **New silo**, pick a name and location, set a password, and choose a size. A silo can be up to **100 GB**. You can rename it or resize it later as your needs change, as long as the contents still fit.
+
+To use a silo you already have, choose **Open existing silo** or double-click its `.HSSEncryptedSilo` file in File Explorer. Secure Vault adds it to the Silos list so you can find it again without browsing for the file.
+
+Unlock with your password or a compatible passkey. From **Manage passkeys**, you can add up to five passkeys per silo and rename or remove them later. You can also change the silo password. Choose **Lock** when you're done with one silo, or **Lock all silos** to close access to them together.
+
+### Browse and organize your files
+
+Use **Add files** or **Add folders** to bring content in, and **New folder** to organize it. Switch between **list** and **grid** views, search within the current folder, and see previews for supported images. When the app is running without administrator privileges, you can also drag files or folders in from File Explorer or drop items onto a folder inside the silo to move them. To move an item to its parent folder, right-click it and choose **Move up one level**.
+
+| Shortcut | What it does |
+| --- | --- |
+| **Enter** | Open the selected folder |
+| **Backspace** | Go up to the parent folder |
+| **F2** | Rename one selected file or folder |
+| **Delete** | Open the same **Remove** confirmation as the toolbar. Hold for two seconds to confirm. |
+
+### Extract files and manage your silos
+
+Choose **Extract selected** to save copies of specific files or folders, or **Extract everything** to copy out the whole silo. When running without administrator privileges, you can also drag items out to File Explorer. Extracted copies are no longer protected by the silo, so choose a destination you trust.
+
+Adding files normally leaves the originals in place. If you turn on the setting to delete originals after adding them, Secure Vault waits until all files in the operation are stored successfully. This deletes the source files but does not securely wipe them from disk.
+
+From **Silo actions**, use **Show in File Explorer** to find the container, **Remove from list** to forget it without deleting the file, or **Delete silo** when you no longer want the container or anything inside it.
+
+**Keep a backup of important silos.** Secure Vault uses AES-256-GCM with a separate encryption key for each file and checks the contents as it reads them. Encryption protects your files, but it cannot recover a lost container or repair a damaged copy.
+
+### How Silos protect your files
+
+**AES-256-GCM for every block, a separate key for every file, and 3 million password-derivation rounds.** Silos protect both the contents of your files and the catalog that lists them. Your password or passkey unlocks a randomly generated master key; neither is used directly to encrypt your files.
+
+| Protection | Algorithm and parameters | What it does |
+| --- | --- | --- |
+| Files and catalog | **AES-256-GCM** with fresh random 96-bit nonces and 128-bit authentication tags for each 64 KiB stored block | Encrypts and authenticates data. Each block is bound to its content type, content ID, position, and total block count. |
+| Key separation | **HKDF-SHA3-512** with distinct derivation contexts | Derives keys from a random 256-bit silo master key. Each file has its own encryption key, and the catalog uses a separate key. |
+| Password unlock | **PBKDF2-HMAC-SHA3-512**, **3,000,000 iterations**, and a random 256-bit salt | Makes password guesses more costly. The derived key wraps the master key using AES-256-GCM. |
+| Passkey unlock | **WebAuthn PRF → HKDF-SHA3-512 → AES-256-GCM** | Uses the output of a compatible passkey to derive a separate wrapping key. Password and passkey unlock recover the same silo master key. |
+| Master-key verification | **HMAC-SHA3-512** key commitment, checked with a fixed-time comparison | Checks that the recovered master key matches the commitment stored for that silo. |
+| Header damage detection | **SHA3-512** checksum on each of two header slots | Detects corrupted or incomplete header writes. This is an unkeyed checksum, not a signature or a substitute for authenticated encryption. |
+| In-memory master-key protection | **Windows `CryptProtectMemory`**, same-process scope | Keeps the retained master key protected between uses. Temporary plaintext key copies are cleared after use. |
+
+<br>
+
+> [!note]
+> Use a strong password for your silo.
+
+<br>

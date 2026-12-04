@@ -1,21 +1,11 @@
-# What's New
+# Secure Vault
+* Add up to five passkeys per Tokens vault and unlock with Windows Hello face recognition, fingerprint, or PIN. Password unlock still works. You can view, rename, and remove passkeys without changing the vault's encryption. Existing vaults are supported. Windows Hello is the only provider tested with the required WebAuthn PRF extension.
+* Imported vaults now stay in their original location instead of being copied to the app's internal folder.
+* Unencrypted exports now include more details for each token.
 
-## DNS Page
-
-* Detailed DNS query history: You can now view a detailed log of every DNS query resolved by your locally hosted DNS servers directly in the app. Each entry shows the query time, record type, domain, requesting client, and resolution time. The log updates live and can be sorted and filtered. You can retain up to 500,000 records in the log file.
-* Domain totals view: A dedicated view now shows the cumulative query count for each contacted domain.
-* Persistent domain log setting: The app now remembers whether DNS queries are recorded to your selected log file.
-* Persistent root domain setting: The app now remembers whether the log records root domains only or full domain names.
-* Remembered section selection: The DNS page now remembers the last selected section, so you return to the same section after navigating to another page.
-
-## Other Changes
-
-* Improved the WinGet Management's resiliency. Related issue: https://github.com/HotCakeX/Harden-Windows-Security/issues/1263
-
-* When scanning for QR codes via your device's camera (feature available in the Sidebar), you can now choose to mirror the camera preview.
-
-* You can now select SVG files when importing TOTPs in the Secure Vault page or when trying to decode QR codes by browsing for image files in the Sidebar.
-
-* Improved the auto-lock functionality of the Secure Vault.
-
-* Updated dependencies to the latest versions.
+# Silos
+* Create, open, and resize portable encrypted containers up to 100 GB. Unlock with a password or passkey, then lock the silo when you're done. File contents use AES-256-GCM with a separate key per file. You can add and manage up to five passkeys for each silo.
+* Double-click a .HSSEncryptedSilo file in File Explorer to add it to the Silos list and open it in Secure Vault.
+* Browse files and folders in either list or grid view, with previews for supported images. Add or extract files and folders, or create folders to organize them.
+* When running without elevation, drag files in from File Explorer, drag them out to extract copies, or drop items onto a folder in the same silo to move them. Right-click an item and choose Move up one level to send it to its parent folder.
+* Press Enter to open a selected folder, Backspace to go up, F2 to rename one selected item, or Delete to remove selected items. Removal requires a two-second hold to confirm.

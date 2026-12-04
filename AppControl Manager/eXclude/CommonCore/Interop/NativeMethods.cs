@@ -4607,4 +4607,92 @@ internal static unsafe partial class NativeMethods
 	[return: MarshalAs(UnmanagedType.Bool)]
 	internal static partial bool FlushInstructionCache(IntPtr process, nint baseAddress, nuint size);
 
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthngetapiversionnumber
+	/// </summary>
+	[LibraryImport("webauthn.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint WebAuthNGetApiVersionNumber();
+
+
+	/// <summary>
+	/// Blocks until the user finishes or cancels the Windows Security prompt, so it must not be called on the UI thread.
+	/// https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthnauthenticatormakecredential
+	/// </summary>
+	[LibraryImport("webauthn.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial int WebAuthNAuthenticatorMakeCredential(
+		IntPtr hWnd,
+		WEBAUTHN_RP_ENTITY_INFORMATION* pRpInformation,
+		WEBAUTHN_USER_ENTITY_INFORMATION* pUserInformation,
+		WEBAUTHN_COSE_CREDENTIAL_PARAMETERS* pPubKeyCredParams,
+		WEBAUTHN_CLIENT_DATA* pWebAuthNClientData,
+		WEBAUTHN_AUTHENTICATOR_MAKE_CREDENTIAL_OPTIONS* pWebAuthNMakeCredentialOptions,
+		WEBAUTHN_CREDENTIAL_ATTESTATION** ppWebAuthNCredentialAttestation);
+
+
+	/// <summary>
+	/// Blocks until the user finishes or cancels the Windows Security prompt, so it must not be called on the UI thread.
+	/// https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthnauthenticatorgetassertion
+	/// </summary>
+	[LibraryImport("webauthn.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial int WebAuthNAuthenticatorGetAssertion(
+		IntPtr hWnd,
+		char* pwszRpId,
+		WEBAUTHN_CLIENT_DATA* pWebAuthNClientData,
+		WEBAUTHN_AUTHENTICATOR_GET_ASSERTION_OPTIONS* pWebAuthNGetAssertionOptions,
+		WEBAUTHN_ASSERTION** ppWebAuthNAssertion);
+
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthnfreecredentialattestation
+	/// </summary>
+	[LibraryImport("webauthn.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial void WebAuthNFreeCredentialAttestation(WEBAUTHN_CREDENTIAL_ATTESTATION* pWebAuthNCredentialAttestation);
+
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthnfreeassertion
+	/// </summary>
+	[LibraryImport("webauthn.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial void WebAuthNFreeAssertion(WEBAUTHN_ASSERTION* pWebAuthNAssertion);
+
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthngetcancellationid
+	/// </summary>
+	[LibraryImport("webauthn.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial int WebAuthNGetCancellationId(Guid* pCancellationId);
+
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthncancelcurrentoperation
+	/// </summary>
+	[LibraryImport("webauthn.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial int WebAuthNCancelCurrentOperation(Guid* pCancellationId);
+
+
+	/// <summary>
+	/// Returns a static string owned by webauthn.dll; it must not be freed.
+	/// https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthngeterrorname
+	/// </summary>
+	[LibraryImport("webauthn.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial char* WebAuthNGetErrorName(int hr);
+
+
+	/// <summary>
+	/// Deletes a passkey kept by the platform authenticator, such as Windows Hello.
+	/// https://learn.microsoft.com/windows/win32/api/webauthn/nf-webauthn-webauthndeleteplatformcredential
+	/// </summary>
+	[LibraryImport("webauthn.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial int WebAuthNDeletePlatformCredential(uint cbCredentialId, byte* pbCredentialId);
+
 }

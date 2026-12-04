@@ -19,6 +19,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using CommonCore.GroupPolicy;
 using HardenSystemSecurity.Helpers;
 using HardenSystemSecurity.Others;
@@ -29,6 +30,7 @@ using Microsoft.Windows.AppNotifications;
 using Microsoft.Windows.BadgeNotifications;
 using Windows.ApplicationModel.Activation;
 using Windows.Storage;
+using WinRT;
 
 namespace HardenSystemSecurity;
 
@@ -330,6 +332,9 @@ public sealed partial class App : Application
 			// Detect a Snipping Tool callback so it can be redirected to the primary app instance.
 			launchFromSnippingToolResponse = TryGetSnippingToolResponse(activatedEventArgs, out _);
 
+			// A silo opened from File Explorer is handed to the running instance, which owns the unlocked silos.
+			bool launchFromSiloFile = TryGetSiloActivationPath(activatedEventArgs) is not null;
+
 			try
 			{
 				_activationInstance = AppInstance.FindOrRegisterForKey("HardenSystemSecurity.NotificationActivation");
@@ -338,7 +343,7 @@ public sealed partial class App : Application
 				{
 					_activationInstance.Activated += App_Activated;
 				}
-				else if (launchToUpdatePageFromNotification || launchFromSnippingToolResponse || liveSystemIntelligenceLaunchTarget is not null)
+				else if (launchToUpdatePageFromNotification || launchFromSnippingToolResponse || launchFromSiloFile || liveSystemIntelligenceLaunchTarget is not null)
 				{
 					// the redirect brokers across the integrity boundary because it's package-identity-scoped, not token-scoped.
 					await _activationInstance.RedirectActivationToAsync(activatedEventArgs);
@@ -547,7 +552,10 @@ public sealed partial class App : Application
 
 			try
 			{
-				await ViewModelProvider.GroupPolicyEditorVM.OpenInGroupPolicyEditor(_activationFilePath);
+				if (IsSiloFile(_activationFilePath))
+					await OpenSiloFromActivationAsync(_activationFilePath);
+				else
+					await ViewModelProvider.GroupPolicyEditorVM.OpenInGroupPolicyEditor(_activationFilePath);
 			}
 			catch (Exception ex)
 			{
@@ -589,7 +597,89 @@ public sealed partial class App : Application
 		{
 			_ = Atlas.AppDispatcher.TryEnqueue(() => SnippingToolResponseHandler?.Invoke(responseUri));
 		}
+		// A silo file that was opened from File Explorer while the app was already running.
+		else if (TryGetSiloActivationPath(args) is string siloPath)
+		{
+			_ = Atlas.AppDispatcher.TryEnqueue(() => _ = HandleRedirectedSiloActivationAsync(siloPath));
+		}
 	}
+
+	#region For Secure Vault Page
+
+	/// <summary>
+	/// Returns the first silo file of a file activation, or null when the activation is not for a silo.
+	/// </summary>
+	private static string? TryGetSiloActivationPath(AppActivationArguments? args)
+	{
+		if (args?.Kind is not ExtendedActivationKind.File || args.Data is not IFileActivatedEventArgs fileActivatedArgs)
+			return null;
+
+		foreach (IStorageItem item in fileActivatedArgs.Files)
+		{
+			if (IsSiloFile(item.Path))
+				return item.Path;
+		}
+		return null;
+	}
+
+	private static bool IsSiloFile(string? path) => path is not null && path.EndsWith(SiloContainer.FileExtension, StringComparison.OrdinalIgnoreCase);
+
+	/// <summary>
+	/// Shows the Silos section of the Secure Vault page, adds the silo to its list when needed and opens it.
+	/// </summary>
+	private static async Task OpenSiloFromActivationAsync(string siloPath)
+	{
+		// Set the Secure Vault page to show the Silos section/tab, which is where silos are opened from.
+		ViewModelProvider.SecureVaultSilosVM.SelectedSectionIndex = 1;
+		await ViewModelProvider.NavigationService.Navigate(typeof(Pages.Extras.SecureVault), null);
+
+		// On a cold start the window was only just activated, and a dialog can't be shown before its content is in the visual tree.
+		await WaitForMainWindowContentAsync();
+		await ViewModelProvider.SecureVaultSilosVM.OpenSiloFromFileAsync(siloPath);
+	}
+
+	/// <summary>
+	/// Completes once the content of the main window is loaded and has a XamlRoot, which ContentDialogs need to be shown.
+	/// </summary>
+	[DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+	private static async Task WaitForMainWindowContentAsync()
+	{
+		if (MainWindow?.Content is not FrameworkElement root || (root.IsLoaded && root.XamlRoot is not null))
+			return;
+
+		TaskCompletionSource loaded = new(TaskCreationOptions.RunContinuationsAsynchronously);
+		void OnLoaded(object sender, RoutedEventArgs e) => _ = loaded.TrySetResult();
+		root.Loaded += OnLoaded;
+		try
+		{
+			// Checked again after subscribing, so a Loaded event that fired in between is not missed.
+			if (!(root.IsLoaded && root.XamlRoot is not null))
+				await loaded.Task;
+		}
+		finally
+		{
+			root.Loaded -= OnLoaded;
+		}
+	}
+
+	/// <summary>
+	/// Brings up the main window of the running instance, creating it when this instance has none yet, and opens the silo.
+	/// </summary>
+	private static async Task HandleRedirectedSiloActivationAsync(string siloPath)
+	{
+		try
+		{
+			MainWindow ??= new MainWindow();
+			MainWindow.Activate();
+			await OpenSiloFromActivationAsync(siloPath);
+		}
+		catch (Exception ex)
+		{
+			Logger.Write(ex);
+		}
+	}
+
+	#endregion
 
 	// Validates a protocol activation and extracts this app's Snipping Tool callback URI.
 	private static bool TryGetSnippingToolResponse(AppActivationArguments? args, out Uri? responseUri)

@@ -452,6 +452,11 @@ internal static class SettingsBackupRestoreSerializer
 		CreateBoolean(nameof(Main.DNSDomainLogIsEnabled), static settings => settings.DNSDomainLogIsEnabled, static (settings, value) => settings.DNSDomainLogIsEnabled = value),
 
 		CreateBoolean(nameof(Main.DNSDomainLogRootDomainsOnly), static settings => settings.DNSDomainLogRootDomainsOnly, static (settings, value) => settings.DNSDomainLogRootDomainsOnly = value),
+		CreateStringWithCustomValidation(nameof(Main.SecureVaultSiloPaths), "Fully qualified paths separated by '|' or empty string", static settings => settings.SecureVaultSiloPaths, static (settings, value) => settings.SecureVaultSiloPaths = value,
+			static value => IsValidSiloPathList(value),
+			$"'{nameof(Main.SecureVaultSiloPaths)}' must be empty or fully qualified paths separated by '|'."),
+		CreateBoolean(nameof(Main.SecureVaultSiloDeleteOriginalFiles), static settings => settings.SecureVaultSiloDeleteOriginalFiles, static (settings, value) => settings.SecureVaultSiloDeleteOriginalFiles = value),
+		CreateBoolean(nameof(Main.SecureVaultSiloGridLayout), static settings => settings.SecureVaultSiloGridLayout, static (settings, value) => settings.SecureVaultSiloGridLayout = value),
 		];
 
 	internal static byte[] Export(Main settings)
@@ -591,6 +596,19 @@ internal static class SettingsBackupRestoreSerializer
 		{
 			throw new InvalidDataException($"The JSON file must contain exactly '{FormatVersionPropertyName}', '{ExportedAtUtcPropertyName}', and '{SettingsPropertyName}' at the root level.");
 		}
+	}
+
+	/// <summary>
+	/// Validates the list of silo paths of the Secure Vault page's Silos section.
+	/// </summary>
+	private static bool IsValidSiloPathList(string value)
+	{
+		foreach (string path in value.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+		{
+			if (!Path.IsPathFullyQualified(path))
+				return false;
+		}
+		return true;
 	}
 
 	private static bool IsValidUriOrAbsolutePath(string value)

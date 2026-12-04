@@ -17,6 +17,7 @@
 
 using System.Buffers;
 using System.Buffers.Binary;
+using System.Buffers.Text;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
@@ -30,6 +31,7 @@ using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using AppControlManager.CustomUIElements;
 using CommonCore.IncrementalCollection;
+using HardenSystemSecurity.ViewModels;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
@@ -47,10 +49,17 @@ using Windows.System;
 using Windows.UI;
 using Windows.UI.Core;
 using WinRT;
+using static HardenSystemSecurity.ViewModels.SecureVaultCryptography;
+using static HardenSystemSecurity.ViewModels.SecureVaultDialogs;
+using static HardenSystemSecurity.ViewModels.SecureVaultPasswordPolicy;
 
 namespace HardenSystemSecurity.Pages.Extras;
 
-internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvider, INPCImplant
+/// <summary>
+/// IMPORTANT: Any changes to the constants, logics or code must 100% guarantee backward compatibility with older vault formats
+/// so that JSON secure vault files created by an older version of the app can still be decrypted and used by the new version of the app.
+/// </summary>
+internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvider, INPCImplant, IPasskeyStoreHost
 {
 	#region INPCImplant Implementation
 	public event PropertyChangedEventHandler? PropertyChanged;
@@ -63,6 +72,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		refreshTimer = DispatcherQueue.CreateTimer();
 		refreshTimer.Interval = TimeSpan.FromMilliseconds(RefreshIntervalMilliseconds);
 		refreshTimer.Tick += RefreshTimer_Tick;
+		passkeyManagementDialog = new(this, GetStyleOrNull("SubtitleTextBlockStyle"));
 	}
 
 	string CommonCore.UI.IPageHeaderProvider.HeaderTitle => Atlas.GetStr("SecureVaultNavigationViewItem/ToolTipService/ToolTip");
@@ -76,48 +86,42 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 	private const string VaultKeyWrapAssociatedDataDomain = "HardenWindowsSecurity.TOTP.Vault.KeyWrap.AAD.SHA3-512";
 	private const string VaultRecordEncryptionKeyDomain = "HardenWindowsSecurity.TOTP.Vault.RecordKey.HKDF-SHA3-512";
 	private const string VaultPasswordUnlockFailureMessage = "The vault password is incorrect, or the vault file was modified or corrupted.";
+	private const string VaultPasskeyWrappingKeyDomain = "HardenWindowsSecurity.TOTP.Vault.PasskeyWrapKey.HKDF-SHA3-512";
+	private const string VaultPasskeyKeyWrapAssociatedDataDomain = "HardenWindowsSecurity.TOTP.Vault.PasskeyKeyWrap.AAD.SHA3-512";
+	private const string VaultPasskeyMetadataKeyDomain = "HardenWindowsSecurity.TOTP.Vault.PasskeyMetadataKey.HKDF-SHA3-512";
+	private const string VaultPasskeyMetadataAssociatedDataDomain = "HardenWindowsSecurity.TOTP.Vault.PasskeyMetadata.AAD.SHA3-512";
+	private const string VaultPasskeyPrfSaltDomain = "HardenWindowsSecurity.TOTP.Vault.PasskeyPrfSalt.SHA3-256";
+
+	// The relying party ID lives under the reserved .invalid top-level domain (RFC 6761). No website can ever own it,
+	// so no browser will request these passkeys or their PRF output for a phishing site. Changing it orphans every registered passkey.
+	private const string VaultPasskeyRelyingPartyId = "harden-system-security.invalid";
+	private const string VaultPasskeyRelyingPartyName = "Harden System Security";
+	private const string VaultPasskeyUnlockFailureMessage = "This passkey could not unlock the vault. Its vault entry may have been modified, or the vault file is damaged. Unlock the vault with its password instead.";
 	private const int VaultVersion = 1;
+	private const int MaxVaultPasskeys = 5;
 	private const int RefreshIntervalMilliseconds = 1000;
 	internal const string TotpQrImagePickerFilter = "Image files|*.bmp;*.gif;*.heif;*.heic;*.ico;*.jpeg;*.jpg;*.png;*.svg;*.tif;*.tiff;*.webp";
 	private const uint AutoLockIdleTimeoutMilliseconds = 60_000U;
-	private const int SaltSizeInBytes = 32;
 	private const int VaultIdSizeInBytes = 32;
-	private const int AesKeySizeInBytes = 32;
-	private const int AesGcmNonceSizeInBytes = 12;
-	private const int AesGcmTagSizeInBytes = 16;
-	private const int PasswordKdfIterations = 1000000;
-	private const int MinimumVaultPasswordLength = 6;
-	private const int PasswordStrengthMaximumScore = 6;
 	private const int MaxStackAllocatedSecretNormalizationChars = 256;
-	private const int CryptProtectMemoryBlockSizeInBytes = 16;
-	private const uint CRYPTPROTECTMEMORY_SAME_PROCESS = 0U;
 	private const double LockedContentOpacityValue = 0.10D;
-	private const int LongVaultHoldDurationMilliseconds = 5000;
-	private const int ShortVaultHoldDurationMilliseconds = 3000;
 	private const double VaultLocationFlyoutWidth = 600D;
 	private const double VaultLocationTextBoxWidth = 500D;
-	private const double DestructiveHoldButtonSize = 144D;
-	private const double DestructiveHoldRingSize = 168D;
-	private const double DestructiveHoldRingRadius = 76D;
-	private static readonly Color DestructiveHoldGreen = Color.FromArgb(255, 18, 160, 78);
-	private static readonly Color DestructiveHoldLime = Color.FromArgb(255, 84, 214, 96);
-	private static readonly Color DestructiveHoldYellow = Color.FromArgb(255, 245, 208, 66);
-	private static readonly Color DestructiveHoldOrange = Color.FromArgb(255, 245, 128, 32);
-	private static readonly Color DestructiveHoldPink = Color.FromArgb(255, 236, 72, 153);
-	private static readonly Color DestructiveHoldRed = Color.FromArgb(255, 220, 38, 38);
-	private static readonly Color DestructiveHoldDarkRed = Color.FromArgb(255, 96, 16, 16);
-	private static readonly Color DestructiveHoldBlack = Color.FromArgb(255, 0, 0, 0);
-	private static readonly Color PasswordStrengthNeutralColor = Color.FromArgb(255, 148, 163, 184);
-	private static readonly Color PasswordStrengthWeakColor = Color.FromArgb(255, 220, 38, 38);
-	private static readonly Color PasswordStrengthFairColor = Color.FromArgb(255, 245, 128, 32);
-	private static readonly Color PasswordStrengthGoodColor = Color.FromArgb(255, 245, 208, 66);
-	private static readonly Color PasswordStrengthStrongColor = Color.FromArgb(255, 18, 160, 78);
-	private static readonly Color PasswordStrengthVeryStrongColor = Color.FromArgb(255, 5, 150, 105);
-	private static readonly Color PasswordStrengthExcellentColor = Color.FromArgb(255, 2, 132, 199);
 	private readonly Microsoft.UI.Dispatching.DispatcherQueueTimer refreshTimer;
 	// Stores the vault data key protected in-place with CryptProtectMemory and only accessible to the current process while the vault remains unlocked.
 	// The key is only unprotected for the shortest possible duration immediately around cryptographic operations that require it.
 	private byte[]? currentVaultDataKey;
+
+	// ID of the vault whose data key is loaded, so passkey changes are never written into a different vault file.
+	private string? currentVaultId;
+
+	// The passkey management dialog of the vault. Its implementation is shared with the Silos section.
+	private readonly PasskeyManagementDialog passkeyManagementDialog;
+
+	// The Windows Security passkey prompt that belongs to the vault. The Silos section has its own.
+	private readonly PasskeyCeremonyTracker passkeyCeremony = new();
+
+	private int vaultPasskeyCount;
 	internal readonly InfoBarSettings MainInfoBar = new();
 	internal readonly InfoBarSettings LockedInfoBar = new();
 
@@ -227,8 +231,38 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 
 	private bool IsVaultUnlocked { get; set => this.SP(ref field, value); }
 
-	private bool HasVaultFile => File.Exists(TokenStorageFilePath);
+	private bool IsPasskeyOperationInProgress
+	{
+		get; set
+		{
+			if (this.SP(ref field, value))
+			{
+				RaisePropertyChanged(nameof(IsPasskeyUnlockButtonEnabled));
+				passkeyManagementDialog.UpdateInteractivity();
+			}
+		}
+	}
+
+	// Guarded because resolving the vault folder throws when its location is unavailable (e.g., a disconnected drive), and this property is used by XAML bindings.
+	// WriteLockedStateGuidance reports the problem in the InfoBar.
+	private bool HasVaultFile
+	{
+		get
+		{
+			try
+			{
+				return File.Exists(TokenStorageFilePath);
+			}
+			catch (Exception)
+			{
+				return false;
+			}
+		}
+	}
 	private bool IsChangeVaultPasswordButtonEnabled => IsVaultUnlocked && currentVaultDataKey is not null;
+	private bool IsManagePasskeysButtonEnabled => IsVaultUnlocked && currentVaultDataKey is not null && currentVaultId is not null;
+	private bool IsPasskeyUnlockButtonEnabled => !IsVaultUnlocked && !IsPasskeyOperationInProgress;
+	private Visibility UnlockWithPasskeyButtonVisibility => vaultPasskeyCount > 0 ? Visibility.Visible : Visibility.Collapsed;
 	private bool IsAddButtonEnabled => IsVaultUnlocked && !IsQrImageScanInProgress && !IsManualTotpEntryMode && HasPasteInputText;
 	private bool IsCurrentTotpInputAddEnabled => !IsQrImageScanInProgress && (IsManualTotpEntryMode
 		? IsVaultUnlocked && HasManualSecretInput && !string.IsNullOrWhiteSpace(ManualWebsiteText)
@@ -259,19 +293,6 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 	[DynamicWindowsRuntimeCast(typeof(Style))]
 	private Style? GetStyleOrNull(string key) => Resources.TryGetValue(key, out object styleResource) && styleResource is Style typedStyle ? typedStyle : null;
 
-	[DynamicWindowsRuntimeCast(typeof(Style))]
-	private static Style? GetStyleOrNull(ResourceDictionary resources, string key) => resources.TryGetValue(key, out object styleResource) && styleResource is Style typedStyle ? typedStyle : null;
-
-	private static bool TryHandleEnterKey(KeyRoutedEventArgs args, Action action)
-	{
-		if (args.Key != VirtualKey.Enter)
-			return false;
-
-		args.Handled = true;
-		action();
-		return true;
-	}
-
 	private static bool TryHandlePlainEnterKey(KeyRoutedEventArgs args, Action action)
 	{
 		if (args.Key != VirtualKey.Enter || (InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Shift) & CoreVirtualKeyStates.Down) == CoreVirtualKeyStates.Down)
@@ -279,26 +300,6 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 
 		args.Handled = true;
 		action();
-		return true;
-	}
-
-	private static bool TryValidatePasswordPair(ReadOnlySpan<char> password, ReadOnlySpan<char> confirmationPassword, Action<string> writeWarning)
-	{
-		if (password.IsEmpty || confirmationPassword.IsEmpty)
-		{
-			writeWarning("Enter the new vault password in both boxes first.");
-			return false;
-		}
-		if (!TryValidateVaultPassword(password, out string passwordValidationMessage))
-		{
-			writeWarning(passwordValidationMessage);
-			return false;
-		}
-		if (!password.SequenceEqual(confirmationPassword))
-		{
-			writeWarning("The new vault passwords do not match exactly.");
-			return false;
-		}
 		return true;
 	}
 
@@ -321,6 +322,10 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 	private void EvaluateAutoLockAfterInactivity()
 	{
 		if (!IsVaultUnlocked || !IsAutoLockAfterOneMinuteEnabled)
+			return;
+
+		// Using a passkey on a phone or security key produces no input on this PC, so a passkey prompt counts as activity.
+		if (IsWithinPasskeyActivityWindow())
 			return;
 
 		bool idleTimeAvailable = NativeMethods.TryGetSessionIdleMilliseconds(out uint idleMilliseconds);
@@ -354,6 +359,10 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 
 	private void LockVaultKeyboardAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
 	{
+		// Ctrl+L belongs to the Tokens section, so it does nothing while the Silos section is displayed.
+		if (!IsTokensSectionSelected)
+			return;
+
 		args.Handled = true;
 		LockVault();
 	}
@@ -371,6 +380,10 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 			LockedInfoBar.WriteWarning("Enter the vault password first.");
 			return;
 		}
+
+		// The password wins over a passkey prompt that is still waiting for the user.
+		CancelActivePasskeyOperation();
+
 		byte[] passwordBytes = EncodePasswordToPinnedUtf8(password);
 		try
 		{
@@ -448,7 +461,17 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		}
 	}
 
-	private async void ShowVaultLocationDialog_UI() => await ShowVaultLocationDialog();
+	private async void ShowVaultLocationDialog_UI()
+	{
+		try
+		{
+			await ShowVaultLocationDialog();
+		}
+		catch (Exception ex)
+		{
+			MainInfoBar.WriteError(ex);
+		}
+	}
 
 	private async Task ShowVaultLocationDialog()
 	{
@@ -498,7 +521,8 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 			Header = "Current vault location",
 			IsReadOnly = true,
 			Width = VaultLocationTextBoxWidth,
-			Text = TokenStorageFolder
+			// Uses the configured path without creating the folder so the dialog still opens when the location is unavailable.
+			Text = GetConfiguredTokenStorageFolder()
 		};
 		TextBox defaultLocationTextBox = new()
 		{
@@ -598,88 +622,28 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 			MainInfoBar.WriteWarning("Unlock the vault before changing its password.");
 			return;
 		}
-		PasswordBox newPasswordBox = new()
-		{
-			Header = "New vault password",
-			PlaceholderText = "Enter the new password for this portable vault",
-			PasswordRevealMode = PasswordRevealMode.Peek
-		};
-		PasswordBox confirmPasswordBox = new()
-		{
-			Header = "Confirm new vault password",
-			PlaceholderText = "Enter the same new password again",
-			PasswordRevealMode = PasswordRevealMode.Peek
-		};
-		TextBlock passwordStrengthTextBlock = new()
-		{
-			Text = GetDefaultPasswordStrengthText(),
-			TextWrapping = TextWrapping.WrapWholeWords,
-			Style = GetStyleOrNull("CaptionTextBlockStyle")
-		};
-		ProgressBar passwordStrengthBar = new()
-		{
-			Minimum = 0D,
-			Maximum = PasswordStrengthMaximum,
-			Value = 0D,
-			Foreground = new SolidColorBrush(PasswordStrengthNeutralColor)
-		};
 
-		StackPanel contentPanel = new()
+		try
 		{
-			Width = 380D,
-			Padding = new Thickness(12D),
-			Spacing = 10D
-		};
-		contentPanel.Children.Add(passwordStrengthTextBlock);
-		contentPanel.Children.Add(passwordStrengthBar);
-		contentPanel.Children.Add(newPasswordBox);
-		contentPanel.Children.Add(confirmPasswordBox);
-
-		using ContentDialogV2 changePasswordDialog = new()
-		{
-			Title = "Change vault password",
-			Content = contentPanel,
-			PrimaryButtonText = "Change my password",
-			CloseButtonText = "Close",
-			DefaultButton = ContentDialogButton.Primary
-		};
-		void RefreshPasswordStrengthMeter() => UpdatePasswordStrengthPresentation(passwordStrengthBar, passwordStrengthTextBlock, newPasswordBox.Password.AsSpan());
-
-		void CommitPasswordChange()
-		{
-			ReadOnlySpan<char> password = newPasswordBox.Password.AsSpan();
-			ReadOnlySpan<char> confirmationPassword = confirmPasswordBox.Password.AsSpan();
-			if (!TryValidatePasswordPair(password, confirmationPassword, message => MainInfoBar.WriteWarning(message)))
-				return;
-
-			byte[] passwordBytes = EncodePasswordToPinnedUtf8(password);
-			try
-			{
-				if (!SaveStoredTokens(passwordBytes))
-					return;
-
-				newPasswordBox.Password = string.Empty;
-				confirmPasswordBox.Password = string.Empty;
-				RefreshPasswordStrengthMeter();
-				changePasswordDialog.Hide();
-				MainInfoBar.WriteSuccess("Changed the vault password.");
-			}
-			catch (Exception ex)
-			{
-				MainInfoBar.WriteError(ex);
-			}
-			finally
-			{
-				CryptographicOperations.ZeroMemory(passwordBytes);
-			}
+			await ShowChangePasswordDialogAsync(
+				new PasswordChangeDialogTexts(
+					title: "Change vault password",
+					newPasswordHeader: "New vault password",
+					newPasswordPlaceholder: "Enter the new password for this portable vault",
+					confirmPasswordHeader: "Confirm new vault password",
+					subjectName: "vault"),
+				GetStyleOrNull("CaptionTextBlockStyle"),
+				MainInfoBar,
+				passwordBytes => !SaveStoredTokens(passwordBytes)
+					? null
+					: vaultPasskeyCount > 0
+						? string.Concat("Changed the vault password. Registered passkeys still unlock the vault (", vaultPasskeyCount.ToString(CultureInfo.InvariantCulture), "). Review them in Manage passkeys and remove any you don't recognize.")
+						: "Changed the vault password.");
 		}
-		newPasswordBox.PasswordChanged += (sender, args) => RefreshPasswordStrengthMeter();
-		newPasswordBox.KeyDown += (sender, args) => _ = TryHandleEnterKey(args, () => CommitPasswordChange());
-		confirmPasswordBox.KeyDown += (sender, args) => _ = TryHandleEnterKey(args, () => CommitPasswordChange());
-		changePasswordDialog.PrimaryButtonClick += (sender, args) => CommitPasswordChange();
-		RefreshPasswordStrengthMeter();
-		changePasswordDialog.Opened += (sender, args) => _ = newPasswordBox.Focus(FocusState.Programmatic);
-		_ = await changePasswordDialog.ShowAsync();
+		catch (Exception ex)
+		{
+			MainInfoBar.WriteError(ex);
+		}
 	}
 
 	private void ImportVaultJsonFile()
@@ -696,19 +660,27 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 				LockedInfoBar.WriteWarning("That JSON file is already the active vault file.");
 				return;
 			}
+			// The vault is used in place, and the app always looks for the vault file by its fixed name inside the vault directory.
+			if (!string.Equals(Path.GetFileName(fullSelectedPath), Path.GetFileName(TokenStorageFilePath), StringComparison.OrdinalIgnoreCase))
+			{
+				LockedInfoBar.WriteWarning(string.Concat("Only vault files named ", Path.GetFileName(TokenStorageFilePath), " can be imported. Rename the selected file and import it again."));
+				return;
+			}
 			string json = File.ReadAllText(fullSelectedPath);
 			TotpVaultEnvelope vaultEnvelope = JsonSerializer.Deserialize(json, TotpButtonJsonContext.Default.TotpVaultEnvelope) ?? throw new InvalidDataException("The selected JSON file is not a valid TOTP vault.");
 			ValidateVaultEnvelope(vaultEnvelope);
-			_ = Directory.CreateDirectory(TokenStorageFolder);
-			File.Copy(fullSelectedPath, TokenStorageFilePath, true);
+			// Instead of copying the selected vault file into the app's vault directory, use its own directory as the vault location.
+			string selectedDirectory = Path.TrimEndingDirectorySeparator(Path.GetDirectoryName(fullSelectedPath) ?? throw new InvalidOperationException("Could not determine the directory of the selected vault file."));
+			string defaultDirectory = Path.TrimEndingDirectorySeparator(Path.GetFullPath(DefaultTokenStorageFolder));
+			Atlas.Settings.CustomTotpVaultDirectory = string.Equals(selectedDirectory, defaultDirectory, StringComparison.OrdinalIgnoreCase) ? string.Empty : selectedDirectory;
 			ApplyLockedState();
 			ClearPasswordInputs();
-			LockedInfoBar.WriteSuccess("Imported the selected vault. Enter its password to unlock it.");
+			LockedInfoBar.WriteSuccess(vaultPasskeyCount > 0 ? "Imported the selected vault. Enter its password or use one of its passkeys to unlock it." : "Imported the selected vault. Enter its password to unlock it.");
 			_ = DispatcherQueue.TryEnqueue(FocusPrimaryVaultInput);
 		}
 		catch (Exception ex)
 		{
-			MainInfoBar.WriteError(ex);
+			LockedInfoBar.WriteError(ex);
 		}
 	}
 
@@ -738,10 +710,13 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 	{
 		try
 		{
+			int deletedVaultPasskeyCount = ReadVaultPasskeyCount();
 			File.Delete(TokenStorageFilePath);
 			ApplyLockedState();
 			ClearPasswordInputs();
-			LockedInfoBar.WriteSuccess("Deleted the current portable vault.");
+			LockedInfoBar.WriteSuccess(deletedVaultPasskeyCount > 0
+				? string.Concat("Deleted the current portable vault. Its passkeys still exist in your passkey providers under ", VaultPasskeyRelyingPartyId, ", where you can delete them.")
+				: "Deleted the current portable vault.");
 		}
 		catch (Exception ex)
 		{
@@ -751,257 +726,10 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 
 	/// <summary>
 	/// Opens a separate confirmation dialog for destructive actions so it is not affected by the existing TOTP management flyout lifecycle.
+	/// The dialog itself is shared with the Silos section.
 	/// </summary>
-	private void ShowDestructiveHoldConfirmationDialog(string titleText, string warningText, int holdDurationMilliseconds, Action confirmedAction)
-	{
-		_ = DispatcherQueue.TryEnqueue(async () =>
-		{
-			ContentDialogV2? confirmationDialogLocal = null;
-			void wrappedConfirmedAction()
-			{
-				confirmationDialogLocal?.Hide();
-				confirmedAction();
-			}
-			using ContentDialogV2 confirmationDialog = new()
-			{
-				Content = CreateDestructiveHoldConfirmationContent(titleText, warningText, holdDurationMilliseconds, wrappedConfirmedAction),
-				CloseButtonText = "Cancel",
-				DefaultButton = ContentDialogButton.Close
-			};
-			confirmationDialogLocal = confirmationDialog;
-			_ = await confirmationDialog.ShowAsync();
-		});
-	}
-
-	/// <summary>
-	/// Creates the reusable destructive confirmation surface used by delete, clear all, and individual token removal actions.
-	/// The action is intentionally gated behind a continuous press and hold gesture.
-	/// </summary>
-	private Grid CreateDestructiveHoldConfirmationContent(string titleText, string warningTextValue, int holdDurationMilliseconds, Action confirmedAction)
-	{
-		Grid root = new()
-		{
-			Width = 360D,
-			Padding = new Thickness(0D, 4D, 0D, 0D),
-			RowSpacing = 14D
-		};
-		root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-		root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-		root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-		root.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-
-		TextBlock titleBlock = new()
-		{
-			Text = titleText,
-			TextWrapping = TextWrapping.WrapWholeWords,
-			Style = GetStyleOrNull("SubtitleTextBlockStyle")
-		};
-		Grid.SetRow(titleBlock, 0);
-		root.Children.Add(titleBlock);
-
-		TextBlock warningText = new()
-		{
-			Text = warningTextValue,
-			TextWrapping = TextWrapping.WrapWholeWords
-		};
-		Grid.SetRow(warningText, 1);
-		root.Children.Add(warningText);
-
-		Grid holdSurface = new()
-		{
-			Width = DestructiveHoldRingSize,
-			Height = DestructiveHoldRingSize,
-			HorizontalAlignment = HorizontalAlignment.Center
-		};
-		Grid.SetRow(holdSurface, 2);
-		root.Children.Add(holdSurface);
-
-		Microsoft.UI.Xaml.Shapes.Ellipse trackRing = new()
-		{
-			Width = DestructiveHoldRingSize,
-			Height = DestructiveHoldRingSize,
-			Stroke = new SolidColorBrush(Color.FromArgb(70, 120, 120, 120)),
-			StrokeThickness = 8D
-		};
-		holdSurface.Children.Add(trackRing);
-
-		SolidColorBrush progressBrush = new(DestructiveHoldGreen);
-		Microsoft.UI.Xaml.Shapes.Path progressPath = new()
-		{
-			Width = DestructiveHoldRingSize,
-			Height = DestructiveHoldRingSize,
-			Stroke = progressBrush,
-			StrokeThickness = 8D,
-			StrokeStartLineCap = PenLineCap.Round,
-			StrokeEndLineCap = PenLineCap.Round,
-			Opacity = 0D
-		};
-		double destructiveHoldCenter = DestructiveHoldRingSize / 2D;
-		Point destructiveHoldStartPoint = new(destructiveHoldCenter, destructiveHoldCenter - DestructiveHoldRingRadius);
-		ArcSegment progressArcSegment = new()
-		{
-			Point = destructiveHoldStartPoint,
-			Size = new Size(DestructiveHoldRingRadius, DestructiveHoldRingRadius),
-			SweepDirection = SweepDirection.Clockwise
-		};
-		PathFigure progressPathFigure = new()
-		{
-			StartPoint = destructiveHoldStartPoint,
-			IsClosed = false
-		};
-		progressPathFigure.Segments.Add(progressArcSegment);
-		PathGeometry progressPathGeometry = new();
-		progressPathGeometry.Figures.Add(progressPathFigure);
-		progressPath.Data = progressPathGeometry;
-		holdSurface.Children.Add(progressPath);
-
-		Button holdButton = new()
-		{
-			Width = DestructiveHoldButtonSize,
-			Height = DestructiveHoldButtonSize,
-			HorizontalAlignment = HorizontalAlignment.Center,
-			VerticalAlignment = VerticalAlignment.Center,
-			Content = "Hold to confirm",
-			CornerRadius = new CornerRadius(DestructiveHoldButtonSize / 2D),
-			BorderThickness = new Thickness(1D)
-		};
-		ToolTipService.SetToolTip(holdButton, string.Concat("Press and hold for ", (holdDurationMilliseconds / 1000D).ToString("0.#", CultureInfo.InvariantCulture), " seconds to confirm"));
-		holdSurface.Children.Add(holdButton);
-
-		TextBlock progressText = new()
-		{
-			HorizontalAlignment = HorizontalAlignment.Center,
-			Text = "Release to cancel",
-			TextWrapping = TextWrapping.WrapWholeWords
-		};
-		Grid.SetRow(progressText, 3);
-		root.Children.Add(progressText);
-
-		Microsoft.UI.Dispatching.DispatcherQueueTimer holdTimer = DispatcherQueue.CreateTimer();
-		holdTimer.Interval = TimeSpan.FromMilliseconds(16D);
-		DateTimeOffset holdStartTime = DateTimeOffset.MinValue;
-		bool isHolding = false;
-		bool isCompleted = false;
-		int lastDisplayedPercent = -1;
-
-		void ResetHoldVisuals()
-		{
-			holdTimer.Stop();
-			isHolding = false;
-			UpdateDestructiveHoldProgress(progressPath, progressArcSegment, progressBrush, progressText, 0D, ref lastDisplayedPercent);
-		}
-
-		void CompleteHold()
-		{
-			if (isCompleted)
-				return;
-
-			isCompleted = true;
-			holdTimer.Stop();
-			UpdateDestructiveHoldProgress(progressPath, progressArcSegment, progressBrush, progressText, 1D, ref lastDisplayedPercent);
-			confirmedAction();
-		}
-
-		holdTimer.Tick += (sender, args) =>
-		{
-			if (!isHolding || isCompleted)
-				return;
-
-			double elapsedMilliseconds = (DateTimeOffset.UtcNow - holdStartTime).TotalMilliseconds;
-			double progress = Math.Clamp(elapsedMilliseconds / holdDurationMilliseconds, 0D, 1D);
-			UpdateDestructiveHoldProgress(progressPath, progressArcSegment, progressBrush, progressText, progress, ref lastDisplayedPercent);
-
-			if (progress >= 1D)
-				CompleteHold();
-		};
-
-		// ButtonBase handles pointer events internally, so AddHandler with handledEventsToo is required
-		// to reliably receive the press and release gestures for this destructive hold action.
-		PointerEventHandler pointerPressedHandler = (sender, args) =>
-		{
-			if (isCompleted)
-				return;
-
-			args.Handled = true;
-			isHolding = true;
-			holdStartTime = DateTimeOffset.UtcNow;
-			_ = holdButton.CapturePointer(args.Pointer);
-			UpdateDestructiveHoldProgress(progressPath, progressArcSegment, progressBrush, progressText, 0D, ref lastDisplayedPercent);
-			holdTimer.Start();
-		};
-		PointerEventHandler pointerReleasedHandler = (sender, args) =>
-		{
-			args.Handled = true;
-			if (!isCompleted)
-				ResetHoldVisuals();
-		};
-		PointerEventHandler pointerCanceledHandler = (sender, args) =>
-		{
-			if (!isCompleted)
-				ResetHoldVisuals();
-		};
-		holdButton.AddHandler(PointerPressedEvent, pointerPressedHandler, true);
-		holdButton.AddHandler(PointerReleasedEvent, pointerReleasedHandler, true);
-		holdButton.AddHandler(PointerCanceledEvent, pointerCanceledHandler, true);
-		holdButton.AddHandler(PointerCaptureLostEvent, pointerCanceledHandler, true);
-		root.Unloaded += (sender, args) => holdTimer.Stop();
-
-		return root;
-	}
-
-	private static void UpdateDestructiveHoldProgress(Microsoft.UI.Xaml.Shapes.Path progressPath, ArcSegment progressArcSegment, SolidColorBrush progressBrush, TextBlock progressText, double progress, ref int lastDisplayedPercent)
-	{
-		double normalizedProgress = Math.Clamp(progress, 0D, 1D);
-		double center = DestructiveHoldRingSize / 2D;
-		double angle = (Math.Clamp(normalizedProgress, 0.001D, 0.9999D) * 360D) - 90D;
-		double radians = angle * Math.PI / 180D;
-		progressArcSegment.Point = new Point(center + (Math.Cos(radians) * DestructiveHoldRingRadius), center + (Math.Sin(radians) * DestructiveHoldRingRadius));
-		progressArcSegment.IsLargeArc = normalizedProgress >= 0.5D;
-		progressPath.Opacity = normalizedProgress <= 0D ? 0D : 1D;
-		progressBrush.Color = GetDestructiveHoldProgressColor(normalizedProgress);
-		int percent = (int)Math.Round(normalizedProgress * 100D, MidpointRounding.AwayFromZero);
-		if (percent == lastDisplayedPercent)
-			return;
-
-		lastDisplayedPercent = percent;
-		progressText.Text = normalizedProgress >= 1D ? "Confirmed" : string.Concat(percent.ToString(CultureInfo.InvariantCulture), "% complete. Release to cancel.");
-	}
-
-	private static Color GetDestructiveHoldProgressColor(double progress)
-	{
-		double normalizedProgress = SmoothStep(progress);
-		if (normalizedProgress < 0.16D)
-			return LerpColor(DestructiveHoldGreen, DestructiveHoldLime, SmoothStep(normalizedProgress / 0.16D));
-
-		if (normalizedProgress < 0.32D)
-			return LerpColor(DestructiveHoldLime, DestructiveHoldYellow, SmoothStep((normalizedProgress - 0.16D) / 0.16D));
-
-		if (normalizedProgress < 0.50D)
-			return LerpColor(DestructiveHoldYellow, DestructiveHoldOrange, SmoothStep((normalizedProgress - 0.32D) / 0.18D));
-
-		if (normalizedProgress < 0.68D)
-			return LerpColor(DestructiveHoldOrange, DestructiveHoldPink, SmoothStep((normalizedProgress - 0.50D) / 0.18D));
-
-		if (normalizedProgress < 0.84D)
-			return LerpColor(DestructiveHoldPink, DestructiveHoldRed, SmoothStep((normalizedProgress - 0.68D) / 0.16D));
-
-		if (normalizedProgress < 0.96D)
-			return LerpColor(DestructiveHoldRed, DestructiveHoldDarkRed, SmoothStep((normalizedProgress - 0.84D) / 0.12D));
-
-		return LerpColor(DestructiveHoldDarkRed, DestructiveHoldBlack, SmoothStep((normalizedProgress - 0.96D) / 0.04D));
-	}
-
-	private static double SmoothStep(double value)
-	{
-		double clampedValue = Math.Clamp(value, 0D, 1D);
-		return clampedValue * clampedValue * (3D - (2D * clampedValue));
-	}
-
-	private static Color LerpColor(Color startColor, Color endColor, double amount)
-	{
-		double clampedAmount = Math.Clamp(amount, 0D, 1D);
-		return Color.FromArgb(255, (byte)Math.Round(startColor.R + ((endColor.R - startColor.R) * clampedAmount), MidpointRounding.AwayFromZero), (byte)Math.Round(startColor.G + ((endColor.G - startColor.G) * clampedAmount), MidpointRounding.AwayFromZero), (byte)Math.Round(startColor.B + ((endColor.B - startColor.B) * clampedAmount), MidpointRounding.AwayFromZero));
-	}
+	private void ShowDestructiveHoldConfirmationDialog(string titleText, string warningText, int holdDurationMilliseconds, Action confirmedAction) =>
+		SecureVaultDialogs.ShowDestructiveHoldConfirmationDialog(titleText, warningText, holdDurationMilliseconds, confirmedAction, GetStyleOrNull("SubtitleTextBlockStyle"));
 
 	private void UnlockVaultWithPassword(ReadOnlySpan<byte> passwordBytes)
 	{
@@ -1052,6 +780,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		{
 			CryptographicOperations.ZeroMemory(vaultDataKey);
 			currentVaultDataKey = null;
+			currentVaultId = null;
 			throw;
 		}
 	}
@@ -1072,23 +801,6 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		UnprotectMemoryInPlace(currentVaultDataKey);
 	}
 
-	private static void ValidateMemoryProtectionBuffer(byte[] buffer)
-	{
-		ArgumentNullException.ThrowIfNull(buffer);
-		if (buffer.Length == 0 || (buffer.Length % CryptProtectMemoryBlockSizeInBytes) != 0)
-			throw new CryptographicException(string.Concat("The memory protection buffer length must be a non-zero multiple of ", CryptProtectMemoryBlockSizeInBytes.ToString(CultureInfo.InvariantCulture), " bytes."));
-	}
-
-	private static int RoundUpToCryptProtectMemoryBlockSize(int bufferLength)
-	{
-		ArgumentOutOfRangeException.ThrowIfNegativeOrZero(bufferLength);
-
-		int remainder = bufferLength % CryptProtectMemoryBlockSizeInBytes;
-		return remainder == 0 ? bufferLength : checked(bufferLength + (CryptProtectMemoryBlockSizeInBytes - remainder));
-	}
-
-	private static byte[] CreatePinnedByteArray(int length) => GC.AllocateUninitializedArray<byte>(length, pinned: true);
-
 	private static byte[] CreatePaddedProtectedSecretBuffer(ReadOnlySpan<byte> secretBytes)
 	{
 		if (secretBytes.IsEmpty)
@@ -1108,37 +820,9 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		}
 	}
 
-	internal static void ProtectMemoryInPlace(byte[] buffer)
-	{
-		ValidateMemoryProtectionBuffer(buffer);
-		GCHandle pinnedBuffer = GCHandle.Alloc(buffer, GCHandleType.Pinned);
-		try
-		{
-			nint bufferPointer = pinnedBuffer.AddrOfPinnedObject();
-			if (NativeMethods.CryptProtectMemory(bufferPointer, (uint)buffer.Length, CRYPTPROTECTMEMORY_SAME_PROCESS) == 0)
-				throw new Win32Exception(Marshal.GetLastPInvokeError());
-		}
-		finally
-		{
-			pinnedBuffer.Free();
-		}
-	}
+	internal static void ProtectMemoryInPlace(byte[] buffer) => SecureVaultCryptography.ProtectMemoryInPlace(buffer);
 
-	internal static void UnprotectMemoryInPlace(byte[] buffer)
-	{
-		ValidateMemoryProtectionBuffer(buffer);
-		GCHandle pinnedBuffer = GCHandle.Alloc(buffer, GCHandleType.Pinned);
-		try
-		{
-			nint bufferPointer = pinnedBuffer.AddrOfPinnedObject();
-			if (NativeMethods.CryptUnprotectMemory(bufferPointer, (uint)buffer.Length, CRYPTPROTECTMEMORY_SAME_PROCESS) == 0)
-				throw new Win32Exception(Marshal.GetLastPInvokeError());
-		}
-		finally
-		{
-			pinnedBuffer.Free();
-		}
-	}
+	internal static void UnprotectMemoryInPlace(byte[] buffer) => SecureVaultCryptography.UnprotectMemoryInPlace(buffer);
 
 	private Visibility GetVisibleWhenTrue(bool value) => value ? Visibility.Visible : Visibility.Collapsed;
 
@@ -1582,7 +1266,20 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		if (sender is not Button button || button.Tag is not TotpTokenItem tokenItem || string.IsNullOrWhiteSpace(tokenItem.Notes))
 			return;
 
-		await ShowTokenNotePreviewDialog(tokenItem);
+		try
+		{
+			using ContentDialogV2 tokenNotePreviewDialog = new()
+			{
+				Content = CreateTokenNotePreviewContent(tokenItem),
+				CloseButtonText = "Close",
+				DefaultButton = ContentDialogButton.Close
+			};
+			_ = await tokenNotePreviewDialog.ShowAsync();
+		}
+		catch (Exception ex)
+		{
+			MainInfoBar.WriteError(ex);
+		}
 	}
 
 	[DynamicWindowsRuntimeCast(typeof(Button))]
@@ -1591,18 +1288,88 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		if (!IsVaultUnlocked || sender is not Button button || button.Tag is not TotpTokenItem tokenItem || !Tokens.Contains(tokenItem))
 			return;
 
-		await ShowTokenNoteEditorDialog(tokenItem);
-	}
-
-	private async Task ShowTokenNotePreviewDialog(TotpTokenItem tokenItem)
-	{
-		using ContentDialogV2 tokenNotePreviewDialog = new()
+		try
 		{
-			Content = CreateTokenNotePreviewContent(tokenItem),
-			CloseButtonText = "Close",
-			DefaultButton = ContentDialogButton.Close
-		};
-		_ = await tokenNotePreviewDialog.ShowAsync();
+			TextBox noteTextBox = new()
+			{
+				Width = 360D,
+				MaxHeight = 190D,
+				Header = GetTokenNoteHeaderText(tokenItem.Notes),
+				PlaceholderText = "Write notes for this token",
+				AcceptsReturn = true,
+				IsSpellCheckEnabled = true,
+				Text = tokenItem.Notes,
+				TextWrapping = TextWrapping.Wrap
+			};
+			noteTextBox.TextChanged += (sender, args) => noteTextBox.Header = GetTokenNoteHeaderText(noteTextBox.Text);
+			TextBlock hintTextBlock = new()
+			{
+				Text = "Press Enter to save. Press Shift+Enter for a new line.",
+				TextWrapping = TextWrapping.WrapWholeWords,
+				Style = GetStyleOrNull("CaptionTextBlockStyle")
+			};
+			StackPanel editorPanel = new()
+			{
+				Width = 380D,
+				Spacing = 10D
+			};
+			editorPanel.Children.Add(noteTextBox);
+			editorPanel.Children.Add(hintTextBlock);
+			Border editorBorder = new()
+			{
+				Padding = new Thickness(12D),
+				CornerRadius = new CornerRadius(12D),
+				Child = editorPanel
+			};
+			using ContentDialogV2 tokenNoteEditorDialog = new()
+			{
+				Content = editorBorder,
+				PrimaryButtonText = "Save",
+				SecondaryButtonText = "Clear",
+				CloseButtonText = "Cancel",
+				DefaultButton = ContentDialogButton.Primary
+			};
+			bool saveSucceeded = false;
+			bool clearSucceeded = false;
+			void SaveTokenNote()
+			{
+				tokenItem.ApplyNotes(noteTextBox.Text);
+				if (!SaveStoredTokens(null))
+					return;
+				saveSucceeded = true;
+				tokenNoteEditorDialog.Hide();
+				MainInfoBar.WriteSuccess(string.Concat("Saved notes for ", tokenItem.DisplayName, "."));
+			}
+			void ClearTokenNote()
+			{
+				noteTextBox.Text = string.Empty;
+				tokenItem.ApplyNotes(string.Empty);
+				if (!SaveStoredTokens(null))
+					return;
+				clearSucceeded = true;
+				tokenNoteEditorDialog.Hide();
+				MainInfoBar.WriteSuccess(string.Concat("Cleared notes for ", tokenItem.DisplayName, "."));
+			}
+			tokenNoteEditorDialog.PrimaryButtonClick += (sender, args) =>
+			{
+				saveSucceeded = false;
+				SaveTokenNote();
+				args.Cancel = !saveSucceeded;
+			};
+			tokenNoteEditorDialog.SecondaryButtonClick += (sender, args) =>
+			{
+				clearSucceeded = false;
+				ClearTokenNote();
+				args.Cancel = !clearSucceeded;
+			};
+			noteTextBox.PreviewKeyDown += (sender, args) => _ = TryHandlePlainEnterKey(args, SaveTokenNote);
+			tokenNoteEditorDialog.Opened += (sender, args) => _ = noteTextBox.Focus(FocusState.Programmatic);
+			_ = await tokenNoteEditorDialog.ShowAsync();
+		}
+		catch (Exception ex)
+		{
+			MainInfoBar.WriteError(ex);
+		}
 	}
 
 	private static Border CreateTokenNotePreviewContent(TotpTokenItem tokenItem)
@@ -1610,7 +1377,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		TextBlock titleTextBlock = new()
 		{
 			Text = GetTokenNoteHeaderText(tokenItem.Notes),
-			Style = GetStyleOrNull(Application.Current.Resources, "CaptionTextBlockStyle")
+			Style = SecureVaultDialogs.GetStyleOrNull(Application.Current.Resources, "CaptionTextBlockStyle")
 		};
 		TextBlock noteTextBlock = new()
 		{
@@ -1637,85 +1404,6 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 			CornerRadius = new CornerRadius(12D),
 			Child = contentPanel
 		};
-	}
-
-	private async Task ShowTokenNoteEditorDialog(TotpTokenItem tokenItem)
-	{
-		TextBox noteTextBox = new()
-		{
-			Width = 360D,
-			MaxHeight = 190D,
-			Header = GetTokenNoteHeaderText(tokenItem.Notes),
-			PlaceholderText = "Write notes for this token",
-			AcceptsReturn = true,
-			IsSpellCheckEnabled = true,
-			Text = tokenItem.Notes,
-			TextWrapping = TextWrapping.Wrap
-		};
-		noteTextBox.TextChanged += (sender, args) => noteTextBox.Header = GetTokenNoteHeaderText(noteTextBox.Text);
-		TextBlock hintTextBlock = new()
-		{
-			Text = "Press Enter to save. Press Shift+Enter for a new line.",
-			TextWrapping = TextWrapping.WrapWholeWords,
-			Style = GetStyleOrNull("CaptionTextBlockStyle")
-		};
-		StackPanel editorPanel = new()
-		{
-			Width = 380D,
-			Spacing = 10D
-		};
-		editorPanel.Children.Add(noteTextBox);
-		editorPanel.Children.Add(hintTextBlock);
-		Border editorBorder = new()
-		{
-			Padding = new Thickness(12D),
-			CornerRadius = new CornerRadius(12D),
-			Child = editorPanel
-		};
-		using ContentDialogV2 tokenNoteEditorDialog = new()
-		{
-			Content = editorBorder,
-			PrimaryButtonText = "Save",
-			SecondaryButtonText = "Clear",
-			CloseButtonText = "Cancel",
-			DefaultButton = ContentDialogButton.Primary
-		};
-		bool saveSucceeded = false;
-		bool clearSucceeded = false;
-		void SaveTokenNote()
-		{
-			tokenItem.ApplyNotes(noteTextBox.Text);
-			if (!SaveStoredTokens(null))
-				return;
-			saveSucceeded = true;
-			tokenNoteEditorDialog.Hide();
-			MainInfoBar.WriteSuccess(string.Concat("Saved notes for ", tokenItem.DisplayName, "."));
-		}
-		void ClearTokenNote()
-		{
-			noteTextBox.Text = string.Empty;
-			tokenItem.ApplyNotes(string.Empty);
-			if (!SaveStoredTokens(null))
-				return;
-			clearSucceeded = true;
-			tokenNoteEditorDialog.Hide();
-			MainInfoBar.WriteSuccess(string.Concat("Cleared notes for ", tokenItem.DisplayName, "."));
-		}
-		tokenNoteEditorDialog.PrimaryButtonClick += (sender, args) =>
-		{
-			saveSucceeded = false;
-			SaveTokenNote();
-			args.Cancel = !saveSucceeded;
-		};
-		tokenNoteEditorDialog.SecondaryButtonClick += (sender, args) =>
-		{
-			clearSucceeded = false;
-			ClearTokenNote();
-			args.Cancel = !clearSucceeded;
-		};
-		noteTextBox.PreviewKeyDown += (sender, args) => _ = TryHandlePlainEnterKey(args, SaveTokenNote);
-		tokenNoteEditorDialog.Opened += (sender, args) => _ = noteTextBox.Focus(FocusState.Programmatic);
-		_ = await tokenNoteEditorDialog.ShowAsync();
 	}
 
 	private static string GetTokenNoteHeaderText(string? note)
@@ -1970,7 +1658,6 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		Span<char> normalizedBuffer = trimmedBase32.Length <= MaxStackAllocatedSecretNormalizationChars
 			? stackalloc char[trimmedBase32.Length]
 			: (rentedBuffer = ArrayPool<char>.Shared.Rent(trimmedBase32.Length)).AsSpan(0, trimmedBase32.Length);
-		byte[]? decodedBytes = null;
 		int normalizedLength = 0;
 		try
 		{
@@ -1984,34 +1671,36 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 			}
 			if (normalizedLength == 0)
 				throw new FormatException("The TOTP secret is empty after normalization.");
-			decodedBytes = CreatePinnedByteArray(normalizedLength * 5 / 8);
-			int outputOffset = 0;
-			int buffer = 0;
-			int bitsLeft = 0;
-			for (int index = 0; index < normalizedLength; index++)
+			byte[] decodedBytes = CreatePinnedByteArray(normalizedLength * 5 / 8);
+			try
 			{
-				char character = normalizedBuffer[index];
-				int value = Alphabet.IndexOf(character, StringComparison.Ordinal);
-				if (value < 0)
-					throw new FormatException(string.Format(CultureInfo.InvariantCulture, "The TOTP secret contains an invalid Base32 character: {0}", character));
-				buffer = (buffer << 5) | value;
-				bitsLeft += 5;
-				if (bitsLeft >= 8)
+				int outputOffset = 0;
+				int buffer = 0;
+				int bitsLeft = 0;
+				for (int index = 0; index < normalizedLength; index++)
 				{
-					bitsLeft -= 8;
-					decodedBytes[outputOffset] = (byte)((buffer >> bitsLeft) & 0xFF);
-					outputOffset++;
+					char character = normalizedBuffer[index];
+					int value = Alphabet.IndexOf(character, StringComparison.Ordinal);
+					if (value < 0)
+						throw new FormatException(string.Format(CultureInfo.InvariantCulture, "The TOTP secret contains an invalid Base32 character: {0}", character));
+					buffer = (buffer << 5) | value;
+					bitsLeft += 5;
+					if (bitsLeft >= 8)
+					{
+						bitsLeft -= 8;
+						decodedBytes[outputOffset] = (byte)((buffer >> bitsLeft) & 0xFF);
+						outputOffset++;
+					}
 				}
+				if (outputOffset == 0)
+					throw new FormatException("The TOTP secret did not decode to any bytes.");
+				return decodedBytes;
 			}
-			if (outputOffset == 0)
-				throw new FormatException("The TOTP secret did not decode to any bytes.");
-			return decodedBytes;
-		}
-		catch
-		{
-			if (decodedBytes is not null)
+			catch
+			{
 				CryptographicOperations.ZeroMemory(decodedBytes);
-			throw;
+				throw;
+			}
 		}
 		finally
 		{
@@ -2019,26 +1708,6 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 				CryptographicOperations.ZeroMemory(MemoryMarshal.AsBytes(normalizedBuffer[..normalizedLength]));
 			if (rentedBuffer is not null)
 				ArrayPool<char>.Shared.Return(rentedBuffer, clearArray: true);
-		}
-	}
-
-	private static byte[] EncodePasswordToPinnedUtf8(ReadOnlySpan<char> password)
-	{
-		if (password.IsEmpty)
-			throw new CryptographicException("The vault password is empty.");
-		int byteCount = Encoding.UTF8.GetByteCount(password);
-		byte[] passwordBytes = CreatePinnedByteArray(byteCount);
-		try
-		{
-			int bytesWritten = Encoding.UTF8.GetBytes(password, passwordBytes);
-			if (bytesWritten != byteCount)
-				throw new CryptographicException("The vault password was not encoded completely.");
-			return passwordBytes;
-		}
-		catch
-		{
-			CryptographicOperations.ZeroMemory(passwordBytes);
-			throw;
 		}
 	}
 
@@ -2057,6 +1726,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 				ClearTokenSensitiveState(Tokens);
 				Tokens.Clear();
 				Tokens.AddRange(loadedTokens);
+				currentVaultId = vaultEnvelope.VaultId;
 			}
 			finally
 			{
@@ -2174,7 +1844,9 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 				passwordWrapNonce: passwordKeyWrap.Nonce,
 				passwordWrapTag: passwordKeyWrap.Tag,
 				passwordWrappedVaultKey: passwordKeyWrap.WrappedVaultKey,
-				tokenRecords: tokenRecords);
+				tokenRecords: tokenRecords,
+				// Passkey wraps protect the same vault data key, so they stay valid across token edits and password changes.
+				passkeys: existingVaultEnvelope?.Passkeys);
 		}
 		finally
 		{
@@ -2247,37 +1919,9 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		}
 	}
 
-	private static TotpVaultKeyWrap CreatePasswordVaultKeyWrap(byte[] vaultDataKey, ReadOnlySpan<byte> passwordBytes)
-	{
-		byte[] passwordKdfSalt = new byte[SaltSizeInBytes];
-		byte[] wrapNonce = new byte[AesGcmNonceSizeInBytes];
-		byte[] wrapTag = new byte[AesGcmTagSizeInBytes];
-		byte[] wrappedVaultKey = new byte[vaultDataKey.Length];
-		byte[]? wrappingKey = null;
-		byte[]? associatedDataHash = null;
-		RandomNumberGenerator.Fill(passwordKdfSalt);
-		RandomNumberGenerator.Fill(wrapNonce);
-		try
-		{
-			wrappingKey = CreatePinnedByteArray(AesKeySizeInBytes);
-			Rfc2898DeriveBytes.Pbkdf2(passwordBytes, passwordKdfSalt, wrappingKey, PasswordKdfIterations, HashAlgorithmName.SHA3_512);
-			associatedDataHash = CreateVaultAssociatedDataHash(VaultKeyWrapAssociatedDataDomain, VaultVersion, string.Empty, VaultPurpose, VaultEncryptionAlgorithm, VaultKdfAlgorithm, PasswordKdfIterations, passwordKdfSalt, wrapNonce, [], [], []);
-			using AesGcm aesGcm = new(wrappingKey, AesGcmTagSizeInBytes);
-			aesGcm.Encrypt(wrapNonce, vaultDataKey, wrappedVaultKey, wrapTag, associatedDataHash);
-			return new(kdfSalt: Convert.ToBase64String(passwordKdfSalt), nonce: Convert.ToBase64String(wrapNonce), tag: Convert.ToBase64String(wrapTag), wrappedVaultKey: Convert.ToBase64String(wrappedVaultKey));
-		}
-		finally
-		{
-			CryptographicOperations.ZeroMemory(passwordKdfSalt);
-			CryptographicOperations.ZeroMemory(wrapNonce);
-			CryptographicOperations.ZeroMemory(wrapTag);
-			CryptographicOperations.ZeroMemory(wrappedVaultKey);
-			if (wrappingKey is not null)
-				CryptographicOperations.ZeroMemory(wrappingKey);
-			if (associatedDataHash is not null)
-				CryptographicOperations.ZeroMemory(associatedDataHash);
-		}
-	}
+	private static TotpVaultKeyWrap CreatePasswordVaultKeyWrap(byte[] vaultDataKey, ReadOnlySpan<byte> passwordBytes) =>
+		CreatePasswordKeyWrap(vaultDataKey, passwordBytes, PasswordKdfIterations, static (passwordKdfSalt, wrapNonce) =>
+			CreateVaultAssociatedDataHash(VaultKeyWrapAssociatedDataDomain, VaultVersion, string.Empty, VaultPurpose, VaultEncryptionAlgorithm, VaultKdfAlgorithm, PasswordKdfIterations, passwordKdfSalt, wrapNonce, [], [], []));
 
 	private static byte[] UnwrapVaultDataKeyWithPassword(TotpVaultEnvelope vaultEnvelope, ReadOnlySpan<byte> passwordBytes)
 	{
@@ -2286,23 +1930,12 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		byte[] wrapNonce = Convert.FromBase64String(vaultEnvelope.PasswordWrapNonce);
 		byte[] wrapTag = Convert.FromBase64String(vaultEnvelope.PasswordWrapTag);
 		byte[] wrappedVaultKey = Convert.FromBase64String(vaultEnvelope.PasswordWrappedVaultKey);
-		byte[] vaultDataKey = CreatePinnedByteArray(AesKeySizeInBytes);
-		byte[]? wrappingKey = null;
 		byte[]? associatedDataHash = null;
 		try
 		{
 			ValidateVaultEnvelopeCryptographicFields(vaultEnvelope, passwordKdfSalt, wrapNonce, wrapTag, wrappedVaultKey);
-			wrappingKey = CreatePinnedByteArray(AesKeySizeInBytes);
-			Rfc2898DeriveBytes.Pbkdf2(passwordBytes, passwordKdfSalt, wrappingKey, vaultEnvelope.KdfIterations, HashAlgorithmName.SHA3_512);
 			associatedDataHash = CreateVaultAssociatedDataHash(VaultKeyWrapAssociatedDataDomain, vaultEnvelope.Version, string.Empty, vaultEnvelope.Purpose, VaultEncryptionAlgorithm, vaultEnvelope.Kdf, vaultEnvelope.KdfIterations, passwordKdfSalt, wrapNonce, [], [], []);
-			using AesGcm aesGcm = new(wrappingKey, AesGcmTagSizeInBytes);
-			aesGcm.Decrypt(wrapNonce, wrappedVaultKey, wrapTag, vaultDataKey, associatedDataHash);
-			return vaultDataKey;
-		}
-		catch
-		{
-			CryptographicOperations.ZeroMemory(vaultDataKey);
-			throw;
+			return UnwrapKeyWithPassword(passwordBytes, passwordKdfSalt, wrapNonce, wrapTag, wrappedVaultKey, vaultEnvelope.KdfIterations, associatedDataHash);
 		}
 		finally
 		{
@@ -2310,48 +1943,8 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 			CryptographicOperations.ZeroMemory(wrapNonce);
 			CryptographicOperations.ZeroMemory(wrapTag);
 			CryptographicOperations.ZeroMemory(wrappedVaultKey);
-			if (wrappingKey is not null)
-				CryptographicOperations.ZeroMemory(wrappingKey);
 			if (associatedDataHash is not null)
 				CryptographicOperations.ZeroMemory(associatedDataHash);
-		}
-	}
-
-	private static byte[] CreateVaultAssociatedDataHash(string domain, int version, string vaultId, string purpose, string encryption, string kdf, int kdfIterations, ReadOnlySpan<byte> firstBinaryField, ReadOnlySpan<byte> secondBinaryField, ReadOnlySpan<byte> thirdBinaryField, ReadOnlySpan<byte> fourthBinaryField, ReadOnlySpan<byte> fifthBinaryField)
-	{
-		int domainByteCount = Encoding.UTF8.GetByteCount(domain);
-		int vaultIdByteCount = Encoding.UTF8.GetByteCount(vaultId);
-		int purposeByteCount = Encoding.UTF8.GetByteCount(purpose);
-		int encryptionByteCount = Encoding.UTF8.GetByteCount(encryption);
-		int kdfByteCount = Encoding.UTF8.GetByteCount(kdf);
-		int metadataLength = GetLengthPrefixedFieldSize(domainByteCount) + (sizeof(int) * 6) + GetLengthPrefixedFieldSize(vaultIdByteCount) + GetLengthPrefixedFieldSize(purposeByteCount) + GetLengthPrefixedFieldSize(encryptionByteCount) + GetLengthPrefixedFieldSize(kdfByteCount) + GetLengthPrefixedFieldSize(firstBinaryField.Length) + GetLengthPrefixedFieldSize(secondBinaryField.Length) + GetLengthPrefixedFieldSize(thirdBinaryField.Length) + GetLengthPrefixedFieldSize(fourthBinaryField.Length) + GetLengthPrefixedFieldSize(fifthBinaryField.Length);
-		byte[] metadata = new byte[metadataLength];
-		int offset = 0;
-		WriteLengthPrefixedUtf8(metadata, ref offset, domain, domainByteCount);
-		WriteInt32LittleEndian(metadata, ref offset, version);
-		WriteInt32LittleEndian(metadata, ref offset, AesKeySizeInBytes);
-		WriteInt32LittleEndian(metadata, ref offset, AesGcmNonceSizeInBytes);
-		WriteInt32LittleEndian(metadata, ref offset, AesGcmTagSizeInBytes);
-		WriteInt32LittleEndian(metadata, ref offset, SaltSizeInBytes);
-		WriteInt32LittleEndian(metadata, ref offset, kdfIterations);
-		WriteLengthPrefixedUtf8(metadata, ref offset, vaultId, vaultIdByteCount);
-		WriteLengthPrefixedUtf8(metadata, ref offset, purpose, purposeByteCount);
-		WriteLengthPrefixedUtf8(metadata, ref offset, encryption, encryptionByteCount);
-		WriteLengthPrefixedUtf8(metadata, ref offset, kdf, kdfByteCount);
-		WriteLengthPrefixedBytes(metadata, ref offset, firstBinaryField);
-		WriteLengthPrefixedBytes(metadata, ref offset, secondBinaryField);
-		WriteLengthPrefixedBytes(metadata, ref offset, thirdBinaryField);
-		WriteLengthPrefixedBytes(metadata, ref offset, fourthBinaryField);
-		WriteLengthPrefixedBytes(metadata, ref offset, fifthBinaryField);
-		if (offset != metadata.Length)
-			throw new CryptographicException("The TOTP vault associated data metadata was not written completely.");
-		try
-		{
-			return SHA3_512.HashData(metadata);
-		}
-		finally
-		{
-			CryptographicOperations.ZeroMemory(metadata);
 		}
 	}
 
@@ -2369,64 +1962,8 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		}
 	}
 
-	private static byte[] DeriveVaultPurposeKey(ReadOnlySpan<byte> vaultRootKey, string purposeDomain, string vaultId)
-	{
-		byte[] info = CreateVaultPurposeInfoHash(purposeDomain, vaultId);
-		byte[] derivedKey = CreatePinnedByteArray(AesKeySizeInBytes);
-		try
-		{
-			HKDF.DeriveKey(HashAlgorithmName.SHA3_512, vaultRootKey, derivedKey, [], info);
-			return derivedKey;
-		}
-		finally
-		{
-			CryptographicOperations.ZeroMemory(info);
-		}
-	}
+	private static byte[] DeriveVaultPurposeKey(ReadOnlySpan<byte> vaultRootKey, string purposeDomain, string vaultId) => DerivePurposeKey(vaultRootKey, purposeDomain, vaultId, VaultVersion);
 
-	private static byte[] CreateVaultPurposeInfoHash(string purposeDomain, string vaultId)
-	{
-		int purposeDomainByteCount = Encoding.UTF8.GetByteCount(purposeDomain);
-		int vaultIdByteCount = Encoding.UTF8.GetByteCount(vaultId);
-		int metadataLength = GetLengthPrefixedFieldSize(purposeDomainByteCount) + sizeof(int) + GetLengthPrefixedFieldSize(vaultIdByteCount);
-		byte[] metadata = new byte[metadataLength];
-		int offset = 0;
-		WriteLengthPrefixedUtf8(metadata, ref offset, purposeDomain, purposeDomainByteCount);
-		WriteInt32LittleEndian(metadata, ref offset, VaultVersion);
-		WriteLengthPrefixedUtf8(metadata, ref offset, vaultId, vaultIdByteCount);
-		try
-		{
-			return SHA3_512.HashData(metadata);
-		}
-		finally
-		{
-			CryptographicOperations.ZeroMemory(metadata);
-		}
-	}
-
-	private static int GetLengthPrefixedFieldSize(int byteCount) => sizeof(int) + byteCount;
-
-	private static void WriteInt32LittleEndian(byte[] destination, ref int offset, int value)
-	{
-		BinaryPrimitives.WriteInt32LittleEndian(destination.AsSpan(offset, sizeof(int)), value);
-		offset += sizeof(int);
-	}
-
-	private static void WriteLengthPrefixedUtf8(byte[] destination, ref int offset, string value, int byteCount)
-	{
-		WriteInt32LittleEndian(destination, ref offset, byteCount);
-		int bytesWritten = Encoding.UTF8.GetBytes(value, destination.AsSpan(offset, byteCount));
-		if (bytesWritten != byteCount)
-			throw new CryptographicException("The TOTP vault associated data metadata string was not written completely.");
-		offset += byteCount;
-	}
-
-	private static void WriteLengthPrefixedBytes(byte[] destination, ref int offset, ReadOnlySpan<byte> value)
-	{
-		WriteInt32LittleEndian(destination, ref offset, value.Length);
-		value.CopyTo(destination.AsSpan(offset, value.Length));
-		offset += value.Length;
-	}
 	private static byte[] SerializeTokenRecordBinary(TotpTokenItem tokenItem)
 	{
 		int payloadLength = GetTokenRecordBinaryLength(tokenItem);
@@ -2518,23 +2055,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		(int)TotpHashAlgorithm.Sha512 => TotpHashAlgorithm.Sha512,
 		_ => throw new InvalidDataException("The TOTP vault plaintext payload contains an unsupported TOTP algorithm.")
 	};
-	private static int ReadInt32LittleEndian(ReadOnlySpan<byte> source, ref int offset)
-	{
-		EnsurePayloadHasAvailableBytes(source, offset, sizeof(int));
-		int value = BinaryPrimitives.ReadInt32LittleEndian(source.Slice(offset, sizeof(int)));
-		offset += sizeof(int);
-		return value;
-	}
-	private static string ReadLengthPrefixedUtf8(ReadOnlySpan<byte> source, ref int offset)
-	{
-		int byteCount = ReadInt32LittleEndian(source, ref offset);
-		if (byteCount < 0)
-			throw new InvalidDataException("The TOTP vault plaintext payload contains a negative string length.");
-		EnsurePayloadHasAvailableBytes(source, offset, byteCount);
-		string value = Encoding.UTF8.GetString(source.Slice(offset, byteCount));
-		offset += byteCount;
-		return value;
-	}
+
 	private static void ReadLengthPrefixedByteRange(ReadOnlySpan<byte> source, ref int offset, out int valueOffset, out int valueLength)
 	{
 		valueLength = ReadInt32LittleEndian(source, ref offset);
@@ -2543,11 +2064,6 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		EnsurePayloadHasAvailableBytes(source, offset, valueLength);
 		valueOffset = offset;
 		offset += valueLength;
-	}
-	private static void EnsurePayloadHasAvailableBytes(ReadOnlySpan<byte> source, int offset, int requiredLength)
-	{
-		if (requiredLength < 0 || offset < 0 || offset > source.Length || requiredLength > (source.Length - offset))
-			throw new InvalidDataException("The TOTP vault plaintext payload is truncated or malformed.");
 	}
 
 	private static void ValidateVaultEnvelope(TotpVaultEnvelope vaultEnvelope)
@@ -2582,29 +2098,6 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 
 	private static TotpVaultEnvelope ReadVaultEnvelope() => JsonSerializer.Deserialize(File.ReadAllText(TokenStorageFilePath), TotpButtonJsonContext.Default.TotpVaultEnvelope) ?? throw new InvalidDataException("The TOTP vault file is not valid.");
 
-	private static string GetDefaultPasswordStrengthText() => string.Concat("Password requirements: at least ", MinimumVaultPasswordLength.ToString(CultureInfo.InvariantCulture), " characters with lowercase, uppercase, and number. Spaces and symbols improve strength.");
-
-	private static bool TryValidateVaultPassword(ReadOnlySpan<char> password, out string validationMessage)
-	{
-		PasswordStrengthEvaluation evaluation = EvaluatePasswordStrength(password);
-		if (evaluation.HasMinimumLength && evaluation.HasLowercase && evaluation.HasUppercase && evaluation.HasDigit)
-		{
-			validationMessage = string.Empty;
-			return true;
-		}
-		List<string> missingRequirements = new(capacity: 4);
-		if (!evaluation.HasMinimumLength)
-			missingRequirements.Add(string.Concat(MinimumVaultPasswordLength.ToString(CultureInfo.InvariantCulture), "+ characters"));
-		if (!evaluation.HasLowercase)
-			missingRequirements.Add("a lowercase letter");
-		if (!evaluation.HasUppercase)
-			missingRequirements.Add("an uppercase letter");
-		if (!evaluation.HasDigit)
-			missingRequirements.Add("a number");
-		validationMessage = string.Concat("The vault password must include ", FormatPasswordRuleList(missingRequirements), ". Spaces and symbols are optional bonuses.");
-		return false;
-	}
-
 	private void UpdateNewVaultPasswordStrengthState(ReadOnlySpan<char> password)
 	{
 		PasswordStrengthEvaluation evaluation = EvaluatePasswordStrength(password);
@@ -2620,113 +2113,10 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		NewVaultPasswordStrengthText = GetDefaultPasswordStrengthText();
 	}
 
-	private static void UpdatePasswordStrengthPresentation(ProgressBar progressBar, TextBlock textBlock, ReadOnlySpan<char> password)
-	{
-		PasswordStrengthEvaluation evaluation = EvaluatePasswordStrength(password);
-		SolidColorBrush strengthBrush = new(evaluation.DisplayColor);
-		textBlock.Text = evaluation.SummaryText;
-		progressBar.Foreground = strengthBrush;
-		progressBar.Value = evaluation.Score;
-	}
-
-	private static PasswordStrengthEvaluation EvaluatePasswordStrength(ReadOnlySpan<char> password)
-	{
-		if (password.IsEmpty)
-			return new(score: 0, hasMinimumLength: false, hasLowercase: false, hasUppercase: false, hasDigit: false, summaryText: GetDefaultPasswordStrengthText(), displayColor: PasswordStrengthNeutralColor);
-		bool hasLowercase = false;
-		bool hasUppercase = false;
-		bool hasDigit = false;
-		bool hasSpace = false;
-		bool hasSymbol = false;
-		for (int index = 0; index < password.Length; index++)
-		{
-			char currentCharacter = password[index];
-			if (char.IsLower(currentCharacter))
-			{
-				hasLowercase = true;
-				continue;
-			}
-			if (char.IsUpper(currentCharacter))
-			{
-				hasUppercase = true;
-				continue;
-			}
-			if (char.IsDigit(currentCharacter))
-			{
-				hasDigit = true;
-				continue;
-			}
-			if (char.IsWhiteSpace(currentCharacter))
-			{
-				hasSpace = true;
-				continue;
-			}
-			hasSymbol = true;
-		}
-		bool hasMinimumLength = password.Length >= MinimumVaultPasswordLength;
-		int score = 0;
-		if (hasMinimumLength)
-			score++;
-		if (hasLowercase)
-			score++;
-		if (hasUppercase)
-			score++;
-		if (hasDigit)
-			score++;
-		if (hasSymbol)
-			score++;
-		if (hasSpace)
-			score++;
-		List<string> missingRequired = new(capacity: 4);
-		if (!hasMinimumLength)
-			missingRequired.Add(string.Concat(MinimumVaultPasswordLength.ToString(CultureInfo.InvariantCulture), "+ characters"));
-		if (!hasLowercase)
-			missingRequired.Add("lowercase");
-		if (!hasUppercase)
-			missingRequired.Add("uppercase");
-		if (!hasDigit)
-			missingRequired.Add("number");
-		List<string> missingBonus = new(capacity: 2);
-		if (!hasSymbol)
-			missingBonus.Add("symbol");
-		if (!hasSpace)
-			missingBonus.Add("space");
-		string strengthLabel = score switch
-		{
-			<= 1 => "Weak",
-			2 => "Fair",
-			3 => "Good",
-			4 => "Strong",
-			5 => "Very strong",
-			_ => "Excellent"
-		};
-		Color displayColor = score switch
-		{
-			<= 1 => PasswordStrengthWeakColor,
-			2 => PasswordStrengthFairColor,
-			3 => PasswordStrengthGoodColor,
-			4 => PasswordStrengthStrongColor,
-			5 => PasswordStrengthVeryStrongColor,
-			_ => PasswordStrengthExcellentColor
-		};
-		string summaryText = missingRequired.Count > 0
-			? string.Concat("Password strength: ", strengthLabel, " (", score.ToString(CultureInfo.InvariantCulture), "/", PasswordStrengthMaximumScore.ToString(CultureInfo.InvariantCulture), "). Required: add ", FormatPasswordRuleList(missingRequired), ". Bonus: add ", FormatPasswordRuleList(missingBonus), " for extra strength.")
-			: missingBonus.Count > 0
-				? string.Concat("Password strength: ", strengthLabel, " (", score.ToString(CultureInfo.InvariantCulture), "/", PasswordStrengthMaximumScore.ToString(CultureInfo.InvariantCulture), "). Meets all required rules. Bonus: add ", FormatPasswordRuleList(missingBonus), " for extra strength.")
-				: string.Concat("Password strength: ", strengthLabel, " (", score.ToString(CultureInfo.InvariantCulture), "/", PasswordStrengthMaximumScore.ToString(CultureInfo.InvariantCulture), "). Meets all required rules and includes both space and symbol.");
-		return new(score: score, hasMinimumLength: hasMinimumLength, hasLowercase: hasLowercase, hasUppercase: hasUppercase, hasDigit: hasDigit, summaryText: summaryText, displayColor: displayColor);
-	}
-
-	private static string FormatPasswordRuleList(List<string> items) => items.Count switch
-	{
-		0 => "nothing",
-		1 => items[0],
-		2 => string.Concat(items[0], " and ", items[1]),
-		_ => string.Concat(string.Join(", ", items.Take(items.Count - 1)), ", and ", items[^1])
-	};
-
 	private void ApplyLockedState()
 	{
+		// Close any Windows Security passkey prompt that belongs to the state being torn down.
+		CancelActivePasskeyOperation();
 		ClearTokenSensitiveState(Tokens);
 		Tokens.Clear();
 		FilteredTokens.Clear();
@@ -2735,10 +2125,12 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 			CryptographicOperations.ZeroMemory(currentVaultDataKey);
 			currentVaultDataKey = null;
 		}
+		currentVaultId = null;
 
 		SearchText = string.Empty;
 		_ = (PasteInputTextBox?.Text = string.Empty);
 		IsVaultUnlocked = false;
+		passkeyManagementDialog.Hide();
 		RaiseVaultStateProperties();
 		refreshTimer.Stop();
 	}
@@ -2772,6 +2164,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 
 	private void RaiseVaultStateProperties()
 	{
+		RefreshVaultPasskeyCount();
 		RaisePropertyChanged(nameof(IsVaultUnlocked));
 		RaisePropertyChanged(nameof(IsAddButtonEnabled));
 		RaisePropertyChanged(nameof(IsCurrentTotpInputAddEnabled));
@@ -2786,15 +2179,35 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		RaisePropertyChanged(nameof(DeleteVaultMenuItemVisibility));
 		RaisePropertyChanged(nameof(LockedStateCardTitle));
 		RaisePropertyChanged(nameof(LockedBackgroundContentPadding));
+		RaisePropertyChanged(nameof(IsManagePasskeysButtonEnabled));
+		RaisePropertyChanged(nameof(IsPasskeyUnlockButtonEnabled));
+		RaisePropertyChanged(nameof(UnlockWithPasskeyButtonVisibility));
 		AnimateVaultVisualState();
 	}
 
 	private void WriteLockedStateGuidance()
 	{
+		// Report an unavailable vault location.
+		try
+		{
+			_ = TokenStorageFolder;
+		}
+		catch (Exception ex)
+		{
+			LockedInfoBar.WriteWarning(string.Concat("The vault location '", GetConfiguredTokenStorageFolder(), "' is not available. Reconnect it or import a vault from another location. Details: ", ex.Message));
+			return;
+		}
+
 		if (HasVaultFile)
-			LockedInfoBar.WriteInfo("Unlock the existing portable TOTP vault with its password. You can also open the vault files directory or delete the current vault from the menu.");
+		{
+			LockedInfoBar.WriteInfo(vaultPasskeyCount > 0
+				? "Unlock the existing portable TOTP vault with its password or one of its passkeys. You can also open the vault files directory or delete the current vault from the menu."
+				: "Unlock the existing portable TOTP vault with its password. You can also open the vault files directory or delete the current vault from the menu.");
+		}
 		else
+		{
 			LockedInfoBar.WriteInfo("No portable TOTP vault exists yet. Create a new encrypted vault with a password, or import an existing vault JSON file.");
+		}
 	}
 
 	private void ClearPasswordInputs()
@@ -2819,6 +2232,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 
 		return "TOTP";
 	}
+
 	private static TotpTokenItem CreateTokenItemFromSecretBytes(string id, string displayName, TotpHashAlgorithm algorithm, int digits, int period, ReadOnlySpan<byte> secretBytes, string notes)
 	{
 		if (secretBytes.IsEmpty)
@@ -2845,17 +2259,6 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 			tokenItem.ClearSensitiveState();
 	}
 
-	private sealed class PasswordStrengthEvaluation(int score, bool hasMinimumLength, bool hasLowercase, bool hasUppercase, bool hasDigit, string summaryText, Color displayColor)
-	{
-		internal int Score => score;
-		internal bool HasMinimumLength => hasMinimumLength;
-		internal bool HasLowercase => hasLowercase;
-		internal bool HasUppercase => hasUppercase;
-		internal bool HasDigit => hasDigit;
-		internal string SummaryText => summaryText;
-		internal Color DisplayColor => displayColor;
-	}
-
 	private sealed class TotpDefinition(string issuer, string accountName, TotpHashAlgorithm algorithm, int digits, int period)
 	{
 		internal string Issuer => issuer;
@@ -2865,6 +2268,237 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		internal int Period => period;
 		internal string DisplayLabel => CreateDisplayLabel(Issuer, AccountName);
 	}
+
+	#region Passkey unlock implementations
+
+	// Edge browser's Password Manager currently supports PRF on creation but not during authentication so it cannot be used by the Secure Vault: https://webauthn-passkeys-prf-demo.explore.corbado.com/
+
+	/// <summary>
+	/// The passkey format of the vault. Every value is part of the persisted vault file format, so none of them may ever change,
+	/// otherwise the registered passkeys could no longer unlock existing vaults.
+	/// </summary>
+	private static readonly PasskeyProfile VaultPasskeyProfile = new(
+		relyingPartyId: VaultPasskeyRelyingPartyId,
+		relyingPartyName: VaultPasskeyRelyingPartyName,
+		formatVersion: VaultVersion,
+		wrappingKeyDomain: VaultPasskeyWrappingKeyDomain,
+		keyWrapAssociatedDataDomain: VaultPasskeyKeyWrapAssociatedDataDomain,
+		metadataKeyDomain: VaultPasskeyMetadataKeyDomain,
+		metadataAssociatedDataDomain: VaultPasskeyMetadataAssociatedDataDomain,
+		prfSaltDomain: VaultPasskeyPrfSaltDomain,
+		accountNamePrefix: "Secure Vault ",
+		subjectName: "vault",
+		dialogTitle: "Vault passkeys",
+		maxPasskeys: MaxVaultPasskeys);
+
+	/// <summary>
+	/// Opens the passkey management dialog of the unlocked vault.
+	/// </summary>
+	private async void ShowPasskeyManagementDialog()
+	{
+		if (!IsVaultUnlocked || currentVaultDataKey is null || currentVaultId is null)
+		{
+			MainInfoBar.WriteWarning("Unlock the vault before managing its passkeys.");
+			return;
+		}
+
+		await passkeyManagementDialog.ShowAsync(currentVaultId, MainInfoBar);
+	}
+
+	/// <summary>
+	/// Unlocks the vault with one of its registered passkeys.
+	/// </summary>
+	private async void UnlockWithPasskey()
+	{
+		if (IsVaultUnlocked || IsPasskeyOperationInProgress)
+			return;
+
+		bool vaultUnlockStarted = false;
+		IsPasskeyOperationInProgress = true;
+		try
+		{
+			if (!HasVaultFile)
+			{
+				LockedInfoBar.WriteWarning("There is no vault to unlock.");
+				return;
+			}
+
+			// The shared implementation clears the PRF output itself and never touches the vault state.
+			PasskeyUnlockOutcome outcome = await SecureVaultPasskeys.AcquireDataKeyWithPasskeyAsync(
+				VaultPasskeyProfile,
+				passkeyCeremony,
+				ReadValidatedVaultPasskeyStore,
+				() => IsVaultUnlocked,
+				message => LockedInfoBar.WriteInfo(message));
+
+			if (outcome.WarningMessage is not null)
+			{
+				LockedInfoBar.WriteWarning(outcome.WarningMessage);
+				return;
+			}
+
+			// Another action took over while Windows was waiting: password unlock, vault import or deletion, or leaving the page.
+			if (outcome.GetDataKey() is not byte[] vaultDataKey || outcome.PasskeyRecord is not DecodedPasskeyRecord passkeyRecord)
+				return;
+
+			// UnlockVaultWithDataKey owns the key from here: it zeroes it if loading fails and when the vault is locked again.
+			vaultUnlockStarted = true;
+			UnlockVaultWithDataKey(vaultDataKey);
+			string passkeyDescription = TryGetCurrentPasskeyDescription(passkeyRecord) ?? "a registered passkey";
+			ClearPasswordInputs();
+			FocusPrimaryVaultInput();
+			MainInfoBar.WriteSuccess(string.Concat("Vault is unlocked with ", passkeyDescription, ". Encrypted portable vault is loaded."));
+		}
+		catch (Exception ex)
+		{
+			HandlePasskeyUnlockFailure(ex, vaultUnlockStarted);
+		}
+		finally
+		{
+			IsPasskeyOperationInProgress = false;
+		}
+	}
+
+	/// <summary>
+	/// Reads the vault ID and the passkey entries of the vault file for passkey unlock.
+	/// </summary>
+	private static PasskeyStoreSnapshot ReadValidatedVaultPasskeyStore()
+	{
+		TotpVaultEnvelope vaultEnvelope = ReadVaultEnvelope();
+		ValidateVaultEnvelope(vaultEnvelope);
+		return new(vaultEnvelope.VaultId, vaultEnvelope.GetPasskeyRecords());
+	}
+
+	private void HandlePasskeyUnlockFailure(Exception exception, bool vaultUnlockStarted)
+	{
+		// The vault was unlocked with its password while the passkey prompt was open, so there is nothing to undo.
+		if (IsVaultUnlocked && !vaultUnlockStarted)
+			return;
+
+		ApplyLockedState();
+		if (exception is CryptographicException || (exception is InvalidOperationException && string.Equals(exception.Message, VaultPasswordUnlockFailureMessage, StringComparison.OrdinalIgnoreCase)))
+			LockedInfoBar.WriteWarning(VaultPasskeyUnlockFailureMessage);
+		else
+			LockedInfoBar.WriteError(exception);
+	}
+
+	private string? TryGetCurrentPasskeyDescription(DecodedPasskeyRecord passkeyRecord) =>
+		currentVaultId is null || currentVaultDataKey is null ? null : SecureVaultPasskeys.TryGetPasskeyDescription(this, currentVaultId, passkeyRecord);
+
+	private bool IsVaultStillUnlocked(string vaultId) => IsVaultUnlocked && currentVaultDataKey is not null && string.Equals(currentVaultId, vaultId, StringComparison.Ordinal);
+
+	private void RefreshVaultPasskeyCount()
+	{
+		int passkeyCount = ReadVaultPasskeyCount();
+		if (vaultPasskeyCount == passkeyCount)
+			return;
+
+		vaultPasskeyCount = passkeyCount;
+		RaisePropertyChanged(nameof(UnlockWithPasskeyButtonVisibility));
+	}
+
+	/// <summary>
+	/// Counts the passkey entries of the vault file without decrypting anything, so the locked page knows whether to offer passkey unlock.
+	/// </summary>
+	private static int ReadVaultPasskeyCount()
+	{
+		try
+		{
+			return File.Exists(TokenStorageFilePath) ? ReadVaultEnvelope().GetPasskeyRecords().Count : 0;
+		}
+		catch (Exception)
+		{
+			// A missing or unreadable vault file simply offers no passkey unlock; the password path reports the actual problem.
+			return 0;
+		}
+	}
+
+	private static TotpVaultEnvelope ReadCurrentVaultEnvelope(string vaultId)
+	{
+		TotpVaultEnvelope vaultEnvelope = ReadVaultEnvelope();
+		ValidateVaultEnvelope(vaultEnvelope);
+		if (!string.Equals(vaultEnvelope.VaultId, vaultId, StringComparison.Ordinal))
+			throw new InvalidDataException("The vault file on disk no longer belongs to the unlocked vault. Lock the vault and unlock it again.");
+		return vaultEnvelope;
+	}
+
+	private static void WriteVaultEnvelope(TotpVaultEnvelope vaultEnvelope) => WriteVaultEnvelopeJsonAtomically(JsonSerializer.Serialize(vaultEnvelope, TotpButtonJsonContext.Default.TotpVaultEnvelope));
+
+	private static byte[]? TryUnwrapVaultDataKeyWithPassword(TotpVaultEnvelope vaultEnvelope, byte[] passwordBytes)
+	{
+		try
+		{
+			return UnwrapVaultDataKeyWithPassword(vaultEnvelope, passwordBytes);
+		}
+		catch (CryptographicException)
+		{
+			return null;
+		}
+	}
+
+	private void CancelActivePasskeyOperation() => passkeyCeremony.Cancel();
+
+	/// <summary>
+	/// Time spent in a Windows Security passkey prompt counts as activity for auto-lock, because the user may be using a phone
+	/// or a security key without touching this PC.
+	/// </summary>
+	private bool IsWithinPasskeyActivityWindow() => passkeyCeremony.IsWithinActivityWindow(AutoLockIdleTimeoutMilliseconds);
+
+	#endregion
+
+	#region IPasskeyStoreHost implementation of the vault
+
+	PasskeyProfile IPasskeyStoreHost.PasskeyProfile => VaultPasskeyProfile;
+
+	PasskeyCeremonyTracker IPasskeyStoreHost.PasskeyCeremony => passkeyCeremony;
+
+	bool IPasskeyStoreHost.IsPasskeyOperationInProgress
+	{
+		get => IsPasskeyOperationInProgress;
+		set => IsPasskeyOperationInProgress = value;
+	}
+
+	bool IPasskeyStoreHost.IsStoreStillUnlocked(string storeId) => IsVaultStillUnlocked(storeId);
+
+	List<TotpVaultPasskeyRecord> IPasskeyStoreHost.ReadPasskeyRecords(string storeId) => ReadCurrentVaultEnvelope(storeId).GetPasskeyRecords();
+
+	void IPasskeyStoreHost.WritePasskeyRecords(string storeId, List<TotpVaultPasskeyRecord> records)
+	{
+		WriteVaultEnvelope(ReadCurrentVaultEnvelope(storeId).WithPasskeys(records));
+		RefreshVaultPasskeyCount();
+	}
+
+	byte[]? IPasskeyStoreHost.TryUnwrapDataKeyWithPassword(string storeId, byte[] passwordBytes) => TryUnwrapVaultDataKeyWithPassword(ReadCurrentVaultEnvelope(storeId), passwordBytes);
+
+	T IPasskeyStoreHost.UseDataKey<T>(Func<byte[], T> action)
+	{
+		byte[] vaultDataKey = currentVaultDataKey ?? throw new InvalidOperationException("The vault data key is not loaded.");
+		UnprotectCurrentVaultDataKey();
+		try
+		{
+			return action(vaultDataKey);
+		}
+		finally
+		{
+			ProtectCurrentVaultDataKey();
+		}
+	}
+
+	void IPasskeyStoreHost.ReportPasskeySuccess(string message) => MainInfoBar.WriteSuccess(message);
+
+	void IPasskeyStoreHost.ReportPasskeyStatusFallback(InfoBarSeverity severity, string message)
+	{
+		// The dialog was closed, so keep the result visible on whichever surface the user currently sees.
+		InfoBarSettings fallbackInfoBar = IsVaultUnlocked ? MainInfoBar : LockedInfoBar;
+		if (severity == InfoBarSeverity.Success)
+			fallbackInfoBar.WriteSuccess(message);
+		else if (severity == InfoBarSeverity.Informational)
+			fallbackInfoBar.WriteInfo(message);
+		else
+			fallbackInfoBar.WriteWarning(message);
+	}
+
+	#endregion
 
 	#region Decrypt and Export implementations
 
@@ -2924,6 +2558,8 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 				exportedTokens.Add(new(
 					displayName: tokenItem.DisplayName,
 					algorithm: tokenItem.Algorithm.ToString(),
+					digits: tokenItem.TokenDigits,
+					period: tokenItem.TokenPeriod,
 					secret: EncodeBase32(secretBytes.AsSpan(0, tokenItem.SecretLength)),
 					notes: tokenItem.Notes));
 			}
@@ -2971,11 +2607,13 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 
 }
 
+// The numeric values of this enum are written into every encrypted token record of the vault file, so they are pinned explicitly.
+// These values should never change or be reused, otherwise tokens of existing vaults would decrypt with the wrong TOTP algorithm.
 internal enum TotpHashAlgorithm
 {
-	Sha1,
-	Sha256,
-	Sha512
+	Sha1 = 0,
+	Sha256 = 1,
+	Sha512 = 2
 }
 
 internal sealed partial class TotpTokenItem : ViewModelBase
@@ -3128,10 +2766,14 @@ internal sealed class TotpVaultExportPayload(string exportedUtc, string encrypti
 	public List<TotpVaultExportToken> Tokens => tokens;
 }
 
-internal sealed class TotpVaultExportToken(string displayName, string algorithm, string secret, string notes)
+internal sealed class TotpVaultExportToken(string displayName, string algorithm, int digits, int period, string secret, string notes)
 {
 	public string DisplayName => displayName;
 	public string Algorithm => algorithm;
+	// Number of digits in each generated code (6, 7 or 8).
+	public int Digits => digits;
+	// Time step of the token in seconds.
+	public int Period => period;
 	public string Secret => secret;
 	public string Notes => notes;
 }
@@ -3146,25 +2788,75 @@ internal sealed class TotpVaultKeyWrap(string kdfSalt, string nonce, string tag,
 
 internal sealed class TotpVaultEncryptedRecord(string nonce, string tag, string ciphertext)
 {
+	// The JSON property names are part of the persisted vault file format and are pinned explicitly so renaming a C# property can never change the file format.
+	// Constructor parameter names must still match the C# property names for System.Text.Json deserialization.
+	[JsonPropertyName("Nonce")]
 	public string Nonce => nonce;
+	[JsonPropertyName("Tag")]
 	public string Tag => tag;
+	[JsonPropertyName("Ciphertext")]
 	public string Ciphertext => ciphertext;
 }
 
-internal sealed class TotpVaultEnvelope(int version, string vaultId, string purpose, string encryption, string kdf, int kdfIterations, string passwordKdfSalt, string passwordWrapNonce, string passwordWrapTag, string passwordWrappedVaultKey, List<TotpVaultEncryptedRecord> tokenRecords)
+/// <summary>
+/// One registered passkey. The vault data key is wrapped with a key derived from the passkey's PRF output,
+/// and the passkey name and details are encrypted with a key derived from the vault data key.
+/// </summary>
+internal sealed class TotpVaultPasskeyRecord(string credentialId, string wrapNonce, string wrapTag, string wrappedVaultKey, string metadataNonce, string metadataTag, string metadataCiphertext)
 {
+	// The JSON property names are part of the persisted vault file format and are pinned explicitly so renaming a C# property can never change the file format.
+	// Constructor parameter names must still match the C# property names for System.Text.Json deserialization.
+	[JsonPropertyName("CredentialId")]
+	public string CredentialId => credentialId;
+	[JsonPropertyName("WrapNonce")]
+	public string WrapNonce => wrapNonce;
+	[JsonPropertyName("WrapTag")]
+	public string WrapTag => wrapTag;
+	[JsonPropertyName("WrappedVaultKey")]
+	public string WrappedVaultKey => wrappedVaultKey;
+	[JsonPropertyName("MetadataNonce")]
+	public string MetadataNonce => metadataNonce;
+	[JsonPropertyName("MetadataTag")]
+	public string MetadataTag => metadataTag;
+	[JsonPropertyName("MetadataCiphertext")]
+	public string MetadataCiphertext => metadataCiphertext;
+	internal TotpVaultPasskeyRecord WithMetadata(string updatedMetadataNonce, string updatedMetadataTag, string updatedMetadataCiphertext) => new(CredentialId, WrapNonce, WrapTag, WrappedVaultKey, updatedMetadataNonce, updatedMetadataTag, updatedMetadataCiphertext);
+}
+
+internal sealed class TotpVaultEnvelope(int version, string vaultId, string purpose, string encryption, string kdf, int kdfIterations, string passwordKdfSalt, string passwordWrapNonce, string passwordWrapTag, string passwordWrappedVaultKey, List<TotpVaultEncryptedRecord> tokenRecords, List<TotpVaultPasskeyRecord>? passkeys = null)
+{
+	// The JSON property names are part of the persisted vault file format and are pinned explicitly so renaming a C# property can never change the file format.
+	// Constructor parameter names must still match the C# property names for System.Text.Json deserialization.
+	[JsonPropertyName("Version")]
 	public int Version => version;
+	[JsonPropertyName("VaultId")]
 	public string VaultId => vaultId;
+	[JsonPropertyName("Purpose")]
 	public string Purpose => purpose;
+	[JsonPropertyName("Encryption")]
 	public string Encryption => encryption;
+	[JsonPropertyName("Kdf")]
 	public string Kdf => kdf;
+	[JsonPropertyName("KdfIterations")]
 	public int KdfIterations => kdfIterations;
+	[JsonPropertyName("PasswordKdfSalt")]
 	public string PasswordKdfSalt => passwordKdfSalt;
+	[JsonPropertyName("PasswordWrapNonce")]
 	public string PasswordWrapNonce => passwordWrapNonce;
+	[JsonPropertyName("PasswordWrapTag")]
 	public string PasswordWrapTag => passwordWrapTag;
+	[JsonPropertyName("PasswordWrappedVaultKey")]
 	public string PasswordWrappedVaultKey => passwordWrappedVaultKey;
+	[JsonPropertyName("TokenRecords")]
 	public List<TotpVaultEncryptedRecord> TokenRecords => tokenRecords;
+
+	// Optional so vaults without passkeys keep the exact same JSON shape and older vault files load unchanged.
+	[JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+	[JsonPropertyName("Passkeys")]
+	public List<TotpVaultPasskeyRecord>? Passkeys => passkeys is { Count: > 0 } ? passkeys : null;
 	internal TotpVaultKeyWrap GetPasswordKeyWrap() => new(kdfSalt: PasswordKdfSalt, nonce: PasswordWrapNonce, tag: PasswordWrapTag, wrappedVaultKey: PasswordWrappedVaultKey);
+	internal List<TotpVaultPasskeyRecord> GetPasskeyRecords() => passkeys ?? [];
+	internal TotpVaultEnvelope WithPasskeys(List<TotpVaultPasskeyRecord> updatedPasskeys) => new(Version, VaultId, Purpose, Encryption, Kdf, KdfIterations, PasswordKdfSalt, PasswordWrapNonce, PasswordWrapTag, PasswordWrappedVaultKey, TokenRecords, updatedPasskeys);
 }
 
 [JsonSerializable(typeof(TotpVaultEnvelope))]

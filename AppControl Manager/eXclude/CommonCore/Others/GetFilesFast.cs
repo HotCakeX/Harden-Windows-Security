@@ -144,6 +144,11 @@ internal static class FileUtility
 		BufferSize = 65536
 	};
 
+	/// <summary>
+	/// Pass this as the only extension to filter by to get every file, regardless of its extension and without any PE content inspection.
+	/// </summary>
+	internal const string AllFilesExtensionFilter = "*";
+
 	// The Default App Control supported extensions, case-insensitive
 	private static readonly FrozenSet<string> AppControlExtensions = new string[]
 	{
@@ -457,7 +462,7 @@ internal static class FileUtility
 	/// </summary>
 	/// <param name="directories">Directories to process.</param>
 	/// <param name="files">Files to process.</param>
-	/// <param name="extensionsToFilterBy">Extensions to filter by. If null or empty, default App Control supported extensions are used.</param>
+	/// <param name="extensionsToFilterBy">Extensions to filter by. If null or empty, default App Control supported extensions are used. If it only contains <see cref="AllFilesExtensionFilter"/>, every file is returned.</param>
 	/// <returns>A Tuple containing the IEnumerable and count of the data</returns>
 	internal static (IEnumerable<string>, int) GetFilesFast(
 		IReadOnlyCollection<string>? directories,
@@ -476,6 +481,9 @@ internal static class FileUtility
 		// Only inspect file contents for PE images when using the default App Control extensions.
 		// Don't want to waste time inspecting file contents when the user/caller has provided their own specific custom extensions to filter by.
 		bool usePeValidation = extensionsToFilterBy is null or { Length: 0 };
+
+		// Whether every file must be returned regardless of its extension.
+		bool includeAllFiles = extensionsToFilterBy is { Length: 1 } && string.Equals(extensionsToFilterBy[0], AllFilesExtensionFilter, StringComparison.OrdinalIgnoreCase);
 
 		// If custom extensions are provided, use them and make them case-insensitive
 
@@ -531,7 +539,7 @@ internal static class FileUtility
 							// First use the zero-allocation file extension checking fast path, only inspect file contents when the extension is unknown
 							// This solves valid PEs with custom file extensions: https://github.com/HotCakeX/Harden-Windows-Security/issues/1196
 							ReadOnlySpan<char> extension = Path.GetExtension(entry.FileName);
-							return lookup.Contains(extension) || (usePeValidation && !skipLookup.Contains(extension) && IsPortableExecutableLearned(learned, learnedLookup, entry.Directory, extension, entry.ToFullPath(), entry.Length));
+							return includeAllFiles || lookup.Contains(extension) || (usePeValidation && !skipLookup.Contains(extension) && IsPortableExecutableLearned(learned, learnedLookup, entry.Directory, extension, entry.ToFullPath(), entry.Length));
 						}
 					};
 
@@ -605,7 +613,7 @@ internal static class FileUtility
 								// First use the zero-allocation file extension checking fast path, only inspect file contents when the extension is unknown
 								// This solves valid PEs with custom file extensions: https://github.com/HotCakeX/Harden-Windows-Security/issues/1196
 								ReadOnlySpan<char> extension = Path.GetExtension(entry.FileName);
-								return lookup.Contains(extension) || (usePeValidation && !skipLookup.Contains(extension) && IsPortableExecutableLearned(learned, learnedLookup, entry.Directory, extension, entry.ToFullPath(), entry.Length));
+								return includeAllFiles || lookup.Contains(extension) || (usePeValidation && !skipLookup.Contains(extension) && IsPortableExecutableLearned(learned, learnedLookup, entry.Directory, extension, entry.ToFullPath(), entry.Length));
 							}
 						};
 
@@ -647,7 +655,7 @@ internal static class FileUtility
 				cToken?.ThrowIfCancellationRequested();
 
 				ReadOnlySpan<char> extension = Path.GetExtension(file.AsSpan());
-				if (lookup.Contains(extension) || (usePeValidation && !skipLookup.Contains(extension) && IsPortableExecutableLearned(learned, learnedLookup, Path.GetDirectoryName(file.AsSpan()), extension, file)))
+				if (includeAllFiles || lookup.Contains(extension) || (usePeValidation && !skipLookup.Contains(extension) && IsPortableExecutableLearned(learned, learnedLookup, Path.GetDirectoryName(file.AsSpan()), extension, file)))
 				{
 					bc.Add(file);
 				}

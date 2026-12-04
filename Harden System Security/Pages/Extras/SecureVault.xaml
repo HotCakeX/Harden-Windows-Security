@@ -7,6 +7,7 @@
       xmlns:CCToolKit="using:CommonCore.ToolKits"
       xmlns:commonBrush="using:CommonCore.UI.Brush"
       xmlns:customUI="using:AppControlManager.CustomUIElements"
+      xmlns:vm="using:HardenSystemSecurity.ViewModels"
       KeyboardAcceleratorPlacementMode="Hidden"
       FlowDirection="{x:Bind CommonCore:Atlas.Settings.ApplicationGlobalFlowDirection, Mode=OneWay}"
       Unloaded="{x:Bind Unloaded_Handler}"
@@ -16,380 +17,544 @@
                              Modifiers="Control"
                              Invoked="{x:Bind LockVaultKeyboardAccelerator_Invoked}" />
     </Page.KeyboardAccelerators>
-    <Grid>
-        <Grid x:Name="VaultContentPanel"
-              Padding="{x:Bind LockedBackgroundContentPadding, Mode=OneWay}"
-              RowSpacing="8"
-              Opacity="0.10"
-              IsHitTestVisible="{x:Bind VaultContentIsHitTestVisible, Mode=OneWay}">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-            <customUI:InfoBarV2 Grid.Row="0"
-                                Message="{x:Bind MainInfoBar.Message, Mode=OneWay}"
-                                IsIconVisible="True"
-                                IsOpen="{x:Bind MainInfoBar.IsOpen, Mode=TwoWay}"
-                                IsClosable="{x:Bind MainInfoBar.IsClosable, Mode=OneWay}"
-                                Severity="{x:Bind MainInfoBar.Severity, Mode=OneWay}" />
-            <Grid Grid.Row="1"
-                  ColumnSpacing="10">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <TextBlock x:Uid="SecureVaultPasteTotpTextBlock"
-                           Grid.Column="0"
-                           VerticalAlignment="Center"
-                           Style="{StaticResource BodyStrongTextBlockStyle}" />
-                <ProgressRing Grid.Column="1"
-                              Width="24"
-                              Height="24"
-                              VerticalAlignment="Center"
-                              IsActive="{x:Bind IsQrImageScanInProgress, Mode=OneWay}"
-                              IsIndeterminate="True"
-                              Visibility="{x:Bind GetVisibleWhenTrue(IsQrImageScanInProgress), Mode=OneWay}" />
-                <ToggleButton x:Uid="SecureVaultManualEntryToggleButton"
-                              Grid.Column="2"
-                              MinWidth="90"
-                              Padding="10,4"
-                              VerticalAlignment="Center"
-                              IsEnabled="{x:Bind IsManualTotpEntryToggleEnabled, Mode=OneWay}"
-                              IsChecked="{x:Bind IsManualTotpEntryMode, Mode=TwoWay}">
-                    <ToggleButton.ContentTemplate>
-                        <DataTemplate x:DataType="x:String">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xE70F;" FontSize="16" />
-                                <TextBlock Text="{x:Bind}" />
-                            </StackPanel>
-                        </DataTemplate>
-                    </ToggleButton.ContentTemplate>
-                </ToggleButton>
-                <Button x:Uid="SecureVaultVaultActionsButton"
-                        Grid.Column="3"
-                        HorizontalAlignment="Right"
-                        VerticalAlignment="Center">
-                    <Button.Content>
-                        <FontIcon FontSize="16"
-                                  Glyph="&#xE712;" />
-                    </Button.Content>
-                    <Button.Flyout>
-                        <MenuFlyout>
-                            <MenuFlyoutItem x:Uid="SecureVaultLockVaultMenuFlyoutItem"
-                                            Click="{x:Bind LockVault}"
-                                            IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}">
-                                <MenuFlyoutItem.KeyboardAccelerators>
-                                    <KeyboardAccelerator Key="L"
-                                                         Modifiers="Control" />
-                                </MenuFlyoutItem.KeyboardAccelerators>
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE72E;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                            <MenuFlyoutItem x:Uid="SecureVaultDeleteCurrentVaultMenuFlyoutItem"
-                                            Click="{x:Bind DeleteCurrentVault}"
-                                            Visibility="{x:Bind DeleteVaultMenuItemVisibility, Mode=OneWay}">
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE74D;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                            <MenuFlyoutItem x:Uid="SecureVaultOpenWindowsDateAndTimeSettingsMenuFlyoutItem"
-                                            Click="{x:Bind OpenWindowsDateAndTimeSettings}">
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE713;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                            <MenuFlyoutItem x:Uid="SecureVaultVaultLocationMenuFlyoutItem"
-                                            Click="{x:Bind ShowVaultLocationDialog_UI}">
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE8B7;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                            <MenuFlyoutItem x:Uid="SecureVaultChangeVaultPasswordMenuFlyoutItem"
-                                            Click="{x:Bind ChangeVaultPassword}"
-                                            IsEnabled="{x:Bind IsChangeVaultPasswordButtonEnabled, Mode=OneWay}">
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE8D7;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                            <ToggleMenuFlyoutItem x:Uid="SecureVaultAutoLockAfterOneMinuteToggleMenuFlyoutItem"
-                                                  IsChecked="{x:Bind IsAutoLockAfterOneMinuteEnabled, Mode=TwoWay}">
-                                <ToggleMenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE72E;" />
-                                </ToggleMenuFlyoutItem.Icon>
-                            </ToggleMenuFlyoutItem>
-                            <MenuFlyoutSeparator />
-                            <MenuFlyoutItem x:Uid="DecryptAndExportMenuFlyoutItem"
-                                            Click="{x:Bind ShowDecryptAndExportConfirmationDialog}"
-                                            IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}">
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE8D7;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                            <ToggleMenuFlyoutItem x:Uid="SideChannelIsolationMitigationsFlyoutItem"
-                                                  IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}"
-                                                  IsChecked="{x:Bind CommonCore:Atlas.Settings.ApplySideChannelIsolationMitigationsOnStartup, Mode=TwoWay}">
-                                <ToggleMenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xF259;" />
-                                </ToggleMenuFlyoutItem.Icon>
-                            </ToggleMenuFlyoutItem>
-                        </MenuFlyout>
-                    </Button.Flyout>
-                </Button>
-            </Grid>
-            <Grid Grid.Row="2"
-                  ColumnSpacing="10"
-                  Visibility="{x:Bind GetVisibleWhenFalse(IsManualTotpEntryMode), Mode=OneWay}">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <TextBox x:Uid="SecureVaultPasteInputTextBox"
-                         Grid.Column="0"
-                         x:Name="PasteInputTextBox"
-                         AcceptsReturn="True"
-                         IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}"
-                         IsSpellCheckEnabled="False"
-                         PreviewKeyDown="{x:Bind PasteInputTextBox_PreviewKeyDown}"
-                         TextChanged="{x:Bind PasteInputTextBox_TextChanged}"
-                         MaxHeight="130"
-                         TextWrapping="Wrap" />
-                <SplitButton Grid.Column="1"
-                             VerticalAlignment="Bottom"
-                             Click="{x:Bind AddTotpEntriesFromQrImages}"
-                             IsEnabled="{x:Bind IsQrImageScanEnabled, Mode=OneWay}">
-                    <StackPanel Orientation="Horizontal" Spacing="8">
-                        <FontIcon Glyph="&#xED14;" FontSize="16" />
-                        <TextBlock Text="Select QR images" />
-                    </StackPanel>
-                    <SplitButton.Flyout>
-                        <MenuFlyout>
-                            <MenuFlyoutItem Click="{x:Bind AddTotpEntryFromScreenCapture}"
-                                            Text="Capture from screen">
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE7F4;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                            <MenuFlyoutItem Click="{x:Bind AddTotpEntryFromSnippingTool}"
-                                            Text="Select area from screen">
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE722;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                        </MenuFlyout>
-                    </SplitButton.Flyout>
-                </SplitButton>
-            </Grid>
-            <StackPanel Grid.Row="3"
-                        Spacing="8"
-                        Visibility="{x:Bind GetVisibleWhenTrue(IsManualTotpEntryMode), Mode=OneWay}">
-                <TextBox x:Uid="SecureVaultManualSecretTextBox"
-                         x:Name="ManualSecretTextBox"
-                         IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}"
-                         IsSpellCheckEnabled="False"
-                         PreviewKeyDown="{x:Bind ManualTotpInputTextBox_PreviewKeyDown}"
-                         TextChanged="{x:Bind ManualSecretTextBox_TextChanged}" />
-                <Grid ColumnSpacing="10">
+    <Grid RowSpacing="4">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <SelectorBar x:Name="SectionSelectorBar"
+                     Grid.Row="0"
+                     Loaded="{x:Bind SectionSelectorBar_Loaded}"
+                     Unloaded="{x:Bind SectionSelectorBar_Unloaded}"
+                     SelectionChanged="{x:Bind SectionSelectorBar_SelectionChanged}">
+            <SelectorBarItem x:Name="TokensSelectorBarItem"
+                             Text="Tokens"
+                             Tag="Tokens">
+                <SelectorBarItem.Icon>
+                    <FontIcon Glyph="&#xE8D7;" />
+                </SelectorBarItem.Icon>
+            </SelectorBarItem>
+            <SelectorBarItem x:Name="SilosSelectorBarItem"
+                             Text="Silos"
+                             Tag="Silos">
+                <SelectorBarItem.Icon>
+                    <FontIcon Glyph="&#xE8B7;" />
+                </SelectorBarItem.Icon>
+            </SelectorBarItem>
+        </SelectorBar>
+
+        <!-- Tokens section. The locked overlay only covers this section. -->
+        <Grid Grid.Row="1"
+              Visibility="{x:Bind TokensSectionVisibility, Mode=OneWay}">
+            <Grid x:Name="VaultContentPanel"
+                  Padding="{x:Bind LockedBackgroundContentPadding, Mode=OneWay}"
+                  RowSpacing="6"
+                  Opacity="0.10"
+                  IsHitTestVisible="{x:Bind VaultContentIsHitTestVisible, Mode=OneWay}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <customUI:InfoBarV2 Grid.Row="0"
+                                    Message="{x:Bind MainInfoBar.Message, Mode=OneWay}"
+                                    IsIconVisible="True"
+                                    IsOpen="{x:Bind MainInfoBar.IsOpen, Mode=TwoWay}"
+                                    IsClosable="{x:Bind MainInfoBar.IsClosable, Mode=OneWay}"
+                                    Severity="{x:Bind MainInfoBar.Severity, Mode=OneWay}" />
+                <Grid Grid.Row="1"
+                      ColumnSpacing="10">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Uid="SecureVaultPasteTotpTextBlock"
+                               Grid.Column="0"
+                               VerticalAlignment="Center"
+                               Style="{StaticResource BodyStrongTextBlockStyle}" />
+                    <ProgressRing Grid.Column="1"
+                                  Width="24"
+                                  Height="24"
+                                  VerticalAlignment="Center"
+                                  IsActive="{x:Bind IsQrImageScanInProgress, Mode=OneWay}"
+                                  IsIndeterminate="True"
+                                  Visibility="{x:Bind GetVisibleWhenTrue(IsQrImageScanInProgress), Mode=OneWay}" />
+                    <ToggleButton x:Uid="SecureVaultManualEntryToggleButton"
+                                  Grid.Column="2"
+                                  MinWidth="90"
+                                  Padding="10,4"
+                                  VerticalAlignment="Center"
+                                  IsEnabled="{x:Bind IsManualTotpEntryToggleEnabled, Mode=OneWay}"
+                                  IsChecked="{x:Bind IsManualTotpEntryMode, Mode=TwoWay}">
+                        <ToggleButton.ContentTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE70F;" FontSize="16" />
+                                    <TextBlock Text="{x:Bind}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ToggleButton.ContentTemplate>
+                    </ToggleButton>
+                    <Button x:Uid="SecureVaultVaultActionsButton"
+                            Grid.Column="3"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                        <Button.Content>
+                            <FontIcon FontSize="16"
+                                      Glyph="&#xE712;" />
+                        </Button.Content>
+                        <Button.Flyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem x:Uid="SecureVaultLockVaultMenuFlyoutItem"
+                                                Click="{x:Bind LockVault}"
+                                                IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}">
+                                    <MenuFlyoutItem.KeyboardAccelerators>
+                                        <KeyboardAccelerator Key="L"
+                                                             Modifiers="Control" />
+                                    </MenuFlyoutItem.KeyboardAccelerators>
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE72E;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Uid="SecureVaultDeleteCurrentVaultMenuFlyoutItem"
+                                                Click="{x:Bind DeleteCurrentVault}"
+                                                Visibility="{x:Bind DeleteVaultMenuItemVisibility, Mode=OneWay}">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE74D;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Uid="SecureVaultOpenWindowsDateAndTimeSettingsMenuFlyoutItem"
+                                                Click="{x:Bind OpenWindowsDateAndTimeSettings}">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE713;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Uid="SecureVaultVaultLocationMenuFlyoutItem"
+                                                Click="{x:Bind ShowVaultLocationDialog_UI}">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE8B7;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Uid="SecureVaultChangeVaultPasswordMenuFlyoutItem"
+                                                Click="{x:Bind ChangeVaultPassword}"
+                                                IsEnabled="{x:Bind IsChangeVaultPasswordButtonEnabled, Mode=OneWay}">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE8D7;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem Text="Manage passkeys"
+                                                Click="{x:Bind ShowPasskeyManagementDialog}"
+                                                IsEnabled="{x:Bind IsManagePasskeysButtonEnabled, Mode=OneWay}">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE928;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <ToggleMenuFlyoutItem x:Uid="SecureVaultAutoLockAfterOneMinuteToggleMenuFlyoutItem"
+                                                      IsChecked="{x:Bind IsAutoLockAfterOneMinuteEnabled, Mode=TwoWay}">
+                                    <ToggleMenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE72E;" />
+                                    </ToggleMenuFlyoutItem.Icon>
+                                </ToggleMenuFlyoutItem>
+                                <MenuFlyoutSeparator />
+                                <MenuFlyoutItem x:Uid="DecryptAndExportMenuFlyoutItem"
+                                                Click="{x:Bind ShowDecryptAndExportConfirmationDialog}"
+                                                IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE8D7;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <ToggleMenuFlyoutItem x:Uid="SideChannelIsolationMitigationsFlyoutItem"
+                                                      IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}"
+                                                      IsChecked="{x:Bind CommonCore:Atlas.Settings.ApplySideChannelIsolationMitigationsOnStartup, Mode=TwoWay}">
+                                    <ToggleMenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xF259;" />
+                                    </ToggleMenuFlyoutItem.Icon>
+                                </ToggleMenuFlyoutItem>
+                            </MenuFlyout>
+                        </Button.Flyout>
+                    </Button>
+                </Grid>
+                <Grid Grid.Row="2"
+                      ColumnSpacing="10"
+                      Visibility="{x:Bind GetVisibleWhenFalse(IsManualTotpEntryMode), Mode=OneWay}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Uid="SecureVaultPasteInputTextBox"
+                             Grid.Column="0"
+                             x:Name="PasteInputTextBox"
+                             AcceptsReturn="True"
+                             IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}"
+                             IsSpellCheckEnabled="False"
+                             PreviewKeyDown="{x:Bind PasteInputTextBox_PreviewKeyDown}"
+                             TextChanged="{x:Bind PasteInputTextBox_TextChanged}"
+                             MaxHeight="130"
+                             TextWrapping="Wrap" />
+                    <SplitButton Grid.Column="1"
+                                 VerticalAlignment="Bottom"
+                                 Click="{x:Bind AddTotpEntriesFromQrImages}"
+                                 IsEnabled="{x:Bind IsQrImageScanEnabled, Mode=OneWay}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xED14;" FontSize="16" />
+                            <TextBlock Text="Select QR images" />
+                        </StackPanel>
+                        <SplitButton.Flyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem Click="{x:Bind AddTotpEntryFromScreenCapture}"
+                                                Text="Capture from screen">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE7F4;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem Click="{x:Bind AddTotpEntryFromSnippingTool}"
+                                                Text="Select area from screen">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE722;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                            </MenuFlyout>
+                        </SplitButton.Flyout>
+                    </SplitButton>
+                </Grid>
+                <StackPanel Grid.Row="3"
+                            Spacing="8"
+                            Visibility="{x:Bind GetVisibleWhenTrue(IsManualTotpEntryMode), Mode=OneWay}">
+                    <TextBox x:Uid="SecureVaultManualSecretTextBox"
+                             x:Name="ManualSecretTextBox"
+                             IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}"
+                             IsSpellCheckEnabled="False"
+                             PreviewKeyDown="{x:Bind ManualTotpInputTextBox_PreviewKeyDown}"
+                             TextChanged="{x:Bind ManualSecretTextBox_TextChanged}" />
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Uid="SecureVaultManualWebsiteTextBox"
+                                 Grid.Column="0"
+                                 IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}"
+                                 PreviewKeyDown="{x:Bind ManualTotpInputTextBox_PreviewKeyDown}"
+                                 Text="{x:Bind ManualWebsiteText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBox x:Uid="SecureVaultManualAccountTextBox"
+                                 Grid.Column="1"
+                                 IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}"
+                                 PreviewKeyDown="{x:Bind ManualTotpInputTextBox_PreviewKeyDown}"
+                                 Text="{x:Bind ManualAccountText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    </Grid>
+                    <TextBox x:Uid="SecureVaultManualIssuerTextBox"
+                             IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}"
+                             PreviewKeyDown="{x:Bind ManualTotpInputTextBox_PreviewKeyDown}"
+                             Text="{x:Bind ManualIssuerText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <Button x:Uid="SecureVaultAddTokenButton"
+                            HorizontalAlignment="Right"
+                            Click="{x:Bind AddCurrentTotpInput}"
+                            IsEnabled="{x:Bind IsCurrentTotpInputAddEnabled, Mode=OneWay}">
+                        <Button.ContentTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE710;" FontSize="16" />
+                                    <TextBlock Text="{x:Bind}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </Button.ContentTemplate>
+                    </Button>
+                </StackPanel>
+                <Grid Grid.Row="4"
+                      ColumnSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <TextBox x:Uid="SecureVaultManualWebsiteTextBox"
+                    <TextBox x:Uid="SecureVaultTokenSearchBox"
                              Grid.Column="0"
+                             x:Name="TokenSearchBox"
+                             Width="220"
+                             HorizontalAlignment="Left"
+                             VerticalAlignment="Center"
                              IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}"
-                             PreviewKeyDown="{x:Bind ManualTotpInputTextBox_PreviewKeyDown}"
-                             Text="{x:Bind ManualWebsiteText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                    <TextBox x:Uid="SecureVaultManualAccountTextBox"
-                             Grid.Column="1"
-                             IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}"
-                             PreviewKeyDown="{x:Bind ManualTotpInputTextBox_PreviewKeyDown}"
-                             Text="{x:Bind ManualAccountText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                             Text="{x:Bind SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                    <Border Grid.Column="1"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Padding="10,6"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                        <StackPanel Orientation="Horizontal"
+                                    Spacing="6"
+                                    VerticalAlignment="Center">
+                            <FontIcon Glyph="&#xE8A9;"
+                                      Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                            <TextBlock VerticalAlignment="Center">
+                                <Run x:Uid="TotalText" />
+                                <Run Text="{x:Bind FilteredTokens.Count, Mode=OneWay}"
+                                     FontWeight="SemiBold" />
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                    <Button x:Uid="SecureVaultTokenActionsButton"
+                            Grid.Column="2"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                        <Button.Content>
+                            <FontIcon FontSize="16"
+                                      Glyph="&#xE712;" />
+                        </Button.Content>
+                        <Button.Flyout>
+                            <MenuFlyout>
+                                <MenuFlyoutItem x:Uid="SecureVaultClearAllTokensMenuFlyoutItem"
+                                                Click="{x:Bind ClearAllTokens}"
+                                                IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE74D;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Uid="SecureVaultAddAllTokensMenuFlyoutItem"
+                                                Click="{x:Bind AddPastedTotpEntries}"
+                                                IsEnabled="{x:Bind IsAddButtonEnabled, Mode=OneWay}"
+                                                Visibility="{x:Bind GetVisibleWhenFalse(IsManualTotpEntryMode), Mode=OneWay}">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE710;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Uid="SecureVaultAddTokenMenuFlyoutItem"
+                                                Click="{x:Bind AddCurrentTotpInput}"
+                                                IsEnabled="{x:Bind IsCurrentTotpInputAddEnabled, Mode=OneWay}"
+                                                Visibility="{x:Bind GetVisibleWhenTrue(IsManualTotpEntryMode), Mode=OneWay}">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE710;" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                            </MenuFlyout>
+                        </Button.Flyout>
+                    </Button>
                 </Grid>
-                <TextBox x:Uid="SecureVaultManualIssuerTextBox"
-                         IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}"
-                         PreviewKeyDown="{x:Bind ManualTotpInputTextBox_PreviewKeyDown}"
-                         Text="{x:Bind ManualIssuerText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                <Button x:Uid="SecureVaultAddTokenButton"
-                        HorizontalAlignment="Right"
-                        Click="{x:Bind AddCurrentTotpInput}"
-                        IsEnabled="{x:Bind IsCurrentTotpInputAddEnabled, Mode=OneWay}">
-                    <Button.ContentTemplate>
-                        <DataTemplate x:DataType="x:String">
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <FontIcon Glyph="&#xE710;" FontSize="16" />
-                                <TextBlock Text="{x:Bind}" />
-                            </StackPanel>
+                <ListView Grid.Row="5"
+                          ItemsSource="{x:Bind FilteredTokens, Mode=OneWay}"
+                          SelectionMode="None"
+                          Visibility="{x:Bind TokenListVisibility, Mode=OneWay}">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:TotpTokenItem">
+                            <Border Margin="0,0,0,8"
+                                    Padding="12"
+                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8">
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ProgressRing Grid.Column="0"
+                                                  Width="44"
+                                                  Height="44"
+                                                  IsIndeterminate="False"
+                                                  Maximum="{x:Bind PeriodSeconds, Mode=OneWay}"
+                                                  Value="{x:Bind ElapsedSeconds, Mode=OneWay}" />
+                                    <StackPanel Grid.Column="1"
+                                                Spacing="4">
+                                        <Grid ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0"
+                                                       Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                       Text="{x:Bind DisplayName, Mode=OneWay}"
+                                                       TextWrapping="WrapWholeWords" />
+                                            <Button x:Uid="SecureVaultShowTokenNotesButton"
+                                                    Grid.Column="1"
+                                                    Width="32"
+                                                    Height="32"
+                                                    Padding="0"
+                                                    HorizontalAlignment="Right"
+                                                    VerticalAlignment="Center"
+                                                    Click="ShowTotpTokenNotes_Click"
+                                                    Tag="{x:Bind}"
+                                                    Visibility="{x:Bind NotesPreviewButtonVisibility, Mode=OneWay}">
+                                                <FontIcon FontSize="14"
+                                                          Glyph="&#xE70B;" />
+                                            </Button>
+                                        </Grid>
+                                        <TextBlock FontSize="30"
+                                                   FontWeight="SemiBold"
+                                                   IsTextSelectionEnabled="True"
+                                                   Text="{x:Bind Code, Mode=OneWay}" />
+                                        <TextBlock Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Text="{x:Bind RemainingText, Mode=OneWay}"
+                                                   TextWrapping="WrapWholeWords" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2"
+                                                MinWidth="86"
+                                                Spacing="8">
+                                        <Button HorizontalAlignment="Stretch"
+                                                x:Uid="CopyButton"
+                                                Click="CopyTotpCode_Click"
+                                                Tag="{x:Bind}">
+                                            <Button.ContentTemplate>
+                                                <DataTemplate x:DataType="x:String">
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <FontIcon Glyph="&#xE8C8;" FontSize="16" />
+                                                        <TextBlock Text="{x:Bind}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </Button.ContentTemplate>
+                                        </Button>
+                                        <Button x:Uid="SecureVaultEditTotpTokenNotesButton"
+                                                HorizontalAlignment="Stretch"
+                                                Click="EditTotpTokenNotes_Click"
+                                                Tag="{x:Bind}">
+                                            <StackPanel HorizontalAlignment="Center"
+                                                        Orientation="Horizontal"
+                                                        Spacing="6">
+                                                <FontIcon FontSize="14"
+                                                          Glyph="&#xE70B;" />
+                                                <TextBlock Text="{x:Bind NotesActionText, Mode=OneWay}" />
+                                            </StackPanel>
+                                        </Button>
+                                        <Button x:Uid="SecureVaultRemoveTotpTokenButton"
+                                                HorizontalAlignment="Stretch"
+                                                Click="RemoveTotpToken_Click"
+                                                Tag="{x:Bind}">
+                                            <Button.ContentTemplate>
+                                                <DataTemplate x:DataType="x:String">
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <FontIcon Glyph="&#xE74D;" FontSize="16" />
+                                                        <TextBlock Text="{x:Bind}" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </Button.ContentTemplate>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
                         </DataTemplate>
-                    </Button.ContentTemplate>
-                </Button>
-            </StackPanel>
-            <Grid Grid.Row="4"
-                  ColumnSpacing="10">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <TextBox x:Uid="SecureVaultTokenSearchBox"
-                         Grid.Column="0"
-                         x:Name="TokenSearchBox"
-                         Width="220"
-                         HorizontalAlignment="Left"
-                         VerticalAlignment="Center"
-                         IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}"
-                         Text="{x:Bind SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-                <Border Grid.Column="1"
-                        HorizontalAlignment="Left"
-                        VerticalAlignment="Center"
-                        Padding="10,6"
-                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                        BorderThickness="1"
-                        CornerRadius="8">
-                    <StackPanel Orientation="Horizontal"
-                                Spacing="6"
-                                VerticalAlignment="Center">
-                        <FontIcon Glyph="&#xE8A9;"
-                                  Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
-                        <TextBlock VerticalAlignment="Center">
-                            <Run x:Uid="TotalText" />
-                            <Run Text="{x:Bind FilteredTokens.Count, Mode=OneWay}"
-                                 FontWeight="SemiBold" />
-                        </TextBlock>
-                    </StackPanel>
-                </Border>
-                <Button x:Uid="SecureVaultTokenActionsButton"
-                        Grid.Column="2"
-                        HorizontalAlignment="Right"
-                        VerticalAlignment="Center">
-                    <Button.Content>
-                        <FontIcon FontSize="16"
-                                  Glyph="&#xE712;" />
-                    </Button.Content>
-                    <Button.Flyout>
-                        <MenuFlyout>
-                            <MenuFlyoutItem x:Uid="SecureVaultClearAllTokensMenuFlyoutItem"
-                                            Click="{x:Bind ClearAllTokens}"
-                                            IsEnabled="{x:Bind IsVaultUnlocked, Mode=OneWay}">
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE74D;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                            <MenuFlyoutItem x:Uid="SecureVaultAddAllTokensMenuFlyoutItem"
-                                            Click="{x:Bind AddPastedTotpEntries}"
-                                            IsEnabled="{x:Bind IsAddButtonEnabled, Mode=OneWay}"
-                                            Visibility="{x:Bind GetVisibleWhenFalse(IsManualTotpEntryMode), Mode=OneWay}">
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE710;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                            <MenuFlyoutItem x:Uid="SecureVaultAddTokenMenuFlyoutItem"
-                                            Click="{x:Bind AddCurrentTotpInput}"
-                                            IsEnabled="{x:Bind IsCurrentTotpInputAddEnabled, Mode=OneWay}"
-                                            Visibility="{x:Bind GetVisibleWhenTrue(IsManualTotpEntryMode), Mode=OneWay}">
-                                <MenuFlyoutItem.Icon>
-                                    <FontIcon Glyph="&#xE710;" />
-                                </MenuFlyoutItem.Icon>
-                            </MenuFlyoutItem>
-                        </MenuFlyout>
-                    </Button.Flyout>
-                </Button>
+                    </ListView.ItemTemplate>
+                </ListView>
             </Grid>
-            <ListView Grid.Row="5"
-                      ItemsSource="{x:Bind FilteredTokens, Mode=OneWay}"
-                      SelectionMode="None"
-                      Visibility="{x:Bind TokenListVisibility, Mode=OneWay}">
-                <ListView.ItemTemplate>
-                    <DataTemplate x:DataType="local:TotpTokenItem">
-                        <Border Margin="0,0,0,8"
-                                Padding="12"
-                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
-                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                BorderThickness="1"
-                                CornerRadius="8">
-                            <Grid ColumnSpacing="12">
+            <Border x:Name="VaultLockedOverlay"
+                    IsHitTestVisible="{x:Bind VaultLockedOverlayHitTestVisible, Mode=OneWay}">
+                <Border.Background>
+                    <commonBrush:BackdropBlurBrush Amount="3"
+                                                   TintColor="Black"
+                                                   TintOpacity="0" />
+                </Border.Background>
+                <Grid Padding="18">
+                    <Border HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            MinWidth="380"
+                            MaxWidth="420"
+                            Padding="18"
+                            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="14">
+                        <StackPanel Spacing="8">
+                            <Grid ColumnSpacing="10">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <ProgressRing Grid.Column="0"
-                                              Width="44"
-                                              Height="44"
-                                              IsIndeterminate="False"
-                                              Maximum="{x:Bind PeriodSeconds, Mode=OneWay}"
-                                              Value="{x:Bind ElapsedSeconds, Mode=OneWay}" />
-                                <StackPanel Grid.Column="1"
-                                            Spacing="4">
-                                    <Grid ColumnSpacing="8">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0"
-                                                   Style="{StaticResource BodyStrongTextBlockStyle}"
-                                                   Text="{x:Bind DisplayName, Mode=OneWay}"
-                                                   TextWrapping="WrapWholeWords" />
-                                        <Button x:Uid="SecureVaultShowTokenNotesButton"
-                                                Grid.Column="1"
-                                                Width="32"
-                                                Height="32"
-                                                Padding="0"
-                                                HorizontalAlignment="Right"
-                                                VerticalAlignment="Center"
-                                                Click="ShowTotpTokenNotes_Click"
-                                                Tag="{x:Bind}"
-                                                Visibility="{x:Bind NotesPreviewButtonVisibility, Mode=OneWay}">
-                                            <FontIcon FontSize="14"
-                                                      Glyph="&#xE70B;" />
-                                        </Button>
-                                    </Grid>
-                                    <TextBlock FontSize="30"
-                                               FontWeight="SemiBold"
-                                               IsTextSelectionEnabled="True"
-                                               Text="{x:Bind Code, Mode=OneWay}" />
+                                <FontIcon Grid.Column="0"
+                                          FontSize="20"
+                                          Glyph="&#xE72E;" />
+                                <TextBlock Grid.Column="1"
+                                           Style="{StaticResource SubtitleTextBlockStyle}"
+                                           Text="{x:Bind LockedStateCardTitle, Mode=OneWay}"
+                                           TextWrapping="WrapWholeWords" />
+                            </Grid>
+                            <customUI:InfoBarV2 Message="{x:Bind LockedInfoBar.Message, Mode=OneWay}"
+                                                IsIconVisible="False"
+                                                IsOpen="{x:Bind LockedInfoBar.IsOpen, Mode=TwoWay}"
+                                                IsClosable="{x:Bind LockedInfoBar.IsClosable, Mode=OneWay}"
+                                                Severity="{x:Bind LockedInfoBar.Severity, Mode=OneWay}" />
+                            <StackPanel Spacing="10"
+                                        Visibility="{x:Bind CreateVaultSectionVisibility, Mode=OneWay}">
+                                <StackPanel Spacing="6">
                                     <TextBlock Style="{StaticResource CaptionTextBlockStyle}"
-                                               Text="{x:Bind RemainingText, Mode=OneWay}"
+                                               Text="{x:Bind NewVaultPasswordStrengthText, Mode=OneWay}"
                                                TextWrapping="WrapWholeWords" />
+                                    <ProgressBar Minimum="0"
+                                                 Maximum="{x:Bind PasswordStrengthMaximum, Mode=OneWay}"
+                                                 Foreground="{x:Bind NewVaultPasswordStrengthBrush, Mode=OneWay}"
+                                                 Value="{x:Bind NewVaultPasswordStrengthValue, Mode=OneWay}" />
                                 </StackPanel>
-                                <StackPanel Grid.Column="2"
-                                            MinWidth="86"
-                                            Spacing="8">
-                                    <Button HorizontalAlignment="Stretch"
-                                            x:Uid="CopyButton"
-                                            Click="CopyTotpCode_Click"
-                                            Tag="{x:Bind}">
+                                <PasswordBox x:Uid="SecureVaultNewVaultPasswordBox"
+                                             x:Name="NewVaultPasswordBox"
+                                             PasswordRevealMode="Peek"
+                                             PasswordChanged="{x:Bind NewVaultPasswordBox_PasswordChanged}"
+                                             KeyDown="{x:Bind NewVaultPasswordBox_KeyDown}" />
+                                <PasswordBox x:Uid="SecureVaultConfirmNewVaultPasswordBox"
+                                             x:Name="ConfirmNewVaultPasswordBox"
+                                             PasswordRevealMode="Peek"
+                                             KeyDown="{x:Bind NewVaultPasswordBox_KeyDown}" />
+                                <CCToolKit:WrapPanel Orientation="Horizontal" HorizontalSpacing="10">
+                                    <Button x:Uid="SecureVaultCreateNewVaultButton"
+                                            Click="{x:Bind CreateNewVault}">
                                         <Button.ContentTemplate>
                                             <DataTemplate x:DataType="x:String">
                                                 <StackPanel Orientation="Horizontal" Spacing="8">
-                                                    <FontIcon Glyph="&#xE8C8;" FontSize="16" />
+                                                    <FontIcon Glyph="&#xE710;" FontSize="16" />
                                                     <TextBlock Text="{x:Bind}" />
                                                 </StackPanel>
                                             </DataTemplate>
                                         </Button.ContentTemplate>
                                     </Button>
-                                    <Button x:Uid="SecureVaultEditTotpTokenNotesButton"
-                                            HorizontalAlignment="Stretch"
-                                            Click="EditTotpTokenNotes_Click"
-                                            Tag="{x:Bind}">
-                                        <StackPanel HorizontalAlignment="Center"
-                                                    Orientation="Horizontal"
-                                                    Spacing="6">
-                                            <FontIcon FontSize="14"
-                                                      Glyph="&#xE70B;" />
-                                            <TextBlock Text="{x:Bind NotesActionText, Mode=OneWay}" />
+                                    <Button x:Uid="SecureVaultImportVaultOverlayButton"
+                                            Click="{x:Bind ImportVaultJsonFile}">
+                                        <Button.ContentTemplate>
+                                            <DataTemplate x:DataType="x:String">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <FontIcon Glyph="&#xE898;" FontSize="16" />
+                                                    <TextBlock Text="{x:Bind}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </Button.ContentTemplate>
+                                    </Button>
+                                </CCToolKit:WrapPanel>
+                            </StackPanel>
+                            <StackPanel Spacing="10"
+                                        Visibility="{x:Bind UnlockVaultSectionVisibility, Mode=OneWay}">
+                                <PasswordBox x:Uid="SecureVaultUnlockVaultPasswordBox"
+                                             x:Name="UnlockVaultPasswordBox"
+                                             PasswordRevealMode="Peek"
+                                             KeyDown="{x:Bind UnlockVaultPasswordBox_KeyDown}" />
+                                <CCToolKit:WrapPanel Orientation="Horizontal"
+                                                     VerticalSpacing="8"
+                                                     HorizontalSpacing="8">
+                                    <Button x:Uid="SecureVaultUnlockWithPasswordButton"
+                                            Click="{x:Bind UnlockWithPassword}">
+                                        <Button.ContentTemplate>
+                                            <DataTemplate x:DataType="x:String">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <FontIcon Glyph="&#xE785;" FontSize="16" />
+                                                    <TextBlock Text="{x:Bind}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </Button.ContentTemplate>
+                                    </Button>
+                                    <Button Click="{x:Bind UnlockWithPasskey}"
+                                            IsEnabled="{x:Bind IsPasskeyUnlockButtonEnabled, Mode=OneWay}"
+                                            Visibility="{x:Bind UnlockWithPasskeyButtonVisibility, Mode=OneWay}"
+                                            ToolTipService.ToolTip="Unlock the vault with one of its registered passkeys">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <FontIcon Glyph="&#xE928;" FontSize="16" />
+                                            <TextBlock Text="Unlock with passkey" />
                                         </StackPanel>
                                     </Button>
-                                    <Button x:Uid="SecureVaultRemoveTotpTokenButton"
-                                            HorizontalAlignment="Stretch"
-                                            Click="RemoveTotpToken_Click"
-                                            Tag="{x:Bind}">
+                                    <Button x:Uid="SecureVaultDeleteCurrentVaultOverlayButton"
+                                            Click="{x:Bind DeleteCurrentVault}">
                                         <Button.ContentTemplate>
                                             <DataTemplate x:DataType="x:String">
                                                 <StackPanel Orientation="Horizontal" Spacing="8">
@@ -399,130 +564,664 @@
                                             </DataTemplate>
                                         </Button.ContentTemplate>
                                     </Button>
-                                </StackPanel>
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
+                                </CCToolKit:WrapPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
         </Grid>
-        <Border x:Name="VaultLockedOverlay"
-                IsHitTestVisible="{x:Bind VaultLockedOverlayHitTestVisible, Mode=OneWay}">
-            <Border.Background>
-                <commonBrush:BackdropBlurBrush Amount="3"
-                                               TintColor="Black"
-                                               TintOpacity="0" />
-            </Border.Background>
-            <Grid Padding="18">
-                <Border HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        MinWidth="380"
-                        MaxWidth="420"
-                        Padding="18"
+
+        <!-- Silos section. Its state lives in SecureVaultSilosVM, so it survives navigating away from the page. -->
+        <Grid x:Name="SilosSectionRoot"
+              Grid.Row="1"
+              Background="Transparent"
+              RowSpacing="6"
+              Visibility="{x:Bind SilosSectionVisibility, Mode=OneWay}"
+              AllowDrop="{x:Bind CommonCore:ViewModelBase.IsNotElevated, Mode=OneTime}"
+              DragOver="{x:Bind SilosVM.SilosSection_DragOver}"
+              Drop="{x:Bind SilosVM.SilosSection_Drop}"
+              Loaded="{x:Bind SilosSectionRoot_Loaded}"
+              Unloaded="{x:Bind SilosSectionRoot_Unloaded}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <customUI:InfoBarV2 Grid.Row="0"
+                                Title="{x:Bind SilosVM.MainInfoBar.Title, Mode=OneWay}"
+                                Message="{x:Bind SilosVM.MainInfoBar.Message, Mode=OneWay}"
+                                IsIconVisible="True"
+                                IsOpen="{x:Bind SilosVM.MainInfoBar.IsOpen, Mode=TwoWay}"
+                                IsClosable="{x:Bind SilosVM.MainInfoBar.IsClosable, Mode=OneWay}"
+                                Severity="{x:Bind SilosVM.MainInfoBar.Severity, Mode=OneWay}" />
+            <!-- Progress of the running silo operation -->
+            <Border Grid.Row="1"
+                    Padding="12,8"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Visibility="{x:Bind SilosVM.ProgressVisibility, Mode=OneWay}">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0"
+                                Spacing="6"
+                                VerticalAlignment="Center">
+                        <TextBlock Text="{x:Bind SilosVM.ProgressText, Mode=OneWay}"
+                                   TextWrapping="WrapWholeWords" />
+                        <ProgressBar Minimum="0"
+                                     Maximum="100"
+                                     Value="{x:Bind SilosVM.ProgressValue, Mode=OneWay}"
+                                     IsIndeterminate="{x:Bind SilosVM.IsProgressIndeterminate, Mode=OneWay}" />
+                    </StackPanel>
+                    <Button Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Click="{x:Bind SilosVM.CancelOperation_Click}"
+                            IsEnabled="{x:Bind SilosVM.IsCancelEnabled, Mode=OneWay}">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE711;" FontSize="16" />
+                            <TextBlock Text="Cancel" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+            <!-- List of silos. x:Load realizes it each time it is shown, so the built-in entrance transition plays every time. -->
+            <Grid x:Name="SilosView"
+                  x:Load="{x:Bind SilosVM.IsSilosViewLoaded, Mode=OneWay}"
+                  Grid.Row="2"
+                  RowSpacing="6">
+                <Grid.Transitions>
+                    <TransitionCollection>
+                        <EntranceThemeTransition FromVerticalOffset="0"
+                                                 FromHorizontalOffset="-60" />
+                    </TransitionCollection>
+                </Grid.Transitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Border Grid.Row="0"
+                        Padding="8,6"
                         Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                         BorderThickness="1"
-                        CornerRadius="14">
-                    <StackPanel Spacing="8">
-                        <Grid ColumnSpacing="10">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <FontIcon Grid.Column="0"
-                                      FontSize="20"
-                                      Glyph="&#xE72E;" />
-                            <TextBlock Grid.Column="1"
-                                       Style="{StaticResource SubtitleTextBlockStyle}"
-                                       Text="{x:Bind LockedStateCardTitle, Mode=OneWay}"
-                                       TextWrapping="WrapWholeWords" />
-                        </Grid>
-                        <customUI:InfoBarV2 Message="{x:Bind LockedInfoBar.Message, Mode=OneWay}"
-                                            IsIconVisible="False"
-                                            IsOpen="{x:Bind LockedInfoBar.IsOpen, Mode=TwoWay}"
-                                            IsClosable="{x:Bind LockedInfoBar.IsClosable, Mode=OneWay}"
-                                            Severity="{x:Bind LockedInfoBar.Severity, Mode=OneWay}" />
-                        <StackPanel Spacing="10"
-                                    Visibility="{x:Bind CreateVaultSectionVisibility, Mode=OneWay}">
-                            <StackPanel Spacing="6">
-                                <TextBlock Style="{StaticResource CaptionTextBlockStyle}"
-                                           Text="{x:Bind NewVaultPasswordStrengthText, Mode=OneWay}"
-                                           TextWrapping="WrapWholeWords" />
-                                <ProgressBar Minimum="0"
-                                             Maximum="{x:Bind PasswordStrengthMaximum, Mode=OneWay}"
-                                             Foreground="{x:Bind NewVaultPasswordStrengthBrush, Mode=OneWay}"
-                                             Value="{x:Bind NewVaultPasswordStrengthValue, Mode=OneWay}" />
+                        CornerRadius="10">
+                    <CCToolKit:WrapPanel Orientation="Horizontal"
+                                         HorizontalSpacing="10"
+                                         VerticalSpacing="8">
+                        <Button Style="{StaticResource AccentButtonStyle}"
+                                Click="{x:Bind SilosVM.CreateSilo_Click}"
+                                IsEnabled="{x:Bind SilosVM.AreElementsEnabled, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE710;" FontSize="16" />
+                                <TextBlock Text="New silo" />
                             </StackPanel>
-                            <PasswordBox x:Uid="SecureVaultNewVaultPasswordBox"
-                                         x:Name="NewVaultPasswordBox"
-                                         PasswordRevealMode="Peek"
-                                         PasswordChanged="{x:Bind NewVaultPasswordBox_PasswordChanged}"
-                                         KeyDown="{x:Bind NewVaultPasswordBox_KeyDown}" />
-                            <PasswordBox x:Uid="SecureVaultConfirmNewVaultPasswordBox"
-                                         x:Name="ConfirmNewVaultPasswordBox"
-                                         PasswordRevealMode="Peek"
-                                         KeyDown="{x:Bind NewVaultPasswordBox_KeyDown}" />
-                            <CCToolKit:WrapPanel Orientation="Horizontal" HorizontalSpacing="10">
-                                <Button x:Uid="SecureVaultCreateNewVaultButton"
-                                        Click="{x:Bind CreateNewVault}">
-                                    <Button.ContentTemplate>
-                                        <DataTemplate x:DataType="x:String">
-                                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                                <FontIcon Glyph="&#xE710;" FontSize="16" />
-                                                <TextBlock Text="{x:Bind}" />
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </Button.ContentTemplate>
-                                </Button>
-                                <Button x:Uid="SecureVaultImportVaultOverlayButton"
-                                        Click="{x:Bind ImportVaultJsonFile}">
-                                    <Button.ContentTemplate>
-                                        <DataTemplate x:DataType="x:String">
-                                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                                <FontIcon Glyph="&#xE898;" FontSize="16" />
-                                                <TextBlock Text="{x:Bind}" />
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </Button.ContentTemplate>
-                                </Button>
-                            </CCToolKit:WrapPanel>
-                        </StackPanel>
-                        <StackPanel Spacing="10"
-                                    Visibility="{x:Bind UnlockVaultSectionVisibility, Mode=OneWay}">
-                            <PasswordBox x:Uid="SecureVaultUnlockVaultPasswordBox"
-                                         x:Name="UnlockVaultPasswordBox"
-                                         PasswordRevealMode="Peek"
-                                         KeyDown="{x:Bind UnlockVaultPasswordBox_KeyDown}" />
-                            <CCToolKit:WrapPanel Orientation="Horizontal"
-                                                 VerticalSpacing="8"
-                                                 HorizontalSpacing="8">
-                                <Button x:Uid="SecureVaultUnlockWithPasswordButton"
-                                        Click="{x:Bind UnlockWithPassword}">
-                                    <Button.ContentTemplate>
-                                        <DataTemplate x:DataType="x:String">
-                                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                                <FontIcon Glyph="&#xE785;" FontSize="16" />
-                                                <TextBlock Text="{x:Bind}" />
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </Button.ContentTemplate>
-                                </Button>
-                                <Button x:Uid="SecureVaultDeleteCurrentVaultOverlayButton"
-                                        Click="{x:Bind DeleteCurrentVault}">
-                                    <Button.ContentTemplate>
-                                        <DataTemplate x:DataType="x:String">
-                                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                                <FontIcon Glyph="&#xE74D;" FontSize="16" />
-                                                <TextBlock Text="{x:Bind}" />
-                                            </StackPanel>
-                                        </DataTemplate>
-                                    </Button.ContentTemplate>
-                                </Button>
-                            </CCToolKit:WrapPanel>
-                        </StackPanel>
+                        </Button>
+                        <Button Click="{x:Bind SilosVM.OpenExistingSilo_Click}"
+                                IsEnabled="{x:Bind SilosVM.AreElementsEnabled, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE8E5;" FontSize="16" />
+                                <TextBlock Text="Open existing silo" />
+                            </StackPanel>
+                        </Button>
+                        <Button Click="{x:Bind SilosVM.LockAllSilos_Click}"
+                                IsEnabled="{x:Bind SilosVM.AreElementsEnabled, Mode=OneWay}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <FontIcon Glyph="&#xE72E;" FontSize="16" />
+                                <TextBlock Text="Lock all silos" />
+                            </StackPanel>
+                        </Button>
+                        <DropDownButton>
+                            <DropDownButton.Content>
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE713;" FontSize="16" />
+                                    <TextBlock Text="Settings" />
+                                </StackPanel>
+                            </DropDownButton.Content>
+                            <DropDownButton.Flyout>
+                                <Flyout Placement="Bottom">
+                                    <StackPanel MaxWidth="420"
+                                                Spacing="8">
+                                        <ToggleSwitch Header="Delete the original files after they are added to a silo"
+                                                      IsOn="{x:Bind SilosVM.AppSettings.SecureVaultSiloDeleteOriginalFiles, Mode=TwoWay}" />
+                                        <TextBlock Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Text="The originals are only deleted after every file was written to the silo successfully. Folders that become empty are deleted as well. Deleting doesn't securely wipe the data from the disk."
+                                                   TextWrapping="WrapWholeWords" />
+                                    </StackPanel>
+                                </Flyout>
+                            </DropDownButton.Flyout>
+                        </DropDownButton>
+                    </CCToolKit:WrapPanel>
+                </Border>
+                <GridView x:Name="SilosGridView"
+                          Grid.Row="1"
+                          ItemsSource="{x:Bind SilosVM.Silos}"
+                          IsItemClickEnabled="True"
+                          SelectionMode="None"
+                          ItemClick="{x:Bind SilosVM.SiloItemClick}"
+                          Loaded="{x:Bind SilosGridView_Loaded}">
+                    <GridView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SiloItem">
+                            <Border Width="280"
+                                    Padding="14"
+                                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    ToolTipService.ToolTip="{x:Bind FilePath, Mode=OneWay}">
+                                <Grid RowSpacing="6"
+                                      ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <!-- The connected animation flies this icon into the header of the opened silo -->
+                                    <FontIcon x:Name="SiloTileIcon"
+                                              Grid.Row="0"
+                                              Grid.Column="0"
+                                              FontSize="28"
+                                              VerticalAlignment="Center"
+                                              Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                              Glyph="{x:Bind StatusGlyph, Mode=OneWay}" />
+                                    <StackPanel Grid.Row="0"
+                                                Grid.Column="1"
+                                                Spacing="2"
+                                                VerticalAlignment="Center">
+                                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}"
+                                                   Text="{x:Bind Name, Mode=OneWay}"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Style="{StaticResource CaptionTextBlockStyle}">
+                                            <Run Text="{x:Bind SizeText, Mode=OneWay}" />
+                                            <Run Text=" | " />
+                                            <Run Text="{x:Bind StatusText, Mode=OneWay}" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                    <Button Grid.Row="0"
+                                            Grid.Column="2"
+                                            Width="32"
+                                            Height="32"
+                                            Padding="0"
+                                            VerticalAlignment="Top"
+                                            ToolTipService.ToolTip="Silo actions">
+                                        <FontIcon FontSize="14"
+                                                  Glyph="&#xE712;" />
+                                        <Button.Flyout>
+                                            <MenuFlyout>
+                                                <MenuFlyoutItem Text="Open"
+                                                                Tag="{x:Bind}"
+                                                                Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuOpen_Click}">
+                                                    <MenuFlyoutItem.Icon>
+                                                        <FontIcon Glyph="&#xE8E5;" />
+                                                    </MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
+                                                <MenuFlyoutItem Text="Lock"
+                                                                Tag="{x:Bind}"
+                                                                IsEnabled="{x:Bind IsUnlockedState, Mode=OneWay}"
+                                                                Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuLock_Click}">
+                                                    <MenuFlyoutItem.Icon>
+                                                        <FontIcon Glyph="&#xE72E;" />
+                                                    </MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
+                                                <MenuFlyoutSeparator />
+                                                <MenuFlyoutItem Text="Rename"
+                                                                Tag="{x:Bind}"
+                                                                Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuRename_Click}">
+                                                    <MenuFlyoutItem.Icon>
+                                                        <FontIcon Glyph="&#xE8AC;" />
+                                                    </MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
+                                                <MenuFlyoutItem Text="Resize"
+                                                                Tag="{x:Bind}"
+                                                                IsEnabled="{x:Bind IsUnlockedState, Mode=OneWay}"
+                                                                Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuResize_Click}">
+                                                    <MenuFlyoutItem.Icon>
+                                                        <FontIcon Glyph="&#xE740;" />
+                                                    </MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
+                                                <MenuFlyoutItem Text="Change password"
+                                                                Tag="{x:Bind}"
+                                                                IsEnabled="{x:Bind IsUnlockedState, Mode=OneWay}"
+                                                                Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuChangePassword_Click}">
+                                                    <MenuFlyoutItem.Icon>
+                                                        <FontIcon Glyph="&#xE8D7;" />
+                                                    </MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
+                                                <MenuFlyoutItem Text="Manage passkeys"
+                                                                Tag="{x:Bind}"
+                                                                IsEnabled="{x:Bind IsUnlockedState, Mode=OneWay}"
+                                                                Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuManagePasskeys_Click}">
+                                                    <MenuFlyoutItem.Icon>
+                                                        <FontIcon Glyph="&#xE928;" />
+                                                    </MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
+                                                <MenuFlyoutItem Text="Show in File Explorer"
+                                                                Tag="{x:Bind}"
+                                                                Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuShowInExplorer_Click}">
+                                                    <MenuFlyoutItem.Icon>
+                                                        <FontIcon Glyph="&#xE838;" />
+                                                    </MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
+                                                <MenuFlyoutSeparator />
+                                                <MenuFlyoutItem Text="Remove from list"
+                                                                Tag="{x:Bind}"
+                                                                Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuRemoveFromList_Click}">
+                                                    <MenuFlyoutItem.Icon>
+                                                        <FontIcon Glyph="&#xE894;" />
+                                                    </MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
+                                                <MenuFlyoutItem Text="Delete silo"
+                                                                Tag="{x:Bind}"
+                                                                Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuDelete_Click}">
+                                                    <MenuFlyoutItem.Icon>
+                                                        <FontIcon Glyph="&#xE74D;" />
+                                                    </MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
+                                            </MenuFlyout>
+                                        </Button.Flyout>
+                                    </Button>
+                                    <!-- Only unlocked silos show their content statistics -->
+                                    <StackPanel Grid.Row="1"
+                                                Grid.Column="0"
+                                                Grid.ColumnSpan="3"
+                                                Spacing="4"
+                                                Visibility="{x:Bind UnlockedDetailsVisibility, Mode=OneWay}">
+                                        <TextBlock Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Text="{x:Bind ContentsText, Mode=OneWay}" />
+                                        <ProgressBar Minimum="0"
+                                                     Maximum="100"
+                                                     Value="{x:Bind UsagePercent, Mode=OneWay}" />
+                                        <TextBlock Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Text="{x:Bind UsageText, Mode=OneWay}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </GridView.ItemTemplate>
+                </GridView>
+                <!-- Empty-state placeholder -->
+                <Border Grid.Row="1"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Padding="40,32"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="16"
+                        Visibility="{x:Bind SilosVM.EmptySilosPlaceholderVisibility, Mode=OneWay}">
+                    <StackPanel HorizontalAlignment="Center"
+                                Spacing="16">
+                        <FontIcon HorizontalAlignment="Center"
+                                  FontSize="52"
+                                  Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                  Glyph="&#xE72E;" />
+                        <TextBlock HorizontalAlignment="Center"
+                                   Style="{StaticResource SubtitleTextBlockStyle}"
+                                   Text="No silos yet" />
+                        <TextBlock MaxWidth="420"
+                                   HorizontalAlignment="Center"
+                                   Style="{StaticResource BodyTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Text="A silo is an encrypted container file with the .HSSEncryptedSilo extension. Create a new silo, or open an existing one."
+                                   TextAlignment="Center"
+                                   TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
             </Grid>
-        </Border>
+            <!-- Content of the opened silo. x:Load realizes it each time a silo is opened, so the built-in entrance transition plays every time. -->
+            <Grid x:Name="BrowserView"
+                  x:Load="{x:Bind SilosVM.IsBrowserViewLoaded, Mode=OneWay}"
+                  Grid.Row="2"
+                  RowSpacing="8"
+                  Loaded="{x:Bind BrowserView_Loaded}">
+                <Grid.Transitions>
+                    <TransitionCollection>
+                        <EntranceThemeTransition FromVerticalOffset="0"
+                                                 FromHorizontalOffset="60" />
+                    </TransitionCollection>
+                </Grid.Transitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0"
+                      ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0"
+                            VerticalAlignment="Center"
+                            ToolTipService.ToolTip="Back to the list of silos"
+                            Click="{x:Bind BackToSilos_Click}">
+                        <FontIcon FontSize="16"
+                                  Glyph="&#xE72B;" />
+                    </Button>
+                    <Button Grid.Column="1"
+                            VerticalAlignment="Center"
+                            ToolTipService.ToolTip="Go up to the parent folder inside this silo (Backspace)"
+                            IsEnabled="{x:Bind SilosVM.CanNavigateUp, Mode=OneWay}"
+                            Click="{x:Bind SilosVM.NavigateUp_Click}">
+                        <FontIcon FontSize="16"
+                                  Glyph="&#xE74A;" />
+                    </Button>
+                    <!-- Destination of the connected animation that starts at the icon of the clicked silo tile -->
+                    <FontIcon x:Name="BrowserSiloIcon"
+                              Grid.Column="2"
+                              FontSize="22"
+                              VerticalAlignment="Center"
+                              Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                              Glyph="&#xE785;" />
+                    <BreadcrumbBar Grid.Column="3"
+                                   VerticalAlignment="Center"
+                                   ItemsSource="{x:Bind SilosVM.BreadcrumbItems}"
+                                   ItemClicked="{x:Bind SilosVM.Breadcrumb_ItemClicked}" />
+                    <TextBox Grid.Column="4"
+                             Width="220"
+                             VerticalAlignment="Center"
+                             PlaceholderText="Search this folder"
+                             Text="{x:Bind SilosVM.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+                <Border Grid.Row="1"
+                        Padding="8,6"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10">
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <CCToolKit:WrapPanel Grid.Column="0"
+                                             Orientation="Horizontal"
+                                             HorizontalSpacing="10"
+                                             VerticalSpacing="8">
+                            <SplitButton Click="{x:Bind SilosVM.AddFiles_Click}"
+                                         IsEnabled="{x:Bind SilosVM.AreElementsEnabled, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE710;" FontSize="16" />
+                                    <TextBlock Text="Add files" />
+                                </StackPanel>
+                                <SplitButton.Flyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Add folders"
+                                                        Click="{x:Bind SilosVM.AddFolders_Click}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE8F4;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutItem Text="New folder"
+                                                        Click="{x:Bind SilosVM.NewFolder_Click}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE8B7;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                    </MenuFlyout>
+                                </SplitButton.Flyout>
+                            </SplitButton>
+                            <SplitButton Click="{x:Bind SilosVM.ExtractSelected_Click}"
+                                         IsEnabled="{x:Bind SilosVM.AreElementsEnabled, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE896;" FontSize="16" />
+                                    <TextBlock Text="Extract selected" />
+                                </StackPanel>
+                                <SplitButton.Flyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Extract everything"
+                                                        Click="{x:Bind SilosVM.ExtractAll_Click}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE896;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                    </MenuFlyout>
+                                </SplitButton.Flyout>
+                            </SplitButton>
+                            <Button Click="{x:Bind SilosVM.RenameSelected_Click}"
+                                    IsEnabled="{x:Bind SilosVM.HasSingleSelectedEntry, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE8AC;" FontSize="16" />
+                                    <TextBlock Text="Rename" />
+                                </StackPanel>
+                            </Button>
+                            <Button Click="{x:Bind SilosVM.RemoveSelected_Click}"
+                                    IsEnabled="{x:Bind SilosVM.HasSelectedEntries, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE74D;" FontSize="16" />
+                                    <TextBlock Text="Remove" />
+                                </StackPanel>
+                            </Button>
+                            <Button ToolTipService.ToolTip="Silo actions">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE712;" FontSize="16" />
+                                    <TextBlock Text="Silo" />
+                                </StackPanel>
+                                <Button.Flyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Lock"
+                                                        Click="{x:Bind SilosVM.SiloMenuLock_Click}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE72E;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutItem Text="Resize"
+                                                        Click="{x:Bind SilosVM.SiloMenuResize_Click}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE740;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutItem Text="Change password"
+                                                        Click="{x:Bind SilosVM.SiloMenuChangePassword_Click}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE8D7;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutItem Text="Manage passkeys"
+                                                        Click="{x:Bind SilosVM.SiloMenuManagePasskeys_Click}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE928;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutItem Text="Rename silo"
+                                                        Click="{x:Bind SilosVM.SiloMenuRename_Click}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE8AC;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutItem Text="Show in File Explorer"
+                                                        Click="{x:Bind SilosVM.SiloMenuShowInExplorer_Click}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE838;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
+                        </CCToolKit:WrapPanel>
+                        <!-- Switches the content between the list and the grid layout -->
+                        <StackPanel Grid.Column="1"
+                                    Orientation="Horizontal"
+                                    Spacing="4"
+                                    VerticalAlignment="Center">
+                            <ToggleButton ToolTipService.ToolTip="Show as list"
+                                          IsChecked="{x:Bind SilosVM.IsListLayout, Mode=OneWay}"
+                                          Click="{x:Bind ListLayoutButton_Click}">
+                                <FontIcon FontSize="16"
+                                          Glyph="&#xE8FD;" />
+                            </ToggleButton>
+                            <ToggleButton ToolTipService.ToolTip="Show as grid"
+                                          IsChecked="{x:Bind SilosVM.IsGridLayout, Mode=OneWay}"
+                                          Click="{x:Bind GridLayoutButton_Click}">
+                                <FontIcon FontSize="16"
+                                          Glyph="&#xF0E2;" />
+                            </ToggleButton>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <TextBlock Grid.Row="2"
+                           Style="{StaticResource CaptionTextBlockStyle}"
+                           Text="{x:Bind SilosVM.OpenedSiloSummaryText, Mode=OneWay}"
+                           TextWrapping="WrapWholeWords" />
+                <!-- List layout. Items can be dragged to File Explorer to extract them, which Windows only allows while unelevated. -->
+                <ListView x:Name="SiloEntriesListView"
+                          Grid.Row="3"
+                          ItemsSource="{x:Bind SilosVM.Entries}"
+                          SelectionMode="Extended"
+                          Visibility="{x:Bind SilosVM.ListLayoutVisibility, Mode=OneWay}"
+                          CanDragItems="{x:Bind CommonCore:ViewModelBase.IsNotElevated, Mode=OneTime}"
+                          DragItemsStarting="{x:Bind SilosVM.SiloEntries_DragItemsStarting}"
+                          DragItemsCompleted="{x:Bind SilosVM.SiloEntries_DragItemsCompleted}"
+                          SelectionChanged="{x:Bind SiloEntries_SelectionChanged}"
+                          DoubleTapped="{x:Bind SiloEntries_DoubleTapped}"
+                          PreviewKeyDown="{x:Bind SiloEntries_KeyDown}">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SiloEntryItem">
+                            <Grid Padding="0,6"
+                                  ColumnSpacing="12"
+                                  Background="Transparent"
+                                  AllowDrop="{x:Bind IsFolder}"
+                                  DragOver="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloFolder_DragOver}"
+                                  Drop="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloFolder_Drop}">
+                                <Grid.ContextFlyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Move up one level"
+                                                        Tag="{x:Bind}"
+                                                        IsEnabled="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.CanNavigateUp, Mode=OneWay}"
+                                                        Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.MoveEntryUp_Click}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE74A;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                    </MenuFlyout>
+                                </Grid.ContextFlyout>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="110" />
+                                    <ColumnDefinition Width="160" />
+                                </Grid.ColumnDefinitions>
+                                <Image Grid.Column="0"
+                                       Width="24"
+                                       Height="24"
+                                       Stretch="Uniform"
+                                       Loaded="SiloThumbnail_Loaded"
+                                       DataContextChanged="SiloThumbnail_DataContextChanged" />
+                                <TextBlock Grid.Column="1"
+                                           VerticalAlignment="Center"
+                                           Text="{x:Bind Name}"
+                                           TextTrimming="CharacterEllipsis" />
+                                <TextBlock Grid.Column="2"
+                                           VerticalAlignment="Center"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                           Text="{x:Bind SizeText}" />
+                                <TextBlock Grid.Column="3"
+                                           VerticalAlignment="Center"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                           Text="{x:Bind ModifiedText}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <!-- Grid layout with large thumbnails -->
+                <GridView x:Name="SiloEntriesGridView"
+                          Grid.Row="3"
+                          ItemsSource="{x:Bind SilosVM.Entries}"
+                          SelectionMode="Extended"
+                          Visibility="{x:Bind SilosVM.GridLayoutVisibility, Mode=OneWay}"
+                          CanDragItems="{x:Bind CommonCore:ViewModelBase.IsNotElevated, Mode=OneTime}"
+                          DragItemsStarting="{x:Bind SilosVM.SiloEntries_DragItemsStarting}"
+                          DragItemsCompleted="{x:Bind SilosVM.SiloEntries_DragItemsCompleted}"
+                          SelectionChanged="{x:Bind SiloEntries_SelectionChanged}"
+                          DoubleTapped="{x:Bind SiloEntries_DoubleTapped}"
+                          PreviewKeyDown="{x:Bind SiloEntries_KeyDown}">
+                    <GridView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SiloEntryItem">
+                            <StackPanel Width="132"
+                                        Padding="6,8"
+                                        Spacing="6"
+                                        ToolTipService.ToolTip="{x:Bind Name}"
+                                        Background="Transparent"
+                                        AllowDrop="{x:Bind IsFolder}"
+                                        DragOver="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloFolder_DragOver}"
+                                        Drop="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloFolder_Drop}">
+                                <StackPanel.ContextFlyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Move up one level"
+                                                        Tag="{x:Bind}"
+                                                        IsEnabled="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.CanNavigateUp, Mode=OneWay}"
+                                                        Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.MoveEntryUp_Click}">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE74A;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                    </MenuFlyout>
+                                </StackPanel.ContextFlyout>
+                                <Image Width="96"
+                                       Height="96"
+                                       HorizontalAlignment="Center"
+                                       Stretch="Uniform"
+                                       Loaded="SiloThumbnail_Loaded"
+                                       DataContextChanged="SiloThumbnail_DataContextChanged" />
+                                <!-- Always two lines tall: the GridView sizes every item like the first one, so a one-line name would crop all the others -->
+                                <TextBlock HorizontalAlignment="Center"
+                                           Height="40"
+                                           LineHeight="20"
+                                           LineStackingStrategy="BlockLineHeight"
+                                           Text="{x:Bind Name}"
+                                           TextAlignment="Center"
+                                           TextWrapping="Wrap"
+                                           MaxLines="2"
+                                           TextTrimming="CharacterEllipsis" />
+                                <TextBlock HorizontalAlignment="Center"
+                                           Style="{StaticResource CaptionTextBlockStyle}"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                           Text="{x:Bind SizeText}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </GridView.ItemTemplate>
+                </GridView>
+                <!-- Empty-folder placeholder -->
+                <Border Grid.Row="3"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Padding="40,32"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="16"
+                        Visibility="{x:Bind SilosVM.EmptyFolderPlaceholderVisibility, Mode=OneWay}">
+                    <StackPanel HorizontalAlignment="Center"
+                                Spacing="16">
+                        <FontIcon HorizontalAlignment="Center"
+                                  FontSize="52"
+                                  Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                  Glyph="&#xE8B7;" />
+                        <TextBlock HorizontalAlignment="Center"
+                                   Style="{StaticResource SubtitleTextBlockStyle}"
+                                   Text="This folder is empty" />
+                        <TextBlock MaxWidth="400"
+                                   HorizontalAlignment="Center"
+                                   Style="{StaticResource BodyTextBlockStyle}"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                   Text="Drag and drop files and folders here (works only when running unelevated), or use the Add files button."
+                                   TextAlignment="Center"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
     </Grid>
 </Page>

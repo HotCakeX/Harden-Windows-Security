@@ -40,7 +40,7 @@
   <Identity
     Name="VioletHansen.HardenSystemSecurity"
     Publisher="CN=C62E63B6-6EF1-4F86-B80F-41A725BD0189"
-    Version="1.0.109.0" />
+    Version="1.0.110.0" />
 
   <mp:PhoneIdentity PhoneProductId="74d36aa3-e613-41ec-808e-c5d051224316" PhonePublisherId="387464d6-cb95-4e5f-9c8f-f153a4855fb2"/>
 
@@ -309,6 +309,19 @@
             <uap:InfoTip>Open a .pol file in the Group Policy Editor</uap:InfoTip>
             <uap:EditFlags OpenIsSafe="true"/>
             <uap:Logo>Assets\External\POLIcon.png</uap:Logo>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+
+        <!-- Encrypted Silo File Association: double-clicking a silo opens it in the Silos section of the Secure Vault page. -->
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="harden-system-security.encryptedsilo" DesiredView="default">
+            <uap:SupportedFileTypes>
+              <uap:FileType>.hssencryptedsilo</uap:FileType>
+            </uap:SupportedFileTypes>
+            <uap:DisplayName>Harden System Security Encrypted Silo</uap:DisplayName>
+            <uap:InfoTip>Open the encrypted silo in the Secure Vault of Harden System Security</uap:InfoTip>
+            <uap:EditFlags OpenIsSafe="true"/>
+            <uap:Logo>Assets\External\EncryptedSiloIcon.png</uap:Logo>
           </uap:FileTypeAssociation>
         </uap:Extension>
 

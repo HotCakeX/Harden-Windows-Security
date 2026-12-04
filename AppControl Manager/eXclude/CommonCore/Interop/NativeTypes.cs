@@ -2824,3 +2824,304 @@ internal struct MSLLHOOKSTRUCT
 	internal uint time;
 	internal nuint dwExtraInfo;
 }
+
+/// <summary>
+/// Relying party description for WebAuthNAuthenticatorMakeCredential.
+/// https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_rp_entity_information
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct WEBAUTHN_RP_ENTITY_INFORMATION
+{
+	internal uint dwVersion;
+	internal char* pwszId;
+	internal char* pwszName;
+	internal char* pwszIcon;
+}
+
+/// <summary>
+/// User account description stored with a new WebAuthn credential.
+/// https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_user_entity_information
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct WEBAUTHN_USER_ENTITY_INFORMATION
+{
+	internal uint dwVersion;
+	internal uint cbId;
+	internal byte* pbId;
+	internal char* pwszName;
+	internal char* pwszIcon;
+	internal char* pwszDisplayName;
+}
+
+/// <summary>
+/// UTF-8 client data JSON that Windows hashes for the authenticator.
+/// https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_client_data
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct WEBAUTHN_CLIENT_DATA
+{
+	internal uint dwVersion;
+	internal uint cbClientDataJSON;
+	internal byte* pbClientDataJSON;
+	internal char* pwszHashAlgId;
+}
+
+/// <summary>
+/// https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_cose_credential_parameter
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct WEBAUTHN_COSE_CREDENTIAL_PARAMETER
+{
+	internal uint dwVersion;
+	internal char* pwszCredentialType;
+	internal int lAlg;
+}
+
+/// <summary>
+/// https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_cose_credential_parameters
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct WEBAUTHN_COSE_CREDENTIAL_PARAMETERS
+{
+	internal uint cCredentialParameters;
+	internal WEBAUTHN_COSE_CREDENTIAL_PARAMETER* pCredentialParameters;
+}
+
+/// <summary>
+/// https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_credential
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct WEBAUTHN_CREDENTIAL
+{
+	internal uint dwVersion;
+	internal uint cbId;
+	internal byte* pbId;
+	internal char* pwszCredentialType;
+}
+
+/// <summary>
+/// https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_credentials
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct WEBAUTHN_CREDENTIALS
+{
+	internal uint cCredentials;
+	internal WEBAUTHN_CREDENTIAL* pCredentials;
+}
+
+/// <summary>
+/// https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_extension
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct WEBAUTHN_EXTENSION
+{
+	internal char* pwszExtensionIdentifier;
+	internal uint cbExtension;
+	internal void* pvExtension;
+}
+
+/// <summary>
+/// https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_extensions
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct WEBAUTHN_EXTENSIONS
+{
+	internal uint cExtensions;
+	internal WEBAUTHN_EXTENSION* pExtensions;
+}
+
+/// <summary>
+/// PRF (hmac-secret) inputs or outputs. The first value is required, the second is optional.
+/// https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_hmac_secret_salt
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct WEBAUTHN_HMAC_SECRET_SALT
+{
+	internal uint cbFirst;
+	internal byte* pbFirst;
+	internal uint cbSecond;
+	internal byte* pbSecond;
+}
+
+/// <summary>
+/// PRF evaluation inputs for WebAuthNAuthenticatorGetAssertion.
+/// https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_hmac_secret_salt_values
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct WEBAUTHN_HMAC_SECRET_SALT_VALUES
+{
+	internal WEBAUTHN_HMAC_SECRET_SALT* pGlobalHmacSalt;
+	internal uint cCredWithHmacSecretSaltList;
+	// PWEBAUTHN_CRED_WITH_HMAC_SECRET_SALT
+	internal IntPtr pCredWithHmacSecretSaltList;
+}
+
+/// <summary>
+/// Complete layout through WEBAUTHN_AUTHENTICATOR_MAKE_CREDENTIAL_OPTIONS_VERSION_9.
+/// Windows only reads the members that belong to the version written to dwVersion.
+/// https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_authenticator_make_credential_options
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct WEBAUTHN_AUTHENTICATOR_MAKE_CREDENTIAL_OPTIONS
+{
+	internal uint dwVersion;
+	internal uint dwTimeoutMilliseconds;
+	internal WEBAUTHN_CREDENTIALS CredentialList;
+	internal WEBAUTHN_EXTENSIONS Extensions;
+	internal uint dwAuthenticatorAttachment;
+	internal int bRequireResidentKey;
+	internal uint dwUserVerificationRequirement;
+	internal uint dwAttestationConveyancePreference;
+	internal uint dwFlags;
+	// Version 2
+	internal Guid* pCancellationId;
+	// Version 3, PWEBAUTHN_CREDENTIAL_LIST
+	internal IntPtr pExcludeCredentialList;
+	// Version 4
+	internal uint dwEnterpriseAttestation;
+	internal uint dwLargeBlobSupport;
+	internal int bPreferResidentKey;
+	// Version 5
+	internal int bBrowserInPrivateMode;
+	// Version 6
+	internal int bEnablePrf;
+	// Version 7, PCTAPCBOR_HYBRID_STORAGE_LINKED_DATA
+	internal IntPtr pLinkedDevice;
+	internal uint cbJsonExt;
+	internal byte* pbJsonExt;
+	// Version 8
+	internal WEBAUTHN_HMAC_SECRET_SALT* pPRFGlobalEval;
+	internal uint cCredentialHints;
+	internal char** ppwszCredentialHints;
+	internal int bThirdPartyPayment;
+	// Version 9
+	internal char* pwszRemoteWebOrigin;
+	internal uint cbPublicKeyCredentialCreationOptionsJSON;
+	internal byte* pbPublicKeyCredentialCreationOptionsJSON;
+	internal uint cbAuthenticatorId;
+	internal byte* pbAuthenticatorId;
+}
+
+/// <summary>
+/// Complete layout through WEBAUTHN_AUTHENTICATOR_GET_ASSERTION_OPTIONS_VERSION_9.
+/// Windows only reads the members that belong to the version written to dwVersion.
+/// https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_authenticator_get_assertion_options
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct WEBAUTHN_AUTHENTICATOR_GET_ASSERTION_OPTIONS
+{
+	internal uint dwVersion;
+	internal uint dwTimeoutMilliseconds;
+	internal WEBAUTHN_CREDENTIALS CredentialList;
+	internal WEBAUTHN_EXTENSIONS Extensions;
+	internal uint dwAuthenticatorAttachment;
+	internal uint dwUserVerificationRequirement;
+	internal uint dwFlags;
+	// Version 2
+	internal char* pwszU2fAppId;
+	internal int* pbU2fAppId;
+	// Version 3
+	internal Guid* pCancellationId;
+	// Version 4, PWEBAUTHN_CREDENTIAL_LIST
+	internal IntPtr pAllowCredentialList;
+	// Version 5
+	internal uint dwCredLargeBlobOperation;
+	internal uint cbCredLargeBlob;
+	internal byte* pbCredLargeBlob;
+	// Version 6
+	internal WEBAUTHN_HMAC_SECRET_SALT_VALUES* pHmacSecretSaltValues;
+	internal int bBrowserInPrivateMode;
+	// Version 7, PCTAPCBOR_HYBRID_STORAGE_LINKED_DATA
+	internal IntPtr pLinkedDevice;
+	internal int bAutoFill;
+	internal uint cbJsonExt;
+	internal byte* pbJsonExt;
+	// Version 8
+	internal uint cCredentialHints;
+	internal char** ppwszCredentialHints;
+	// Version 9
+	internal char* pwszRemoteWebOrigin;
+	internal uint cbPublicKeyCredentialRequestOptionsJSON;
+	internal byte* pbPublicKeyCredentialRequestOptionsJSON;
+	internal uint cbAuthenticatorId;
+	internal byte* pbAuthenticatorId;
+}
+
+/// <summary>
+/// Output of WebAuthNAuthenticatorMakeCredential, allocated by Windows and released with <see cref="NativeMethods.WebAuthNFreeCredentialAttestation"/>.
+/// Members after the first group are only valid when dwVersion is at least the version noted next to them.
+/// https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_credential_attestation
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct WEBAUTHN_CREDENTIAL_ATTESTATION
+{
+	internal uint dwVersion;
+	internal char* pwszFormatType;
+	internal uint cbAuthenticatorData;
+	internal byte* pbAuthenticatorData;
+	internal uint cbAttestation;
+	internal byte* pbAttestation;
+	internal uint dwAttestationDecodeType;
+	internal IntPtr pvAttestationDecode;
+	internal uint cbAttestationObject;
+	internal byte* pbAttestationObject;
+	internal uint cbCredentialId;
+	internal byte* pbCredentialId;
+	// Version 2
+	internal WEBAUTHN_EXTENSIONS Extensions;
+	// Version 3
+	internal uint dwUsedTransport;
+	// Version 4
+	internal int bEpAtt;
+	internal int bLargeBlobSupported;
+	internal int bResidentKey;
+	// Version 5
+	internal int bPrfEnabled;
+	// Version 6
+	internal uint cbUnsignedExtensionOutputs;
+	internal byte* pbUnsignedExtensionOutputs;
+	// Version 7
+	internal WEBAUTHN_HMAC_SECRET_SALT* pHmacSecret;
+	internal int bThirdPartyPayment;
+	// Version 8
+	internal uint dwTransports;
+	internal uint cbClientDataJSON;
+	internal byte* pbClientDataJSON;
+	internal uint cbRegistrationResponseJSON;
+	internal byte* pbRegistrationResponseJSON;
+}
+
+/// <summary>
+/// Output of WebAuthNAuthenticatorGetAssertion, allocated by Windows and released with <see cref="NativeMethods.WebAuthNFreeAssertion"/>.
+/// Members after the first group are only valid when dwVersion is at least the version noted next to them.
+/// https://learn.microsoft.com/windows/win32/api/webauthn/ns-webauthn-webauthn_assertion
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct WEBAUTHN_ASSERTION
+{
+	internal uint dwVersion;
+	internal uint cbAuthenticatorData;
+	internal byte* pbAuthenticatorData;
+	internal uint cbSignature;
+	internal byte* pbSignature;
+	internal WEBAUTHN_CREDENTIAL Credential;
+	internal uint cbUserId;
+	internal byte* pbUserId;
+	// Version 2
+	internal WEBAUTHN_EXTENSIONS Extensions;
+	internal uint cbCredLargeBlob;
+	internal byte* pbCredLargeBlob;
+	internal uint dwCredLargeBlobStatus;
+	// Version 3
+	internal WEBAUTHN_HMAC_SECRET_SALT* pHmacSecret;
+	// Version 4
+	internal uint dwUsedTransport;
+	// Version 5
+	internal uint cbUnsignedExtensionOutputs;
+	internal byte* pbUnsignedExtensionOutputs;
+	// Version 6
+	internal uint cbClientDataJSON;
+	internal byte* pbClientDataJSON;
+	internal uint cbAuthenticationResponseJSON;
+	internal byte* pbAuthenticationResponseJSON;
+}

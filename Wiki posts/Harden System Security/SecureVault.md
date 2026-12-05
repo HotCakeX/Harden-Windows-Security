@@ -170,6 +170,14 @@ These options are designed for high-isolation workloads where the process should
 
 ## Silos: an encrypted home for your files
 
+<div align="center">
+
+<img alt="image" src="https://github.com/user-attachments/assets/e518ab18-dc42-4665-8985-aa65c5d04382" />
+
+</div>
+
+<br>
+
 Keep tax documents, personal photos, highly sensitive material or an entire project together without leaving loose copies on your drive. A silo is a single `.HSSEncryptedSilo` file that you can store where you choose. Inside Secure Vault, it opens into a familiar folder view. When you lock it, the contents stay encrypted on disk.
 
 ### Create, open, and lock a silo
@@ -177,6 +185,14 @@ Keep tax documents, personal photos, highly sensitive material or an entire proj
 In **Secure Vault > Silos**, choose **New silo**, pick a name and location, set a password, and choose a size. A silo can be up to **100 GB**. You can rename it or resize it later as your needs change, as long as the contents still fit.
 
 To use a silo you already have, choose **Open existing silo** or double-click its `.HSSEncryptedSilo` file in File Explorer. Secure Vault adds it to the Silos list so you can find it again without browsing for the file.
+
+<div align="center">
+
+<img alt="image" src="https://github.com/user-attachments/assets/8b1eb989-4d59-432a-8620-c2a71521f490" />
+
+</div>
+
+<br>
 
 Unlock with your password or a compatible passkey. From **Manage passkeys**, you can add up to five passkeys per silo and rename or remove them later. You can also change the silo password. Choose **Lock** when you're done with one silo, or **Lock all silos** to close access to them together.
 
@@ -202,6 +218,14 @@ From **Silo actions**, use **Show in File Explorer** to find the container, **Re
 **Keep a backup of important silos.** Secure Vault uses AES-256-GCM with a separate encryption key for each file and checks the contents as it reads them. Encryption protects your files, but it cannot recover a lost container or repair a damaged copy.
 
 ### How Silos protect your files
+
+<div align="center">
+
+<img alt="image" src="https://github.com/user-attachments/assets/2f70d89a-dfd5-46fb-86bb-33e948034061" />
+
+</div>
+
+<br>
 
 **AES-256-GCM for every block, a separate key for every file, and 3 million password-derivation rounds.** Silos protect both the contents of your files and the catalog that lists them. Your password or passkey unlocks a randomly generated master key; neither is used directly to encrypt your files.
 

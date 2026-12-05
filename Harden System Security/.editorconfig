@@ -1954,6 +1954,21 @@ dotnet_diagnostic.CA2026.severity = error
 # CA2027: Cancel Task.Delay after Task.WhenAny completes
 dotnet_diagnostic.CA2027.severity = error
 
+# ASP0028: Consider using ListenAnyIP() instead of Listen(IPAddress.Any)
+dotnet_diagnostic.ASP0028.severity = error
+
+# ASP0027: Unnecessary public Program class declaration
+dotnet_diagnostic.ASP0027.severity = error
+
+# ASP0025: Use AddAuthorizationBuilder
+dotnet_diagnostic.ASP0025.severity = error
+
+# ASP0018: Unused route parameter
+dotnet_diagnostic.ASP0018.severity = error
+
+# ASP0015: Suggest using IHeaderDictionary properties
+dotnet_diagnostic.ASP0015.severity = error
+
 # All Code quality rule configuration options: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/code-quality-rule-options
 # Using these in groups only adds moderate amount of extra time during compilation
 # Group 1 - with 16 cores/64GB RAM, takes roughly 10 minutes to compile Harden System Security project. If "copy_analysis" is used too, it'll take 1 hour to compile the AppControl Manager project.

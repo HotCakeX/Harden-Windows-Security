@@ -927,7 +927,7 @@
                               Glyph="&#xE785;" />
                     <BreadcrumbBar Grid.Column="3"
                                    VerticalAlignment="Center"
-                                   ItemsSource="{x:Bind SilosVM.BreadcrumbItems}"
+                                   ItemsSource="{x:Bind SilosVM.BreadcrumbItems, Mode=OneWay}"
                                    ItemClicked="{x:Bind SilosVM.Breadcrumb_ItemClicked}" />
                     <TextBox Grid.Column="4"
                              Width="220"
@@ -1078,7 +1078,7 @@
                 <!-- List layout. Items can be dragged to File Explorer to extract them, which Windows only allows while unelevated. -->
                 <ListView x:Name="SiloEntriesListView"
                           Grid.Row="3"
-                          ItemsSource="{x:Bind SilosVM.Entries}"
+                          ItemsSource="{x:Bind SilosVM.Entries, Mode=OneWay}"
                           SelectionMode="Extended"
                           Visibility="{x:Bind SilosVM.ListLayoutVisibility, Mode=OneWay}"
                           CanDragItems="{x:Bind CommonCore:ViewModelBase.IsNotElevated, Mode=OneTime}"
@@ -1138,7 +1138,7 @@
                 <!-- Grid layout with large thumbnails -->
                 <GridView x:Name="SiloEntriesGridView"
                           Grid.Row="3"
-                          ItemsSource="{x:Bind SilosVM.Entries}"
+                          ItemsSource="{x:Bind SilosVM.Entries, Mode=OneWay}"
                           SelectionMode="Extended"
                           Visibility="{x:Bind SilosVM.GridLayoutVisibility, Mode=OneWay}"
                           CanDragItems="{x:Bind CommonCore:ViewModelBase.IsNotElevated, Mode=OneTime}"

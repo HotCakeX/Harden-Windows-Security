@@ -113,6 +113,8 @@ internal sealed partial class SecureVault
 	/// into the header of the opened silo. When the tile isn't on screen, for example while the Tokens section is shown,
 	/// no animation is prepared and the view simply plays its entrance transition.
 	/// </summary>
+	[DynamicWindowsRuntimeCast(typeof(GridViewItem))]
+	[DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
 	private void OnSiloBrowserOpening(SiloItem silo)
 	{
 		if (SilosGridView is null || IsTokensSectionSelected)
@@ -120,11 +122,16 @@ internal sealed partial class SecureVault
 
 		try
 		{
-			_ = SilosGridView.PrepareConnectedAnimation(SiloOpenAnimationKey, silo, SiloTileIconName);
+			// The tile of a silo that was just created or opened may not be realized yet.
+			if (SilosGridView.ContainerFromItem(silo) is not GridViewItem container ||
+				container.ContentTemplateRoot is not FrameworkElement templateRoot ||
+				templateRoot.FindName(SiloTileIconName) is not FrameworkElement { IsLoaded: true } icon)
+				return;
+
+			_ = ConnectedAnimationService.GetForCurrentView().PrepareToAnimate(SiloOpenAnimationKey, icon);
 		}
 		catch (Exception ex)
 		{
-			// The tile of a silo that was just created or opened may not be realized yet.
 			Logger.Write(ex);
 		}
 	}

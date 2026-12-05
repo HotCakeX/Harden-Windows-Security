@@ -1,3 +1,5 @@
+* Fixed a small animation issue in the Secure Vault page.
+
 # Secure Vault
 * Add up to five passkeys per Tokens vault and unlock with Windows Hello face recognition, fingerprint, or PIN. Password unlock still works. You can view, rename, and remove passkeys without changing the vault's encryption. Existing vaults are supported. Windows Hello is the only provider tested with the required WebAuthn PRF extension.
 * Imported vaults now stay in their original location instead of being copied to the app's internal folder.
@@ -8,4 +10,4 @@
 * Double-click a .HSSEncryptedSilo file in File Explorer to add it to the Silos list and open it in Secure Vault.
 * Browse files and folders in either list or grid view, with previews for supported images. Add or extract files and folders, or create folders to organize them.
 * When running without elevation, drag files in from File Explorer, drag them out to extract copies, or drop items onto a folder in the same silo to move them. Right-click an item and choose Move up one level to send it to its parent folder.
-* Press Enter to open a selected folder, Backspace to go up, F2 to rename one selected item, or Delete to remove selected items. Removal requires a two-second hold to confirm.
+* Press Enter to open a selected folder, F2 to rename one selected item, or Delete to remove selected items.

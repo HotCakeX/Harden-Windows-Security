@@ -30,7 +30,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using AppControlManager.CustomUIElements;
 using AppControlManager.ViewModels;
-using CommonCore.IncrementalCollection;
 using HardenSystemSecurity.Pages.Extras;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -65,10 +64,10 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 	internal readonly ObservableCollection<SiloItem> Silos = [];
 
 	// The folders and files of the current folder of the opened silo.
-	internal readonly RangedObservableCollection<SiloEntryItem> Entries = [];
+	internal ReadOnlyCollection<SiloEntryItem> Entries { get; private set => SP(ref field, value); } = [];
 
 	// The silo name followed by the folders of the current path.
-	internal readonly ObservableCollection<string> BreadcrumbItems = [];
+	internal ReadOnlyCollection<string> BreadcrumbItems { get; private set => SP(ref field, value); } = [];
 
 	// The Windows Security passkey prompt that belongs to the Silos section. It is separate from the one of the Tokens section.
 	private readonly PasskeyCeremonyTracker passkeyCeremony = new();
@@ -152,7 +151,7 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 	{
 		get; set
 		{
-			if (SP(ref field, value))
+			if (SP(ref field, value) && OpenedSilo is not null)
 				RefreshEntries();
 		}
 	} = string.Empty;
@@ -1418,8 +1417,10 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		OpenedSilo = null;
 		CurrentFolderPath = string.Empty;
 		SearchText = string.Empty;
-		Entries.Clear();
-		BreadcrumbItems.Clear();
+		// Replace the sources without sending collection resets to the outgoing browser.
+		Entries = [];
+		BreadcrumbItems = [];
+		CanNavigateUp = false;
 		UpdateSelectedEntries([]);
 		OpenedSiloSummaryText = string.Empty;
 		EmptyFolderPlaceholderVisibility = Visibility.Collapsed;
@@ -1475,17 +1476,18 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 
 	private void RefreshBreadcrumb()
 	{
-		BreadcrumbItems.Clear();
-		CanNavigateUp = CurrentFolderPath.Length > 0;
-		if (OpenedSilo is null)
-			return;
-
-		BreadcrumbItems.Add(OpenedSilo.Name);
-		if (CurrentFolderPath.Length > 0)
+		SiloItem? silo = OpenedSilo;
+		CanNavigateUp = silo is not null && CurrentFolderPath.Length > 0;
+		if (silo is null)
 		{
-			foreach (string segment in CurrentFolderPath.Split(SiloContainer.PathSeparator))
-				BreadcrumbItems.Add(segment);
+			BreadcrumbItems = [];
+			return;
 		}
+
+		string[] segments = CurrentFolderPath.Length == 0 ? [] : CurrentFolderPath.Split(SiloContainer.PathSeparator);
+		List<string> items = new(segments.Length + 1) { silo.Name };
+		items.AddRange(segments);
+		BreadcrumbItems = new(items);
 	}
 
 	/// <summary>
@@ -1496,7 +1498,7 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		SiloContainer? container = OpenedSilo?.Container;
 		if (container is null)
 		{
-			Entries.Clear();
+			Entries = [];
 			EmptyFolderPlaceholderVisibility = Visibility.Collapsed;
 			return;
 		}
@@ -1519,8 +1521,7 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		items.Sort(static (left, right) => left.IsFolder != right.IsFolder
 			? (left.IsFolder ? -1 : 1)
 			: string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
-		Entries.Clear();
-		Entries.AddRange(items);
+		Entries = new(items);
 		UpdateSelectedEntries([]);
 		EmptyFolderPlaceholderVisibility = items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
 	}

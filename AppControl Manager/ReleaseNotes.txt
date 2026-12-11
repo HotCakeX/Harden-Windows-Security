@@ -1,0 +1,1 @@
+* Made it easier to view the selected files/folders in the app. Related feedback: https://github.com/HotCakeX/Harden-Windows-Security/issues/1267

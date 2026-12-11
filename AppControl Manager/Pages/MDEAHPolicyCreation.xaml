@@ -128,13 +128,13 @@
                                 </Button.ContentTemplate>
                             </Button>
 
-                            <customUI:ButtonV2 x:Uid="BrowseForMDELogsButton"
+                            <customUI:SplitButtonV2 x:Uid="BrowseForMDELogsButton"
                                                ObservedData="{x:Bind ViewModel.MDEAdvancedHuntingLogs.Count, Mode=OneWay}"
                                                IsEnabled="{x:Bind ViewModel.AreElementsEnabled, Mode=OneWay}"
                                                Click="{x:Bind ViewModel.BrowseForLogs_Click}"
                                                AccessKey="B">
 
-                                <customUI:ButtonV2.Flyout>
+                                <customUI:SplitButtonV2.Flyout>
                                     <Flyout>
 
                                         <CCToolKit:WrapPanel Orientation="Vertical" HorizontalSpacing="15" VerticalSpacing="15">
@@ -157,15 +157,15 @@
                                         </CCToolKit:WrapPanel>
 
                                     </Flyout>
-                                </customUI:ButtonV2.Flyout>
+                                </customUI:SplitButtonV2.Flyout>
 
-                                <customUI:ButtonV2.Content>
+                                <customUI:SplitButtonV2.Content>
                                     <StackPanel Orientation="Horizontal">
                                         <FontIcon Glyph="&#xEC50;" />
                                         <TextBlock x:Uid="BrowseForMDELogsTextBlock" Margin="5,0,0,0" />
                                     </StackPanel>
-                                </customUI:ButtonV2.Content>
-                            </customUI:ButtonV2>
+                                </customUI:SplitButtonV2.Content>
+                            </customUI:SplitButtonV2>
 
                             <SplitButton x:Uid="DataAnalysisButton"
                                          x:Name="DataAnalysisButton"
@@ -403,22 +403,21 @@
                                                                    Width="310"
                                                                    TextWrapping="WrapWholeWords"/>
 
-                                                        <customUI:ButtonV2 x:Uid="FileBrowseButton"
-                                                                           Margin="5"
-                                                                           Style="{StaticResource AccentButtonStyle}"
+                                                        <customUI:SplitButtonV2 x:Uid="FileBrowseButton"
+                                                                           Margin="5"                                                                           
                                                                            ObservedData="{x:Bind ViewModel.PolicyToAddLogsTo.PolicyIdentifier, Mode=OneWay, FallbackValue=''}"
                                                                            Click="{x:Bind ViewModel.AddToPolicyButton_Click}">
 
-                                                            <customUI:ButtonV2.ContentTemplate>
+                                                            <customUI:SplitButtonV2.ContentTemplate>
                                                                 <DataTemplate x:DataType="x:String">
                                                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                                                         <FontIcon Glyph="&#xE8DA;" FontSize="16"/>
                                                                         <TextBlock Text="{x:Bind}"/>
                                                                     </StackPanel>
                                                                 </DataTemplate>
-                                                            </customUI:ButtonV2.ContentTemplate>
+                                                            </customUI:SplitButtonV2.ContentTemplate>
 
-                                                            <customUI:ButtonV2.Flyout>
+                                                            <customUI:SplitButtonV2.Flyout>
                                                                 <Flyout>
 
                                                                     <CCToolKit:WrapPanel Orientation="Vertical" HorizontalSpacing="15" VerticalSpacing="15">
@@ -443,9 +442,9 @@
                                                                     </CCToolKit:WrapPanel>
 
                                                                 </Flyout>
-                                                            </customUI:ButtonV2.Flyout>
+                                                            </customUI:SplitButtonV2.Flyout>
 
-                                                        </customUI:ButtonV2>
+                                                        </customUI:SplitButtonV2>
 
                                                     </StackPanel>
                                                 </CCToolKit:Case>
@@ -458,22 +457,21 @@
                                                        x:Uid="BasePolicyFileDescription"
                                                        Width="310" />
 
-                                                        <customUI:ButtonV2 x:Uid="FileBrowseButton"
-                                                                           Margin="5"
-                                                                           Style="{StaticResource AccentButtonStyle}"
+                                                        <customUI:SplitButtonV2 x:Uid="FileBrowseButton"
+                                                                           Margin="5"                                                                           
                                                                            ObservedData="{x:Bind ViewModel.BasePolicyXMLFile.PolicyIdentifier, Mode=OneWay, FallbackValue=''}"
                                                                            Click="{x:Bind ViewModel.BasePolicyFileButton_Click}">
 
-                                                            <customUI:ButtonV2.ContentTemplate>
+                                                            <customUI:SplitButtonV2.ContentTemplate>
                                                                 <DataTemplate x:DataType="x:String">
                                                                     <StackPanel Orientation="Horizontal" Spacing="8">
                                                                         <FontIcon Glyph="&#xE8DA;" FontSize="16"/>
                                                                         <TextBlock Text="{x:Bind}"/>
                                                                     </StackPanel>
                                                                 </DataTemplate>
-                                                            </customUI:ButtonV2.ContentTemplate>
+                                                            </customUI:SplitButtonV2.ContentTemplate>
 
-                                                            <customUI:ButtonV2.Flyout>
+                                                            <customUI:SplitButtonV2.Flyout>
                                                                 <Flyout>
 
                                                                     <CCToolKit:WrapPanel Orientation="Vertical" HorizontalSpacing="15" VerticalSpacing="15">
@@ -498,9 +496,9 @@
                                                                     </CCToolKit:WrapPanel>
 
                                                                 </Flyout>
-                                                            </customUI:ButtonV2.Flyout>
+                                                            </customUI:SplitButtonV2.Flyout>
 
-                                                        </customUI:ButtonV2>
+                                                        </customUI:SplitButtonV2>
 
                                                     </StackPanel>
                                                 </CCToolKit:Case>

@@ -167,22 +167,21 @@
                                                        Width="310"
                                                        TextWrapping="WrapWholeWords"/>
 
-                                                <customUI:ButtonV2 x:Uid="FileBrowseButton"
-                                                                   Margin="5"
-                                                                   Style="{StaticResource AccentButtonStyle}"
+                                                <customUI:SplitButtonV2 x:Uid="FileBrowseButton"
+                                                                   Margin="5"                                                                  
                                                                    ObservedData="{x:Bind ViewModel.PolicyToAddLogsTo.PolicyIdentifier, Mode=OneWay, FallbackValue=''}"
                                                                    Click="{x:Bind ViewModel.AddToPolicyButton_Click}">
 
-                                                    <customUI:ButtonV2.ContentTemplate>
+                                                    <customUI:SplitButtonV2.ContentTemplate>
                                                         <DataTemplate x:DataType="x:String">
                                                             <StackPanel Orientation="Horizontal" Spacing="8">
                                                                 <FontIcon Glyph="&#xE8DA;" FontSize="16"/>
                                                                 <TextBlock Text="{x:Bind}"/>
                                                             </StackPanel>
                                                         </DataTemplate>
-                                                    </customUI:ButtonV2.ContentTemplate>
+                                                    </customUI:SplitButtonV2.ContentTemplate>
 
-                                                    <customUI:ButtonV2.Flyout>
+                                                    <customUI:SplitButtonV2.Flyout>
                                                         <Flyout>
 
                                                             <CCToolKit:WrapPanel Orientation="Vertical" HorizontalSpacing="15" VerticalSpacing="15">
@@ -207,9 +206,9 @@
                                                             </CCToolKit:WrapPanel>
 
                                                         </Flyout>
-                                                    </customUI:ButtonV2.Flyout>
+                                                    </customUI:SplitButtonV2.Flyout>
 
-                                                </customUI:ButtonV2>
+                                                </customUI:SplitButtonV2>
 
                                             </StackPanel>
                                         </CCToolKit:Case>
@@ -222,22 +221,21 @@
                                                            TextWrapping="WrapWholeWords"
                                                            Width="310" />
 
-                                                <customUI:ButtonV2 x:Uid="FileBrowseButton"
-                                                                   Margin="5"
-                                                                   Style="{StaticResource AccentButtonStyle}"
+                                                <customUI:SplitButtonV2 x:Uid="FileBrowseButton"
+                                                                   Margin="5"                                                                   
                                                                    ObservedData="{x:Bind ViewModel.BasePolicyXMLFile.PolicyIdentifier, Mode=OneWay, FallbackValue=''}"
                                                                    Click="{x:Bind ViewModel.BasePolicyFileButton_Click}">
 
-                                                    <customUI:ButtonV2.ContentTemplate>
+                                                    <customUI:SplitButtonV2.ContentTemplate>
                                                         <DataTemplate x:DataType="x:String">
                                                             <StackPanel Orientation="Horizontal" Spacing="8">
                                                                 <FontIcon Glyph="&#xE8DA;" FontSize="16"/>
                                                                 <TextBlock Text="{x:Bind}"/>
                                                             </StackPanel>
                                                         </DataTemplate>
-                                                    </customUI:ButtonV2.ContentTemplate>
+                                                    </customUI:SplitButtonV2.ContentTemplate>
 
-                                                    <customUI:ButtonV2.Flyout>
+                                                    <customUI:SplitButtonV2.Flyout>
                                                         <Flyout>
 
                                                             <CCToolKit:WrapPanel Orientation="Vertical" HorizontalSpacing="15" VerticalSpacing="15">
@@ -262,9 +260,9 @@
                                                             </CCToolKit:WrapPanel>
 
                                                         </Flyout>
-                                                    </customUI:ButtonV2.Flyout>
+                                                    </customUI:SplitButtonV2.Flyout>
 
-                                                </customUI:ButtonV2>
+                                                </customUI:SplitButtonV2>
 
                                             </StackPanel>
                                         </CCToolKit:Case>
@@ -319,11 +317,11 @@
                         </SplitButton.Flyout>
                     </SplitButton>
 
-                    <customUI:ButtonV2 x:Uid="SelectCodeIntegrityEVTXButton"
+                    <customUI:SplitButtonV2 x:Uid="SelectCodeIntegrityEVTXButton"
                                        ObservedData="{x:Bind ViewModel.CodeIntegrityEVTX, Mode=OneWay}"
                                        IsEnabled="{x:Bind ViewModel.AreElementsEnabled, Mode=OneWay}"
                                        Click="{x:Bind ViewModel.SelectCodeIntegrityEVTXFiles_Click}">
-                        <customUI:ButtonV2.Flyout>
+                        <customUI:SplitButtonV2.Flyout>
                             <Flyout>
                                 <CCToolKit:WrapPanel Orientation="Vertical" HorizontalSpacing="15" VerticalSpacing="15">
 
@@ -349,14 +347,14 @@
 
                                 </CCToolKit:WrapPanel>
                             </Flyout>
-                        </customUI:ButtonV2.Flyout>
-                    </customUI:ButtonV2>
+                        </customUI:SplitButtonV2.Flyout>
+                    </customUI:SplitButtonV2>
 
-                    <customUI:ButtonV2 x:Uid="SelectAppLockerEVTXButton"
+                    <customUI:SplitButtonV2 x:Uid="SelectAppLockerEVTXButton"
                                        ObservedData="{x:Bind ViewModel.AppLockerEVTX, Mode=OneWay}"
                                        IsEnabled="{x:Bind ViewModel.AreElementsEnabled, Mode=OneWay}"
                                        Click="{x:Bind ViewModel.SelectAppLockerEVTXFiles_Click}">
-                        <customUI:ButtonV2.Flyout>
+                        <customUI:SplitButtonV2.Flyout>
                             <Flyout>
                                 <CCToolKit:WrapPanel Orientation="Vertical" HorizontalSpacing="15" VerticalSpacing="15">
 
@@ -382,8 +380,8 @@
 
                                 </CCToolKit:WrapPanel>
                             </Flyout>
-                        </customUI:ButtonV2.Flyout>
-                    </customUI:ButtonV2>
+                        </customUI:SplitButtonV2.Flyout>
+                    </customUI:SplitButtonV2>
 
                     <DropDownButton x:Uid="ExtraActionsDropDownButton"
                                     IsEnabled="{x:Bind ViewModel.AreElementsEnabled, Mode=OneWay}">

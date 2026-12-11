@@ -34,14 +34,14 @@
 
                 <ProgressRing IsIndeterminate="True" Visibility="{x:Bind ViewModel.ProgressBarVisibility, Mode=OneWay}" />
 
-                <customUI:ButtonV2 IsEnabled="{x:Bind ViewModel.UIElementsEnabledState, Mode=OneWay}"
+                <customUI:SplitButtonV2 IsEnabled="{x:Bind ViewModel.UIElementsEnabledState, Mode=OneWay}"
                                    Click="{x:Bind ViewModel.BrowseForPolicyButton_Click}"
                                    VerticalAlignment="Center"
                                    ObservedData="{x:Bind ViewModel.SelectedPolicy.PolicyIdentifier, Mode=OneWay, FallbackValue=''}"
                                    HorizontalAlignment="Center"
                                    x:Uid="SelectAppControlPolicyFileButton">
 
-                    <Button.ContentTemplate>
+                    <customUI:SplitButtonV2.ContentTemplate>
                         <DataTemplate x:DataType="x:String">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <AnimatedIcon Height="25" Width="25" Margin="-5,-5,0,-5">
@@ -52,9 +52,9 @@
                                 <TextBlock Text="{x:Bind}"/>
                             </StackPanel>
                         </DataTemplate>
-                    </Button.ContentTemplate>
+                    </customUI:SplitButtonV2.ContentTemplate>
 
-                    <customUI:ButtonV2.Flyout>
+                    <customUI:SplitButtonV2.Flyout>
                         <Flyout>
 
                             <CCToolKit:WrapPanel Orientation="Vertical" HorizontalSpacing="15" VerticalSpacing="15">
@@ -79,9 +79,9 @@
                             </CCToolKit:WrapPanel>
 
                         </Flyout>
-                    </customUI:ButtonV2.Flyout>
+                    </customUI:SplitButtonV2.Flyout>
 
-                </customUI:ButtonV2>
+                </customUI:SplitButtonV2>
 
                 <Button IsEnabled="{x:Bind ViewModel.UIElementsEnabledState, Mode=OneWay}"
                         VerticalAlignment="Center"

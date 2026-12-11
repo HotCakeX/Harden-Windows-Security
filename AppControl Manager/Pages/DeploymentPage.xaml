@@ -374,12 +374,12 @@
 
                             <CCToolKit:WrapPanel HorizontalSpacing="15" VerticalSpacing="15">
 
-                                <customUI:ButtonV2 x:Uid="FileBrowseButton"
+                                <customUI:SplitButtonV2 x:Uid="FileBrowseButton"
                                                    ObservedData="{x:Bind ViewModel.CIPFiles.Count, Mode=OneWay}"
                                                    IsEnabled="{x:Bind ViewModel.AreElementsEnabled, Mode=OneWay}"
                                                    Click="{x:Bind ViewModel.BrowseForCIPBinaryFilesButton_Click}">
 
-                                    <customUI:ButtonV2.Flyout>
+                                    <customUI:SplitButtonV2.Flyout>
                                         <Flyout>
 
                                             <CCToolKit:WrapPanel Orientation="Vertical" HorizontalSpacing="15" VerticalSpacing="15">
@@ -405,9 +405,9 @@
                                             </CCToolKit:WrapPanel>
 
                                         </Flyout>
-                                    </customUI:ButtonV2.Flyout>
+                                    </customUI:SplitButtonV2.Flyout>
 
-                                </customUI:ButtonV2>
+                                </customUI:SplitButtonV2>
 
                                 <Button HorizontalAlignment="Center"
                                         IsEnabled="{x:Bind ViewModel.AreElementsEnabled, Mode=OneWay}"
@@ -451,12 +451,12 @@
 
                             <CCToolKit:WrapPanel HorizontalSpacing="15" VerticalSpacing="15">
 
-                                <customUI:ButtonV2 x:Uid="FileBrowseButton"
+                                <customUI:SplitButtonV2 x:Uid="FileBrowseButton"
                                                    ObservedData="{x:Bind ViewModel.XMLFilesToConvertToCIP.Count, Mode=OneWay}"
                                                    IsEnabled="{x:Bind ViewModel.AreElementsEnabled, Mode=OneWay}"
                                                    Click="{x:Bind ViewModel.BrowseForXMLPoliciesButton_Click}">
 
-                                    <customUI:ButtonV2.Flyout>
+                                    <customUI:SplitButtonV2.Flyout>
                                         <Flyout>
 
                                             <CCToolKit:WrapPanel Orientation="Vertical" HorizontalSpacing="15" VerticalSpacing="15">
@@ -482,9 +482,9 @@
                                             </CCToolKit:WrapPanel>
 
                                         </Flyout>
-                                    </customUI:ButtonV2.Flyout>
+                                    </customUI:SplitButtonV2.Flyout>
 
-                                </customUI:ButtonV2>
+                                </customUI:SplitButtonV2>
 
                                 <Button HorizontalAlignment="Center"
                                         IsEnabled="{x:Bind ViewModel.AreElementsEnabled, Mode=OneWay}"

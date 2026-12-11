@@ -46,7 +46,7 @@ internal sealed partial class SettingsCardV3 : SettingsCardV2
 		Loaded -= OnLoaded;
 
 		// 1) Direct Content is a supported button?
-		if (Content is Control { } control && control is Button or SplitButtonV3)
+		if (Content is Control { } control && control is Button or SplitButtonV2 or SplitButtonV3)
 		{
 			_innerControl = control;
 		}
@@ -56,7 +56,7 @@ internal sealed partial class SettingsCardV3 : SettingsCardV2
 			_innerControl = panel
 				.Children
 				.OfType<Control>()
-				.FirstOrDefault(static item => item is Button or SplitButtonV3);
+				.FirstOrDefault(static item => item is Button or SplitButtonV2 or SplitButtonV3);
 		}
 
 		if (_innerControl is null)
@@ -86,6 +86,13 @@ internal sealed partial class SettingsCardV3 : SettingsCardV2
 			e.Handled = buttonV2.TryShowFlyout();
 			return;
 		}
+
+		if (_innerControl is SplitButtonV2 splitButtonV2)
+		{
+			e.Handled = splitButtonV2.TryShowFlyout();
+			return;
+		}
+
 		if (_innerControl is SplitButtonV3 splitButtonV3)
 		{
 			e.Handled = splitButtonV3.TryShowDetailsFlyout();
@@ -106,6 +113,13 @@ internal sealed partial class SettingsCardV3 : SettingsCardV2
 			e.Handled = buttonV2.TryShowFlyout();
 			return;
 		}
+
+		if (_innerControl is SplitButtonV2 splitButtonV2)
+		{
+			e.Handled = splitButtonV2.TryShowFlyout();
+			return;
+		}
+
 		if (_innerControl is SplitButtonV3 splitButtonV3)
 		{
 			e.Handled = splitButtonV3.TryShowDetailsFlyout();

@@ -542,21 +542,21 @@
                         <customUI:SettingsCardV3 Visibility="{x:Bind ViewModel.FilesAndFoldersBrowseForFilesSettingsCardVisibility, Mode=OneWay}"
                                                  x:Uid="BrowseForFilesPolicyCreationSettingsCard">
 
-                            <customUI:ButtonV2 IsEnabled="{x:Bind ViewModel.FilesAndFoldersElementsAreEnabled, Mode=OneWay}"
+                            <customUI:SplitButtonV2 IsEnabled="{x:Bind ViewModel.FilesAndFoldersElementsAreEnabled, Mode=OneWay}"
                                     x:Uid="FileBrowseButton"
                                     ObservedData="{x:Bind ViewModel.filesAndFoldersFilePaths.Count, Mode=OneWay}"
                                     Click="{x:Bind ViewModel.FilesAndFoldersBrowseForFilesButton_Click}">
 
-                                <customUI:ButtonV2.ContentTemplate>
+                                <customUI:SplitButtonV2.ContentTemplate>
                                     <DataTemplate x:DataType="x:String">
                                         <StackPanel Orientation="Horizontal" Spacing="8">
                                             <FontIcon Glyph="&#xEC50;" FontSize="16"/>
                                             <TextBlock Text="{x:Bind}"/>
                                         </StackPanel>
                                     </DataTemplate>
-                                </customUI:ButtonV2.ContentTemplate>
+                                </customUI:SplitButtonV2.ContentTemplate>
 
-                                <customUI:ButtonV2.Flyout>
+                                <customUI:SplitButtonV2.Flyout>
                                     <Flyout>
 
                                         <CCToolKit:WrapPanel Orientation="Vertical" HorizontalSpacing="15" VerticalSpacing="15">
@@ -579,29 +579,29 @@
                                         </CCToolKit:WrapPanel>
 
                                     </Flyout>
-                                </customUI:ButtonV2.Flyout>
+                                </customUI:SplitButtonV2.Flyout>
 
-                            </customUI:ButtonV2>
+                            </customUI:SplitButtonV2>
 
                         </customUI:SettingsCardV3>
 
                         <customUI:SettingsCardV3 x:Uid="BrowseForFoldersPolicyCreationSettingsCard">
 
-                            <customUI:ButtonV2 x:Uid="FolderBrowseButton"
+                            <customUI:SplitButtonV2 x:Uid="FolderBrowseButton"
                                     ObservedData="{x:Bind ViewModel.filesAndFoldersFolderPaths.Count, Mode=OneWay}"
                                     IsEnabled="{x:Bind ViewModel.FilesAndFoldersElementsAreEnabled, Mode=OneWay}"
                                     Click="{x:Bind ViewModel.FilesAndFoldersBrowseForFoldersButton_Click}">
 
-                                <customUI:ButtonV2.ContentTemplate>
+                                <customUI:SplitButtonV2.ContentTemplate>
                                     <DataTemplate x:DataType="x:String">
                                         <StackPanel Orientation="Horizontal" Spacing="8">
                                             <FontIcon Glyph="&#xEC50;" FontSize="16"/>
                                             <TextBlock Text="{x:Bind}"/>
                                         </StackPanel>
                                     </DataTemplate>
-                                </customUI:ButtonV2.ContentTemplate>
+                                </customUI:SplitButtonV2.ContentTemplate>
 
-                                <customUI:ButtonV2.Flyout>
+                                <customUI:SplitButtonV2.Flyout>
                                     <Flyout>
 
                                         <CCToolKit:WrapPanel Orientation="Vertical" HorizontalSpacing="15" VerticalSpacing="15">
@@ -624,9 +624,9 @@
                                         </CCToolKit:WrapPanel>
 
                                     </Flyout>
-                                </customUI:ButtonV2.Flyout>
+                                </customUI:SplitButtonV2.Flyout>
 
-                            </customUI:ButtonV2>
+                            </customUI:SplitButtonV2>
 
                         </customUI:SettingsCardV3>
 

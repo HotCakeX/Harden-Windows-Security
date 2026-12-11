@@ -1,13 +1,5 @@
-* Fixed a small animation issue in the Secure Vault page.
+* Updated dependencies to the latest versions.
 
-# Secure Vault
-* Add up to five passkeys per Tokens vault and unlock with Windows Hello face recognition, fingerprint, or PIN. Password unlock still works. You can view, rename, and remove passkeys without changing the vault's encryption. Existing vaults are supported. Windows Hello is the only provider tested with the required WebAuthn PRF extension.
-* Imported vaults now stay in their original location instead of being copied to the app's internal folder.
-* Unencrypted exports now include more details for each token.
+* Fixed an issue where preview images of downloaded files sometimes wouldn't load in the Download Manager page.
 
-# Silos
-* Create, open, and resize portable encrypted containers up to 100 GB. Unlock with a password or passkey, then lock the silo when you're done. File contents use AES-256-GCM with a separate key per file. You can add and manage up to five passkeys for each silo.
-* Double-click a .HSSEncryptedSilo file in File Explorer to add it to the Silos list and open it in Secure Vault.
-* Browse files and folders in either list or grid view, with previews for supported images. Add or extract files and folders, or create folders to organize them.
-* When running without elevation, drag files in from File Explorer, drag them out to extract copies, or drop items onto a folder in the same silo to move them. Right-click an item and choose Move up one level to send it to its parent folder.
-* Press Enter to open a selected folder, F2 to rename one selected item, or Delete to remove selected items.
+* User Experience Improvement: Download Manager's shutdown, sleep, and hibernate actions are now one-time choices. When all downloads finish, Download Manager resets the setting to "Do nothing" just before running the selected action. Future downloads won't trigger it again unless you select it again.

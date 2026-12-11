@@ -2988,54 +2988,78 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 				return;
 			}
 
-			try
+			ThumbnailMode thumbnailMode = VideoExtensions.Contains(extension)
+				? ThumbnailMode.VideosView
+				: PictureExtensions.Contains(extension)
+					? ThumbnailMode.PicturesView
+					: ThumbnailMode.SingleItem;
+
+			const int pendingHResult = unchecked((int)0x8000000A);
+			int delayMilliseconds = 250;
+			while (true)
 			{
-				StorageFile file = await StorageFile.GetFileFromPathAsync(filePath);
-
-				ThumbnailMode thumbnailMode = VideoExtensions.Contains(extension)
-					? ThumbnailMode.VideosView
-					: PictureExtensions.Contains(extension)
-						? ThumbnailMode.PicturesView
-						: ThumbnailMode.SingleItem;
-
-				StorageItemThumbnail thumbnail = await file.GetThumbnailAsync(thumbnailMode, 160, ThumbnailOptions.UseCurrentScale);
-
-				if (thumbnail is not null)
+				try
 				{
-					using (thumbnail)
+					previewImageSource = await ReadShellPreviewAsync(filePath, thumbnailMode).ConfigureAwait(false);
+					if (previewImageSource is null && thumbnailMode != ThumbnailMode.ListView)
 					{
-						thumbnail.Seek(0);
-
-						previewImageSource = await Atlas.AppDispatcher.EnqueueAsync(async () =>
-						{
-							BitmapImage bitmap = new();
-							await bitmap.SetSourceAsync(thumbnail);
-							return (ImageSource)bitmap;
-						}).ConfigureAwait(false);
+						// A successful null result means no thumbnail, not pending data. Try a list icon instead.
+						thumbnailMode = ThumbnailMode.ListView;
+						continue;
 					}
+					break;
 				}
-			}
-			catch (COMException ex)
-			{
-				Logger.Write(ex);
+				catch (Exception ex) when (ex.HResult == pendingHResult)
+				{
+					// The failed operation is finished. Issue a fresh request after an asynchronous delay.
+					await Task.Delay(delayMilliseconds).ConfigureAwait(false);
+					delayMilliseconds = Math.Min(30_000, delayMilliseconds * 2);
+					if (!File.Exists(filePath) || !await Atlas.AppDispatcher.EnqueueAsync(() =>
+						DownloadItems.Contains(item) && item.State != DownloadState.Deleted &&
+						string.Equals(item.FilePath, filePath, StringComparison.OrdinalIgnoreCase)).ConfigureAwait(false))
+						break;
+				}
 			}
 
 			await UpdateItemAsync(item, current =>
 			{
-				current.PreviewImageSource = previewImageSource;
+				if (!string.Equals(current.FilePath, filePath, StringComparison.OrdinalIgnoreCase))
+					return;
+
+				current.PreviewImageSource = current.State == DownloadState.Deleted ? null : previewImageSource;
 				current.IsPreviewLoading = false;
 			}).ConfigureAwait(false);
 		}
 		catch (Exception ex)
 		{
-			Logger.Write(ex);
+			Logger.Write($"Preview failed for '{filePath}': {ex}");
 
-			await UpdateItemAsync(item, static current =>
+			await UpdateItemAsync(item, current =>
 			{
+				if (!string.Equals(current.FilePath, filePath, StringComparison.OrdinalIgnoreCase))
+					return;
+
 				current.PreviewImageSource = null;
 				current.IsPreviewLoading = false;
 			}).ConfigureAwait(false);
 		}
+	}
+
+	private static async Task<ImageSource?> ReadShellPreviewAsync(string filePath, ThumbnailMode mode)
+	{
+		StorageFile file = await StorageFile.GetFileFromPathAsync(filePath);
+		using StorageItemThumbnail? thumbnail = await file.GetThumbnailAsync(mode, 160, ThumbnailOptions.UseCurrentScale);
+		if (thumbnail is null)
+			return null;
+
+		thumbnail.Seek(0);
+		// The shell stream must outlive the asynchronous WinUI decode.
+		return await Atlas.AppDispatcher.EnqueueAsync(async () =>
+		{
+			BitmapImage bitmap = new();
+			await bitmap.SetSourceAsync(thumbnail);
+			return (ImageSource)bitmap;
+		}).ConfigureAwait(false);
 	}
 
 	/// <summary>
@@ -3553,7 +3577,14 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 			_completionActionTriggered = true;
 		}
 
-		await ExecuteCompletionActionAsync(CompletionAction).ConfigureAwait(false);
+		// Persist the one-shot reset before Windows can suspend or terminate the app.
+		DownloadCompletionAction action = await Atlas.AppDispatcher.EnqueueAsync(() =>
+		{
+			DownloadCompletionAction selectedAction = CompletionAction;
+			CompletionAction = DownloadCompletionAction.None;
+			return selectedAction;
+		}).ConfigureAwait(false);
+		await ExecuteCompletionActionAsync(action).ConfigureAwait(false);
 	}
 
 	private static Task ExecuteCompletionActionAsync(DownloadCompletionAction action)

@@ -126,6 +126,15 @@ internal sealed partial class SettingsVM : ViewModelBase
 			if (SP(ref field, value))
 			{
 				Atlas.Settings.ApplicationGlobalFlowDirection = field ? "LeftToRight" : "RightToLeft";
+
+				MainWindowVM.SetCaptionButtonsFlowDirection(field ? FlowDirection.LeftToRight : FlowDirection.RightToLeft);
+
+				// Needs to run via Dispatcher, otherwise the 1st double-click on the UI elements register as pass-through, meaning they will resize the window as if we clicked on an empty area on the TitleBar.
+				_ = Atlas.AppDispatcher.TryEnqueue(DispatcherQueuePriority.Normal, static () =>
+				{
+					// Get reference to the MainWindow and refresh the localized content
+					App.MainWindow?.SetRegionsForCustomTitleBar();
+				});
 			}
 		}
 	} = string.Equals(Atlas.Settings.ApplicationGlobalFlowDirection, "LeftToRight", StringComparison.OrdinalIgnoreCase);
@@ -238,6 +247,27 @@ internal sealed partial class SettingsVM : ViewModelBase
 		}
 
 		return language;
+	}
+
+	/// <summary>
+	/// Determines whether the specified language is written from right to left, such as Hebrew.
+	/// Uses the layout direction that Windows reports for the language so any right-to-left language added in the future is detected automatically.
+	/// </summary>
+	/// <param name="language">The language token stored in the app settings.</param>
+	/// <returns>True if the language uses right-to-left layout, otherwise false.</returns>
+	private static bool IsRightToLeftLanguage(string language)
+	{
+		try
+		{
+			Windows.Globalization.Language languageInfo = new(GetLanguageResourceId(language));
+			return languageInfo.LayoutDirection is Windows.Globalization.LanguageLayoutDirection.Rtl;
+		}
+		catch (Exception ex)
+		{
+			// Fall back to left-to-right if Windows could not process the language tag.
+			Logger.Write(ex);
+			return false;
+		}
 	}
 
 	private static bool IsUnavailableLanguageAddonResource(string language) => IsLanguageAddonResource(language) && !ExtraLanguagesPack1Installed;
@@ -486,6 +516,10 @@ internal sealed partial class SettingsVM : ViewModelBase
 				ApplicationLanguages.PrimaryLanguageOverride = GetLanguageResourceId(x);
 				Atlas.Settings.ApplicationGlobalLanguage = x;
 
+				// Automatically adjust the UI flow direction based on the selected language.
+				// Right-to-left languages switch the UI to right-to-left, all other languages switch it to left-to-right.
+				UIFlowDirectionToggleSwitch = !IsRightToLeftLanguage(x);
+
 				// Get reference to the MainWindow and refresh the localized content
 				App.MainWindow?.RefreshLocalizedContent();
 
@@ -563,22 +597,6 @@ internal sealed partial class SettingsVM : ViewModelBase
 	/// Set the year for the copyright section
 	/// </summary>
 	internal readonly string CopyRightSettingsExpanderDescription = $"© {DateTime.Now.Year}. All rights reserved.";
-
-	/// <summary>
-	/// Executed when flow direction toggle is changed.
-	/// </summary>
-	[DynamicWindowsRuntimeCast(typeof(ToggleSwitch))]
-	internal void FlowDirectionToggleSwitch_Toggled(object sender, RoutedEventArgs e)
-	{
-		MainWindowVM.SetCaptionButtonsFlowDirection(((ToggleSwitch)sender).IsOn ? FlowDirection.LeftToRight : FlowDirection.RightToLeft);
-
-		// Needs to run via Dispatcher, otherwise the 1st double-click on the UI elements register as pass-through, meaning they will resize the window as if we clicked on an empty area on the TitleBar.
-		_ = Atlas.AppDispatcher.TryEnqueue(DispatcherQueuePriority.Normal, static () =>
-		{
-			// Get reference to the MainWindow and refresh the localized content
-			App.MainWindow?.SetRegionsForCustomTitleBar();
-		});
-	}
 
 	// Only Dark theme looks good when Acrylic Thin or custom backdrop brushes are used.
 	[DynamicWindowsRuntimeCast(typeof(ComboBox))]

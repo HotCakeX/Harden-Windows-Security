@@ -571,7 +571,6 @@
                                 <FontIcon Glyph="&#xE9AB;" />
                             </customUI:SettingsCardV2.HeaderIcon>
                             <ToggleSwitch IsOn="{x:Bind ViewModel.UIFlowDirectionToggleSwitch, Mode=TwoWay}"
-                                          Toggled="{x:Bind ViewModel.FlowDirectionToggleSwitch_Toggled}"
                                           x:Uid="UIFlowDirectionToggleSwitch" />
                         </customUI:SettingsCardV2>
                         <customUI:SettingsCardV2 Header="Extra Languages Pack 1 Add-on"

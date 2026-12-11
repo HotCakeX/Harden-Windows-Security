@@ -1,1 +1,5 @@
+Updated dependencies to the latest versions. Many of them are security related.
+
 * Made it easier to view the selected files/folders in the app. Related feedback: https://github.com/HotCakeX/Harden-Windows-Security/issues/1267
+
+* User Experience Improvement: When changing languages in the settings page, the app will automatically adjust the left-to-right or right-to-left toggle based on the selected language. You can still override the direction by using the same toggle.

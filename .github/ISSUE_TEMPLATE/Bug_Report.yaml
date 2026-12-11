@@ -66,13 +66,13 @@ body:
     attributes:
       label: Windows Version
       description: The version or build number of the Windows you're using. You can view it in the Windows Settings -> System -> About. You can also access that area by pressing `Win + R` keys simultaneously, typing `ms-settings:about` and pressing enter.
-      placeholder: E.g., 25H2 - 26200.8117
+      placeholder: E.g., 26H2 - 26300.8117
     validations:
       required: true
   - type: input
     attributes:
       label: App Version
       description: The version of the app you are using. You can view it in the app's Settings page -> About. You can also view app versions in the Windows Settings -> Installed Apps -> Select an app and choose "Advanced options".
-      placeholder: E.g., 2.0.56.0
+      placeholder: E.g., 2.0.86.0
     validations:
       required: true

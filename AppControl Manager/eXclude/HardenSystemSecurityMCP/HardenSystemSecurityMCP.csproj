@@ -8,7 +8,7 @@
         <EnableMsixTooling>true</EnableMsixTooling>
         <WindowsSdkPackageVersion>10.0.28000.87</WindowsSdkPackageVersion>
         <Version>$(FileVersion)</Version>
-        <FileVersion>1.0.3.0</FileVersion>
+        <FileVersion>1.0.4.0</FileVersion>
         <AssemblyVersion>$(FileVersion)</AssemblyVersion>
         <AssemblyName>HardenSystemSecurityMCP</AssemblyName>
         <AssemblyProduct>Harden System Security MCP Server</AssemblyProduct>

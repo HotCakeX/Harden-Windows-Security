@@ -1,5 +1,0 @@
-* Updated dependencies to the latest versions.
-
-* Fixed an issue where preview images of downloaded files sometimes wouldn't load in the Download Manager page.
-
-* User Experience Improvement: Download Manager's shutdown, sleep, and hibernate actions are now one-time choices. When all downloads finish, Download Manager resets the setting to "Do nothing" just before running the selected action. Future downloads won't trigger it again unless you select it again.

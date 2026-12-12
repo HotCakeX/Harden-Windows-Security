@@ -237,17 +237,17 @@ internal sealed partial class SecureVault
 	}
 
 	/// <summary>
-	/// Double-clicking a folder opens it.
+	/// Double-clicking a folder opens it, and double-clicking a file shows it in the viewer of the app.
 	/// </summary>
 	[DynamicWindowsRuntimeCast(typeof(ListViewBase))]
 	private void SiloEntries_DoubleTapped(object sender, DoubleTappedRoutedEventArgs args)
 	{
 		if (sender is ListViewBase view)
-			_ = OpenSelectedSiloFolder(view);
+			_ = OpenSelectedSiloEntry(view);
 	}
 
 	/// <summary>
-	/// Pressing Enter on a folder opens it, and Backspace goes up one folder like in File Explorer.
+	/// Pressing Enter opens the selected folder or file, and Backspace goes up one folder like in File Explorer.
 	/// Pressing Delete removes the selected entries, and F2 renames the selected entry if there is only one.
 	/// </summary>
 	[DynamicWindowsRuntimeCast(typeof(ListViewBase))]
@@ -255,7 +255,8 @@ internal sealed partial class SecureVault
 	{
 		if (args.Key == VirtualKey.Enter && sender is ListViewBase view)
 		{
-			args.Handled = OpenSelectedSiloFolder(view);
+			// A held key doesn't reopen the file after its viewer was closed with the same key.
+			args.Handled = args.KeyStatus.WasKeyDown || OpenSelectedSiloEntry(view);
 		}
 		else if (args.Key == VirtualKey.Back && SilosVM.CanNavigateUp)
 		{
@@ -276,12 +277,15 @@ internal sealed partial class SecureVault
 		}
 	}
 
-	private bool OpenSelectedSiloFolder(ListViewBase view)
+	private bool OpenSelectedSiloEntry(ListViewBase view)
 	{
-		if (view.SelectedItems.Count != 1 || view.SelectedItem is not SiloEntryItem { IsFolder: true } folder)
+		if (view.SelectedItems.Count != 1 || view.SelectedItem is not SiloEntryItem entry)
 			return false;
 
-		SilosVM.OpenFolder(folder);
+		if (entry.IsFolder)
+			SilosVM.OpenFolder(entry);
+		else
+			SilosVM.OpenFile(entry);
 		return true;
 	}
 

@@ -38,6 +38,11 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Foundation;
+using Windows.Graphics.DirectX;
+using Windows.Graphics.Imaging;
+using Windows.Media;
+using Windows.Media.Core;
+using Windows.Media.Playback;
 using Windows.Storage;
 using Windows.Storage.FileProperties;
 using Windows.Storage.Streams;
@@ -194,6 +199,8 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 
 	internal bool HasSelectedEntries { get; private set => SP(ref field, value); }
 	internal bool HasSingleSelectedEntry { get; private set => SP(ref field, value); }
+	internal bool CanOpenSelectedEntry { get; private set => SP(ref field, value); }
+	internal bool CanOpenSelectedEntryAsText { get; private set => SP(ref field, value); }
 	internal bool CanNavigateUp { get; private set => SP(ref field, value); }
 
 	#endregion
@@ -224,6 +231,43 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		OnPropertyChanged(nameof(ListLayoutVisibility));
 		OnPropertyChanged(nameof(GridLayoutVisibility));
 		UpdateSelectedEntries([]);
+	}
+
+	#endregion
+
+	#region Sorting
+
+	// How the content of the opened silo is sorted, for as long as the app runs.
+
+	internal bool IsSortedByName => !IsSortedByDate;
+
+	internal bool IsSortedByDate { get; private set; }
+
+	internal bool IsSortAscending => !IsSortDescending;
+
+	internal bool IsSortDescending { get; private set; }
+
+	internal void SortByName_Click() => SetSort(byDate: false, descending: IsSortDescending);
+
+	internal void SortByDate_Click() => SetSort(byDate: true, descending: IsSortDescending);
+
+	internal void SortAscending_Click() => SetSort(byDate: IsSortedByDate, descending: false);
+
+	internal void SortDescending_Click() => SetSort(byDate: IsSortedByDate, descending: true);
+
+	/// <summary>
+	/// Sorts the content by name or by date modified, in ascending or descending order.
+	/// </summary>
+	private void SetSort(bool byDate, bool descending)
+	{
+		IsSortedByDate = byDate;
+		IsSortDescending = descending;
+		OnPropertyChanged(nameof(IsSortedByName));
+		OnPropertyChanged(nameof(IsSortedByDate));
+		OnPropertyChanged(nameof(IsSortAscending));
+		OnPropertyChanged(nameof(IsSortDescending));
+		if (OpenedSilo is not null)
+			RefreshEntries();
 	}
 
 	#endregion
@@ -965,6 +1009,10 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		if (ReferenceEquals(activePasskeyDialogSilo, silo))
 			activePasskeyDialog?.Hide();
 
+		// The viewer only shows files of the opened silo.
+		if (ReferenceEquals(OpenedSilo, silo))
+			SiloFileViewer.Close();
+
 		bool wasUnlocked = silo.IsUnlocked;
 		silo.Lock();
 		if (ReferenceEquals(OpenedSilo, silo))
@@ -1355,31 +1403,59 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 
 	/// <summary>
 	/// Shows a dialog with one text box and returns the trimmed text, or null when the dialog was cancelled.
+	/// When <paramref name="splitExtension"/> is true, the extension is edited in a second text box so it isn't changed by accident, and the returned text joins both boxes.
 	/// </summary>
-	private static async Task<string?> ShowTextInputDialogAsync(string title, string header, string initialText, string primaryButtonText)
+	private static async Task<string?> ShowTextInputDialogAsync(string title, string header, string initialText, string primaryButtonText, bool splitExtension = false)
 	{
+		// Like File Explorer, a name that is only an extension, such as .gitignore, or has a space after its last period has no extension.
+		string extension = splitExtension ? Path.GetExtension(initialText) : string.Empty;
+		if (extension.Length == initialText.Length || extension.Contains(' '))
+			extension = string.Empty;
+
 		TextBox inputTextBox = new()
 		{
 			Header = header,
-			Text = initialText,
-			Width = 360D
+			Text = initialText[..^extension.Length],
+			Width = splitExtension ? 240D : 360D
 		};
+
+		TextBox? extensionTextBox = null;
+		UIElement dialogContent = inputTextBox;
+		if (splitExtension)
+		{
+			extensionTextBox = new()
+			{
+				Header = "Extension",
+				Text = extension.TrimStart('.'),
+				Width = 112D
+			};
+			StackPanel namePanel = new()
+			{
+				Orientation = Orientation.Horizontal,
+				Spacing = 8D
+			};
+			namePanel.Children.Add(inputTextBox);
+			namePanel.Children.Add(extensionTextBox);
+			dialogContent = namePanel;
+		}
 
 		using ContentDialogV2 inputDialog = new()
 		{
 			Title = title,
-			Content = inputTextBox,
+			Content = dialogContent,
 			PrimaryButtonText = primaryButtonText,
 			CloseButtonText = Atlas.GetStr("Cancel"),
 			DefaultButton = ContentDialogButton.Primary
 		};
 
 		bool submittedWithEnter = false;
-		inputTextBox.KeyDown += (sender, args) => _ = SecureVaultDialogs.TryHandleEnterKey(args, () =>
+		void SubmitWithEnter(KeyRoutedEventArgs args) => _ = SecureVaultDialogs.TryHandleEnterKey(args, () =>
 		{
 			submittedWithEnter = true;
 			inputDialog.Hide();
 		});
+		inputTextBox.KeyDown += (sender, args) => SubmitWithEnter(args);
+		extensionTextBox?.KeyDown += (sender, args) => SubmitWithEnter(args);
 		inputDialog.Opened += (sender, args) =>
 		{
 			inputTextBox.SelectAll();
@@ -1387,11 +1463,12 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		};
 
 		ContentDialogResult result = await inputDialog.ShowAsync();
-		if (result != ContentDialogResult.Primary && !submittedWithEnter)
+		if ((result != ContentDialogResult.Primary && !submittedWithEnter) || string.IsNullOrWhiteSpace(inputTextBox.Text))
 			return null;
 
-		string text = inputTextBox.Text.Trim();
-		return text.Length == 0 ? null : text;
+		// The extension is joined back with a period, and an empty extension box leaves the name without one.
+		string newExtension = extensionTextBox?.Text.Trim().TrimStart('.') ?? string.Empty;
+		return (newExtension.Length == 0 ? inputTextBox.Text : string.Concat(inputTextBox.Text, ".", newExtension)).Trim();
 	}
 
 	#endregion
@@ -1491,7 +1568,7 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 	}
 
 	/// <summary>
-	/// Rebuilds the list of the current folder. Folders come first, then files, both sorted by name.
+	/// Rebuilds the list of the current folder. Folders come first, then files, both in the order chosen in the sort menu.
 	/// </summary>
 	private void RefreshEntries()
 	{
@@ -1518,9 +1595,18 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 				items.Add(new SiloEntryItem(child));
 		}
 
-		items.Sort(static (left, right) => left.IsFolder != right.IsFolder
-			? (left.IsFolder ? -1 : 1)
-			: string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
+		// Entries with the same date are sorted by name.
+		bool byDate = IsSortedByDate;
+		int direction = IsSortDescending ? -1 : 1;
+		items.Sort((left, right) =>
+		{
+			if (left.IsFolder != right.IsFolder)
+				return left.IsFolder ? -1 : 1;
+			int order = byDate ? left.Entry.LastWriteTimeUtcTicks.CompareTo(right.Entry.LastWriteTimeUtcTicks) : 0;
+			if (order == 0)
+				order = string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase);
+			return order * direction;
+		});
 		Entries = new(items);
 		UpdateSelectedEntries([]);
 		EmptyFolderPlaceholderVisibility = items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -1556,6 +1642,8 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		}
 		HasSelectedEntries = selectedEntries.Count > 0;
 		HasSingleSelectedEntry = selectedEntries.Count == 1;
+		CanOpenSelectedEntry = HasSingleSelectedEntry && SiloFileViewer.CanOpen(selectedEntries[0].Entry);
+		CanOpenSelectedEntryAsText = HasSingleSelectedEntry && SiloFileViewer.CanOpenAsText(selectedEntries[0].Entry);
 	}
 
 	/// <summary>
@@ -1572,7 +1660,8 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 
 	#region Thumbnails
 
-	// Images up to this size are decrypted in memory to show a preview of their content.
+	// Images and SVGs up to this size are decrypted in memory to show a preview of their content.
+	// Videos have no limit, because their preview only reads the few parts of them that it needs.
 	private const long MaxThumbnailSourceBytes = 50L * 1024L * 1024L;
 	private const int MaxCachedContentThumbnails = 512;
 
@@ -1580,18 +1669,31 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 	private const double LargeThumbnailMinimumWidth = 64D;
 	private const string TypeIconFolderName = "SiloTypeIcons";
 
+	// E_PENDING, which the shell reports while it is still making a thumbnail. Asking for the thumbnail again after a while gets it.
+	private const int ThumbnailPendingHResult = unchecked((int)0x8000000A);
+
+	// The delay before a pending thumbnail is asked for again starts at a quarter of a second and doubles up to this one,
+	// so a thumbnail is waited for about a minute in total before it is given up on.
+	private const int MaxThumbnailRetryDelayMilliseconds = 32_000;
+
 	// Decoding is serialized because every content thumbnail holds its decrypted file in memory while it is decoded.
 	private static readonly SemaphoreSlim ContentThumbnailGate = new(1, 1);
 
+	// Videos get their previews one at a time in their own queue, so the previews of images don't wait behind them.
+	private static readonly SemaphoreSlim VideoThumbnailGate = new(1, 1);
+
+	// A video that shows no frame within this time, such as a damaged one, gets the icon of its type instead.
+	private static readonly TimeSpan VideoThumbnailTimeout = TimeSpan.FromSeconds(5D);
+
 	// The formats that the built-in Windows image decoders read. HEIF and WebP need their codecs from the Microsoft Store,
 	// and a file that can't be decoded simply shows the icon of its type instead.
-	private static readonly HashSet<string> DecodableImageExtensions = new(StringComparer.OrdinalIgnoreCase)
+	internal static readonly HashSet<string> DecodableImageExtensions = new(StringComparer.OrdinalIgnoreCase)
 	{
 		".jpg", ".jpeg", ".jfif", ".png", ".bmp", ".gif", ".tif", ".tiff", ".ico", ".webp", ".heic", ".heif", ".jxr", ".wdp"
 	};
 
-	// Previews made from the decrypted content of unlocked silos. Cleared whenever a silo is locked.
-	private readonly Dictionary<string, ImageSource> contentThumbnails = new(StringComparer.Ordinal);
+	// Previews made from the decrypted content of unlocked silos, and null for the videos that have none. Cleared whenever a silo is locked.
+	private readonly Dictionary<string, ImageSource?> contentThumbnails = new(StringComparer.Ordinal);
 
 	// The icon of every file type, which never contains anything from a silo, so it is kept for the lifetime of the app.
 	private readonly Dictionary<string, Task<ImageSource?>> typeIcons = new(StringComparer.OrdinalIgnoreCase);
@@ -1600,7 +1702,7 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 	private int thumbnailGeneration;
 
 	/// <summary>
-	/// Shows the thumbnail of the entry that the Image displays. Images get a preview of their content, everything else gets
+	/// Shows the thumbnail of the entry that the Image displays. Images, SVGs and videos get a preview of their content, everything else gets
 	/// the icon of its type, the same way File Explorer does. It never throws, because it runs from Image events.
 	/// </summary>
 	internal async Task LoadThumbnailAsync(Image image)
@@ -1613,8 +1715,15 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		try
 		{
 			ImageSource? source = null;
-			if (!item.IsFolder && item.Entry.Length is > 0L and <= MaxThumbnailSourceBytes && DecodableImageExtensions.Contains(Path.GetExtension(item.Name)))
-				source = await GetContentThumbnailAsync(container, item.Entry, logicalSize, large);
+			if (!item.IsFolder && item.Entry.Length > 0L)
+			{
+				string extension = Path.GetExtension(item.Name);
+				bool isSvg = string.Equals(extension, ".svg", StringComparison.OrdinalIgnoreCase);
+				if (item.Entry.Length <= MaxThumbnailSourceBytes && (isSvg || DecodableImageExtensions.Contains(extension)))
+					source = await GetContentThumbnailAsync(container, item.Entry, logicalSize, large, isSvg);
+				else if (SiloFileViewer.MediaContentTypes.TryGetValue(extension, out string? contentType) && contentType.StartsWith("video/", StringComparison.Ordinal))
+					source = await GetVideoThumbnailAsync(image, item, container, contentType, logicalSize, large);
+			}
 
 			source ??= await GetTypeIconAsync(item, logicalSize, large);
 
@@ -1632,7 +1741,7 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 	/// Decrypts an image into memory and decodes a thumbnail of it. Nothing of it is ever written to the disk.
 	/// Returns null when the image can't be decoded or the silo was locked meanwhile.
 	/// </summary>
-	private async Task<ImageSource?> GetContentThumbnailAsync(SiloContainer container, SiloCatalogEntry entry, int logicalSize, bool large)
+	private async Task<ImageSource?> GetContentThumbnailAsync(SiloContainer container, SiloCatalogEntry entry, int logicalSize, bool large, bool isSvg)
 	{
 		string key = string.Concat(large ? "L|" : "S|", Convert.ToBase64String(entry.ContentId.Span));
 		if (contentThumbnails.TryGetValue(key, out ImageSource? cachedThumbnail))
@@ -1654,16 +1763,29 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 			if (generation != thumbnailGeneration)
 				return null;
 
-			// Only the width is set, so the decoder keeps the aspect ratio and decodes at the physical size of the Image.
-			BitmapImage bitmap = new()
-			{
-				DecodePixelType = DecodePixelType.Logical,
-				DecodePixelWidth = logicalSize
-			};
+			ImageSource thumbnail;
 			using (MemoryStream memoryStream = new(content, 0, (int)entry.Length, writable: false))
 			using (IRandomAccessStream stream = memoryStream.AsRandomAccessStream())
 			{
-				await bitmap.SetSourceAsync(stream);
+				if (isSvg)
+				{
+					// No size is set, so the SVG is drawn at the size of the Image with its aspect ratio, the same way the viewer draws it.
+					SvgImageSource svg = new();
+					if (await svg.SetSourceAsync(stream) != SvgImageSourceLoadStatus.Success)
+						throw new InvalidDataException("The SVG image could not be loaded.");
+					thumbnail = svg;
+				}
+				else
+				{
+					// Only the width is set, so the decoder keeps the aspect ratio and decodes at the physical size of the Image.
+					BitmapImage bitmap = new()
+					{
+						DecodePixelType = DecodePixelType.Logical,
+						DecodePixelWidth = logicalSize
+					};
+					await bitmap.SetSourceAsync(stream);
+					thumbnail = bitmap;
+				}
 			}
 
 			if (generation != thumbnailGeneration)
@@ -1671,8 +1793,8 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 
 			if (contentThumbnails.Count >= MaxCachedContentThumbnails)
 				contentThumbnails.Clear();
-			contentThumbnails[key] = bitmap;
-			return bitmap;
+			contentThumbnails[key] = thumbnail;
+			return thumbnail;
 		}
 		catch (Exception ex)
 		{
@@ -1685,6 +1807,127 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 			if (content is not null)
 				CryptographicOperations.ZeroMemory(content);
 			_ = ContentThumbnailGate.Release();
+		}
+	}
+
+	/// <summary>
+	/// Makes the thumbnail of a video from its frame a tenth of the way in. Only the blocks that the player reads are decrypted, which are the index
+	/// of the video and the data around that frame, so a video of many gigabytes takes about as long as a small one. Nothing of it is ever written to the disk.
+	/// Returns null when Windows can't decode the video, the Image no longer shows it or the silo was locked meanwhile.
+	/// </summary>
+	private async Task<ImageSource?> GetVideoThumbnailAsync(Image image, SiloEntryItem item, SiloContainer container, string contentType, int logicalSize, bool large)
+	{
+		string key = string.Concat(large ? "L|" : "S|", Convert.ToBase64String(item.Entry.ContentId.Span));
+		if (contentThumbnails.TryGetValue(key, out ImageSource? cachedThumbnail))
+			return cachedThumbnail;
+
+		int generation = thumbnailGeneration;
+		await VideoThumbnailGate.WaitAsync();
+		try
+		{
+			// A video that was scrolled away while it waited is skipped, so the ones on the screen don't wait behind it.
+			if (generation != thumbnailGeneration || !ReferenceEquals(OpenedSilo?.Container, container) || !image.IsLoaded || !ReferenceEquals(image.DataContext, item))
+				return null;
+
+			// Another Image of the same entry may have finished it while this one was waiting.
+			if (contentThumbnails.TryGetValue(key, out cachedThumbnail))
+				return cachedThumbnail;
+
+			SoftwareBitmapSource? thumbnail = null;
+			try
+			{
+				int pixelSize = (int)Math.Ceiling(logicalSize * (image.XamlRoot?.RasterizationScale ?? 1D));
+				thumbnail = await CreateVideoThumbnailAsync(container, item.Entry, contentType, pixelSize);
+			}
+			catch (Exception ex)
+			{
+				// Windows has no decoder for the video, or the video is damaged. Reads also fail once the silo is locked, which isn't logged.
+				if (generation == thumbnailGeneration)
+					Logger.Write(ex);
+			}
+
+			// The silo was locked while the thumbnail was made. No Image and no cache has it yet, so it is safe to dispose.
+			if (generation != thumbnailGeneration)
+			{
+				thumbnail?.Dispose();
+				return null;
+			}
+
+			// A video without a thumbnail is remembered too, so it isn't tried again until the silo is locked.
+			if (contentThumbnails.Count >= MaxCachedContentThumbnails)
+				contentThumbnails.Clear();
+			contentThumbnails[key] = thumbnail;
+			return thumbnail;
+		}
+		finally
+		{
+			_ = VideoThumbnailGate.Release();
+		}
+	}
+
+	/// <summary>
+	/// Plays a video muted and hidden, from the same stream the viewer plays it from, and copies its first frame, a tenth of the way in.
+	/// The GPU shrinks the frame while copying it, so its longer side is the given number of pixels and the aspect ratio of the video is kept.
+	/// </summary>
+	private static async Task<SoftwareBitmapSource> CreateVideoThumbnailAsync(SiloContainer container, SiloCatalogEntry entry, string contentType, int pixelSize)
+	{
+		using SiloFileViewer.SiloEntryStream stream = new(container, entry);
+		using IRandomAccessStream source = stream.AsRandomAccessStream();
+		using MediaSource media = MediaSource.CreateFromStream(source, contentType);
+		await media.OpenAsync();
+
+		TaskCompletionSource<VideoFrame> frameSource = new(TaskCreationOptions.RunContinuationsAsynchronously);
+		using MediaPlayer player = new()
+		{
+			IsVideoFrameServerEnabled = true,
+			IsMuted = true
+		};
+
+		// Keeps the hidden player out of the media controls of Windows.
+		player.CommandManager.IsEnabled = false;
+		player.VideoFrameAvailable += (sender, args) =>
+		{
+			if (frameSource.Task.IsCompleted)
+				return;
+
+			try
+			{
+				uint width = sender.PlaybackSession.NaturalVideoWidth;
+				uint height = sender.PlaybackSession.NaturalVideoHeight;
+				double ratio = pixelSize / (double)Math.Max(Math.Max(width, height), 1U);
+				VideoFrame frame = VideoFrame.CreateAsDirect3D11SurfaceBacked(DirectXPixelFormat.B8G8R8A8UIntNormalized, Math.Max((int)(width * ratio), 1), Math.Max((int)(height * ratio), 1));
+				sender.CopyFrameToVideoSurface(frame.Direct3DSurface);
+
+				// A frame that arrives after the wait gave up is disposed right away.
+				if (!frameSource.TrySetResult(frame))
+					frame.Dispose();
+			}
+			catch (Exception ex)
+			{
+				_ = frameSource.TrySetException(ex);
+			}
+		};
+		player.MediaFailed += (sender, args) => _ = frameSource.TrySetException(new InvalidDataException(args.ErrorMessage, args.ExtendedErrorCode));
+
+		// The frame a tenth of the way in is past the black frames that many videos start with.
+		player.Source = new MediaPlaybackItem(media, (media.Duration ?? TimeSpan.Zero) / 10D);
+		player.Play();
+		try
+		{
+			// A damaged video that never shows a frame gets the icon of its type after a while.
+			using VideoFrame firstFrame = await frameSource.Task.WaitAsync(VideoThumbnailTimeout);
+
+			// The bitmap must not be disposed. XAML can read its pixels again long after SetBitmapAsync, for example when the list is rebuilt by a search,
+			// and reading a disposed bitmap crashes the app inside XAML where it can't be caught.
+			// It is released together with the SoftwareBitmapSource once no Image and no cache refers to it anymore.
+			SoftwareBitmap bitmap = await SoftwareBitmap.CreateCopyFromSurfaceAsync(firstFrame.Direct3DSurface, BitmapAlphaMode.Ignore);
+			SoftwareBitmapSource thumbnail = new();
+			await thumbnail.SetBitmapAsync(bitmap);
+			return thumbnail;
+		}
+		finally
+		{
+			_ = frameSource.TrySetCanceled();
 		}
 	}
 
@@ -1711,7 +1954,7 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 	/// <summary>
 	/// The files inside a silo don't exist on the disk, so the shell is asked for the thumbnail of an empty placeholder
 	/// with the same extension, exactly the way the TopBar of the Harden System Security app gets the thumbnails of files. The placeholder contains nothing
-	/// and is deleted right away, so the shell only ever sees the extension.
+	/// and is deleted once the icon is loaded, so the shell only ever sees the extension.
 	/// </summary>
 	private static async Task<ImageSource?> LoadTypeIconAsync(bool isFolder, string extension, int logicalSize, bool large)
 	{
@@ -1719,34 +1962,49 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		try
 		{
 			_ = Directory.CreateDirectory(placeholderRoot);
-			ThumbnailMode mode = large ? ThumbnailMode.SingleItem : ThumbnailMode.ListView;
-			StorageItemThumbnail thumbnail;
-			if (isFolder)
+			string placeholderPath = placeholderRoot;
+			if (!isFolder)
 			{
-				StorageFolder folder = await StorageFolder.GetFolderFromPathAsync(placeholderRoot);
-				thumbnail = await folder.GetThumbnailAsync(mode, (uint)logicalSize, ThumbnailOptions.UseCurrentScale);
-			}
-			else
-			{
-				string placeholderPath = Path.Join(placeholderRoot, string.Concat("placeholder", extension));
+				placeholderPath = Path.Join(placeholderRoot, string.Concat("placeholder", extension));
 				await File.WriteAllBytesAsync(placeholderPath, []);
-				StorageFile file = await StorageFile.GetFileFromPathAsync(placeholderPath);
-				thumbnail = await file.GetThumbnailAsync(mode, (uint)logicalSize, ThumbnailOptions.UseCurrentScale);
 			}
 
-			using (thumbnail)
+			// A thumbnail that the shell is still making is pending. The placeholder is kept, and the thumbnail is asked for again after a delay
+			// that doubles every time, like the Download Manager VM waits for the thumbnails of its files.
+			ThumbnailMode mode = large ? ThumbnailMode.SingleItem : ThumbnailMode.ListView;
+			int delayMilliseconds = 250;
+			while (true)
 			{
-				// Windows returns no thumbnail when there is none.
-				if (thumbnail is null || thumbnail.Size == 0UL)
-					return null;
-
-				BitmapImage bitmap = new()
+				try
 				{
-					DecodePixelType = DecodePixelType.Logical,
-					DecodePixelWidth = logicalSize
-				};
-				await bitmap.SetSourceAsync(thumbnail);
-				return bitmap;
+					IStorageItemProperties placeholder = isFolder
+						? await StorageFolder.GetFolderFromPathAsync(placeholderPath)
+						: await StorageFile.GetFileFromPathAsync(placeholderPath);
+					using StorageItemThumbnail? thumbnail = await placeholder.GetThumbnailAsync(mode, (uint)logicalSize, ThumbnailOptions.UseCurrentScale);
+
+					// A request that succeeds without a thumbnail means there is none in this mode, so the list icon is asked for instead.
+					if (thumbnail is null || thumbnail.Size == 0UL)
+					{
+						if (mode == ThumbnailMode.ListView)
+							return null;
+						mode = ThumbnailMode.ListView;
+						continue;
+					}
+
+					BitmapImage bitmap = new()
+					{
+						DecodePixelType = DecodePixelType.Logical,
+						DecodePixelWidth = logicalSize
+					};
+					await bitmap.SetSourceAsync(thumbnail);
+					return bitmap;
+				}
+				catch (Exception ex) when (ex.HResult == ThumbnailPendingHResult && delayMilliseconds <= MaxThumbnailRetryDelayMilliseconds)
+				{
+					// The failed request is finished. A new one is made after the delay.
+					await Task.Delay(delayMilliseconds);
+					delayMilliseconds *= 2;
+				}
 			}
 		}
 		catch (Exception ex)
@@ -1841,7 +2099,7 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		});
 	}
 
-	internal void SiloEntries_DragItemsCompleted(ListViewBase sender, DragItemsCompletedEventArgs args) => draggedEntries = null;
+	internal void SiloEntries_DragItemsCompleted() => draggedEntries = null;
 
 	/// <summary>
 	/// Accepts entries of the opened silo dragged over one of its folders. Anything else is left to the Silos section,
@@ -2530,6 +2788,59 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		}
 	}
 
+	/// <summary>
+	/// Shows the selected file in the viewer of the app.
+	/// </summary>
+	internal void OpenSelected_Click()
+	{
+		if (selectedEntries.Count == 1)
+			OpenFile(selectedEntries[0]);
+	}
+
+	/// <summary>
+	/// Shows the selected file as text, for a type of file that has no viewer in the app.
+	/// </summary>
+	internal void OpenSelectedAsText_Click()
+	{
+		if (selectedEntries.Count == 1)
+			OpenFile(selectedEntries[0], asText: true);
+	}
+
+	/// <summary>
+	/// Shows a file in the viewer of the app. It is decrypted in memory while the viewer reads it, and nothing is written to the disk.
+	/// </summary>
+	internal async void OpenFile(SiloEntryItem entry, bool asText = false)
+	{
+		SiloContainer? container = OpenedSilo?.Container;
+		if (container is null || entry.IsFolder || !AreElementsEnabled)
+			return;
+
+		bool canOpenAsText = SiloFileViewer.CanOpenAsText(entry.Entry);
+		if (asText ? !canOpenAsText : !SiloFileViewer.CanOpen(entry.Entry))
+		{
+			MainInfoBar.WriteInfo(string.Concat("\"", entry.Name, canOpenAsText
+				? "\" has no viewer in the app. Use \"Open as text\" to show it as text, or extract it to open it with another app."
+				: "\" can't be shown in the app. Extract it to open it with another app."));
+			return;
+		}
+
+		// The previous and next buttons of the viewer go through the files of the folder in the order of the list.
+		List<SiloCatalogEntry> folder = new(Entries.Count);
+		foreach (SiloEntryItem item in Entries)
+			folder.Add(item.Entry);
+
+		try
+		{
+			await SiloFileViewer.ShowAsync(container, entry.Entry, folder, asText);
+		}
+		catch (Exception ex)
+		{
+			// A file that fails because its silo was locked while it loaded isn't an error.
+			if (container.IsAvailable)
+				MainInfoBar.WriteError(ex);
+		}
+	}
+
 	internal async void RenameSelected_Click()
 	{
 		SiloContainer? container = OpenedSilo?.Container;
@@ -2539,7 +2850,7 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		SiloEntryItem entry = selectedEntries[0];
 		try
 		{
-			string? newName = await ShowTextInputDialogAsync(entry.IsFolder ? "Rename folder" : "Rename file", "New name", entry.Name, "Rename");
+			string? newName = await ShowTextInputDialogAsync(entry.IsFolder ? "Rename folder" : "Rename file", "New name", entry.Name, "Rename", splitExtension: !entry.IsFolder);
 			if (newName is null || string.Equals(newName, entry.Name, StringComparison.Ordinal))
 				return;
 

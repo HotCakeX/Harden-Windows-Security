@@ -74,6 +74,13 @@ internal static unsafe partial class NativeMethods
 	internal const uint PROCESS_CREATION_DESKTOP_APP_BREAKAWAY_DISABLE_PROCESS_TREE = 0x02;
 	internal const uint PROCESS_CREATION_DESKTOP_APP_BREAKAWAY_OVERRIDE = 0x04;
 
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setthreadexecutionstate
+	/// </summary>
+	internal const uint ES_SYSTEM_REQUIRED = 0x00000001;
+	internal const uint ES_DISPLAY_REQUIRED = 0x00000002;
+	internal const uint ES_CONTINUOUS = 0x80000000;
+
 	internal static readonly IntPtr INVALID_HANDLE_VALUE = new(-1);
 	internal static readonly IntPtr HWND_TOPMOST = new(-1);
 	internal static readonly IntPtr HWND_NOTOPMOST = new(-2);
@@ -4694,5 +4701,25 @@ internal static unsafe partial class NativeMethods
 	[LibraryImport("webauthn.dll")]
 	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
 	internal static partial int WebAuthNDeletePlatformCredential(uint cbCredentialId, byte* pbCredentialId);
+
+
+	/// <summary>
+	/// Keeps the display and the system from going idle while the calling thread asks for it, or lets them go idle again.
+	/// Returns the previous state of the thread, or 0 when it fails.
+	/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setthreadexecutionstate
+	/// </summary>
+	[LibraryImport("kernel32.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint SetThreadExecutionState(uint esFlags);
+
+
+	/// <summary>
+	/// Enables or disables mouse and keyboard input to a window. Returns true when the window was disabled before the call.
+	/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-enablewindow
+	/// </summary>
+	[LibraryImport("USER32")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	[return: MarshalAs(UnmanagedType.Bool)]
+	internal static partial bool EnableWindow(IntPtr hWnd, [MarshalAs(UnmanagedType.Bool)] bool bEnable);
 
 }

@@ -194,7 +194,7 @@ internal sealed partial class SiloContainer : IDisposable
 
 	private static int GetBlockCountForLength(long fileLength) => (int)((fileLength - DataRegionOffset) / BlockSizeInBytes);
 
-	private static long GetChunkCount(long length) => length <= 0L ? 0L : ((length - 1L) / BlockPayloadSizeInBytes) + 1L;
+	internal static long GetChunkCount(long length) => length <= 0L ? 0L : ((length - 1L) / BlockPayloadSizeInBytes) + 1L;
 
 	#endregion
 
@@ -1445,6 +1445,39 @@ internal sealed partial class SiloContainer : IDisposable
 			if (!succeeded)
 				CryptographicOperations.ZeroMemory(content);
 		}
+	}
+
+	/// <summary>
+	/// Decrypts the blocks of a file from <paramref name="firstChunk"/> on, as many as fit into <paramref name="plaintext"/>, without writing
+	/// anything to the disk. Returns the number of blocks that were decrypted. Used to stream a file to the viewer of the app.
+	/// <paramref name="physical"/> is a scratch buffer with room for the same number of whole blocks.
+	/// </summary>
+	internal int ReadChunks(SiloCatalogEntry entry, long firstChunk, byte[] plaintext, byte[] physical)
+	{
+		ThrowIfDisposed();
+		ArgumentOutOfRangeException.ThrowIfNegative(firstChunk);
+		long totalChunkCount = GetChunkCount(entry.Length);
+		int chunkCount = (int)Math.Min(plaintext.Length / BlockPayloadSizeInBytes, totalChunkCount - firstChunk);
+		if (chunkCount <= 0)
+			return 0;
+
+		foreach (SiloBlockSegment segment in GetSegments(entry.Extents, firstChunk, chunkCount))
+		{
+			Span<byte> destination = physical.AsSpan(segment.BatchOffset * BlockSizeInBytes, segment.Length * BlockSizeInBytes);
+			if (ReadFully(handle, destination, DataRegionOffset + ((long)segment.PhysicalBlock * BlockSizeInBytes)) != destination.Length)
+				throw new EndOfStreamException("The file ended before all of its data could be read.");
+		}
+
+		byte[] dataKey = DeriveCurrentDataKey();
+		try
+		{
+			TransformBatch(dataKey, encrypt: false, plaintext, physical, chunkCount, FileBlockKind, entry.ContentId, firstChunk, totalChunkCount, CancellationToken.None);
+		}
+		finally
+		{
+			CryptographicOperations.ZeroMemory(dataKey);
+		}
+		return chunkCount;
 	}
 
 	/// <summary>

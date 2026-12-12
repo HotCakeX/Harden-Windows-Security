@@ -990,6 +990,20 @@
                                     </MenuFlyout>
                                 </SplitButton.Flyout>
                             </SplitButton>
+                            <Button Click="{x:Bind SilosVM.OpenSelected_Click}"
+                                    IsEnabled="{x:Bind SilosVM.CanOpenSelectedEntry, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE8E5;" FontSize="16" />
+                                    <TextBlock Text="Open" />
+                                </StackPanel>
+                            </Button>
+                            <Button Click="{x:Bind SilosVM.OpenSelectedAsText_Click}"
+                                    IsEnabled="{x:Bind SilosVM.CanOpenSelectedEntryAsText, Mode=OneWay}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE8A5;" FontSize="16" />
+                                    <TextBlock Text="Open as text" />
+                                </StackPanel>
+                            </Button>
                             <Button Click="{x:Bind SilosVM.RenameSelected_Click}"
                                     IsEnabled="{x:Bind SilosVM.HasSingleSelectedEntry, Mode=OneWay}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
@@ -1051,11 +1065,36 @@
                                 </Button.Flyout>
                             </Button>
                         </CCToolKit:WrapPanel>
-                        <!-- Switches the content between the list and the grid layout -->
+                        <!-- Sorts the content, and switches it between the list and the grid layout -->
                         <StackPanel Grid.Column="1"
                                     Orientation="Horizontal"
                                     Spacing="4"
                                     VerticalAlignment="Center">
+                            <DropDownButton ToolTipService.ToolTip="Sort">
+                                <FontIcon FontSize="16"
+                                          Glyph="&#xE8CB;" />
+                                <DropDownButton.Flyout>
+                                    <MenuFlyout Placement="Bottom">
+                                        <RadioMenuFlyoutItem Text="Name"
+                                                             GroupName="SiloSortBy"
+                                                             IsChecked="{x:Bind SilosVM.IsSortedByName, Mode=OneWay}"
+                                                             Click="{x:Bind SilosVM.SortByName_Click}" />
+                                        <RadioMenuFlyoutItem Text="Date modified"
+                                                             GroupName="SiloSortBy"
+                                                             IsChecked="{x:Bind SilosVM.IsSortedByDate, Mode=OneWay}"
+                                                             Click="{x:Bind SilosVM.SortByDate_Click}" />
+                                        <MenuFlyoutSeparator />
+                                        <RadioMenuFlyoutItem Text="Ascending"
+                                                             GroupName="SiloSortOrder"
+                                                             IsChecked="{x:Bind SilosVM.IsSortAscending, Mode=OneWay}"
+                                                             Click="{x:Bind SilosVM.SortAscending_Click}" />
+                                        <RadioMenuFlyoutItem Text="Descending"
+                                                             GroupName="SiloSortOrder"
+                                                             IsChecked="{x:Bind SilosVM.IsSortDescending, Mode=OneWay}"
+                                                             Click="{x:Bind SilosVM.SortDescending_Click}" />
+                                    </MenuFlyout>
+                                </DropDownButton.Flyout>
+                            </DropDownButton>
                             <ToggleButton ToolTipService.ToolTip="Show as list"
                                           IsChecked="{x:Bind SilosVM.IsListLayout, Mode=OneWay}"
                                           Click="{x:Bind ListLayoutButton_Click}">

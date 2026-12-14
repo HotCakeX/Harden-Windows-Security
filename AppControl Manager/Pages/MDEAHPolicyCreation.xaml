@@ -404,7 +404,7 @@
                                                                    TextWrapping="WrapWholeWords"/>
 
                                                         <customUI:SplitButtonV2 x:Uid="FileBrowseButton"
-                                                                           Margin="5"                                                                           
+                                                                           Margin="5"
                                                                            ObservedData="{x:Bind ViewModel.PolicyToAddLogsTo.PolicyIdentifier, Mode=OneWay, FallbackValue=''}"
                                                                            Click="{x:Bind ViewModel.AddToPolicyButton_Click}">
 
@@ -458,7 +458,7 @@
                                                        Width="310" />
 
                                                         <customUI:SplitButtonV2 x:Uid="FileBrowseButton"
-                                                                           Margin="5"                                                                           
+                                                                           Margin="5"
                                                                            ObservedData="{x:Bind ViewModel.BasePolicyXMLFile.PolicyIdentifier, Mode=OneWay, FallbackValue=''}"
                                                                            Click="{x:Bind ViewModel.BasePolicyFileButton_Click}">
 

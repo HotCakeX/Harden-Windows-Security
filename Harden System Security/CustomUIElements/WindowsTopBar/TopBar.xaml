@@ -427,6 +427,7 @@
                                       Height="32"
                                       IsEditable="True"
                                       PlaceholderText="IP address or domain"
+                                      PreviewKeyUp="{x:Bind OnNetworkQualityDestinationPreviewKeyUp}"
                                       DropDownOpened="{x:Bind OnNetworkQualityDestinationDropDownOpened}"
                                       DropDownClosed="{x:Bind OnNetworkQualityDestinationDropDownClosed}">
                                 <x:String>1.1.1.1</x:String>

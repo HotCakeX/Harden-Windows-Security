@@ -7,3 +7,5 @@
 * Improved the rename experience in the Secure Vault's Silos, making it easier to change file names without accidentally changing the extensions.
 
 * Thumbnails of files now load more reliably in the Silos; videos and svg files also display their thumbnails.
+
+* Pressing the enter key in the TopBar's Network Quality combobox after entering a new domain now acts as pressing the Start button, improving UX.

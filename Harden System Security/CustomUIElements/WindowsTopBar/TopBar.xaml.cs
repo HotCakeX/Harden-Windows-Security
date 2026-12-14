@@ -2826,6 +2826,17 @@ internal sealed partial class TopBar : Window, IDisposable
 		}
 	}
 
+	private async void OnNetworkQualityDestinationPreviewKeyUp(object sender, KeyRoutedEventArgs e)
+	{
+		if (e.Key != Windows.System.VirtualKey.Enter || _networkQualityTask is not null || _isClosed)
+		{
+			return;
+		}
+
+		e.Handled = true;
+		await StartNetworkQualityTestAsync();
+	}
+
 	private async void OnNetworkQualityStartStopButtonClick()
 	{
 		if (_networkQualityTask is not null)
@@ -2834,6 +2845,11 @@ internal sealed partial class TopBar : Window, IDisposable
 			return;
 		}
 
+		await StartNetworkQualityTestAsync();
+	}
+
+	private async Task StartNetworkQualityTestAsync()
+	{
 		string destination = NetworkQualityDestinationBox.Text.Trim();
 		if (string.IsNullOrWhiteSpace(destination))
 		{

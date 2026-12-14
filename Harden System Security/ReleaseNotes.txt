@@ -9,3 +9,5 @@
 * Thumbnails of files now load more reliably in the Silos; videos and svg files also display their thumbnails.
 
 * Pressing the enter key in the TopBar's Network Quality combobox after entering a new domain now acts as pressing the Start button, improving UX.
+
+* Click/Tap on TopBar companion to launch the main app.

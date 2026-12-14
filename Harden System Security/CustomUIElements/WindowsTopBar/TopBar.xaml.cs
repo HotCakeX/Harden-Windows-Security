@@ -270,7 +270,6 @@ internal sealed partial class TopBar : Window, IDisposable
 
 	private const double TileWidthDips = 64.0;
 	private const double TileHeightDips = 56.0;
-	private const double TileSpacingDips = 4.0;
 
 	// The height that the glyph and each line of the label of a tile take. They are pinned so that a label that wraps
 	// onto a second line is always known to fit inside of the tile.
@@ -548,7 +547,7 @@ internal sealed partial class TopBar : Window, IDisposable
 
 		RemoveWindowBorder();
 
-		// The two menus carry no text of their own in the markup, so every one of their items is named from here.
+		// Set the remaining menu labels and initialize the settings that come from the saved preferences.
 		AppsViewMenuItem.Text = Atlas.GetStr("TopBarViewApps");
 		FoldersViewMenuItem.Text = Atlas.GetStr("TopBarViewFolders");
 		WebsitesViewMenuItem.Text = "Websites";
@@ -565,16 +564,8 @@ internal sealed partial class TopBar : Window, IDisposable
 		AlwaysOnTopMenuItem.Text = Atlas.GetStr("TopBarAlwaysOnTopMenuItem");
 		PinMenuItem.Text = Atlas.GetStr("TopBarPinMenuItem");
 		StartupMenuItem.Text = Atlas.GetStr("TopBarStartupMenuItem");
-		CompanionMenuItem.Text = "Top Bar companion";
-		NoCompanionMenuItem.Text = "None";
-		PrisMatrixCompanionMenuItem.Text = "PrisMatrix";
-		NullCatCompanionMenuItem.Text = "NullCat";
-		BunnyCompanionMenuItem.Text = "Bunny";
-		SquirrelCompanionMenuItem.Text = "Squirrel";
-		PopForgeCompanionMenuItem.Text = "PopForge";
 
 		AlwaysOnTopMenuItem.IsChecked = Atlas.Settings.WindowsTopBarAlwaysOnTop;
-		AutoHideFullScreenMenuItem.Text = "Auto-hide in full screen";
 		Atlas.Settings.WindowsTopBarAutoHideInFullScreenChanged += OnAutoHideFullScreenSettingChanged;
 
 		ToolTipService.SetToolTip(ViewSwitcherButton, Atlas.GetStr("TopBarViewSwitcherToolTip"));
@@ -592,10 +583,6 @@ internal sealed partial class TopBar : Window, IDisposable
 
 		// The collapsed host keeps a fixed size so that the visual tree is not re-laid out while the window is being resized.
 		ApplyNotchStyle(_notchStyle);
-
-		AppsPanel.Spacing = TileSpacingDips;
-		FoldersPanel.Spacing = TileSpacingDips;
-		WebsitesPanel.Spacing = TileSpacingDips;
 
 		// Explorer normally runs unelevated, and Windows blocks drag and drop across the lower-to-higher integrity boundary.
 		// The root remains present while the bar is collapsed, so it owns the drop target and can reveal the folders view
@@ -625,7 +612,6 @@ internal sealed partial class TopBar : Window, IDisposable
 		}
 		PerformanceNotchMetricBox.SelectedIndex = (int)_configuration.PerformanceNotchMetric;
 		PrepareNetworkQualityView();
-		NetworkQualityDestinationBox.SelectedIndex = 0;
 
 		// Keep the compact empty header readable until the first search results are measured.
 		SearchColumnManager.ColumnWidths[0].Width = new GridLength(160.0);
@@ -2497,6 +2483,8 @@ internal sealed partial class TopBar : Window, IDisposable
 	private void OnSquirrelCompanionClick() => SetCompanion(TopBarCompanion.Squirrel);
 
 	private void OnPopForgeCompanionClick() => SetCompanion(TopBarCompanion.PopForge);
+
+	private void OnCompanionTapped() => _ = Relaunch.Start(Atlas.AUMID, null, Relaunch.Context.Unelevated);
 
 	/// <summary>
 	/// Adds a new entry to the view that is currently on display.

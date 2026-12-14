@@ -198,17 +198,19 @@
             </Button>
 
             <!-- Animated companion. Replacing its content unloads the previous
-                 self-contained animation control, which releases its render resources. -->
-            <ContentControl x:Name="CompanionHost"
-                            Width="72"
-                            Height="64"
-                            Padding="0"
-                            Background="{x:Null}"
-                            BorderThickness="0"
-                            HorizontalContentAlignment="Stretch"
-                            VerticalContentAlignment="Stretch"
-                            VerticalAlignment="Center"
-                            IsHitTestVisible="False"/>
+                 self-contained animation control, which releases its render resources.
+                 The transparent background makes the whole box hit-testable, so a click or tap on it opens the main app. -->
+            <ContentPresenter x:Name="CompanionHost"
+                              ToolTipService.ToolTip="Click or tap to open the main app."
+                              Width="72"
+                              Height="64"
+                              Padding="0"
+                              Background="Transparent"
+                              BorderThickness="0"
+                              HorizontalContentAlignment="Stretch"
+                              VerticalContentAlignment="Stretch"
+                              VerticalAlignment="Center"
+                              Tapped="{x:Bind OnCompanionTapped}"/>
 
             <Border Width="1"
                     Height="56"
@@ -234,6 +236,7 @@
                     <!-- The application tiles are generated in the code behind from the entries of the bar. -->
                     <StackPanel x:Name="AppsPanel"
                                 Orientation="Horizontal"
+                                Spacing="4"
                                 HorizontalAlignment="Center"
                                 XYFocusKeyboardNavigation="Enabled"
                                 VerticalAlignment="Center"/>
@@ -241,6 +244,7 @@
                     <!-- The pinned folder tiles are generated in the code behind from the entries of the bar. -->
                     <StackPanel x:Name="FoldersPanel"
                                 Orientation="Horizontal"
+                                Spacing="4"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 XYFocusKeyboardNavigation="Enabled"
@@ -249,6 +253,7 @@
                     <!-- Website tiles are created when the Websites view is first selected. -->
                     <StackPanel x:Name="WebsitesPanel"
                                 Orientation="Horizontal"
+                                Spacing="4"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 XYFocusKeyboardNavigation="Enabled"
@@ -427,6 +432,7 @@
                                       Height="32"
                                       IsEditable="True"
                                       PlaceholderText="IP address or domain"
+                                      SelectedIndex="0"
                                       PreviewKeyUp="{x:Bind OnNetworkQualityDestinationPreviewKeyUp}"
                                       DropDownOpened="{x:Bind OnNetworkQualityDestinationDropDownOpened}"
                                       DropDownClosed="{x:Bind OnNetworkQualityDestinationDropDownClosed}">
@@ -1681,6 +1687,7 @@
                                 </ToggleMenuFlyoutItem.Icon>
                             </ToggleMenuFlyoutItem>
                             <ToggleMenuFlyoutItem x:Name="AutoHideFullScreenMenuItem"
+                                                  Text="Auto-hide in full screen"
                                                   IsChecked="{x:Bind CC:Atlas.Settings.WindowsTopBarAutoHideInFullScreen, Mode=TwoWay}">
                                 <ToggleMenuFlyoutItem.Icon>
                                     <FontIcon Glyph="&#xE8A7;"/>
@@ -1723,26 +1730,33 @@
                                                      GroupName="TopBarBackdrop"
                                                      Click="{x:Bind OnAcrylicBackdropClick}"/>
                             </MenuFlyoutSubItem>
-                            <MenuFlyoutSubItem x:Name="CompanionMenuItem">
+                            <MenuFlyoutSubItem x:Name="CompanionMenuItem"
+                                               Text="Top Bar companion">
                                 <MenuFlyoutSubItem.Icon>
                                     <FontIcon Glyph="&#xEA86;"/>
                                 </MenuFlyoutSubItem.Icon>
                                 <RadioMenuFlyoutItem x:Name="NoCompanionMenuItem"
+                                                     Text="None"
                                                      GroupName="TopBarCompanion"
                                                      Click="{x:Bind OnNoCompanionClick}"/>
                                 <RadioMenuFlyoutItem x:Name="PrisMatrixCompanionMenuItem"
+                                                     Text="PrisMatrix"
                                                      GroupName="TopBarCompanion"
                                                      Click="{x:Bind OnPrisMatrixCompanionClick}"/>
                                 <RadioMenuFlyoutItem x:Name="NullCatCompanionMenuItem"
+                                                     Text="NullCat"
                                                      GroupName="TopBarCompanion"
                                                      Click="{x:Bind OnNullCatCompanionClick}"/>
                                 <RadioMenuFlyoutItem x:Name="BunnyCompanionMenuItem"
+                                                     Text="Bunny"
                                                      GroupName="TopBarCompanion"
                                                      Click="{x:Bind OnBunnyCompanionClick}"/>
                                 <RadioMenuFlyoutItem x:Name="SquirrelCompanionMenuItem"
+                                                     Text="Squirrel"
                                                      GroupName="TopBarCompanion"
                                                      Click="{x:Bind OnSquirrelCompanionClick}"/>
                                 <RadioMenuFlyoutItem x:Name="PopForgeCompanionMenuItem"
+                                                     Text="PopForge"
                                                      GroupName="TopBarCompanion"
                                                      Click="{x:Bind OnPopForgeCompanionClick}"/>
                             </MenuFlyoutSubItem>

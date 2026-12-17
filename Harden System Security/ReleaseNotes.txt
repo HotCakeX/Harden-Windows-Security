@@ -1,13 +1,15 @@
-* User Experience Improvement: When changing languages in the settings page, the app will automatically adjust the left-to-right or right-to-left toggle based on the selected language. You can still override the direction by using the same toggle.
+# Secure Vault
 
-* Secure Vault Silos now have a secure built-in viewer, so you can open images, videos, audio, PDFs, text, code and RTF files in an unlocked silo without extracting them, or open any other file as text. The viewer opens in its own window, where you can move to the previous or next file, switch to full screen and zoom. Files are decrypted in memory only as they're read, and nothing is ever written to your drive. This allows you to consume your files in your silo securely and safely.
+* Silos can now be opened as a drive in File Explorer. Unlock a silo, choose Open as drive, and it shows up under This PC with its own drive letter. Open, edit and save files in place with any app, such as Word or Excel, create new files and folders, and use the full right-click menu, just like on any other drive. Turn on Open as drive after unlocking to open the drive as soon as the silo is unlocked.
 
-* You can now sort the contents of a silo by name or by date modified, in ascending or descending order, from the new Sort button next to the list and grid view buttons. Folders always stay above files, and the viewer's previous and next buttons follow the order you pick.
+* Nothing is decrypted to disk. Files are decrypted in memory as apps read them and encrypted again as they're written, so even a 10 GB file is never copied anywhere. Changes are saved into the silo within seconds, and if the app or the PC stops suddenly, the silo stays intact.
 
-* Improved the rename experience in the Secure Vault's Silos, making it easier to change file names without accidentally changing the extensions.
+* The drive is served by the app itself, using only features built into Windows. No drivers or third-party software are installed. The drive can only be reached from this PC, and its connection is encrypted with AES-256. A one-time setup asks for administrator rights once.
 
-* Thumbnails of files now load more reliably in the Silos; videos and svg files also display their thumbnails.
+* Locking the silo closes the drive at once, and closing the app locks every silo. Up to 8 silos can be open as drives at the same time. It works with Administrator protection, and the Unblock option for downloaded files carries over to the drive.
 
-* Pressing the enter key in the TopBar's Network Quality combobox after entering a new domain now acts as pressing the Start button, improving UX.
+* Existing silos work as they are and are seamlessly upgraded to Silo V2 for this new feature.
 
-* Click/Tap on TopBar companion to launch the main app.
+# Other Changes
+
+* Updated dependencies to the latest versions.

@@ -202,6 +202,29 @@ internal sealed partial class SecureVault
 
 	#endregion
 
+	#region Settings of the silos view
+
+	/// <summary>
+	/// A Flyout stays open when a button in it is clicked, and the Settings flyout would cover the progress bar and the message of the command,
+	/// so it closes before the command runs.
+	/// </summary>
+	private void RemoveSiloDriveSetup_Click()
+	{
+		SilosSettingsFlyout?.Hide();
+		SilosVM.RemoveDriveSetup_Click();
+	}
+
+	/// <summary>
+	/// Closes the Settings flyout first, as <see cref="RemoveSiloDriveSetup_Click"/> does.
+	/// </summary>
+	private void RunSiloDriveSelfTest_Click()
+	{
+		SilosSettingsFlyout?.Hide();
+		SilosVM.RunDriveSelfTest_Click();
+	}
+
+	#endregion
+
 	#region Content of the opened silo
 
 	private void ListLayoutButton_Click()

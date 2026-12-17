@@ -683,13 +683,36 @@
                                 </StackPanel>
                             </DropDownButton.Content>
                             <DropDownButton.Flyout>
-                                <Flyout Placement="Bottom">
+                                <Flyout x:Name="SilosSettingsFlyout"
+                                        Placement="Bottom">
                                     <StackPanel MaxWidth="420"
                                                 Spacing="8">
                                         <ToggleSwitch Header="Delete the original files after they are added to a silo"
                                                       IsOn="{x:Bind SilosVM.AppSettings.SecureVaultSiloDeleteOriginalFiles, Mode=TwoWay}" />
                                         <TextBlock Style="{StaticResource CaptionTextBlockStyle}"
                                                    Text="The originals are only deleted after every file was written to the silo successfully. Folders that become empty are deleted as well. Deleting doesn't securely wipe the data from the disk."
+                                                   TextWrapping="WrapWholeWords" />
+                                        <MenuFlyoutSeparator />
+                                        <!-- Silo drive -->
+                                        <Button Click="{x:Bind RemoveSiloDriveSetup_Click}"
+                                                IsEnabled="{x:Bind SilosVM.AreElementsEnabled, Mode=OneWay}">
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <FontIcon Glyph="&#xEBC4;" FontSize="16" />
+                                                <TextBlock Text="Remove silo drive setup" />
+                                            </StackPanel>
+                                        </Button>
+                                        <TextBlock Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Text="Removes what the one-time setup added to this computer for silo drives. Opening a silo as a drive sets it up again."
+                                                   TextWrapping="WrapWholeWords" />
+                                        <Button Click="{x:Bind RunSiloDriveSelfTest_Click}"
+                                                IsEnabled="{x:Bind SilosVM.AreElementsEnabled, Mode=OneWay}">
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <FontIcon Glyph="&#xE9D9;" FontSize="16" />
+                                                <TextBlock Text="Run silo drive self-test" />
+                                            </StackPanel>
+                                        </Button>
+                                        <TextBlock Style="{StaticResource CaptionTextBlockStyle}"
+                                                   Text="Tests how silo drives store files, on temporary silos that are deleted afterwards, and writes its report to SiloDriveSelfTest.txt on the desktop."
                                                    TextWrapping="WrapWholeWords" />
                                     </StackPanel>
                                 </Flyout>
@@ -769,6 +792,32 @@
                                                                 Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuLock_Click}">
                                                     <MenuFlyoutItem.Icon>
                                                         <FontIcon Glyph="&#xE72E;" />
+                                                    </MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
+                                                <MenuFlyoutSeparator />
+                                                <!-- Silo drive -->
+                                                <MenuFlyoutItem Text="Open as drive"
+                                                                Tag="{x:Bind}"
+                                                                IsEnabled="{x:Bind IsUnlockedState, Mode=OneWay}"
+                                                                Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuOpenAsDrive_Click}">
+                                                    <MenuFlyoutItem.Icon>
+                                                        <FontIcon Glyph="&#xEDA2;" />
+                                                    </MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
+                                                <MenuFlyoutItem Text="Open drive in File Explorer"
+                                                                Tag="{x:Bind}"
+                                                                IsEnabled="{x:Bind IsDriveOpen, Mode=OneWay}"
+                                                                Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuOpenDriveInExplorer_Click}">
+                                                    <MenuFlyoutItem.Icon>
+                                                        <FontIcon Glyph="&#xEC50;" />
+                                                    </MenuFlyoutItem.Icon>
+                                                </MenuFlyoutItem>
+                                                <MenuFlyoutItem Text="Close drive"
+                                                                Tag="{x:Bind}"
+                                                                IsEnabled="{x:Bind IsDriveOpen, Mode=OneWay}"
+                                                                Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuCloseDrive_Click}">
+                                                    <MenuFlyoutItem.Icon>
+                                                        <FontIcon Glyph="&#xE8BB;" />
                                                     </MenuFlyoutItem.Icon>
                                                 </MenuFlyoutItem>
                                                 <MenuFlyoutSeparator />

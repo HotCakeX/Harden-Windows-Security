@@ -3125,3 +3125,77 @@ internal struct WEBAUTHN_ASSERTION
 	internal uint cbAuthenticationResponseJSON;
 	internal byte* pbAuthenticationResponseJSON;
 }
+
+/// <summary>
+/// Sent with WM_DEVICECHANGE when a volume comes or goes. dbcv_unitmask has one bit per drive letter, bit 0 for A:.
+/// https://learn.microsoft.com/windows/win32/api/dbt/ns-dbt-dev_broadcast_volume
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct DEV_BROADCAST_VOLUME
+{
+	internal uint dbcv_size;
+	internal uint dbcv_devicetype;
+	internal uint dbcv_reserved;
+	internal uint dbcv_unitmask;
+	internal ushort dbcv_flags;
+}
+
+/// <summary>
+/// One connection listed by NetUseEnum at level 1.
+/// https://learn.microsoft.com/windows/win32/api/lmuse/ns-lmuse-use_info_1
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct USE_INFO_1
+{
+	internal char* ui1_local;
+	internal char* ui1_remote;
+	internal char* ui1_password;
+	internal uint ui1_status;
+	internal uint ui1_asg_type;
+	internal uint ui1_refcount;
+	internal uint ui1_usecount;
+}
+
+/// <summary>
+/// https://learn.microsoft.com/windows/win32/api/lmuse/ns-lmuse-use_info_2
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct USE_INFO_2
+{
+	internal char* ui2_local;
+	internal char* ui2_remote;
+	internal char* ui2_password;
+	internal uint ui2_status;
+	internal uint ui2_asg_type;
+	internal uint ui2_refcount;
+	internal uint ui2_usecount;
+	internal char* ui2_username;
+	internal char* ui2_domainname;
+}
+
+/// <summary>
+/// https://learn.microsoft.com/windows/win32/api/lmuse/ns-lmuse-use_info_3
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct USE_INFO_3
+{
+	internal USE_INFO_2 ui3_ui2;
+	internal uint ui3_flags;
+}
+
+/// <summary>
+/// USE_INFO_4 (the ui4_ members) followed by the security descriptor and the use options.
+/// The use options are a list of blocks, such as the transport parameters and the NTLM blocking parameters.
+/// https://learn.microsoft.com/windows/win32/api/lmuse/ns-lmuse-use_info_5
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct USE_INFO_5
+{
+	internal USE_INFO_3 ui4_ui3;
+	internal uint ui4_auth_identity_length;
+	internal byte* ui4_auth_identity;
+	internal uint ui5_security_descriptor_length;
+	internal byte* ui5_security_descriptor;
+	internal uint ui5_use_options_length;
+	internal byte* ui5_use_options;
+}

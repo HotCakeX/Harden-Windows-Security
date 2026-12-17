@@ -4722,4 +4722,120 @@ internal static unsafe partial class NativeMethods
 	[return: MarshalAs(UnmanagedType.Bool)]
 	internal static partial bool EnableWindow(IntPtr hWnd, [MarshalAs(UnmanagedType.Bool)] bool bEnable);
 
+
+	/// <summary>
+	/// Connects a local device, such as a drive letter, to a share, in the logon session of the calling thread's token.
+	/// Level 5 takes a USE_INFO_5; level 2 takes a USE_INFO_2, which is what a USE_INFO_5 starts with.
+	/// https://learn.microsoft.com/windows/win32/api/lmuse/nf-lmuse-netuseadd
+	/// </summary>
+	[LibraryImport("netapi32.dll", StringMarshalling = StringMarshalling.Utf16)]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint NetUseAdd(
+		string? servername,
+		uint LevelFlags,
+		IntPtr buf,
+		out uint parm_err
+	);
+
+
+	/// <summary>
+	/// Removes a connection from the logon session of the calling thread's token.
+	/// https://learn.microsoft.com/windows/win32/api/lmuse/nf-lmuse-netusedel
+	/// </summary>
+	[LibraryImport("netapi32.dll", StringMarshalling = StringMarshalling.Utf16)]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint NetUseDel(
+		string? UncServerName,
+		string UseName,
+		uint ForceLevelFlags
+	);
+
+
+	/// <summary>
+	/// Lists the connections of the logon session of the calling thread's token. The buffer is released with <see cref="NetApiBufferFree"/>.
+	/// https://learn.microsoft.com/windows/win32/api/lmuse/nf-lmuse-netuseenum
+	/// </summary>
+	[LibraryImport("netapi32.dll", StringMarshalling = StringMarshalling.Utf16)]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint NetUseEnum(
+		string? UncServerName,
+		uint LevelFlags,
+		out IntPtr BufPtr,
+		uint PreferedMaximumSize,
+		out uint EntriesRead,
+		out uint TotalEntries,
+		ref uint ResumeHandle
+	);
+
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shchangenotify
+	/// </summary>
+	[LibraryImport("shell32.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial void SHChangeNotify(int wEventId, uint uFlags, IntPtr dwItem1, IntPtr dwItem2);
+
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-broadcastsystemmessagew
+	/// </summary>
+	[LibraryImport("USER32", SetLastError = true)]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial int BroadcastSystemMessageW(uint flags, ref uint lpInfo, uint Msg, nuint wParam, nint lParam);
+
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getshellwindow
+	/// </summary>
+	[LibraryImport("USER32")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial IntPtr GetShellWindow();
+
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-duplicatetokenex
+	/// </summary>
+	[LibraryImport("ADVAPI32", SetLastError = true)]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	[return: MarshalAs(UnmanagedType.Bool)]
+	internal static partial bool DuplicateTokenEx(
+		IntPtr hExistingToken,
+		uint dwDesiredAccess,
+		IntPtr lpTokenAttributes,
+		int ImpersonationLevel,
+		int TokenType,
+		out IntPtr phNewToken);
+
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-gettokeninformation
+	/// </summary>
+	[LibraryImport("ADVAPI32", SetLastError = true)]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	[return: MarshalAs(UnmanagedType.Bool)]
+	internal static partial bool GetTokenInformation(
+		IntPtr TokenHandle,
+		int TokenInformationClass,
+		void* TokenInformation,
+		uint TokenInformationLength,
+		out uint ReturnLength);
+
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-impersonateloggedonuser
+	/// </summary>
+	[LibraryImport("ADVAPI32", SetLastError = true)]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	[return: MarshalAs(UnmanagedType.Bool)]
+	internal static partial bool ImpersonateLoggedOnUser(IntPtr hToken);
+
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-reverttoself
+	/// </summary>
+	[LibraryImport("ADVAPI32", SetLastError = true)]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	[return: MarshalAs(UnmanagedType.Bool)]
+	internal static partial bool RevertToSelf();
+
 }

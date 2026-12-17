@@ -73,6 +73,32 @@ internal static class Program
 			{
 				UnelevatedOperations.AppShortcuts.Startup_PinToStartMenu().GetAwaiter().GetResult();
 			}
+#if HARDEN_SYSTEM_SECURITY
+			// args[1] == "SILODRIVEOPEN", args[2] == a drive letter. Opens a silo drive in File Explorer from the unelevated relaunch: the elevated app
+			// maps the drive into File Explorer's logon session, but an explorer.exe it starts looks the letter up in its own session (SiloDrive.cs).
+			else if (args.Length >= 3 && string.Equals(args[1], "SILODRIVEOPEN", StringComparison.OrdinalIgnoreCase))
+			{
+				Environment.Exit(ViewModels.SiloDrive.Startup_OpenInExplorer(args[2]));
+			}
+			// args[1] == "SILODRIVEREMOVED", args[2] == a drive letter. Tells File Explorer from the unelevated relaunch that a silo drive's letter is gone:
+			// the notice has to come from Explorer's logon session, which an elevated app isn't in (SiloDrive.cs).
+			else if (args.Length >= 3 && string.Equals(args[1], "SILODRIVEREMOVED", StringComparison.OrdinalIgnoreCase))
+			{
+				Environment.Exit(ViewModels.SiloDrive.Startup_DriveRemoved(args[2]));
+			}
+			// args[1] == "SILODRIVESETUP". Started elevated, not unelevated: the one-time silo drive setup for an app that runs without administrator
+			// rights. Takes no values; the app reads the result from the computer's settings (SiloDrive.cs).
+			else if (string.Equals(args[1], "SILODRIVESETUP", StringComparison.OrdinalIgnoreCase))
+			{
+				Environment.Exit(ViewModels.SiloDrive.Startup_RunSetup());
+			}
+			// args[1] == "SILODRIVEREMOVESETUP". Started elevated, like SILODRIVESETUP: removes the one-time silo drive setup for an app that runs
+			// without administrator rights. Takes no values; the app reads the result from the computer's settings.
+			else if (string.Equals(args[1], "SILODRIVEREMOVESETUP", StringComparison.OrdinalIgnoreCase))
+			{
+				Environment.Exit(ViewModels.SiloDrive.Startup_RemoveSetup());
+			}
+#endif
 
 			// A STARTUPREDIRECT launch must never continue into the normal XAML application startup path.
 			Environment.Exit(0);

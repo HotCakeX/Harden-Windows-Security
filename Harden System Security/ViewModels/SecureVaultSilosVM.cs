@@ -842,6 +842,10 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 			Header = "Silo password",
 			PasswordRevealMode = PasswordRevealMode.Peek
 		};
+		CheckBox openAsDriveCheckBox = new()
+		{
+			Content = "Open as drive after unlocking"
+		};
 		StackPanel contentPanel = new()
 		{
 			Width = 380D,
@@ -855,6 +859,7 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 			TextWrapping = TextWrapping.WrapWholeWords
 		});
 		contentPanel.Children.Add(passwordBox);
+		contentPanel.Children.Add(openAsDriveCheckBox);
 
 		using ContentDialogV2 unlockDialog = new()
 		{
@@ -877,18 +882,29 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		ContentDialogResult result = await unlockDialog.ShowAsync();
 		string password = passwordBox.Password;
 		passwordBox.Password = string.Empty;
+		bool unlocked;
 		if (result == ContentDialogResult.Primary || unlockWithPasswordRequested)
-			await UnlockWithPasswordAsync(silo, password);
+			unlocked = await UnlockWithPasswordAsync(silo, password);
 		else if (result == ContentDialogResult.Secondary)
-			await UnlockWithPasskeyAsync(silo);
+			unlocked = await UnlockWithPasskeyAsync(silo);
+		else
+			return;
+
+		// The silo is shown only after the unlock has returned: the passkey unlock keeps the silos view disabled until then, and opening the silo
+		// as a drive can wait for the administrator approval of the drive setup.
+		if (unlocked)
+			await ShowUnlockedSiloAsync(silo, openAsDriveCheckBox.IsChecked == true);
 	}
 
-	private async Task UnlockWithPasswordAsync(SiloItem silo, string password)
+	/// <summary>
+	/// Unlocks the silo with its password. Returns true when the silo is unlocked, by this unlock or by another one that finished first.
+	/// </summary>
+	private async Task<bool> UnlockWithPasswordAsync(SiloItem silo, string password)
 	{
 		if (password.Length == 0)
 		{
 			MainInfoBar.WriteWarning("Enter the silo password first.");
-			return;
+			return false;
 		}
 
 		// The password wins over a passkey prompt that is still waiting for the user.
@@ -920,29 +936,31 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		if (wrongPassword)
 		{
 			MainInfoBar.WriteWarning(SiloContainer.SiloPasswordUnlockFailureMessage);
-			return;
+			return false;
 		}
 
 		if (container is null)
-			return;
+			return false;
 
 		// Another unlock of the same silo finished first, so the new container is not needed.
 		if (silo.IsUnlocked)
 		{
 			container.Dispose();
-			BrowseSilo(silo);
-			return;
+			return true;
 		}
 
 		silo.Attach(container);
-		BrowseSilo(silo);
 		MainInfoBar.WriteSuccess(string.Concat("The silo \"", silo.Name, "\" is unlocked."));
+		return true;
 	}
 
-	private async Task UnlockWithPasskeyAsync(SiloItem silo)
+	/// <summary>
+	/// Unlocks the silo with one of its passkeys. Returns true when the silo is unlocked, by this unlock or by another one that finished first.
+	/// </summary>
+	private async Task<bool> UnlockWithPasskeyAsync(SiloItem silo)
 	{
 		if (silo.IsUnlocked || IsPasskeyOperationInProgress)
-			return;
+			return false;
 
 		IsPasskeyOperationInProgress = true;
 		try
@@ -962,25 +980,24 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 			if (outcome.WarningMessage is not null)
 			{
 				MainInfoBar.WriteWarning(outcome.WarningMessage);
-				return;
+				return false;
 			}
 
 			if (outcome.GetDataKey() is not byte[] masterKey || outcome.StoreId is not string siloId || outcome.PasskeyRecord is not DecodedPasskeyRecord passkeyRecord)
-				return;
+				return false;
 
 			// OpenWithMasterKey owns the key from here: it clears the key when opening fails, and the silo clears it when it is locked.
 			SiloContainer container = await Task.Run(() => SiloContainer.OpenWithMasterKey(siloPath, masterKey, siloId));
 			if (silo.IsUnlocked)
 			{
 				container.Dispose();
-				BrowseSilo(silo);
-				return;
+				return true;
 			}
 
 			silo.Attach(container);
 			string passkeyDescription = SecureVaultPasskeys.TryGetPasskeyDescription(new SiloPasskeyHost(this, silo), siloId, passkeyRecord) ?? "a registered passkey";
-			BrowseSilo(silo);
 			MainInfoBar.WriteSuccess(string.Concat("The silo \"", silo.Name, "\" is unlocked with ", passkeyDescription, "."));
+			return true;
 		}
 		catch (CryptographicException)
 		{
@@ -998,13 +1015,15 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		{
 			IsPasskeyOperationInProgress = false;
 		}
+		return false;
 	}
 
 	/// <summary>
 	/// Locks the silo: the master key is cleared, the file is closed and the content is no longer displayed.
 	/// The thumbnails decoded from its content and the decrypted copies made for File Explorer are discarded as well.
+	/// Returns false when the silo's drive couldn't save its latest changes; the user is told about that whatever <paramref name="writeMessage"/> says.
 	/// </summary>
-	private void LockSilo(SiloItem silo, bool writeMessage)
+	private bool LockSilo(SiloItem silo, bool writeMessage)
 	{
 		if (ReferenceEquals(activePasskeyDialogSilo, silo))
 			activePasskeyDialog?.Hide();
@@ -1014,7 +1033,7 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 			SiloFileViewer.Close();
 
 		bool wasUnlocked = silo.IsUnlocked;
-		silo.Lock();
+		Exception? driveError = silo.Lock();
 		if (ReferenceEquals(OpenedSilo, silo))
 			CloseBrowser();
 
@@ -1024,8 +1043,15 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 			DeleteDragOutFolder();
 		}
 
+		if (driveError is not null)
+		{
+			MainInfoBar.WriteWarning(string.Concat("The silo \"", silo.Name, "\" is locked, but its drive couldn't save the latest changes to the silo file, so they may be missing when you unlock it again: ", driveError.Message));
+			return false;
+		}
+
 		if (writeMessage && wasUnlocked)
 			MainInfoBar.WriteSuccess(string.Concat("The silo \"", silo.Name, "\" is locked."));
+		return true;
 	}
 
 	/// <summary>
@@ -1041,15 +1067,22 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 
 		passkeyCeremony.Cancel();
 		int lockedCount = 0;
+		List<string> unsaved = [];
 		foreach (SiloItem silo in Silos)
 		{
 			if (!silo.IsUnlocked)
 				continue;
-			LockSilo(silo, writeMessage: false);
+			if (!LockSilo(silo, writeMessage: false))
+				unsaved.Add(silo.Name);
 			lockedCount++;
 		}
 
-		MainInfoBar.WriteSuccess(lockedCount == 0 ? "No silo was unlocked." : string.Concat("Locked ", lockedCount.ToString(CultureInfo.CurrentCulture), lockedCount == 1 ? " silo." : " silos."));
+		// LockSilo already shows the warning of a single silo whose drive couldn't save its latest changes, and a success message would replace it.
+		if (unsaved.Count > 1)
+			MainInfoBar.WriteWarning(string.Concat("Every silo is locked, but the drives of these silos couldn't save their latest changes to the silo files, so they may be missing when you unlock them again: ",
+				string.Join(", ", unsaved), ". The log has each error."));
+		else if (unsaved.Count == 0)
+			MainInfoBar.WriteSuccess(lockedCount == 0 ? "No silo was unlocked." : string.Concat("Locked ", lockedCount.ToString(CultureInfo.CurrentCulture), lockedCount == 1 ? " silo." : " silos."));
 	}
 
 	#endregion
@@ -1090,7 +1123,7 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		}
 
 		passkeyCeremony.Cancel();
-		LockSilo(silo, writeMessage: true);
+		_ = LockSilo(silo, writeMessage: true);
 	}
 
 	internal async void SiloMenuRename_Click(object sender, RoutedEventArgs e)
@@ -1129,7 +1162,7 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 				{
 					// The silo file could not be reopened after the rename attempt, so the silo is locked.
 					if (!container.IsAvailable)
-						LockSilo(silo, writeMessage: false);
+						_ = LockSilo(silo, writeMessage: false);
 					throw;
 				}
 				silo.UpdatePath(container.FilePath);
@@ -1340,10 +1373,13 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 			return;
 		}
 
-		LockSilo(silo, writeMessage: false);
+		bool saved = LockSilo(silo, writeMessage: false);
 		_ = Silos.Remove(silo);
 		SaveSiloList();
-		MainInfoBar.WriteSuccess(string.Concat("Removed \"", silo.Name, "\" from the list. The silo file was not deleted: ", silo.FilePath));
+
+		// When the drive couldn't save its latest changes, LockSilo's warning stays: a success message would replace it.
+		if (saved)
+			MainInfoBar.WriteSuccess(string.Concat("Removed \"", silo.Name, "\" from the list. The silo file was not deleted: ", silo.FilePath));
 	}
 
 	internal void SiloMenuDelete_Click(object sender, RoutedEventArgs e)
@@ -1386,7 +1422,8 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 				Logger.Write(ex);
 			}
 
-			LockSilo(silo, writeMessage: false);
+			// The silo file is deleted next, so changes its drive couldn't save don't matter here.
+			_ = LockSilo(silo, writeMessage: false);
 			if (File.Exists(silo.FilePath))
 				File.Delete(silo.FilePath);
 			_ = Silos.Remove(silo);
@@ -1477,6 +1514,10 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 
 	private void BrowseSilo(SiloItem silo)
 	{
+		// A silo open as a drive is shown in File Explorer instead.
+		if (OpenDriveInsteadOfBrowsing(silo))
+			return;
+
 		// The tile of the silo is still on screen at this point, which is where the connected animation starts.
 		if (OpenedSilo is null)
 			BrowserOpening?.Invoke(silo);
@@ -2982,8 +3023,10 @@ internal sealed partial class SecureVaultSilosVM : ViewModelBase, IDisposable
 		}
 
 		passkeyCeremony.Cancel();
+
+		// While the app closes, a drive that couldn't save its latest changes can only be logged, and locking logs it.
 		foreach (SiloItem silo in Silos)
-			silo.Lock();
+			_ = silo.Lock();
 
 		ClearContentThumbnails();
 		DeleteDragOutFolder();
@@ -3080,14 +3123,19 @@ internal sealed partial class SiloItem : ViewModelBase
 	}
 
 	/// <summary>
-	/// Clears the key, closes the file and hides everything except the name and the size.
+	/// Clears the key, closes the file and hides everything except the name and the size. Returns the error of the drive's final commit when the
+	/// silo was open as a drive and its latest changes couldn't be saved, otherwise null. The silo is locked either way.
 	/// </summary>
-	internal void Lock()
+	internal Exception? Lock()
 	{
+		// The drive closes first and commits what it changed while the key is still there.
+		Exception? driveError = CloseDriveBeforeLock();
+
 		SiloContainer? container = Container;
 		Container = null;
 		container?.Dispose();
 		Refresh();
+		return driveError;
 	}
 
 	internal void UpdatePath(string newPath)
@@ -3107,7 +3155,7 @@ internal sealed partial class SiloItem : ViewModelBase
 		{
 			IsMissing = false;
 			SizeText = HomeVM.FormatDataSize(container.FileLength);
-			StatusText = "Unlocked";
+			StatusText = DriveStatusText ?? "Unlocked";
 			StatusGlyph = UnlockedGlyph;
 			RefreshStatistics();
 			return;

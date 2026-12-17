@@ -73,7 +73,7 @@ internal sealed partial class SiloContainer : IDisposable
 	private const int MinimumKdfIterations = SiloPasswordKdfIterations;
 	private const int MaximumKdfIterations = 100000000;
 	internal const char PathSeparator = '\\';
-	private const int MaxPathLength = 4096;
+	internal const int MaxPathLength = 4096;
 	private const int MaxNameLength = 255;
 
 	// Upper bound of the plaintext catalog, which keeps every buffer of the catalog well within the limits of an array.
@@ -124,24 +124,25 @@ internal sealed partial class SiloContainer : IDisposable
 		dialogTitle: "Silo passkeys",
 		maxPasskeys: 5);
 
-	private SafeFileHandle handle;
-
 	// The master key, protected in place with CryptProtectMemory. It is only unprotected in a temporary copy while it is used.
 	private readonly byte[] protectedMasterKey;
 	private SiloHeaderDocument header;
 	private ulong headerSequence;
-	private Dictionary<string, SiloCatalogEntry> catalog;
 	private bool disposed;
+
+	// True from the start of a header write until it completes. When a write fails, one header copy on the disk may already point to the new catalog,
+	// whose blocks this instance still counts as free, so nothing may take blocks until a header write completes or the silo is unlocked again.
+	private bool headerWriteIncomplete;
 
 	private SiloContainer(string path, SafeFileHandle handle, SiloHeaderDocument header, ulong headerSequence, byte[] protectedMasterKey, int blockCount, Dictionary<string, SiloCatalogEntry> catalog)
 	{
 		FilePath = path;
-		this.handle = handle;
+		FileHandleForDrive = handle;
 		this.header = header;
 		this.headerSequence = headerSequence;
 		this.protectedMasterKey = protectedMasterKey;
 		TotalBlocks = blockCount;
-		this.catalog = catalog;
+		CatalogForDrive = catalog;
 	}
 
 	internal string FilePath { get; private set; }
@@ -150,7 +151,7 @@ internal sealed partial class SiloContainer : IDisposable
 	/// <summary>
 	/// Whether the silo file is open and usable. It is false after the silo was disposed or when the file could not be reopened after a rename.
 	/// </summary>
-	internal bool IsAvailable => !disposed && !handle.IsClosed;
+	internal bool IsAvailable => !disposed && !FileHandleForDrive.IsClosed;
 	internal int TotalBlocks { get; private set; }
 	internal long FileLength => DataRegionOffset + ((long)TotalBlocks * BlockSizeInBytes);
 	internal long CapacityInBytes => (long)TotalBlocks * BlockPayloadSizeInBytes;
@@ -160,7 +161,7 @@ internal sealed partial class SiloContainer : IDisposable
 		get
 		{
 			int count = 0;
-			foreach (SiloCatalogEntry entry in catalog.Values)
+			foreach (SiloCatalogEntry entry in CatalogForDrive.Values)
 			{
 				if (!entry.IsFolder)
 					count++;
@@ -169,7 +170,7 @@ internal sealed partial class SiloContainer : IDisposable
 		}
 	}
 
-	internal int FolderCount => catalog.Count - FileCount;
+	internal int FolderCount => CatalogForDrive.Count - FileCount;
 
 	/// <summary>
 	/// Blocks used by files and by the catalog.
@@ -252,12 +253,12 @@ internal sealed partial class SiloContainer : IDisposable
 
 	internal bool TryGetEntry(string path, out SiloCatalogEntry? entry)
 	{
-		bool found = catalog.TryGetValue(path, out SiloCatalogEntry? foundEntry);
+		bool found = CatalogForDrive.TryGetValue(path, out SiloCatalogEntry? foundEntry);
 		entry = foundEntry;
 		return found;
 	}
 
-	internal bool Exists(string path) => catalog.ContainsKey(path);
+	internal bool Exists(string path) => CatalogForDrive.ContainsKey(path);
 
 	/// <summary>
 	/// The folders and files directly inside the folder. An empty path is the root of the silo.
@@ -265,7 +266,7 @@ internal sealed partial class SiloContainer : IDisposable
 	internal List<SiloCatalogEntry> GetChildren(string folderPath)
 	{
 		List<SiloCatalogEntry> children = [];
-		foreach (SiloCatalogEntry entry in catalog.Values)
+		foreach (SiloCatalogEntry entry in CatalogForDrive.Values)
 		{
 			if (string.Equals(GetParentPath(entry.Path), folderPath, StringComparison.OrdinalIgnoreCase))
 				children.Add(entry);
@@ -279,7 +280,7 @@ internal sealed partial class SiloContainer : IDisposable
 	internal List<SiloCatalogEntry> GetEntryAndDescendants(string path)
 	{
 		List<SiloCatalogEntry> entries = [];
-		foreach (SiloCatalogEntry entry in catalog.Values)
+		foreach (SiloCatalogEntry entry in CatalogForDrive.Values)
 		{
 			if (IsSameOrInside(entry.Path, path))
 				entries.Add(entry);
@@ -293,7 +294,7 @@ internal sealed partial class SiloContainer : IDisposable
 	internal int CountDescendants(string folderPath)
 	{
 		int count = 0;
-		foreach (SiloCatalogEntry entry in catalog.Values)
+		foreach (SiloCatalogEntry entry in CatalogForDrive.Values)
 		{
 			if (entry.Path.Length > folderPath.Length && IsSameOrInside(entry.Path, folderPath))
 				count++;
@@ -604,7 +605,7 @@ internal sealed partial class SiloContainer : IDisposable
 	internal byte[]? TryUnwrapMasterKeyWithPassword(byte[] passwordBytes)
 	{
 		ThrowIfDisposed();
-		SiloHeaderDocument document = ReadHeader(handle, out _);
+		SiloHeaderDocument document = ReadHeader(FileHandleForDrive, out _);
 		ValidateHeader(document);
 		if (!string.Equals(document.SiloId, SiloId, StringComparison.Ordinal))
 			throw new InvalidDataException("The silo file on disk no longer belongs to the unlocked silo. Lock the silo and unlock it again.");
@@ -636,13 +637,15 @@ internal sealed partial class SiloContainer : IDisposable
 	internal void ChangePassword(byte[] passwordBytes)
 	{
 		TotpVaultKeyWrap passwordWrap = UseMasterKey(masterKey => CreatePasswordWrap(masterKey, passwordBytes, SiloId));
-		WriteHeader(header.WithPasswordWrap(passwordWrap));
+
+		// The drive's commits also rewrite the header.
+		RunWithDriveGate(() => WriteHeader(header.WithPasswordWrap(passwordWrap)));
 	}
 
 	/// <summary>
 	/// Replaces the passkey entries of the silo.
 	/// </summary>
-	internal void WritePasskeyRecords(List<TotpVaultPasskeyRecord> records) => WriteHeader(header.WithPasskeys(records));
+	internal void WritePasskeyRecords(List<TotpVaultPasskeyRecord> records) => RunWithDriveGate(() => WriteHeader(header.WithPasskeys(records)));
 
 	#endregion
 
@@ -730,13 +733,18 @@ internal sealed partial class SiloContainer : IDisposable
 		ComputeHeaderChecksum(slot.AsSpan(0, 24), json, slot.AsSpan(24, SHA3_512.HashSizeInBytes));
 
 		int firstSlotIndex = (int)(sequence % 2UL);
-		RandomAccess.Write(handle, slot, (long)firstSlotIndex * HeaderSlotSizeInBytes);
-		RandomAccess.FlushToDisk(handle);
-		RandomAccess.Write(handle, slot, (long)(1 - firstSlotIndex) * HeaderSlotSizeInBytes);
-		RandomAccess.FlushToDisk(handle);
+		headerWriteIncomplete = true;
+		RandomAccess.Write(FileHandleForDrive, slot, (long)firstSlotIndex * HeaderSlotSizeInBytes);
+		RandomAccess.FlushToDisk(FileHandleForDrive);
 
+		// The first slot holds this sequence now. When the second write fails, the next header write has to start with the other slot,
+		// so it never overwrites the only valid copy.
 		headerSequence = sequence;
+		RandomAccess.Write(FileHandleForDrive, slot, (long)(1 - firstSlotIndex) * HeaderSlotSizeInBytes);
+		RandomAccess.FlushToDisk(FileHandleForDrive);
+
 		header = document;
+		headerWriteIncomplete = false;
 	}
 
 	#endregion
@@ -751,7 +759,7 @@ internal sealed partial class SiloContainer : IDisposable
 	{
 		SiloBlockMap map = new(Math.Max(mapBlockCount, TotalBlocks));
 		MarkExtents(map, header.CatalogExtents);
-		foreach (SiloCatalogEntry entry in catalog.Values)
+		foreach (SiloCatalogEntry entry in CatalogForDrive.Values)
 			MarkExtents(map, entry.Extents);
 		return map;
 	}
@@ -887,7 +895,7 @@ internal sealed partial class SiloContainer : IDisposable
 		foreach (SiloBlockSegment segment in segments)
 		{
 			await RandomAccess.WriteAsync(
-				handle,
+				FileHandleForDrive,
 				physicalBuffer.AsMemory(segment.BatchOffset * BlockSizeInBytes, segment.Length * BlockSizeInBytes),
 				DataRegionOffset + ((long)segment.PhysicalBlock * BlockSizeInBytes),
 				cancellationToken);
@@ -899,7 +907,7 @@ internal sealed partial class SiloContainer : IDisposable
 		foreach (SiloBlockSegment segment in segments)
 		{
 			await ReadFullyAsync(
-				handle,
+				FileHandleForDrive,
 				physicalBuffer.AsMemory(segment.BatchOffset * BlockSizeInBytes, segment.Length * BlockSizeInBytes),
 				DataRegionOffset + ((long)segment.PhysicalBlock * BlockSizeInBytes),
 				cancellationToken);
@@ -995,9 +1003,13 @@ internal sealed partial class SiloContainer : IDisposable
 
 	private static Dictionary<string, SiloCatalogEntry> ParseCatalog(ReadOnlySpan<byte> source, int fileBlockCount)
 	{
-		if (source.Length < CatalogFixedSizeInBytes ||
-			BinaryPrimitives.ReadUInt32LittleEndian(source) != CatalogMagic ||
-			BinaryPrimitives.ReadInt32LittleEndian(source.Slice(4, 4)) != CatalogFormatVersion)
+		if (source.Length < CatalogFixedSizeInBytes || BinaryPrimitives.ReadUInt32LittleEndian(source) != CatalogMagic)
+			throw new InvalidDataException("The silo catalog format is not supported.");
+
+		// Format 2 is written once the silo was changed through its drive.
+		if (BinaryPrimitives.ReadInt32LittleEndian(source.Slice(4, 4)) == CatalogFormatVersionV2)
+			return ParseCatalogV2(source, fileBlockCount);
+		if (BinaryPrimitives.ReadInt32LittleEndian(source.Slice(4, 4)) != CatalogFormatVersion)
 			throw new InvalidDataException("The silo catalog format is not supported.");
 
 		int entryCount = BinaryPrimitives.ReadInt32LittleEndian(source.Slice(8, 4));
@@ -1057,6 +1069,10 @@ internal sealed partial class SiloContainer : IDisposable
 
 	private static int GetCatalogSize(Dictionary<string, SiloCatalogEntry> catalogToMeasure, int extraEntries, int extraPathBytes)
 	{
+		// Entries changed through the drive carry format 2 data.
+		if (UsesCatalogV2(catalogToMeasure))
+			return GetCatalogSizeV2(catalogToMeasure, extraEntries, extraPathBytes);
+
 		long size = CatalogFixedSizeInBytes;
 		foreach (SiloCatalogEntry entry in catalogToMeasure.Values)
 			size += CatalogEntryFixedSizeInBytes + Encoding.UTF8.GetByteCount(entry.Path) + (entry.Extents.Count * 4L);
@@ -1068,6 +1084,10 @@ internal sealed partial class SiloContainer : IDisposable
 
 	private static byte[] SerializeCatalog(Dictionary<string, SiloCatalogEntry> catalogToSerialize)
 	{
+		// A catalog only becomes format 2 while an entry needs it, so a silo never changed through a drive stays readable by older versions.
+		if (UsesCatalogV2(catalogToSerialize))
+			return SerializeCatalogV2(catalogToSerialize);
+
 		int size = GetCatalogSize(catalogToSerialize, 0, 0);
 		byte[] buffer = GC.AllocateArray<byte>(size, pinned: true);
 		BinaryPrimitives.WriteUInt32LittleEndian(buffer, CatalogMagic);
@@ -1122,9 +1142,9 @@ internal sealed partial class SiloContainer : IDisposable
 			await WriteSegmentsAsync(physical, GetSegments(extents, 0L, (int)chunkCount), cancellationToken);
 
 			// The catalog and the content it points to must be on the disk before the header points to them.
-			RandomAccess.FlushToDisk(handle);
+			RandomAccess.FlushToDisk(FileHandleForDrive);
 			WriteHeader(header.WithCatalog(Convert.ToBase64String(catalogId), plaintextCatalog.Length, [.. extents]));
-			catalog = newCatalog;
+			CatalogForDrive = newCatalog;
 		}
 		finally
 		{
@@ -1135,7 +1155,13 @@ internal sealed partial class SiloContainer : IDisposable
 		}
 	}
 
-	private Dictionary<string, SiloCatalogEntry> CopyCatalog() => new(catalog, StringComparer.OrdinalIgnoreCase);
+	private Dictionary<string, SiloCatalogEntry> CopyCatalog()
+	{
+		// While the silo is open as a drive, the drive owns the catalog.
+		ThrowIfMountedAsDrive();
+		ThrowIfHeaderWriteIncomplete();
+		return new(CatalogForDrive, StringComparer.OrdinalIgnoreCase);
+	}
 
 	private static void EnsureFolders(Dictionary<string, SiloCatalogEntry> targetCatalog, string folderPath, long nowTicks)
 	{
@@ -1165,7 +1191,7 @@ internal sealed partial class SiloContainer : IDisposable
 		ThrowIfDisposed();
 		long requiredBlocks = 0L;
 		requiredBlocks += (totalFileBytes / BlockPayloadSizeInBytes) + fileCount;
-		requiredBlocks += GetChunkCount(GetCatalogSize(catalog, newEntryCount, newPathBytes));
+		requiredBlocks += GetChunkCount(GetCatalogSize(CatalogForDrive, newEntryCount, newPathBytes));
 		long freeBlocks = FreeBlocks;
 		return requiredBlocks <= freeBlocks ? 0L : (requiredBlocks - freeBlocks) * BlockPayloadSizeInBytes;
 	}
@@ -1180,7 +1206,7 @@ internal sealed partial class SiloContainer : IDisposable
 		long dataBlocks = UsedBlocks - catalogBlocks;
 
 		// Room for the current catalog, the new catalog written by the shrink and one spare block.
-		long neededBlocks = dataBlocks + (2L * Math.Max(1L, GetChunkCount(GetCatalogSize(catalog, 0, 0)))) + 1L;
+		long neededBlocks = dataBlocks + (2L * Math.Max(1L, GetChunkCount(GetCatalogSize(CatalogForDrive, 0, 0)))) + 1L;
 		return Math.Max(MinimumSiloSizeInBytes, DataRegionOffset + (neededBlocks * BlockSizeInBytes));
 	}
 
@@ -1344,8 +1370,7 @@ internal sealed partial class SiloContainer : IDisposable
 						int batchChunkCount = (int)Math.Min(BatchBlockCount, chunkCount - chunkIndex);
 						byte[] plaintext = buffers.PlaintextBuffers[bufferIndex];
 						byte[] physical = buffers.PhysicalBuffers[bufferIndex];
-						await ReadSegmentsAsync(physical, GetSegments(entry.Extents, chunkIndex, batchChunkCount), cancellationToken);
-						TransformBatch(dataKey, encrypt: false, plaintext, physical, batchChunkCount, FileBlockKind, entry.ContentId, chunkIndex, chunkCount, cancellationToken);
+						await ReadEntryChunksAsync(entry, dataKey, plaintext, physical, chunkIndex, batchChunkCount, cancellationToken);
 						int bytesToWrite = (int)Math.Min((long)batchChunkCount * BlockPayloadSizeInBytes, entry.Length - destinationOffset);
 
 						await pendingWrite;
@@ -1429,8 +1454,7 @@ internal sealed partial class SiloContainer : IDisposable
 			{
 				cancellationToken.ThrowIfCancellationRequested();
 				int batchChunkCount = (int)Math.Min(batchCapacity, chunkCount - chunkIndex);
-				await ReadSegmentsAsync(physical, GetSegments(entry.Extents, chunkIndex, batchChunkCount), cancellationToken);
-				TransformBatch(dataKey, encrypt: false, batchPlaintext, physical, batchChunkCount, FileBlockKind, entry.ContentId, chunkIndex, chunkCount, cancellationToken);
+				await ReadEntryChunksAsync(entry, dataKey, batchPlaintext, physical, chunkIndex, batchChunkCount, cancellationToken);
 				batchPlaintext.AsSpan(0, batchChunkCount * BlockPayloadSizeInBytes).CopyTo(content.AsSpan((int)(chunkIndex * BlockPayloadSizeInBytes)));
 				chunkIndex += batchChunkCount;
 			}
@@ -1461,17 +1485,11 @@ internal sealed partial class SiloContainer : IDisposable
 		if (chunkCount <= 0)
 			return 0;
 
-		foreach (SiloBlockSegment segment in GetSegments(entry.Extents, firstChunk, chunkCount))
-		{
-			Span<byte> destination = physical.AsSpan(segment.BatchOffset * BlockSizeInBytes, segment.Length * BlockSizeInBytes);
-			if (ReadFully(handle, destination, DataRegionOffset + ((long)segment.PhysicalBlock * BlockSizeInBytes)) != destination.Length)
-				throw new EndOfStreamException("The file ended before all of its data could be read.");
-		}
-
 		byte[] dataKey = DeriveCurrentDataKey();
 		try
 		{
-			TransformBatch(dataKey, encrypt: false, plaintext, physical, chunkCount, FileBlockKind, entry.ContentId, firstChunk, totalChunkCount, CancellationToken.None);
+			// Reads both entry formats; a format 1 entry takes exactly the path it always took.
+			DecryptEntryChunks(entry, dataKey, plaintext, physical, firstChunk, chunkCount);
 		}
 		finally
 		{
@@ -1504,7 +1522,7 @@ internal sealed partial class SiloContainer : IDisposable
 		ThrowIfDisposed();
 		if (!IsValidName(newName))
 			throw new IOException(string.Concat("'", newName, "' is not a valid name."));
-		if (!catalog.ContainsKey(path))
+		if (!CatalogForDrive.ContainsKey(path))
 			throw new FileNotFoundException(string.Concat("'", path, "' no longer exists in the silo."));
 
 		string newPath = CombinePath(GetParentPath(path), newName);
@@ -1513,7 +1531,7 @@ internal sealed partial class SiloContainer : IDisposable
 
 		// Only the letter case changes, which is allowed even though the paths are equal ignoring case.
 		bool isCaseOnlyChange = string.Equals(newPath, path, StringComparison.OrdinalIgnoreCase);
-		if (!isCaseOnlyChange && catalog.ContainsKey(newPath))
+		if (!isCaseOnlyChange && CatalogForDrive.ContainsKey(newPath))
 			throw new IOException(string.Concat("'", newName, "' already exists in this folder."));
 
 		Dictionary<string, SiloCatalogEntry> newCatalog = CopyCatalog();
@@ -1528,13 +1546,13 @@ internal sealed partial class SiloContainer : IDisposable
 	internal async Task MoveAsync(List<string> paths, string destinationFolder, CancellationToken cancellationToken)
 	{
 		ThrowIfDisposed();
-		if (destinationFolder.Length > 0 && !(catalog.TryGetValue(destinationFolder, out SiloCatalogEntry? destination) && destination.IsFolder))
+		if (destinationFolder.Length > 0 && !(CatalogForDrive.TryGetValue(destinationFolder, out SiloCatalogEntry? destination) && destination.IsFolder))
 			throw new DirectoryNotFoundException(string.Concat("The folder '", destinationFolder, "' no longer exists in the silo."));
 
 		Dictionary<string, SiloCatalogEntry> newCatalog = CopyCatalog();
 		foreach (string path in paths)
 		{
-			if (!catalog.ContainsKey(path))
+			if (!CatalogForDrive.ContainsKey(path))
 				throw new FileNotFoundException(string.Concat("'", path, "' no longer exists in the silo."));
 			if (IsSameOrInside(destinationFolder, path))
 				throw new IOException(string.Concat("The folder '", GetName(path), "' can't be moved into itself."));
@@ -1572,7 +1590,7 @@ internal sealed partial class SiloContainer : IDisposable
 	{
 		ThrowIfDisposed();
 		ValidatePath(path);
-		if (catalog.ContainsKey(path))
+		if (CatalogForDrive.ContainsKey(path))
 			throw new IOException(string.Concat("'", GetName(path), "' already exists in this folder."));
 
 		Dictionary<string, SiloCatalogEntry> newCatalog = CopyCatalog();
@@ -1591,6 +1609,8 @@ internal sealed partial class SiloContainer : IDisposable
 	internal async Task ResizeAsync(long requestedLength, IProgress<long>? progress, CancellationToken cancellationToken)
 	{
 		ThrowIfDisposed();
+		ThrowIfMountedAsDrive();
+		ThrowIfHeaderWriteIncomplete();
 		long newLength = AlignSiloLength(requestedLength);
 		int newBlockCount = GetBlockCountForLength(newLength);
 		if (newBlockCount == TotalBlocks)
@@ -1598,8 +1618,8 @@ internal sealed partial class SiloContainer : IDisposable
 
 		if (newBlockCount > TotalBlocks)
 		{
-			RandomAccess.SetLength(handle, newLength);
-			RandomAccess.FlushToDisk(handle);
+			RandomAccess.SetLength(FileHandleForDrive, newLength);
+			RandomAccess.FlushToDisk(FileHandleForDrive);
 			TotalBlocks = newBlockCount;
 			return;
 		}
@@ -1608,9 +1628,9 @@ internal sealed partial class SiloContainer : IDisposable
 			throw new SiloInsufficientSpaceException(GetMinimumFileLength() - newLength);
 
 		SiloBlockMap map = BuildBlockMap(TotalBlocks);
-		Dictionary<string, SiloCatalogEntry> newCatalog = new(catalog.Count, StringComparer.OrdinalIgnoreCase);
+		Dictionary<string, SiloCatalogEntry> newCatalog = new(CatalogForDrive.Count, StringComparer.OrdinalIgnoreCase);
 		byte[] copyBuffer = GC.AllocateUninitializedArray<byte>(BatchBlockCount * BlockSizeInBytes, pinned: true);
-		foreach (SiloCatalogEntry entry in catalog.Values)
+		foreach (SiloCatalogEntry entry in CatalogForDrive.Values)
 		{
 			cancellationToken.ThrowIfCancellationRequested();
 			if (!NeedsRelocation(entry.Extents, newBlockCount))
@@ -1644,8 +1664,8 @@ internal sealed partial class SiloContainer : IDisposable
 		await CommitCatalogAsync(newCatalog, map, newBlockCount, cancellationToken);
 
 		// The committed catalog no longer uses anything beyond the new end, so truncating can't lose data even if it is interrupted.
-		RandomAccess.SetLength(handle, newLength);
-		RandomAccess.FlushToDisk(handle);
+		RandomAccess.SetLength(FileHandleForDrive, newLength);
+		RandomAccess.FlushToDisk(FileHandleForDrive);
 		TotalBlocks = newBlockCount;
 	}
 
@@ -1678,7 +1698,7 @@ internal sealed partial class SiloContainer : IDisposable
 		{
 			cancellationToken.ThrowIfCancellationRequested();
 			int batchCount = Math.Min(BatchBlockCount, count - copied);
-			await ReadFullyAsync(handle, copyBuffer.AsMemory(0, batchCount * BlockSizeInBytes), DataRegionOffset + ((long)(sourceStart + copied) * BlockSizeInBytes), cancellationToken);
+			await ReadFullyAsync(FileHandleForDrive, copyBuffer.AsMemory(0, batchCount * BlockSizeInBytes), DataRegionOffset + ((long)(sourceStart + copied) * BlockSizeInBytes), cancellationToken);
 			await WriteSegmentsAsync(copyBuffer, GetSegments(destinationExtents, copied, batchCount), cancellationToken);
 			copied += batchCount;
 			progress?.Report((long)batchCount * BlockPayloadSizeInBytes);
@@ -1695,7 +1715,10 @@ internal sealed partial class SiloContainer : IDisposable
 	internal void MoveTo(string newPath)
 	{
 		ThrowIfDisposed();
-		handle.Dispose();
+
+		// The drive reads and writes through the current file handle.
+		ThrowIfMountedAsDrive();
+		FileHandleForDrive.Dispose();
 		try
 		{
 			File.Move(FilePath, newPath);
@@ -1704,21 +1727,33 @@ internal sealed partial class SiloContainer : IDisposable
 		finally
 		{
 			// Reopen the file at whichever location it has now, so the silo stays unlocked either way.
-			handle = OpenSiloHandle(FilePath);
+			FileHandleForDrive = OpenSiloHandle(FilePath);
 		}
 	}
 
 	private void ThrowIfDisposed() => ObjectDisposedException.ThrowIf(disposed, this);
+
+	/// <summary>
+	/// After a failed header write the silo file may point to blocks this instance counts as free, so changes that take blocks wait until a header
+	/// write completes (changing the password or the passkeys writes one) or the silo is unlocked again, which reads the header that is on the disk.
+	/// </summary>
+	private void ThrowIfHeaderWriteIncomplete()
+	{
+		if (headerWriteIncomplete)
+			throw new InvalidOperationException("A save to the silo file failed. Lock the silo and unlock it again before changing it.");
+	}
 
 	public void Dispose()
 	{
 		if (disposed)
 			return;
 
+		// Commits what the drive changed while the key is still there.
+		UnmountDriveVolumeBeforeDispose();
 		disposed = true;
 		CryptographicOperations.ZeroMemory(protectedMasterKey);
-		catalog = new(StringComparer.OrdinalIgnoreCase);
-		handle.Dispose();
+		CatalogForDrive = new(StringComparer.OrdinalIgnoreCase);
+		FileHandleForDrive.Dispose();
 	}
 
 	#endregion
@@ -1727,7 +1762,7 @@ internal sealed partial class SiloContainer : IDisposable
 /// <summary>
 /// A file or a folder inside a silo. Instances are immutable, so a catalog can be copied cheaply and replaced atomically.
 /// </summary>
-internal sealed class SiloCatalogEntry(bool isFolder, string path, byte[] contentId, long length, long creationTimeUtcTicks, long lastWriteTimeUtcTicks, int[] extents)
+internal sealed class SiloCatalogEntry(bool isFolder, string path, byte[] contentId, long length, long creationTimeUtcTicks, long lastWriteTimeUtcTicks, int[] extents, SiloEntryDetails? details = null)
 {
 	private static readonly byte[] EmptyContentId = new byte[16];
 
@@ -1746,9 +1781,14 @@ internal sealed class SiloCatalogEntry(bool isFolder, string path, byte[] conten
 
 	internal static SiloCatalogEntry CreateFolder(string path, long creationTimeUtcTicks, long lastWriteTimeUtcTicks) => new(true, path, EmptyContentId, 0L, creationTimeUtcTicks, lastWriteTimeUtcTicks, []);
 
-	internal SiloCatalogEntry WithPath(string newPath) => new(isFolder, newPath, contentId, length, creationTimeUtcTicks, lastWriteTimeUtcTicks, extents);
+	/// <summary>
+	/// The format 2 data of an entry the drive changed, or null for a format 1 entry.
+	/// </summary>
+	internal SiloEntryDetails? Details => details;
 
-	internal SiloCatalogEntry WithExtents(int[] newExtents) => new(isFolder, path, contentId, length, creationTimeUtcTicks, lastWriteTimeUtcTicks, newExtents);
+	internal SiloCatalogEntry WithPath(string newPath) => new(isFolder, newPath, contentId, length, creationTimeUtcTicks, lastWriteTimeUtcTicks, extents, details);
+
+	internal SiloCatalogEntry WithExtents(int[] newExtents) => new(isFolder, path, contentId, length, creationTimeUtcTicks, lastWriteTimeUtcTicks, newExtents, details);
 }
 
 /// <summary>

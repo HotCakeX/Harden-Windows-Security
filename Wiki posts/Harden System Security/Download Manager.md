@@ -65,7 +65,7 @@ The list is sorted by size with the largest video at the top, which is usually t
 
 ### Limitations
 
-> [!IMPORTANT]\
+> [!IMPORTANT]
 > * DRM-protected videos can't be saved.
 > * YouTube is intentionally blocked, including YouTube players embedded in other websites.
 > * Live streams can't be saved as a file.

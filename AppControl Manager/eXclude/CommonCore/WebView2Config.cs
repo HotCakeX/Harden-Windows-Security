@@ -178,8 +178,10 @@ internal static class WebView2Config
 	///	  Required for environments where Administrator Protection is active.
 	///	- Enables InPrivate mode.
 	///	- Disables browser extensions.
+	/// Navigates to initialSource when one is given. Callers that must attach event handlers before the
+	/// first navigation pass null and navigate themselves.
 	/// </summary>
-	internal static async Task ConfigureWebView2(WebView2 webView, Uri initialSource)
+	internal static async Task ConfigureWebView2(WebView2 webView, Uri? initialSource)
 	{
 		try
 		{
@@ -191,7 +193,10 @@ internal static class WebView2Config
 			// Initialize the existing XAML WebView2 with the custom environment.
 			await webView.EnsureCoreWebView2Async(CoreWebView2Instance.Value, options);
 
-			webView.Source = initialSource;
+			if (initialSource is not null)
+			{
+				webView.Source = initialSource;
+			}
 		}
 		catch (Exception ex)
 		{

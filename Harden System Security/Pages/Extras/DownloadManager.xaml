@@ -55,6 +55,17 @@
                 </AppBarButton.Icon>
             </AppBarButton>
 
+            <AppBarButton Click="{x:Bind ViewModel.ShowMediaCaptureDialogAsync}"
+                          VerticalAlignment="Center"
+                          HorizontalAlignment="Center"
+                          Label="Media Capture"
+                          ToolTipService.ToolTip="Open a web page and add the videos it plays to the download list"
+                          AutomationProperties.Name="Media Capture">
+                <AppBarButton.Icon>
+                    <FontIcon Glyph="&#xE714;" />
+                </AppBarButton.Icon>
+            </AppBarButton>
+
             <AppBarButton VerticalAlignment="Center"
                           Label="Sort"
                           HorizontalAlignment="Center"

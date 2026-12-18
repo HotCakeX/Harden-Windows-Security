@@ -5818,7 +5818,7 @@ internal static partial class SiloDrive
 	/// </summary>
 	private static void StartExplorer(string letter)
 	{
-		string explorerPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
+		string explorerPath = Path.Join(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
 		using Process? explorer = Process.Start(new ProcessStartInfo(explorerPath, letter + @"\") { UseShellExecute = false });
 	}
 
@@ -8584,9 +8584,13 @@ internal static partial class SiloDrive
 		internal static string Describe(Exception exception)
 		{
 			string text = $"{exception.GetType().Name}: {exception.Message}";
+			if (exception.InnerException is null)
+				return text;
+
+			StringBuilder builder = new(text);
 			for (Exception? inner = exception.InnerException; inner is not null; inner = inner.InnerException)
-				text += $" <- {inner.GetType().Name}: {inner.Message} (0x{inner.HResult:X8})";
-			return text;
+				_ = builder.Append(CultureInfo.InvariantCulture, $" <- {inner.GetType().Name}: {inner.Message} (0x{inner.HResult:X8})");
+			return builder.ToString();
 		}
 
 		public async ValueTask DisposeAsync()
@@ -11109,7 +11113,7 @@ internal static partial class SiloDrive
 	private const int LocalIntranetZone = 1;
 	private const string HostsMarker = "# Harden System Security silo drive";
 
-	private static string HostsFilePath => Path.Combine(Environment.SystemDirectory, "drivers", "etc", "hosts");
+	private static string HostsFilePath => Path.Join(Environment.SystemDirectory, "drivers", "etc", "hosts");
 
 	/// <summary>
 	/// The AlternativePortMappings entry of a slot: its server name, the transport and the port.

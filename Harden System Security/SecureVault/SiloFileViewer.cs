@@ -920,7 +920,11 @@ internal static partial class SiloFileViewer
 
 		public override long Position
 		{
-			get => position;
+			get
+			{
+				lock (gate)
+					return position;
+			}
 			set
 			{
 				ArgumentOutOfRangeException.ThrowIfNegative(value);
@@ -962,13 +966,23 @@ internal static partial class SiloFileViewer
 			}
 		}
 
-		public override long Seek(long offset, SeekOrigin origin) => Position = origin switch
+		public override long Seek(long offset, SeekOrigin origin)
 		{
-			SeekOrigin.Begin => offset,
-			SeekOrigin.Current => position + offset,
-			SeekOrigin.End => entry.Length + offset,
-			_ => throw new ArgumentOutOfRangeException(nameof(origin))
-		};
+			// A read must not advance the stream between calculating a relative seek and applying it.
+			lock (gate)
+			{
+				long value = origin switch
+				{
+					SeekOrigin.Begin => offset,
+					SeekOrigin.Current => position + offset,
+					SeekOrigin.End => entry.Length + offset,
+					_ => throw new ArgumentOutOfRangeException(nameof(origin))
+				};
+				ArgumentOutOfRangeException.ThrowIfNegative(value);
+				position = value;
+				return position;
+			}
+		}
 
 		public override void Flush()
 		{

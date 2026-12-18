@@ -102,6 +102,15 @@ internal sealed partial class DownloadManagerItem : ViewModelBase
 
 	internal string SourceUrl { get; set => _ = SP(ref field, value ?? string.Empty); } = string.Empty;
 
+	/// <summary>
+	/// The Referer and User-Agent of the page a Media Capture download came from. Every request of the download sends them,
+	/// because media hosts often refuse requests that don't come from the page or that carry another browser's User-Agent.
+	/// Empty for downloads added by link.
+	/// </summary>
+	internal string RequestReferrer { get; set => _ = SP(ref field, value ?? string.Empty); } = string.Empty;
+
+	internal string RequestUserAgent { get; set => _ = SP(ref field, value ?? string.Empty); } = string.Empty;
+
 	internal string DisplayName
 	{
 		get; set
@@ -517,7 +526,9 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 		string checkpointFilePath = "",
 		bool supportsRangeRequests = false,
 		int parallelConnectionsUsed = 1,
-		DateTimeOffset? serverFileTimestampUtc = null)
+		DateTimeOffset? serverFileTimestampUtc = null,
+		string requestReferrer = "",
+		string requestUserAgent = "")
 	{
 		public string SourceUrl => sourceUrl;
 		public string DisplayName => displayName;
@@ -534,6 +545,8 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 		public bool SupportsRangeRequests => supportsRangeRequests;
 		public int ParallelConnectionsUsed => parallelConnectionsUsed;
 		public DateTimeOffset? ServerFileTimestampUtc => serverFileTimestampUtc;
+		public string RequestReferrer => requestReferrer;
+		public string RequestUserAgent => requestUserAgent;
 	}
 
 	private sealed partial class DownloadMetadataResponse(HttpResponseMessage response, bool canReuseResponseBody, DateTimeOffset? serverFileTimestampUtc) : IDisposable
@@ -652,9 +665,14 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 
 	private static readonly Regex LinkRegex = MyRegex();
 
+	// Media Capture adds the browser cookies of the page a video came from. The container sends each cookie only to the
+	// site and path it belongs to, redirects included, and keeps them in memory for the app session only.
+	private static readonly CookieContainer DownloadCookies = new(capacity: 3000, perDomainCapacity: 300, maxCookieSize: 8192);
+
 	private static readonly HttpClient DownloadHttpClient = new(new SocketsHttpHandler
 	{
-		PooledConnectionLifetime = TimeSpan.FromMinutes(15)
+		PooledConnectionLifetime = TimeSpan.FromMinutes(15),
+		CookieContainer = DownloadCookies
 	});
 
 	private static readonly string _checkpointDirectoryPath = Path.Join(Microsoft.Windows.Storage.ApplicationData.GetDefault().LocalPath, "DownloadManagerCheckpoints");
@@ -702,6 +720,10 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 	private int _activeDownloadCount;
 	private bool _completionActionTriggered;
 	private bool _scrollPresetLimitsIntoViewOnNextSettingsNavigation;
+
+	// ContentDialogV2 hides the open dialog when another one opens, so while Media Capture is open a name conflict
+	// must not show a prompt, from any download. It would close the dialog and end the browsing session.
+	private volatile bool _isMediaCaptureOpen;
 
 	internal readonly InfoBarSettings MainInfoBar = new();
 	internal readonly ObservableCollection<DownloadManagerItem> DownloadItems = [];
@@ -1075,6 +1097,28 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 		}
 	}
 
+	internal async void ShowMediaCaptureDialogAsync()
+	{
+		try
+		{
+			using MediaCapture.MediaCaptureDialog dialog = new(this);
+			_isMediaCaptureOpen = true;
+
+			try
+			{
+				_ = await dialog.ShowAsync();
+			}
+			finally
+			{
+				_isMediaCaptureOpen = false;
+			}
+		}
+		catch (Exception ex)
+		{
+			MainInfoBar.WriteError(ex);
+		}
+	}
+
 	internal async void PasteLinksKeyboardAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
 	{
 		args.Handled = true;
@@ -1208,7 +1252,7 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 		try
 		{
 			using CancellationTokenSource validationCts = new(TimeSpan.FromSeconds(30));
-			using DownloadMetadataResponse metadata = await GetDownloadMetadataResponseAsync(replacementUri, validationCts.Token).ConfigureAwait(false);
+			using DownloadMetadataResponse metadata = await GetDownloadMetadataResponseAsync(replacementUri, item, validationCts.Token).ConfigureAwait(false);
 			string resolvedFileName = SanitizeFileName(GetSuggestedFileName(metadata.Response, replacementUri));
 			string comparableExpectedFileName = SanitizeFileName($"{MyRegex1().Replace(Path.GetFileNameWithoutExtension(expectedFileName), string.Empty)}{Path.GetExtension(expectedFileName)}");
 			string comparableResolvedFileName = SanitizeFileName($"{MyRegex1().Replace(Path.GetFileNameWithoutExtension(resolvedFileName), string.Empty)}{Path.GetExtension(resolvedFileName)}");
@@ -1972,6 +2016,70 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 		}
 	}
 
+	/// <summary>
+	/// Queues a video found by Media Capture. Its requests carry the page's Referer, User-Agent and cookies,
+	/// as media hosts often accept only requests that look like the browser that played the video.
+	/// </summary>
+	/// <param name="link">The video's address.</param>
+	/// <param name="fileName">The file name to save the video under.</param>
+	/// <param name="referrer">The Referer the browser sends for the video, or empty for none.</param>
+	/// <param name="userAgent">The browser's User-Agent.</param>
+	/// <param name="cookies">The browser's cookies for the video's address.</param>
+	/// <returns>The file name the download was queued under.</returns>
+	internal async Task<string> QueueCapturedMediaAsync(Uri link, string fileName, string referrer, string userAgent, List<Cookie> cookies)
+	{
+		if (MediaCapture.MediaCaptureBlockList.IsBlocked(link))
+		{
+			throw new InvalidOperationException(MediaCapture.MediaCaptureBlockList.BlockedMessage);
+		}
+
+		_ = Directory.CreateDirectory(ResolvedDownloadDirectory);
+		ArmCompletionAction();
+		ImportCapturedCookies(cookies);
+
+		// Media Capture's dialog is open while it adds downloads, so a name conflict keeps both files instead of asking.
+		string filePath = await ResolveInitialFilePathAsync(link, fileName)
+			?? GetUniqueDestinationPath(ResolvedDownloadDirectory, fileName);
+
+		DownloadManagerItem item = new()
+		{
+			SourceUrl = link.AbsoluteUri,
+			DisplayName = Path.GetFileName(filePath),
+			DestinationDirectory = ResolvedDownloadDirectory,
+			FilePath = filePath,
+			TemporaryFilePath = GetTemporaryFilePath(filePath),
+			CheckpointFilePath = GetCheckpointFilePath(filePath),
+			ParallelConnectionsUsed = ParallelConnectionsPerDownload,
+			State = DownloadState.Queued,
+			CreatedAtUtc = DateTimeOffset.UtcNow,
+			RequestReferrer = referrer,
+			RequestUserAgent = userAgent
+		};
+
+		DownloadItems.Insert(0, item);
+		_ = TryEnqueuePendingItem(item);
+		await RefreshFilteredDownloadItemsAsync();
+		await SaveHistoryAsync();
+		ProcessPendingDownloads();
+		MainInfoBar.WriteSuccess($"Queued '{item.DisplayName}' from Media Capture.");
+		return item.DisplayName;
+	}
+
+	private static void ImportCapturedCookies(List<Cookie> cookies)
+	{
+		foreach (Cookie cookie in cookies)
+		{
+			try
+			{
+				DownloadCookies.Add(cookie);
+			}
+			catch (Exception ex) when (ex is CookieException or ArgumentException)
+			{
+				// System.Net rejects some values browsers accept, such as unquoted commas. The download goes ahead without that cookie.
+			}
+		}
+	}
+
 	private void ProcessPendingDownloads()
 	{
 		List<DownloadManagerItem> itemsToStart = [];
@@ -1993,7 +2101,7 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 
 		foreach (DownloadManagerItem item in itemsToStart)
 		{
-			_ = DownloadAsync(item);
+			_ = IsStreamDownload(item) ? DownloadStreamAsync(item) : DownloadAsync(item);
 		}
 	}
 
@@ -2053,7 +2161,7 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 					else
 					{
 						Uri sourceUri = new(item.SourceUrl);
-						DownloadMetadataResponse metadata = await GetDownloadMetadataResponseAsync(sourceUri, cancellationTokenSource.Token).ConfigureAwait(false);
+						DownloadMetadataResponse metadata = await GetDownloadMetadataResponseAsync(sourceUri, item, cancellationTokenSource.Token).ConfigureAwait(false);
 
 						bool keepInitialResponse = false;
 
@@ -2103,7 +2211,7 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 							DeleteFileIfExists(temporaryFilePath);
 							DeleteFileIfExists(checkpointFilePath);
 
-							(bool supportsRangeRequests, long? totalBytes) = await DetectRangeSupportAsync(sourceUri, metadata.Response, cancellationTokenSource.Token).ConfigureAwait(false);
+							(bool supportsRangeRequests, long? totalBytes) = await DetectRangeSupportAsync(sourceUri, metadata.Response, item, cancellationTokenSource.Token).ConfigureAwait(false);
 							int effectiveParallelConnections = GetEffectiveParallelConnections(totalBytes, supportsRangeRequests, ParallelConnectionsPerDownload);
 
 							List<DownloadSegmentRecord> segments = supportsRangeRequests && totalBytes.HasValue && totalBytes.Value > 0
@@ -2288,6 +2396,7 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 
 			using HttpRequestMessage request = new(HttpMethod.Get, sourceUri);
 			request.Headers.Range = new RangeHeaderValue(startOffset, endOffsetInclusive >= 0 ? endOffsetInclusive : null);
+			ApplyCapturedRequestHeaders(request, item);
 			using HttpResponseMessage response = await DownloadHttpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
 
 			if (response.StatusCode != HttpStatusCode.PartialContent)
@@ -2371,6 +2480,7 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 			{
 				request.Headers.Range = new RangeHeaderValue(startOffset, null);
 			}
+			ApplyCapturedRequestHeaders(request, item);
 
 			using HttpResponseMessage response = initialResponse
 				?? await DownloadHttpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
@@ -2591,7 +2701,9 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 					ParallelConnectionsUsed = Math.Max(1, record.ParallelConnectionsUsed > 0 ? record.ParallelConnectionsUsed : ParallelConnectionsPerDownload),
 					CreatedAtUtc = record.CreatedAtUtc,
 					ServerFileTimestampUtc = record.ServerFileTimestampUtc,
-					CompletedAtUtc = record.CompletedAtUtc
+					CompletedAtUtc = record.CompletedAtUtc,
+					RequestReferrer = record.RequestReferrer,
+					RequestUserAgent = record.RequestUserAgent
 				};
 
 				if (!string.IsNullOrWhiteSpace(item.FilePath))
@@ -2632,7 +2744,9 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 					item.CheckpointFilePath,
 					item.SupportsRangeRequests,
 					item.ParallelConnectionsUsed,
-					item.ServerFileTimestampUtc)).ToList()).ConfigureAwait(false);
+					item.ServerFileTimestampUtc,
+					item.RequestReferrer,
+					item.RequestUserAgent)).ToList()).ConfigureAwait(false);
 			string json = JsonSerializer.Serialize(records, DownloadManagerJsonContext.Default.ListDownloadHistoryRecord);
 
 			lock (_historyLock)
@@ -2700,7 +2814,7 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 		}
 	}
 
-	private async Task<(bool SupportsRangeRequests, long? TotalBytes)> DetectRangeSupportAsync(Uri sourceUri, HttpResponseMessage metadataResponse, CancellationToken cancellationToken)
+	private async Task<(bool SupportsRangeRequests, long? TotalBytes)> DetectRangeSupportAsync(Uri sourceUri, HttpResponseMessage metadataResponse, DownloadManagerItem item, CancellationToken cancellationToken)
 	{
 		long? totalBytes = metadataResponse.Content.Headers.ContentLength;
 
@@ -2716,6 +2830,7 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 
 		using HttpRequestMessage probeRequest = new(HttpMethod.Get, sourceUri);
 		probeRequest.Headers.Range = new RangeHeaderValue(0, 0);
+		ApplyCapturedRequestHeaders(probeRequest, item);
 		using HttpResponseMessage probeResponse = await DownloadHttpClient.SendAsync(probeRequest, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
 		if (probeResponse.StatusCode == HttpStatusCode.PartialContent)
 		{
@@ -2732,9 +2847,10 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 		return (false, totalBytes);
 	}
 
-	private async Task<DownloadMetadataResponse> GetDownloadMetadataResponseAsync(Uri sourceUri, CancellationToken cancellationToken)
+	private async Task<DownloadMetadataResponse> GetDownloadMetadataResponseAsync(Uri sourceUri, DownloadManagerItem item, CancellationToken cancellationToken)
 	{
 		using HttpRequestMessage headRequest = new(HttpMethod.Head, sourceUri);
+		ApplyCapturedRequestHeaders(headRequest, item);
 		HttpResponseMessage headResponse = await DownloadHttpClient.SendAsync(headRequest, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
 		// Different download endpoints are inconsistent about which verb exposes Last-Modified. Capture the
 		// HEAD value up front and carry it forward so we still show the server timestamp even if the later
@@ -2773,6 +2889,7 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 
 		headResponse.Dispose();
 		using HttpRequestMessage getRequest = new(HttpMethod.Get, sourceUri);
+		ApplyCapturedRequestHeaders(getRequest, item);
 		HttpResponseMessage getResponse = await DownloadHttpClient.SendAsync(getRequest, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
 		try
 		{
@@ -2783,6 +2900,23 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 		{
 			getResponse.Dispose();
 			throw;
+		}
+	}
+
+	/// <summary>
+	/// Sends the Referer and User-Agent of the page a Media Capture download came from. A User-Agent on the request
+	/// takes precedence over the client's default one, which matters for hosts that bind their tokens to the browser.
+	/// </summary>
+	private static void ApplyCapturedRequestHeaders(HttpRequestMessage request, DownloadManagerItem item)
+	{
+		if (item.RequestReferrer.Length > 0)
+		{
+			_ = request.Headers.TryAddWithoutValidation("Referer", item.RequestReferrer);
+		}
+
+		if (item.RequestUserAgent.Length > 0)
+		{
+			_ = request.Headers.TryAddWithoutValidation("User-Agent", item.RequestUserAgent);
 		}
 	}
 
@@ -3466,6 +3600,8 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 		{
 			ExistingDownloadConflictBehavior.Overwrite => preferredPath,
 			ExistingDownloadConflictBehavior.AddDuplicate => GetUniqueDestinationPath(ResolvedDownloadDirectory, displayName),
+			// No prompt can open over Media Capture, so both files are kept, as Add duplicate does.
+			_ when _isMediaCaptureOpen => GetUniqueDestinationPath(ResolvedDownloadDirectory, displayName),
 			_ => await ShowExistingDownloadConflictDialogAsync(preferredPath, displayName).ConfigureAwait(false)
 		};
 

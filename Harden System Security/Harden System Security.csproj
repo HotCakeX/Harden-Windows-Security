@@ -351,6 +351,12 @@
         <Content Include="GlobalSearchHSS.exe">
           <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </Content>
+        <Content Include="MediaCapture\CaptureScript.js">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
+        <Content Include="MediaCapture\ScanScript.js">
+          <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
         <Content Include="QuantumRelayHSS.exe">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </Content>

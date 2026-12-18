@@ -18,8 +18,62 @@ You can add downloads in multiple ways:
 * **Clipboard-aware input:** If your clipboard already contains links, the dialog preloads them automatically.
 * **Keyboard shortcut:** Press `Ctrl + V` on the page to immediately queue valid links from the clipboard.
 * **Drag and drop:** You can also drag and drop links from a browser or text file directly into the app. (Only works when running unelevated.)
+* **Media Capture:** Opens a built-in browser that finds the videos a web page plays, so you can add them to the list. See [Media Capture](#media-capture) below.
 
 The app detects all valid links in the pasted text and queues them together.
+
+<br>
+
+## Media Capture
+
+Media Capture saves the videos that web pages play. It opens the page in a built-in browser, lists every video it detects with its resolution and size, and adds the one you choose to the download list, similar to the video download panel of download-manager browser extensions.
+
+### How to Use It
+
+1. Select **Media Capture** in the command bar.
+2. Paste the link of the web page into the address bar and press **Enter** or select **Open**.
+3. Play the video in the page. Complete any sign-in, age confirmation or CAPTCHA in the page yourself, as you would in any browser.
+4. The videos the page plays or loads appear in the list next to the browser. Select **Add to downloads** on the one you want.
+
+You can keep browsing and add more videos, or close Media Capture. Added videos download in the Download Manager like any other item.
+
+### What the List Shows
+
+Each entry shows:
+
+* Its format, resolution, size and duration, as far as they are known
+* Its status: **Playing now** for the video currently playing, the quality of a stream, **Download offered by the page**, or **In the download list** once added
+* Its link, with a **Copy link** button
+
+The list is sorted by size with the largest video at the top, which is usually the full video in its best quality. Videos whose size isn't known yet show **Size unknown** and stay at the bottom until the size is known. Stream sizes worked out from the bit rate are estimates and are marked with **≈**. Opening another page starts a new list.
+
+### Supported Videos
+
+* **Video files** the page plays directly, such as MP4
+* **HLS and DASH streams**, which deliver a video in many small segments. Each quality the stream offers is listed separately. Streams protected with standard HLS AES-128 encryption are supported.
+* **Players that stream a video file in parts** without a playlist or manifest. The files they stream are listed.
+* **Downloads the page starts itself**, such as its own download button. These are listed instead of being saved by the browser, so the Download Manager handles them.
+* **Players embedded from other websites** in frames
+
+### How Videos Are Saved
+
+* **No quality loss:** Nothing is re-encoded. The original video and audio data is copied unchanged.
+* **One file per video:** A stream is downloaded in segments, several at a time, and joined into one file when all of them are in: MP4 for video and M4A for audio only. Video and audio that arrive separately are combined into the same file. MPEG-TS streams with codecs other than H.264 and AAC are saved as MPEG-TS.
+* **Same request details as the browser:** The Download Manager sends the same Referer, User-Agent and cookies the browser used for the video, because many media servers refuse other requests.
+* **Pause and resume:** Stream downloads support the same pause, resume, delete and queue handling as other downloads. When segment links expire or the connection drops, the download reads the stream's playlist again for fresh links and keeps the segments it already has.
+* **Descriptive file names:** Videos are named after the page's title and their quality, such as `Page title 720p.mp4`, instead of the server's file name. Downloads the page offers keep the name the website gave them.
+
+### Limitations
+
+> [!IMPORTANT]\
+> * DRM-protected videos can't be saved.
+> * YouTube is intentionally blocked, including YouTube players embedded in other websites.
+> * Live streams can't be saved as a file.
+> * Players that stream WebM video in segments aren't supported.
+> * Some players build their video from data that doesn't come from a playlist, a manifest or whole files. Media Capture can't save those and says so in the list.
+
+> [!NOTE]\
+> Only download videos you have the right to download. This feature is provided for research and personal use.
 
 <br>
 
@@ -29,6 +83,7 @@ The top command bar provides quick access to the main queue operations:
 
 * **Search:** Instantly filters the current list.
 * **Add Links:** Queues one or more new downloads.
+* **Media Capture:** Opens the built-in browser that finds the videos a web page plays.
 * **Settings:** Opens the dedicated Download Manager settings page.
 * **Speed Preset selector:** Quickly switches between **Slow**, **Medium**, and **Full** download-rate presets.
 * **Selection actions:** When you select one or more items, bulk **Pause**, **Resume**, **Delete file**, and **Remove from list** actions become available automatically.
@@ -149,6 +204,7 @@ The preview area is designed to provide useful visual information about the down
 The Download Manager is especially useful when you need one or more of the following:
 
 * Downloading multiple links in one session
+* Saving videos that web pages play, including streamed videos
 * Resuming interrupted large-file transfers
 * Handling short-lived links that may need to be refreshed later
 * Controlling bandwidth with presets

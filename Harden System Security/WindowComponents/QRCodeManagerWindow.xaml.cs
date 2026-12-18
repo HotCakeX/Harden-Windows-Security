@@ -50,7 +50,7 @@ internal sealed partial class QRCodeManagerWindow : Window, IDisposable
 	private static QRCodeManagerWindow? currentWindow;
 	internal readonly InfoBarSettings MainInfoBar = new();
 	private bool isBusy;
-	private MediaCapture? mediaCapture;
+	private Windows.Media.Capture.MediaCapture? mediaCapture;
 	private MediaFrameReader? mediaFrameReader;
 	private SoftwareBitmap? createdQrBitmap;
 	private SoftwareBitmapSource? createdQrSource;
@@ -655,7 +655,7 @@ internal sealed partial class QRCodeManagerWindow : Window, IDisposable
 			};
 			_ = Interlocked.Exchange(ref isCameraResultFound, 0);
 			lastCameraAnalysisTimestamp = 0;
-			mediaCapture = new MediaCapture();
+			mediaCapture = new Windows.Media.Capture.MediaCapture();
 			await mediaCapture.InitializeAsync(settings);
 
 			MediaFrameSource colorSource = mediaCapture.FrameSources.Values.FirstOrDefault(

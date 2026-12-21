@@ -1,1 +1,3 @@
-Updated dependencies to the latest versions.
+* Updated dependencies to the latest versions.
+
+* Improved the WebView2 profiles handling and cleanup. Related: https://github.com/MicrosoftEdge/WebView2Feedback/issues/5432

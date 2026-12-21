@@ -119,6 +119,9 @@ public sealed partial class App : Application
 
 		// Subscribing to ProcessExit. It is triggered when Application.Current.Exit(); is called or during normal managed process shutdown.
 		AppDomain.CurrentDomain.ProcessExit += static (_, _) => AppCleanUp();
+
+		// WebView2 cleanup of old folders
+		_ = Task.Run(WebView2Config.RemoveLegacyProfiles);
 	}
 
 	/*
@@ -208,9 +211,6 @@ public sealed partial class App : Application
 
 		// Dispose of disposable ViewModels on App exit
 		ViewModelProvider.DisposeCreatedViewModels();
-
-		// WebView2 cleanup
-		WebView2Config.CleanUpWebView2();
 	}
 
 	/// <summary>

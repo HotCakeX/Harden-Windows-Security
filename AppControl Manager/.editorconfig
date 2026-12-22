@@ -1969,6 +1969,9 @@ dotnet_diagnostic.ASP0018.severity = error
 # ASP0015: Suggest using IHeaderDictionary properties
 dotnet_diagnostic.ASP0015.severity = error
 
+# IDE0410: Use labeled jump statement
+dotnet_diagnostic.IDE0410.severity = error
+
 # All Code quality rule configuration options: https://learn.microsoft.com/dotnet/fundamentals/code-analysis/code-quality-rule-options
 # Using these in groups only adds moderate amount of extra time during compilation
 # Group 1 - with 16 cores/64GB RAM, takes roughly 10 minutes to compile Harden System Security project. If "copy_analysis" is used too, it'll take 1 hour to compile the AppControl Manager project.

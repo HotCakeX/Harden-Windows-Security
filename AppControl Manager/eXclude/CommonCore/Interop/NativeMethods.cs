@@ -2193,6 +2193,22 @@ internal static unsafe partial class NativeMethods
 
 
 	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powergetuserconfiguredacpowermode
+	/// </summary>
+	[LibraryImport("powrprof.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint PowerGetUserConfiguredACPowerMode(out Guid PowerModeGuid);
+
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powergetuserconfigureddcpowermode
+	/// </summary>
+	[LibraryImport("powrprof.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint PowerGetUserConfiguredDCPowerMode(out Guid PowerModeGuid);
+
+
+	/// <summary>
 	/// https://learn.microsoft.com/windows/win32/api/powrprof/nf-powrprof-powerdeletescheme
 	/// </summary>
 	[LibraryImport("powrprof.dll")]

@@ -229,6 +229,16 @@ internal sealed partial class HomeVM : ViewModelBase, IDisposable
 
 			try
 			{
+				PowerModeText = PowerPlan.GetConfiguredPowerModeName();
+			}
+			catch (Exception ex)
+			{
+				PowerModeText = "Unavailable";
+				Logger.Write(ex);
+			}
+
+			try
+			{
 				List<WindowsActivationStatus> actStats = GetOSActivationStates.Get();
 				if (actStats.Count > 0)
 				{
@@ -301,6 +311,7 @@ internal sealed partial class HomeVM : ViewModelBase, IDisposable
 	internal string CpuTemperatureText { get; private set => SP(ref field, value); } = "N/A";
 	internal string OpenPortsText { get; private set => SP(ref field, value); } = "TCP: 0 / UDP: 0";
 	internal string PowerPlanText { get; private set => SP(ref field, value); } = DefaultText;
+	internal string PowerModeText { get; private set => SP(ref field, value); } = DefaultText;
 	internal string OsInfoText { get; private set => SP(ref field, value); } = DefaultText;
 	internal string CpuDetailsText { get; private set => SP(ref field, value); } = DefaultText;
 	internal string GpuNamesText { get; private set => SP(ref field, value); } = DefaultText;

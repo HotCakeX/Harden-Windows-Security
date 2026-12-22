@@ -34,6 +34,10 @@ internal static class PowerPlan
 	/// </summary>
 	private static readonly Guid BalancedSchemeGuid = new("381B4222-F694-41F0-9685-FF5BB260DF2E");
 
+	// Power mode GUIDs are independent of plan GUIDs. Balanced mode uses GUID_POWER_MODE_NONE (Guid.Empty).
+	private static readonly Guid BestPerformanceModeGuid = new("DED574B5-45A0-4F42-8737-46345C09C238");
+	private static readonly Guid BestEfficiencyModeGuid = new("961CC777-2547-4F9D-8174-7D86181B8A7A");
+
 	// Constants from WinError.h
 	// https://learn.microsoft.com/windows/win32/debug/system-error-codes--0-499-
 	private const uint ERROR_SUCCESS = 0;
@@ -62,6 +66,47 @@ internal static class PowerPlan
 			}
 		}
 		return "Unavailable";
+	}
+
+	/// <summary>
+	/// Reads the Windows Settings preference for the current power source.
+	/// </summary>
+	internal static string GetConfiguredPowerModeName()
+	{
+		const int SystemBatteryState = 5;
+		bool onBattery;
+		unsafe
+		{
+			SYSTEM_BATTERY_STATE* state = stackalloc SYSTEM_BATTERY_STATE[1];
+			if (NativeMethods.CallNtPowerInformation(SystemBatteryState, null, 0, state, (uint)sizeof(SYSTEM_BATTERY_STATE)) != 0)
+			{
+				return "Unavailable";
+			}
+
+			// A fully charged laptop can be plugged in without charging. Desktops without a battery use AC.
+			onBattery = state->BatteryPresent != 0 && state->AcOnLine == 0;
+		}
+
+		uint rc = onBattery
+			? NativeMethods.PowerGetUserConfiguredDCPowerMode(out Guid mode)
+			: NativeMethods.PowerGetUserConfiguredACPowerMode(out mode);
+
+		if (rc != ERROR_SUCCESS)
+		{
+			return "Unavailable";
+		}
+
+		if (mode == BestPerformanceModeGuid)
+		{
+			return "High Performance";
+		}
+
+		if (mode == BestEfficiencyModeGuid)
+		{
+			return "Best Power Efficiency";
+		}
+
+		return mode == Guid.Empty ? "Balanced" : "Unavailable";
 	}
 
 	/// <summary>
@@ -483,22 +528,15 @@ internal static class PowerPlan
 			else
 			{
 				// Fall back to the first non-target scheme we can find.
-				for (int i = 0; i < allSchemes.Count; i++)
+				loop_i: for (int i = 0; i < allSchemes.Count; i++)
 				{
 					Guid candidate = allSchemes[i];
-
-					bool candidateIsTarget = false;
 					for (int j = 0; j < targets.Count; j++)
 					{
 						if (candidate == targets[j])
 						{
-							candidateIsTarget = true;
-							break;
+							continue loop_i;
 						}
-					}
-					if (candidateIsTarget)
-					{
-						continue;
 					}
 
 					bool setOk2 = TrySetActiveScheme(candidate);

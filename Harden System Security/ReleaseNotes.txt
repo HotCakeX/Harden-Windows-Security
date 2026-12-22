@@ -1,3 +1,7 @@
 * Improved the WebView2 profiles handling and cleanup. Related: https://github.com/MicrosoftEdge/WebView2Feedback/issues/5432
 
 * Home page now has a new tile that shows Power Mode in addition to the Power Plan of the system.
+
+* Significantly improved the CLI experience (command line for unattended usage): You can now define which categories to apply/remove/verify on the system instead of using presets. For example: HSS.exe --cli --op Apply --categories "MicrosoftDefender,AttackSurfaceReductionRules". Refer to the GitHub Wiki where everything is documented. https://github.com/HotCakeX/Harden-Windows-Security/wiki/Harden-System-Security
+
+* You can now apply/remove/verify security measures based on category via the MCP Server. Simply ask your AI model in your own native language and it will guide you into applying, removing or verifying the categories you like.

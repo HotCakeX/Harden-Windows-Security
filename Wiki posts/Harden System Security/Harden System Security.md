@@ -307,7 +307,7 @@ Use `--cli` to run without the GUI.
 
 #### Preset-based Operations
 
-Run a full preset across selected categories.
+Run a full preset across its predefined categories.
 
 ```powershell
 HSS.exe --cli --preset=0|1|2 --op=Apply|Remove|Verify
@@ -329,6 +329,31 @@ HSS.exe --cli --preset=2 --op=Verify
 # Remove the Basic preset
 HSS.exe --cli --preset=0 --op=Remove
 ```
+
+#### Category-based Operations
+
+Use `--categories` to apply, remove or verify only the categories you name. Quote the entire list and separate names with commas. Both `--op` and `--categories` accept a space or `=` before the value.
+
+```powershell
+HSS.exe --cli --op Apply --categories "MicrosoftDefender,AttackSurfaceReductionRules"
+HSS.exe --cli --op Verify --categories "MicrosoftSecurityBaseline,LockScreen"
+HSS.exe --cli --op=Remove --categories="LockScreen"
+```
+
+The CLI and MCP tools accept only these language-independent category identifiers:
+
+```text
+MicrosoftSecurityBaseline        Microsoft365AppsSecurityBaseline    MicrosoftDefender
+AttackSurfaceReductionRules      BitLockerSettings                   TLSSecurity
+LockScreen                       UserAccountControl                  DeviceGuard
+WindowsFirewall                  OptionalWindowsFeatures             WindowsNetworking
+MiscellaneousConfigurations      WindowsUpdateConfigurations         EdgeBrowserConfigurations
+CountryIPBlocking                NonAdminCommands                    MSFTSecBaselines_OptionalOverrides
+```
+
+Repeated categories run once. An empty or unknown name rejects the entire list before any changes are made.
+
+`CountryIPBlocking` supports only Apply and Remove. `OptionalWindowsFeatures` runs its own verification but does not contribute to the Protect page's score.
 
 #### Device Usage Intent Operations
 
@@ -454,7 +479,7 @@ When you install the Harden System Security app, you will be able to access the 
 
 The Harden System Security app offers native MCP Server through a [companion app available on the Microsoft Store](https://apps.microsoft.com/detail/9P3BDTHKR7KS). Here are some of the features of the app you can use via MCP in agentic workflows:
 
-* Applying, Verifying and Removing security measures of the system.
+* Applying, Verifying and Removing security measures of the system by preset or category.
 
 * Checking file reputation based on Microsoft Defender SmartScreen or Smart App Control.
 
@@ -463,6 +488,14 @@ The Harden System Security app offers native MCP Server through a [companion app
 * Decoding QR images from files
 
 You can use them in the Visual Studio Code by simply [adding a new MCP Server](https://code.visualstudio.com/blogs/2025/05/12/agent-mode-meets-mcp) stdio: `HSSMCP.exe`. The same can be done in the GitHub Copilot app and any other application that can use MCP Servers.
+
+For `verify_security_hardening`, `apply_security_hardening` and `remove_security_hardening`, pass either `preset` (`basic`, `recommended` or `complete`) or a nonempty `categories` array using the [category names above](#category-based-operations). For example, to verify only Defender and ASR, pass:
+
+```json
+{"categories": ["MicrosoftDefender", "AttackSurfaceReductionRules"]}
+```
+
+Progress and verification results cover only the selected categories.
 
 <br>
 

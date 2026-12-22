@@ -49,12 +49,17 @@ public sealed partial class App : Application
 	protected override async void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
 	{
 		string[] launchArguments = Program.GetLaunchArguments();
-		if (launchArguments.Length == 4 &&
-			string.Equals(launchArguments[0], "--mcp-protect-worker", StringComparison.OrdinalIgnoreCase) &&
-			int.TryParse(launchArguments[3], out int presetIndex))
+		if (launchArguments.Length >= 1 && string.Equals(launchArguments[0], "--mcp-protect-worker", StringComparison.OrdinalIgnoreCase))
 		{
-			await MCP.McpServer.RunProtectWorkerAsync(launchArguments[1], launchArguments[2], presetIndex);
-			Environment.Exit(0);
+			if (launchArguments.Length == 5 &&
+				ParseProtectionArguments(launchArguments[3..], out MUnitOperation? operation) is ProtectVM.ProtectionSelection selection &&
+				operation is MUnitOperation op)
+			{
+				await MCP.McpServer.RunProtectWorkerAsync(launchArguments[1], launchArguments[2], selection, op);
+				return;
+			}
+			Logger.Write("Invalid MCP protection worker arguments.");
+			Environment.Exit(2);
 		}
 		if (launchArguments.Length >= 1 && string.Equals(launchArguments[0], "--mcp", StringComparison.OrdinalIgnoreCase))
 		{
@@ -82,8 +87,8 @@ public sealed partial class App : Application
 		string? _activationFilePath = null;
 
 		// CLI state carried across elevation
-		int? _cliPresetIndex = null;
-		string? _cliOperation = null;
+		ProtectVM.ProtectionSelection? _cliSelection = null;
+		MUnitOperation? _cliOperation = null;
 
 		// CLI action token (single-word subcommand parsed after --cli)
 		string? _cliAction = null;
@@ -116,12 +121,12 @@ public sealed partial class App : Application
 				parts.Add("--cli");
 			}
 
-			// Preserve preset and operation across elevation
-			if (_cliPresetIndex.HasValue)
+			// Preserve the selection and operation across elevation
+			if (_cliSelection is ProtectVM.ProtectionSelection selection)
 			{
-				parts.Add($"--preset={_cliPresetIndex.Value}");
+				parts.Add(selection.Argument);
 			}
-			if (!string.IsNullOrWhiteSpace(_cliOperation))
+			if (_cliOperation.HasValue)
 			{
 				parts.Add($"--op={_cliOperation}");
 			}
@@ -154,12 +159,12 @@ public sealed partial class App : Application
 			if (!string.IsNullOrWhiteSpace(_cliImportPath))
 			{
 				parts.Add($"--in=\"{_cliImportPath.Replace("\"", "\"\"")}\"");
+				parts.Add(_cliModeFull ? "--mode=full" : "--mode=partial");
 			}
 			if (!string.IsNullOrWhiteSpace(_cliExportPath))
 			{
 				parts.Add($"--out=\"{_cliExportPath.Replace("\"", "\"\"")}\"");
 			}
-			parts.Add(_cliModeFull ? "--mode=full" : "--mode=partial");
 
 			return string.Join(' ', parts);
 		}
@@ -167,7 +172,7 @@ public sealed partial class App : Application
 		void ParseArgs(string[] ArgsLines)
 		{
 			// Detect console request and attach/allocate a console.
-			int cliIndex = Array.FindIndex(ArgsLines, static a => string.Equals(a, "--cli", StringComparison.OrdinalIgnoreCase));
+			int cliIndex = Array.FindIndex(ArgsLines, IsCliFlag);
 			Logger.CliRequested = cliIndex >= 0;
 			if (Logger.CliRequested)
 			{
@@ -192,15 +197,14 @@ public sealed partial class App : Application
 				}
 			}
 
-			// Parse CLI: preset index (0,1,2)
-			if (ArgsLines.FirstOrDefault(a => a.StartsWith("--preset=", StringComparison.OrdinalIgnoreCase)) is string presetArg)
+			_cliSelection = ParseProtectionArguments(ArgsLines, out _cliOperation);
+			if (_cliSelection.HasValue)
 			{
-				if (!int.TryParse(presetArg.AsSpan("--preset=".Length).Trim(), out int idx) || idx < 0 || idx > 2)
+				if (!Logger.CliRequested && _cliSelection.Value.Filter is not null)
 				{
-					Logger.Write("--preset must be 0 (Basic), 1 (Recommended), or 2 (Complete).");
+					Logger.Write("Error: --categories requires --cli.");
 					Environment.Exit(2);
 				}
-				_cliPresetIndex = idx;
 				requireAdminPrivilege = true;
 			}
 
@@ -216,10 +220,10 @@ public sealed partial class App : Application
 				requireAdminPrivilege = true;
 			}
 
-			if (ArgsLines.FirstOrDefault(a => a.StartsWith("--op=", StringComparison.OrdinalIgnoreCase)) is string opArg)
+			if (_cliOperation.HasValue && !_cliSelection.HasValue && !_cliDeviceIntent.HasValue)
 			{
-				// Store raw operation text; validation is done via enum parsing below.
-				_cliOperation = opArg["--op=".Length..].Trim();
+				Logger.Write("Error: --op requires --preset, --categories or --intent.");
+				Environment.Exit(2);
 			}
 
 			// Look for our key
@@ -431,23 +435,16 @@ public sealed partial class App : Application
 		{
 			try
 			{
-				// If a CLI preset operation is requested, execute it headlessly.
-				if (_cliPresetIndex.HasValue)
+				// If a CLI protection operation is requested, execute it headlessly.
+				if (_cliSelection is ProtectVM.ProtectionSelection selection && _cliOperation is MUnitOperation opEnum)
 				{
-					// Validate the operation
-					if (!Enum.TryParse(_cliOperation, true, out MUnitOperation opEnum))
-					{
-						Logger.Write("Error: --op value was not valid.");
-						Environment.Exit(2);
-					}
-
-					Logger.Write($"Running preset {_cliPresetIndex.Value} with operation '{opEnum}'...");
+					Logger.Write($"Running {selection.Argument} with operation '{opEnum}'...");
 
 					// Run the command and fail the CLI invocation when the operation did not complete.
-					ProtectVM.PresetOperationResult result = await ViewModelProvider.ProtectVM.RunPresetFromCliAsync(_cliPresetIndex.Value, opEnum);
+					ProtectVM.PresetOperationResult result = await ViewModelProvider.ProtectVM.RunProtectionFromCliAsync(selection, opEnum);
 					if (!result.Succeeded)
 					{
-						throw new InvalidOperationException($"Preset operation '{opEnum}' did not complete.");
+						throw new InvalidOperationException($"Protection operation '{opEnum}' did not complete.");
 					}
 
 					Logger.Write("Operation completed.");
@@ -457,8 +454,7 @@ public sealed partial class App : Application
 				else if (_cliDeviceIntent.HasValue)
 				{
 					// Require --op and only support Apply for intents for now
-					if (!Enum.TryParse(_cliOperation, true, out MUnitOperation opEnum) ||
-						opEnum != MUnitOperation.Apply)
+					if (_cliOperation is not MUnitOperation.Apply)
 					{
 						Logger.Write("Error: --intent requires '--op=Apply'.");
 						Environment.Exit(2);
@@ -578,6 +574,81 @@ public sealed partial class App : Application
 
 		// Startup update check
 		AppUpdate.CheckAtStartup();
+	}
+
+	private static bool IsCliFlag(string argument) => string.Equals(argument, "--cli", StringComparison.OrdinalIgnoreCase);
+
+	/// <summary>
+	/// Reads both --option=value and --option value for the CLI and the one-shot MCP worker.
+	/// </summary>
+	private static ProtectVM.ProtectionSelection? ParseProtectionArguments(string[] args, out MUnitOperation? operation)
+	{
+		string? preset = null, categories = null, op = null;
+		bool hasOtherArguments = false;
+		for (int i = 0; i < args.Length; i++)
+		{
+			string argument = args[i];
+			int separator = argument.IndexOf('=');
+			string option = separator < 0 ? argument : argument[..separator];
+
+			string ReadValue(string? previous)
+			{
+				if (previous is not null || (separator < 0 && i + 1 == args.Length))
+				{
+					Logger.Write($"Error: Specify {option} exactly once with a value.");
+					Environment.Exit(2);
+				}
+				return (separator < 0 ? args[++i] : argument[(separator + 1)..]).Trim();
+			}
+
+			if (string.Equals(option, "--op", StringComparison.OrdinalIgnoreCase))
+				op = ReadValue(op);
+			else if (string.Equals(option, "--preset", StringComparison.OrdinalIgnoreCase))
+				preset = ReadValue(preset);
+			else if (string.Equals(option, "--categories", StringComparison.OrdinalIgnoreCase))
+				categories = ReadValue(categories);
+			else if (!IsCliFlag(argument))
+				hasOtherArguments = true;
+		}
+
+		operation = null;
+		if (op is not null || preset is not null || categories is not null)
+		{
+			if (!Enum.TryParse(op, true, out MUnitOperation parsed) || !string.Equals(Enum.GetName(parsed), op, StringComparison.OrdinalIgnoreCase))
+			{
+				Logger.Write("Error: --op must be Apply, Remove, or Verify.");
+				Environment.Exit(2);
+			}
+			operation = parsed;
+		}
+
+		if (categories is not null)
+		{
+			// Reject mixed targets and stray tokens instead of processing only part of an unquoted list.
+			if (preset is not null || hasOtherArguments)
+			{
+				Logger.Write("Error: Use --categories with --op only. Quote the entire comma-separated list.");
+				Environment.Exit(2);
+			}
+			bool verify = operation is MUnitOperation.Verify;
+			ProtectVM.ProtectionSelection? selection = ProtectVM.ProtectionSelection.FromCategories(categories.Split(','), verify);
+			if (selection is null)
+			{
+				Logger.Write(ProtectVM.ProtectionSelection.InvalidCategoriesMessage(verify));
+				Environment.Exit(2);
+			}
+			return selection;
+		}
+
+		if (preset is null)
+			return null;
+
+		if (!int.TryParse(preset, out int index) || index is < 0 or > 2)
+		{
+			Logger.Write("--preset must be 0 (Basic), 1 (Recommended), or 2 (Complete).");
+			Environment.Exit(2);
+		}
+		return new(index);
 	}
 
 	private static void App_Activated(object? sender, AppActivationArguments args)

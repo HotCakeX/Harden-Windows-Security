@@ -20,12 +20,16 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Pipes;
+using System.Linq;
 using System.Runtime;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using CommonCore.GroupPolicy;
+using CommonCore.ToolKits;
+using HardenSystemSecurity.Helpers;
 using HardenSystemSecurity.ViewModels;
 
 namespace HardenSystemSecurity.MCP;
@@ -165,9 +169,9 @@ internal static class McpServer
 		WriteDecodeQrToolDefinition(writer);
 		WriteCreateQrToolDefinition(writer);
 		WriteCheckFileReputationToolDefinition(writer);
-		WriteVerifySecurityHardeningToolDefinition(writer);
-		WriteMutationToolDefinition(writer, ApplySecurityHardeningToolName, "Applies the selected Harden System Security preset with administrator privileges.");
-		WriteMutationToolDefinition(writer, RemoveSecurityHardeningToolName, "Removes the selected Harden System Security preset with administrator privileges and can reduce protection.");
+		WriteSecurityHardeningToolDefinition(writer, VerifySecurityHardeningToolName, "Verifies a Harden System Security preset or only the specified categories with administrator privileges and returns the compliance score for the selection.");
+		WriteSecurityHardeningToolDefinition(writer, ApplySecurityHardeningToolName, "Applies a Harden System Security preset or only the specified categories with administrator privileges.");
+		WriteSecurityHardeningToolDefinition(writer, RemoveSecurityHardeningToolName, "Removes a Harden System Security preset or only the specified categories with administrator privileges and can reduce protection.");
 		writer.WriteEndArray();
 		writer.WriteEndObject();
 	}
@@ -240,11 +244,11 @@ internal static class McpServer
 				: string.Equals(toolName, CheckFileReputationToolName, StringComparison.OrdinalIgnoreCase)
 					? await CheckFileReputationAsync(arguments).ConfigureAwait(false)
 					: string.Equals(toolName, VerifySecurityHardeningToolName, StringComparison.OrdinalIgnoreCase)
-						? await VerifySecurityHardeningAsync(arguments, parameters, output).ConfigureAwait(false)
+						? await ExecuteSecurityHardeningAsync(arguments, parameters, output, MUnitOperation.Verify).ConfigureAwait(false)
 						: string.Equals(toolName, ApplySecurityHardeningToolName, StringComparison.OrdinalIgnoreCase)
-							? await MutateSecurityHardeningAsync(arguments, parameters, output, Helpers.MUnitOperation.Apply).ConfigureAwait(false)
+							? await ExecuteSecurityHardeningAsync(arguments, parameters, output, MUnitOperation.Apply).ConfigureAwait(false)
 							: string.Equals(toolName, RemoveSecurityHardeningToolName, StringComparison.OrdinalIgnoreCase)
-								? await MutateSecurityHardeningAsync(arguments, parameters, output, Helpers.MUnitOperation.Remove).ConfigureAwait(false)
+								? await ExecuteSecurityHardeningAsync(arguments, parameters, output, MUnitOperation.Remove).ConfigureAwait(false)
 								: ToolExecutionResult.Error("Unknown tool name.");
 	}
 
@@ -322,171 +326,158 @@ internal static class McpServer
 	}
 
 	#region Security Hardening MCP Tools
-	private static void WriteVerifySecurityHardeningToolDefinition(Utf8JsonWriter writer)
+	private static void WriteCategoryNames(Utf8JsonWriter writer, string name, IEnumerable<Categories> categories)
 	{
-		writer.WriteStartObject();
-		writer.WriteString("name", VerifySecurityHardeningToolName);
-		writer.WriteString("description", "Verifies the selected Harden System Security preset with administrator privileges and returns the final compliance score.");
-		writer.WriteStartObject("inputSchema");
-		writer.WriteString("type", "object");
-		writer.WriteStartObject("properties");
-		WritePresetProperty(writer, "Security hardening preset to verify.");
-		writer.WriteEndObject();
-		writer.WriteStartArray("required");
-		writer.WriteStringValue("preset");
+		writer.WriteStartArray(name);
+		foreach (Categories category in categories)
+			writer.WriteStringValue(category.ToString());
 		writer.WriteEndArray();
-		writer.WriteBoolean("additionalProperties", false);
-		writer.WriteEndObject();
-		writer.WriteEndObject();
 	}
 
-	private static void WritePresetProperty(Utf8JsonWriter writer, string? description)
+	private static void WriteSecurityHardeningToolDefinition(Utf8JsonWriter writer, string name, string description)
 	{
-		writer.WriteStartObject("preset");
-		writer.WriteString("type", "string");
-		if (description is not null) writer.WriteString("description", description);
-		writer.WriteStartArray("enum");
-		writer.WriteStringValue("basic");
-		writer.WriteStringValue("recommended");
-		writer.WriteStringValue("complete");
-		writer.WriteEndArray();
-		writer.WriteEndObject();
-	}
-
-	private static void WriteMutationToolDefinition(Utf8JsonWriter writer, string name, string description)
-	{
+		bool verify = string.Equals(name, VerifySecurityHardeningToolName, StringComparison.OrdinalIgnoreCase);
 		writer.WriteStartObject();
 		writer.WriteString("name", name);
 		writer.WriteString("description", description);
 		writer.WriteStartObject("inputSchema");
 		writer.WriteString("type", "object");
 		writer.WriteStartObject("properties");
-		WritePresetProperty(writer, null);
-		writer.WriteStartObject("confirmed");
-		writer.WriteString("type", "boolean");
-		writer.WriteString("description", "Must be true only after explicit user approval.");
-		writer.WriteEndObject();
-		writer.WriteEndObject();
-		writer.WriteStartArray("required");
-		writer.WriteStringValue("preset");
-		writer.WriteStringValue("confirmed");
+		writer.WriteStartObject("preset");
+		writer.WriteString("type", "string");
+		writer.WriteStartArray("enum");
+		writer.WriteStringValue("basic");
+		writer.WriteStringValue("recommended");
+		writer.WriteStringValue("complete");
 		writer.WriteEndArray();
+		writer.WriteEndObject();
+		writer.WriteStartObject("categories");
+		writer.WriteString("type", "array");
+		writer.WriteString("description", "Select one or more categories instead of a preset.");
+		writer.WriteNumber("minItems", 1);
+		writer.WriteStartObject("items");
+		writer.WriteString("type", "string");
+		WriteCategoryNames(writer, "enum", ProtectVM.ProtectionSelection.GetAvailableCategories(verify));
+		writer.WriteEndObject();
+		writer.WriteEndObject();
+		if (!verify)
+		{
+			writer.WriteStartObject("confirmed");
+			writer.WriteString("type", "boolean");
+			writer.WriteString("description", "Must be true only after explicit user approval.");
+			writer.WriteEndObject();
+		}
+		writer.WriteEndObject();
+		if (!verify)
+		{
+			writer.WriteStartArray("required");
+			writer.WriteStringValue("confirmed");
+			writer.WriteEndArray();
+		}
+		// Exactly one selector, plus confirmation for mutations, without a root-level oneOf.
+		writer.WriteNumber("minProperties", verify ? 1 : 2);
+		writer.WriteNumber("maxProperties", verify ? 1 : 2);
 		writer.WriteBoolean("additionalProperties", false);
 		writer.WriteEndObject();
-		writer.WriteStartObject("annotations");
-		writer.WriteBoolean("readOnlyHint", false);
-		writer.WriteBoolean("destructiveHint", true);
-		writer.WriteBoolean("idempotentHint", false);
-		writer.WriteBoolean("openWorldHint", false);
-		writer.WriteEndObject();
+		if (!verify)
+		{
+			writer.WriteStartObject("annotations");
+			writer.WriteBoolean("readOnlyHint", false);
+			writer.WriteBoolean("destructiveHint", true);
+			writer.WriteBoolean("idempotentHint", false);
+			writer.WriteBoolean("openWorldHint", false);
+			writer.WriteEndObject();
+		}
 		writer.WriteEndObject();
 	}
 
-	private static async Task<ToolExecutionResult> MutateSecurityHardeningAsync(
+	private static async Task<ToolExecutionResult> ExecuteSecurityHardeningAsync(
 		JsonElement arguments,
 		JsonElement parameters,
 		Stream output,
-		Helpers.MUnitOperation operation)
+		MUnitOperation operation)
 	{
-		string? preset = GetOptionalString(arguments, "preset");
-		int presetIndex = GetPresetIndex(preset);
-		if (presetIndex < 0)
-		{
-			return ToolExecutionResult.Error("The preset must be basic, recommended, or complete.");
-		}
-		if (arguments.ValueKind is not JsonValueKind.Object ||
+		bool verify = operation is MUnitOperation.Verify;
+		if (!verify && (arguments.ValueKind is not JsonValueKind.Object ||
 			!arguments.TryGetProperty("confirmed", out JsonElement confirmed) ||
-			confirmed.ValueKind is not JsonValueKind.True)
+			confirmed.ValueKind is not JsonValueKind.True))
 		{
 			return ToolExecutionResult.Error("Explicit user confirmation is required.");
 		}
-
-		Func<int, int, string, Task>? progress = CreateProgressCallback(
-			parameters,
-			output,
-			message => $"{operation} {message}");
-
-		string operationName = operation.ToString().ToLowerInvariant();
-
-		try
+		if (arguments.ValueKind is not JsonValueKind.Object || arguments.GetPropertyCount() != (verify ? 1 : 2))
 		{
-			if (Atlas.IsElevated)
-			{
-				ProtectVM.PresetOperationResult directResult = await ViewModelProvider.ProtectVM.RunPresetFromCliAsync(presetIndex, operation, progress);
-				if (!directResult.Succeeded)
-				{
-					throw new InvalidOperationException($"Security hardening {operationName} did not complete.");
-				}
-				return CreateMutationSuccessResult(preset!, operationName);
-			}
-			ProtectVM.PresetOperationResult elevatedResult = await RunElevatedPresetOperationAsync(presetIndex, operation, progress).ConfigureAwait(false);
-			return elevatedResult.Succeeded ? CreateMutationSuccessResult(preset!, operationName) : throw new InvalidOperationException($"Security hardening {operationName} did not complete.");
+			return ToolExecutionResult.Error("Specify either preset or categories, not both.");
 		}
-		catch (Exception)
-		{
-			return ToolExecutionResult.Error($"Security hardening {operationName} failed.");
-		}
-	}
 
-	private static async Task<ToolExecutionResult> VerifySecurityHardeningAsync(JsonElement arguments, JsonElement parameters, Stream output)
-	{
 		string? preset = GetOptionalString(arguments, "preset");
-		int presetIndex = GetPresetIndex(preset);
-		if (presetIndex < 0)
+		ProtectVM.ProtectionSelection selection;
+		if (arguments.TryGetProperty("categories", out JsonElement categories))
 		{
-			return ToolExecutionResult.Error("The preset must be basic, recommended, or complete.");
+			if (categories.ValueKind is not JsonValueKind.Array ||
+				ProtectVM.ProtectionSelection.FromCategories(categories.EnumerateArray().Select(static item =>
+					item.ValueKind is JsonValueKind.String ? item.GetString() : null), verify) is not ProtectVM.ProtectionSelection parsed)
+			{
+				return ToolExecutionResult.Error(ProtectVM.ProtectionSelection.InvalidCategoriesMessage(verify));
+			}
+			selection = parsed;
+		}
+		else
+		{
+			int presetIndex = GetPresetIndex(preset);
+			if (presetIndex < 0)
+				return ToolExecutionResult.Error("The preset must be basic, recommended, or complete.");
+			selection = new(presetIndex);
 		}
 
-		Func<int, int, string, Task>? progress = CreateProgressCallback(
-			parameters,
-			output,
-			static category => $"Verifying {category}");
-
+		string operationName = verify ? "verification" : operation.ToString().ToLowerInvariant();
+		Func<int, int, string, Task>? progress = CreateProgressCallback(parameters, output,
+			category => verify ? $"Verifying {category}" : $"{operation} {category}");
 		try
 		{
-			ProtectVM.PresetVerificationResult result;
-			if (Atlas.IsElevated)
-			{
-				ProtectVM.PresetOperationResult operationResult = await ViewModelProvider.ProtectVM.RunPresetFromCliAsync(
-					presetIndex,
-					Helpers.MUnitOperation.Verify,
-					progress).ConfigureAwait(false);
-				result = operationResult.Succeeded && operationResult.Verification is ProtectVM.PresetVerificationResult verification
-					? verification
-					: throw new InvalidOperationException("Security hardening verification did not return a result.");
-			}
-			else
-			{
-				ProtectVM.PresetOperationResult elevatedResult = await RunElevatedPresetOperationAsync(presetIndex, Helpers.MUnitOperation.Verify, progress).ConfigureAwait(false);
-				result = elevatedResult.Succeeded && elevatedResult.Verification is ProtectVM.PresetVerificationResult verification
-					? verification
-					: throw new InvalidOperationException("Security hardening verification did not return a result.");
-			}
+			ProtectVM.PresetOperationResult result = Atlas.IsElevated
+				? await Atlas.AppDispatcher.EnqueueAsync(() => ViewModelProvider.ProtectVM.RunProtectionFromCliAsync(selection, operation, progress)).ConfigureAwait(false)
+				: await RunElevatedProtectionOperationAsync(selection, operation, progress).ConfigureAwait(false);
+			if (!result.Succeeded || (verify && result.Verification is null))
+				return ToolExecutionResult.Error($"Security hardening {operationName} did not complete.");
+
 			ArrayBufferWriter<byte> resultBuffer = new(256);
 			using (Utf8JsonWriter writer = new(resultBuffer))
 			{
 				writer.WriteStartObject();
-				writer.WriteString("preset", preset);
-				writer.WriteNumber("verified_categories", result.Categories);
-				writer.WriteNumber("total", result.Total);
-				writer.WriteNumber("compliant", result.Compliant);
-				writer.WriteNumber("non_compliant", result.NonCompliant);
-				writer.WriteNumber("score_percentage", result.Percentage);
+				if (selection.Filter is not null)
+					WriteCategoryNames(writer, "categories", selection.Filter);
+				else
+					writer.WriteString("preset", preset);
+
+				if (result.Verification is ProtectVM.PresetVerificationResult verification)
+				{
+					writer.WriteNumber("verified_categories", verification.Categories);
+					writer.WriteNumber("total", verification.Total);
+					writer.WriteNumber("compliant", verification.Compliant);
+					writer.WriteNumber("non_compliant", verification.NonCompliant);
+					writer.WriteNumber("score_percentage", verification.Percentage);
+				}
+				else
+				{
+					writer.WriteString("operation", operationName);
+					writer.WriteBoolean("completed", true);
+				}
 				writer.WriteEndObject();
 			}
 			return ToolExecutionResult.Text(Encoding.UTF8.GetString(resultBuffer.WrittenSpan));
 		}
-		catch (Exception)
+		catch (Exception ex)
 		{
-			return ToolExecutionResult.Error("Security hardening verification failed.");
+			// Return a tool error so the response keeps the caller's JSON-RPC request ID.
+			Logger.Write(ex);
+			return ToolExecutionResult.Error($"Security hardening {operationName} failed.");
 		}
 	}
 
 	private const string ProtectOperationPipePrefix = @"LOCAL\HardenSystemSecurity.MCP.ProtectOperation.";
 
-	private static async Task<ProtectVM.PresetOperationResult> RunElevatedPresetOperationAsync(int presetIndex, Helpers.MUnitOperation operation, Func<int, int, string, Task>? progress)
+	private static async Task<ProtectVM.PresetOperationResult> RunElevatedProtectionOperationAsync(ProtectVM.ProtectionSelection selection, MUnitOperation operation, Func<int, int, string, Task>? progress)
 	{
-		int operationCode = presetIndex + (operation is Helpers.MUnitOperation.Apply ? 3 : operation is Helpers.MUnitOperation.Remove ? 6 : 0);
 		string channelId = Guid.CreateVersion7().ToString("N");
 		string nonce = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
 		await using NamedPipeServerStream pipe = new($"{ProtectOperationPipePrefix}{channelId}", PipeDirection.InOut, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
@@ -494,7 +485,8 @@ internal static class McpServer
 		startInfo.ArgumentList.Add("--mcp-protect-worker");
 		startInfo.ArgumentList.Add(channelId);
 		startInfo.ArgumentList.Add(nonce);
-		startInfo.ArgumentList.Add(operationCode.ToString(System.Globalization.CultureInfo.InvariantCulture));
+		startInfo.ArgumentList.Add(selection.Argument);
+		startInfo.ArgumentList.Add($"--op={operation}");
 		using Process worker = Process.Start(startInfo) ?? throw new InvalidOperationException("The elevated Protect operation worker could not be started.");
 		using CancellationTokenSource connectionTimeout = new(TimeSpan.FromSeconds(60));
 		await pipe.WaitForConnectionAsync(connectionTimeout.Token).ConfigureAwait(false);
@@ -512,25 +504,23 @@ internal static class McpServer
 		}
 		while (await reader.ReadLineAsync().ConfigureAwait(false) is string line)
 		{
-			string[] parts = line.Split('|', operation is Helpers.MUnitOperation.Verify ? 6 : 4);
+			string[] parts = line.Split('|', operation is MUnitOperation.Verify ? 6 : 4);
 			if (parts.Length == 4 && string.Equals(parts[0], "P", StringComparison.OrdinalIgnoreCase))
 			{
 				if (progress is not null && int.TryParse(parts[1], out int current) && int.TryParse(parts[2], out int total)) await progress(current, total, Encoding.UTF8.GetString(Convert.FromBase64String(parts[3]))).ConfigureAwait(false);
 				continue;
 			}
-			if (operation is Helpers.MUnitOperation.Verify && parts.Length == 6 && string.Equals(parts[0], "R", StringComparison.OrdinalIgnoreCase) && int.TryParse(parts[1], out int categories) && int.TryParse(parts[2], out int totalMeasures) && int.TryParse(parts[3], out int compliant) && int.TryParse(parts[4], out int nonCompliant) && double.TryParse(parts[5], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double percentage)) return new(true, new(categories, totalMeasures, compliant, nonCompliant, percentage));
+			if (operation is MUnitOperation.Verify && parts.Length == 6 && string.Equals(parts[0], "R", StringComparison.OrdinalIgnoreCase) && int.TryParse(parts[1], out int categories) && int.TryParse(parts[2], out int totalMeasures) && int.TryParse(parts[3], out int compliant) && int.TryParse(parts[4], out int nonCompliant) && double.TryParse(parts[5], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double percentage)) return new(true, new(categories, totalMeasures, compliant, nonCompliant, percentage));
 			if (parts.Length == 2 && string.Equals(parts[0], "O", StringComparison.OrdinalIgnoreCase) && string.Equals(parts[1], operation.ToString(), StringComparison.OrdinalIgnoreCase)) return new(true, null);
 		}
 		throw new InvalidOperationException("The elevated Protect operation worker did not return a result.");
 	}
 
-	private static ToolExecutionResult CreateMutationSuccessResult(string preset, string operationName) => ToolExecutionResult.Text($"{{\"preset\":\"{preset}\",\"operation\":\"{operationName}\",\"completed\":true}}");
-
-	internal static async Task RunProtectWorkerAsync(string channelId, string nonce, int operationCode)
+	internal static async Task RunProtectWorkerAsync(string channelId, string nonce, ProtectVM.ProtectionSelection selection, MUnitOperation operation)
 	{
 		try
 		{
-			await RunProtectWorkerCoreAsync(channelId, nonce, operationCode);
+			await RunProtectWorkerCoreAsync(channelId, nonce, selection, operation);
 		}
 		finally
 		{
@@ -540,19 +530,13 @@ internal static class McpServer
 		}
 	}
 
-	private static async Task RunProtectWorkerCoreAsync(string channelId, string nonce, int operationCode)
+	private static async Task RunProtectWorkerCoreAsync(string channelId, string nonce, ProtectVM.ProtectionSelection selection, MUnitOperation operation)
 	{
-		if (!Atlas.IsElevated || !Guid.TryParseExact(channelId, "N", out _) || nonce.Length != 64 || operationCode is < 0 or > 8)
+		if (!Atlas.IsElevated || !Guid.TryParseExact(channelId, "N", out _) || nonce.Length != 64)
 		{
 			return;
 		}
 		_ = Convert.FromHexString(nonce);
-		int presetIndex = operationCode % 3;
-		Helpers.MUnitOperation operation = operationCode < 3
-			? Helpers.MUnitOperation.Verify
-			: operationCode < 6
-				? Helpers.MUnitOperation.Apply
-				: Helpers.MUnitOperation.Remove;
 		await using NamedPipeClientStream pipe = new(".", $"{ProtectOperationPipePrefix}{channelId}", PipeDirection.InOut, PipeOptions.Asynchronous);
 		await pipe.ConnectAsync(60000);
 		using StreamReader reader = new(pipe, new UTF8Encoding(false), false, 1024, leaveOpen: true);
@@ -566,12 +550,12 @@ internal static class McpServer
 		}
 		Task progress(int current, int total, string category) =>
 			writer.WriteLineAsync($"P|{current}|{total}|{Convert.ToBase64String(Encoding.UTF8.GetBytes(category))}");
-		ProtectVM.PresetOperationResult result = await ViewModelProvider.ProtectVM.RunPresetFromCliAsync(presetIndex, operation, progress);
+		ProtectVM.PresetOperationResult result = await ViewModelProvider.ProtectVM.RunProtectionFromCliAsync(selection, operation, progress);
 		if (!result.Succeeded)
 		{
 			throw new InvalidOperationException($"Security hardening {operation.ToString().ToLowerInvariant()} did not complete.");
 		}
-		if (operation is Helpers.MUnitOperation.Verify)
+		if (operation is MUnitOperation.Verify)
 		{
 			ProtectVM.PresetVerificationResult verification = result.Verification
 				?? throw new InvalidOperationException("Security hardening verification did not return a result.");

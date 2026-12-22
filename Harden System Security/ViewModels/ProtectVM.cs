@@ -39,6 +39,44 @@ namespace HardenSystemSecurity.ViewModels;
 internal sealed partial class ProtectVM : ViewModelBase, IDisposable
 {
 	/// <summary>
+	/// A preset or an explicit selection shared by the CLI and MCP, including their elevated launches.
+	/// </summary>
+	internal readonly record struct ProtectionSelection(int PresetIndex, HashSet<Categories>? Filter = null)
+	{
+		// Certificate Checking requires manual interaction and isn't on the Protect page.
+		private static readonly Categories[] AvailableCategories = [.. Enum.GetValues<Categories>().Where(static category => category is not Categories.CertificateChecking)];
+		// Country IP Blocking has no verifier. Don't report a successful check for a no-op.
+		private static readonly Categories[] VerifiableCategories = [.. AvailableCategories.Where(static category => category is not Categories.CountryIPBlocking)];
+
+		internal static Categories[] GetAvailableCategories(bool verify) => verify ? VerifiableCategories : AvailableCategories;
+
+		internal static string InvalidCategoriesMessage(bool verify) => $"Specify one or more valid categories: {string.Join(", ", GetAvailableCategories(verify))}.";
+
+		// Only pass canonical names across elevation, never raw command-line or MCP input.
+		internal string Argument => Filter is null ? $"--preset={PresetIndex}" : $"--categories={string.Join(',', Filter)}";
+
+		internal static ProtectionSelection? FromCategories(IEnumerable<string?> names, bool verify)
+		{
+			Categories[] available = GetAvailableCategories(verify);
+			HashSet<Categories> filter = new(available.Length);
+			foreach (string? name in names)
+			{
+				// Enum.TryParse also accepts numbers and comma-separated combinations, not just names.
+				ReadOnlySpan<char> identifier = name.AsSpan().Trim();
+				if (!Enum.TryParse(identifier, true, out Categories category) ||
+					!identifier.Equals(Enum.GetName(category), StringComparison.OrdinalIgnoreCase) ||
+					!available.Contains(category))
+					return null;
+
+				_ = filter.Add(category);
+			}
+
+			// Use the Complete list for its category definitions and default sub-category choices only.
+			return filter.Count == 0 ? null : new(2, filter);
+		}
+	}
+
+	/// <summary>
 	/// Aggregate compliance statistics produced by a completed preset verification.
 	/// </summary>
 	internal readonly record struct PresetVerificationResult(int Categories, int Total, int Compliant, int NonCompliant, double Percentage);
@@ -50,7 +88,7 @@ internal sealed partial class ProtectVM : ViewModelBase, IDisposable
 
 	internal ProtectVM()
 	{
-		_ = IsVM(); // Do not wait
+		_vmDetection = IsVM(); // Do not wait
 
 		// Initialize cancellable buttons for Presets section
 		ApplySelectedCancellableButton = new(Atlas.GetStr("ApplySelectedMenuFlyoutItem/Text"));
@@ -70,6 +108,7 @@ internal sealed partial class ProtectVM : ViewModelBase, IDisposable
 	/// Whenever the <see cref="GenerateCategories"/> method recreates the categories/subcategories.
 	/// </summary>
 	private volatile bool IsSystemVM;
+	private readonly Task _vmDetection;
 
 	/// <summary>
 	/// Determines if running in a VM and if so, unchecks the enablements for the <see cref="SubCategories.OptionalWindowsFeatures_IncludeEnablements"/> since they enable virtualization-based features.
@@ -1009,14 +1048,26 @@ internal sealed partial class ProtectVM : ViewModelBase, IDisposable
 	/// </summary>
 	/// <param name="operation">The operation to perform</param>
 	/// <param name="button">The cancellable button handling this operation</param>
+	/// <param name="progress">Optional category progress callback for MCP.</param>
+	/// <param name="filter">Explicit CLI or MCP categories, or null to use the current selection.</param>
 	private async Task<PresetOperationResult> ExecuteSelectedCategoriesOperation(
 		MUnitOperation operation,
 		AnimatedCancellableButtonInitializer button,
-		Func<int, int, string, Task>? progress = null)
+		Func<int, int, string, Task>? progress = null,
+		HashSet<Categories>? filter = null)
 	{
-		if (ProtectionCategoriesListItemsSourceSelectedItems.Count == 0)
+		// Keep the filter local so a later MCP request for the same preset still sees its full selection.
+		IEnumerable<ProtectionCategoryListViewItem> selection = filter is null
+			? ProtectionCategoriesListItemsSourceSelectedItems
+			: ProtectionCategoriesListItemsSource.Where(item => filter.Contains(item.Category));
+
+		// Ensure categories are processed in the correct order based on their execution priority.
+		List<ProtectionCategoryListViewItem> orderedSelection = selection
+			.OrderBy(static item => CategoryProcessorFactory.GetExecutionPriority(item.Category)).ToList();
+
+		if (orderedSelection.Count == 0 || (filter is not null && orderedSelection.Count != filter.Count))
 		{
-			MainInfoBar.WriteWarning("No categories selected. Please select at least one category to process.");
+			MainInfoBar.WriteWarning(filter is null ? "No categories selected. Please select at least one category to process." : ProtectionSelection.InvalidCategoriesMessage(operation is MUnitOperation.Verify));
 			return default;
 		}
 
@@ -1053,14 +1104,9 @@ internal sealed partial class ProtectVM : ViewModelBase, IDisposable
 				_ => Atlas.GetStr("Processing")
 			};
 
-			MainInfoBar.WriteInfo($"{operationText} {ProtectionCategoriesListItemsSourceSelectedItems.Count} selected categories...");
-
-			// Ensure categories are processed in the correct order based on their execution priority.
-			List<ProtectionCategoryListViewItem> orderedSelection = ProtectionCategoriesListItemsSourceSelectedItems
-					.OrderBy(static item => CategoryProcessorFactory.GetExecutionPriority(item.Category)).ToList();
-
 			int processedCategories = 0;
 			int totalCategories = orderedSelection.Count;
+			MainInfoBar.WriteInfo($"{operationText} {totalCategories} selected categories...");
 
 			foreach (ProtectionCategoryListViewItem selectedCategory in orderedSelection)
 			{
@@ -1237,16 +1283,20 @@ internal sealed partial class ProtectVM : ViewModelBase, IDisposable
 	}
 
 	/// <summary>
-	/// Programmatically runs the same pipeline as the UI for a given preset index and operation.
+	/// Programmatically runs the same pipeline as the UI for a preset or specific categories.
 	/// </summary>
-	internal async Task<PresetOperationResult> RunPresetFromCliAsync(int presetIndex, MUnitOperation operation, Func<int, int, string, Task>? progress = null)
+	internal async Task<PresetOperationResult> RunProtectionFromCliAsync(ProtectionSelection selection, MUnitOperation operation, Func<int, int, string, Task>? progress = null)
 	{
+		// Optional Windows Features can run first, before VM detection has set its enablements default.
+		if (selection.Filter?.Contains(Categories.OptionalWindowsFeatures) is true)
+			await _vmDetection;
+
 		// This setter triggers GenerateCategories and the same selection logic the UI uses.
-		ProtectionPresetsSelectedIndex = presetIndex;
+		ProtectionPresetsSelectedIndex = selection.PresetIndex;
 
 		// Run the exact same pipeline as the UI buttons.
 		// Passing ApplySelectedCancellableButton just to satisfy the method signature, it has no effect on CLI operation.
-		return await ExecuteSelectedCategoriesOperation(operation, ApplySelectedCancellableButton, progress);
+		return await ExecuteSelectedCategoriesOperation(operation, ApplySelectedCancellableButton, progress, selection.Filter);
 	}
 
 	/// <summary>

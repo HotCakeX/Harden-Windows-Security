@@ -91,29 +91,7 @@
         },
         {
             "name": "verify_security_hardening",
-            "description": "Verifies the selected Harden System Security preset with administrator privileges and returns minimal category progress and the final compliance score.",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "preset": {
-                        "type": "string",
-                        "description": "Security hardening preset to verify.",
-                        "enum": [
-                            "basic",
-                            "recommended",
-                            "complete"
-                        ]
-                    }
-                },
-                "required": [
-                    "preset"
-                ],
-                "additionalProperties": false
-            }
-        },
-        {
-            "name": "apply_security_hardening",
-            "description": "Applies the selected Harden System Security preset with administrator privileges.",
+            "description": "Verifies a Harden System Security preset or only the specified categories with administrator privileges and returns the compliance score for the selection.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -125,15 +103,66 @@
                             "complete"
                         ]
                     },
+                    "categories": {
+                        "type": "array",
+                        "description": "Select one or more categories instead of a preset.",
+                        "minItems": 1,
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "MicrosoftSecurityBaseline", "Microsoft365AppsSecurityBaseline", "MicrosoftDefender",
+                                "AttackSurfaceReductionRules", "BitLockerSettings", "TLSSecurity", "LockScreen",
+                                "UserAccountControl", "DeviceGuard", "WindowsFirewall", "OptionalWindowsFeatures",
+                                "WindowsNetworking", "MiscellaneousConfigurations", "WindowsUpdateConfigurations",
+                                "EdgeBrowserConfigurations", "NonAdminCommands", "MSFTSecBaselines_OptionalOverrides"
+                            ]
+                        }
+                    }
+                },
+                "minProperties": 1,
+                "maxProperties": 1,
+                "additionalProperties": false
+            }
+        },
+        {
+            "name": "apply_security_hardening",
+            "description": "Applies a Harden System Security preset or only the specified categories with administrator privileges.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "preset": {
+                        "type": "string",
+                        "enum": [
+                            "basic",
+                            "recommended",
+                            "complete"
+                        ]
+                    },
+                    "categories": {
+                        "type": "array",
+                        "description": "Select one or more categories instead of a preset.",
+                        "minItems": 1,
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "MicrosoftSecurityBaseline", "Microsoft365AppsSecurityBaseline", "MicrosoftDefender",
+                                "AttackSurfaceReductionRules", "BitLockerSettings", "TLSSecurity", "LockScreen",
+                                "UserAccountControl", "DeviceGuard", "WindowsFirewall", "OptionalWindowsFeatures",
+                                "WindowsNetworking", "MiscellaneousConfigurations", "WindowsUpdateConfigurations",
+                                "EdgeBrowserConfigurations", "CountryIPBlocking", "NonAdminCommands", "MSFTSecBaselines_OptionalOverrides"
+                            ]
+                        }
+                    },
                     "confirmed": {
                         "type": "boolean",
                         "description": "Must be true only after explicit user approval."
                     }
                 },
                 "required": [
-                    "preset",
                     "confirmed"
                 ],
+                "minProperties": 2,
+                "maxProperties": 2,
                 "additionalProperties": false
             },
             "annotations": {
@@ -145,7 +174,7 @@
         },
         {
             "name": "remove_security_hardening",
-            "description": "Removes the selected Harden System Security preset with administrator privileges and can reduce protection.",
+            "description": "Removes a Harden System Security preset or only the specified categories with administrator privileges and can reduce protection.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -157,15 +186,31 @@
                             "complete"
                         ]
                     },
+                    "categories": {
+                        "type": "array",
+                        "description": "Select one or more categories instead of a preset.",
+                        "minItems": 1,
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "MicrosoftSecurityBaseline", "Microsoft365AppsSecurityBaseline", "MicrosoftDefender",
+                                "AttackSurfaceReductionRules", "BitLockerSettings", "TLSSecurity", "LockScreen",
+                                "UserAccountControl", "DeviceGuard", "WindowsFirewall", "OptionalWindowsFeatures",
+                                "WindowsNetworking", "MiscellaneousConfigurations", "WindowsUpdateConfigurations",
+                                "EdgeBrowserConfigurations", "CountryIPBlocking", "NonAdminCommands", "MSFTSecBaselines_OptionalOverrides"
+                            ]
+                        }
+                    },
                     "confirmed": {
                         "type": "boolean",
                         "description": "Must be true only after explicit user approval."
                     }
                 },
                 "required": [
-                    "preset",
                     "confirmed"
                 ],
+                "minProperties": 2,
+                "maxProperties": 2,
                 "additionalProperties": false
             },
             "annotations": {
@@ -197,7 +242,7 @@
                         }
                     },
                     "serverInfo": {
-                        "name": "Harden System Security MCP",
+                        "name": "Harden System Security",
                         "version": "1.0.0"
                     }
                 },
@@ -268,29 +313,7 @@
                         },
                         {
                             "name": "verify_security_hardening",
-                            "description": "Verifies the selected Harden System Security preset with administrator privileges and returns minimal category progress and the final compliance score.",
-                            "inputSchema": {
-                                "type": "object",
-                                "properties": {
-                                    "preset": {
-                                        "type": "string",
-                                        "description": "Security hardening preset to verify.",
-                                        "enum": [
-                                            "basic",
-                                            "recommended",
-                                            "complete"
-                                        ]
-                                    }
-                                },
-                                "required": [
-                                    "preset"
-                                ],
-                                "additionalProperties": false
-                            }
-                        },
-                        {
-                            "name": "apply_security_hardening",
-                            "description": "Applies the selected Harden System Security preset with administrator privileges.",
+                            "description": "Verifies a Harden System Security preset or only the specified categories with administrator privileges and returns the compliance score for the selection.",
                             "inputSchema": {
                                 "type": "object",
                                 "properties": {
@@ -302,15 +325,66 @@
                                             "complete"
                                         ]
                                     },
+                                    "categories": {
+                                        "type": "array",
+                                        "description": "Select one or more categories instead of a preset.",
+                                        "minItems": 1,
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "MicrosoftSecurityBaseline", "Microsoft365AppsSecurityBaseline", "MicrosoftDefender",
+                                                "AttackSurfaceReductionRules", "BitLockerSettings", "TLSSecurity", "LockScreen",
+                                                "UserAccountControl", "DeviceGuard", "WindowsFirewall", "OptionalWindowsFeatures",
+                                                "WindowsNetworking", "MiscellaneousConfigurations", "WindowsUpdateConfigurations",
+                                                "EdgeBrowserConfigurations", "NonAdminCommands", "MSFTSecBaselines_OptionalOverrides"
+                                            ]
+                                        }
+                                    }
+                                },
+                                "minProperties": 1,
+                                "maxProperties": 1,
+                                "additionalProperties": false
+                            }
+                        },
+                        {
+                            "name": "apply_security_hardening",
+                            "description": "Applies a Harden System Security preset or only the specified categories with administrator privileges.",
+                            "inputSchema": {
+                                "type": "object",
+                                "properties": {
+                                    "preset": {
+                                        "type": "string",
+                                        "enum": [
+                                            "basic",
+                                            "recommended",
+                                            "complete"
+                                        ]
+                                    },
+                                    "categories": {
+                                        "type": "array",
+                                        "description": "Select one or more categories instead of a preset.",
+                                        "minItems": 1,
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "MicrosoftSecurityBaseline", "Microsoft365AppsSecurityBaseline", "MicrosoftDefender",
+                                                "AttackSurfaceReductionRules", "BitLockerSettings", "TLSSecurity", "LockScreen",
+                                                "UserAccountControl", "DeviceGuard", "WindowsFirewall", "OptionalWindowsFeatures",
+                                                "WindowsNetworking", "MiscellaneousConfigurations", "WindowsUpdateConfigurations",
+                                                "EdgeBrowserConfigurations", "CountryIPBlocking", "NonAdminCommands", "MSFTSecBaselines_OptionalOverrides"
+                                            ]
+                                        }
+                                    },
                                     "confirmed": {
                                         "type": "boolean",
                                         "description": "Must be true only after explicit user approval."
                                     }
                                 },
                                 "required": [
-                                    "preset",
                                     "confirmed"
                                 ],
+                                "minProperties": 2,
+                                "maxProperties": 2,
                                 "additionalProperties": false
                             },
                             "annotations": {
@@ -322,7 +396,7 @@
                         },
                         {
                             "name": "remove_security_hardening",
-                            "description": "Removes the selected Harden System Security preset with administrator privileges and can reduce protection.",
+                            "description": "Removes a Harden System Security preset or only the specified categories with administrator privileges and can reduce protection.",
                             "inputSchema": {
                                 "type": "object",
                                 "properties": {
@@ -334,15 +408,31 @@
                                             "complete"
                                         ]
                                     },
+                                    "categories": {
+                                        "type": "array",
+                                        "description": "Select one or more categories instead of a preset.",
+                                        "minItems": 1,
+                                        "items": {
+                                            "type": "string",
+                                            "enum": [
+                                                "MicrosoftSecurityBaseline", "Microsoft365AppsSecurityBaseline", "MicrosoftDefender",
+                                                "AttackSurfaceReductionRules", "BitLockerSettings", "TLSSecurity", "LockScreen",
+                                                "UserAccountControl", "DeviceGuard", "WindowsFirewall", "OptionalWindowsFeatures",
+                                                "WindowsNetworking", "MiscellaneousConfigurations", "WindowsUpdateConfigurations",
+                                                "EdgeBrowserConfigurations", "CountryIPBlocking", "NonAdminCommands", "MSFTSecBaselines_OptionalOverrides"
+                                            ]
+                                        }
+                                    },
                                     "confirmed": {
                                         "type": "boolean",
                                         "description": "Must be true only after explicit user approval."
                                     }
                                 },
                                 "required": [
-                                    "preset",
                                     "confirmed"
                                 ],
+                                "minProperties": 2,
+                                "maxProperties": 2,
                                 "additionalProperties": false
                             },
                             "annotations": {

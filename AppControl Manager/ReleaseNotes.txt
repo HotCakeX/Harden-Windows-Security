@@ -1,7 +1,0 @@
-* Updated dependencies to the latest versions.
-
-* Improved the WebView2 profiles handling and cleanup. Related: https://github.com/MicrosoftEdge/WebView2Feedback/issues/5432
-
-* Home page now has a new tile that shows Power Mode in addition to the Power Plan of the system.
-
-* You can now include multiple users' Downloads folders in a single Downloads Defense Measures policy. When you run AppControl Manager as an administrator, it automatically adds the signed-in user's Downloads folder if available, even with Administrator Protection enabled. Related: https://github.com/HotCakeX/Harden-Windows-Security/issues/1270

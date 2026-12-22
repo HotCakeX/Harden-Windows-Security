@@ -639,6 +639,9 @@
                                   IsChecked="{x:Bind ViewModel.DownloadsDefenseMeasureCreateAndDeploy, Mode=TwoWay}"
                                   x:Uid="DeployAfterCreationButton"
                                   Margin="0,0,15,0" />
+                    <ProgressRing Width="20" Height="20"
+                                  IsActive="{x:Bind ViewModel.DownloadsDefenseBusy, Mode=OneWay}"
+                                  Visibility="{x:Bind ViewModel.DownloadsDefenseBusy, Mode=OneWay}" />
                 </CCToolKit:WrapPanel>
                 <CCToolKit:SettingsExpander.Items>
                     <customUI:SettingsCardV2 x:Uid="AuditRuleOptionSettingsCard">

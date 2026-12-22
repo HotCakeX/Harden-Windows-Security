@@ -22,7 +22,6 @@ using System.IO.Compression;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
-using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -698,68 +697,19 @@ scheduledtasks --name "MSFT Driver Block list update" --exe "PowerShell.exe" --a
 	/// <summary>
 	/// Creates the base policy for Downloads Defense Measures.
 	/// </summary>
-	internal static PolicyFileRepresent BuildDownloadsDefenseMeasures(bool IsAudit, bool deploy)
+	internal static PolicyFileRepresent BuildDownloadsDefenseMeasures(bool IsAudit, bool deploy, IReadOnlyCollection<string> folders)
 	{
-		const string fileName = "Downloads-Defense-Measures";
+		if (folders.Count == 0)
+			throw new InvalidOperationException("Select at least one Downloads folder.");
 
-		// GUID for the Downloads folder
-		Guid FolderDownloads = new("374DE290-123F-4565-9164-39C4925E467B");
+		FileBasedInfoPackage data = SignerAndHashBuilder.BuildSignerAndHashObjects(
+			level: ScanLevels.WildCardFolderPath, folderPaths: folders);
 
-		// path of the policy in the app's resources directory
-		string policyPathInResourcesDir = Path.Join(AppContext.BaseDirectory, "Resources", $"{fileName}.xml");
+		SiPolicy.SiPolicy policyObj = Master.Initiate(data, SiPolicyIntel.Authorization.Deny);
+		policyObj = SetCiPolicyInfo.Set(policyObj, true, "Downloads-Defense-Measures", null);
+		policyObj = CiRuleOptions.Set(policyObj, template: CiRuleOptions.PolicyTemplate.Base, EnableAuditMode: IsAudit);
+		policyObj = SetCiPolicyInfo.Set(policyObj, new Version(1, 0, 0, 0));
 
-		SiPolicy.SiPolicy policyObj = Management.Initialize(policyPathInResourcesDir, null);
-
-		if (IsAudit)
-		{
-			// Add the audit mode rule option to the policy
-			policyObj = CiRuleOptions.Set(policyObj: policyObj, rulesToAdd: [OptionType.EnabledAuditMode]);
-		}
-
-		IntPtr pathPtr = IntPtr.Zero;
-
-		string? downloadsPath = null;
-
-		try
-		{
-			// Get the System Downloads folder path
-			int result = NativeMethods.SHGetKnownFolderPath(ref FolderDownloads, 0, IntPtr.Zero, out pathPtr);
-
-			// This will return non-zero if running as SYSTEM
-			if (result is 0) // S_OK
-			{
-				downloadsPath = Marshal.PtrToStringUni(pathPtr);
-
-				if (string.IsNullOrWhiteSpace(downloadsPath))
-				{
-					throw new InvalidOperationException("The downloads folder path was empty, exiting.");
-				}
-
-				Logger.Write($"Downloads folder path: {downloadsPath}", LogTypeIntel.Information);
-			}
-			else
-			{
-				throw new InvalidOperationException("Failed to retrieve Downloads folder path.");
-			}
-		}
-		finally
-		{
-			if (pathPtr != IntPtr.Zero)
-			{
-				Marshal.FreeCoTaskMem(pathPtr); // Free memory allocated by SHGetKnownFolderPath
-			}
-		}
-
-		string pathToUse = Path.Join(downloadsPath, "*");
-
-		policyObj.FileRules?.OfType<Deny>().Where(x => string.Equals(x.FilePath, "To-Be-Detected", StringComparison.OrdinalIgnoreCase))
-			.ToList()
-			.ForEach(x => x.FilePath = pathToUse);
-
-		// Reset PolicyID and BasePolicyID
-		policyObj = SetCiPolicyInfo.Set(policyObj, true, null, null);
-
-		// If it is to be deployed
 		if (deploy)
 		{
 			// Deploy the CIP

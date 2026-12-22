@@ -20,6 +20,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using AppControlManager.DownloadsDefense;
 using AppControlManager.Main;
 using AppControlManager.Others;
 using AppControlManager.Pages;
@@ -740,7 +741,16 @@ internal sealed partial class CreatePolicyVM : ViewModelBase
 
 	internal SiPolicy.PolicyFileRepresent? _policyPathDownloadsDefenseMeasure { get; set => SP(ref field, value); }
 
-	internal bool DownloadsDefenseMeasureSectionIsEnabled { get; set => SP(ref field, value); } = true;
+	internal bool DownloadsDefenseMeasureSectionIsEnabled
+	{
+		get; set
+		{
+			_ = SP(ref field, value);
+			OnPropertyChanged(nameof(DownloadsDefenseBusy));
+		}
+	} = true;
+
+	internal bool DownloadsDefenseBusy => !DownloadsDefenseMeasureSectionIsEnabled;
 
 	internal bool DownloadsDefenseMeasureCreateAndDeploy { get; set => SP(ref field, value); }
 
@@ -756,30 +766,35 @@ internal sealed partial class CreatePolicyVM : ViewModelBase
 	internal async void DownloadsDefenseMeasurePolicyCreateButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e) =>
 		await DownloadsDefenseMeasurePolicyCreateButton_Private(sender);
 
-	[DynamicWindowsRuntimeCast(typeof(UIElement))]
+	[DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
 	private async Task DownloadsDefenseMeasurePolicyCreateButton_Private(object? sender)
 	{
+		if (!DownloadsDefenseMeasureSectionIsEnabled || sender is not FrameworkElement source)
+			return;
+
 		try
 		{
 			DownloadsDefenseMeasureSettingsIsExpanded = true;
+			DownloadsDefenseMeasureSectionIsEnabled = false;
+			bool audit = DownloadsDefenseMeasureAudit;
+			bool deploy = Atlas.IsElevated && DownloadsDefenseMeasureCreateAndDeploy;
+
+			List<string> folders = await DownloadsProfileDialog.PickAsync(source, audit, deploy);
+			if (folders.Count == 0)
+				return;
 
 			DownloadsDefenseMeasureInfoBarActionButtonVisibility = Visibility.Collapsed;
-
-			DownloadsDefenseMeasureSectionIsEnabled = false;
 			DownloadsDefenseMeasureInfoBar.IsClosable = false;
 
 			DownloadsDefenseMeasureInfoBar.WriteInfo(Atlas.GetStr("CreatingPolicyDownloadsDefenseMeasure"));
 
 			_policyPathDownloadsDefenseMeasure = await Task.Run(() =>
-			{
-				return BasePolicyCreator.BuildDownloadsDefenseMeasures(DownloadsDefenseMeasureAudit, DownloadsDefenseMeasureCreateAndDeploy);
-			});
+				BasePolicyCreator.BuildDownloadsDefenseMeasures(audit, deploy, folders));
 
 			// Assign the created policy to the Sidebar
 			await ViewModelProvider.MainWindowVM.AssignToSidebar(_policyPathDownloadsDefenseMeasure);
 
-			if (sender is not null)
-				MainWindow.TriggerTransferIconAnimationStatic((UIElement)sender);
+			MainWindow.TriggerTransferIconAnimationStatic(source);
 
 			DownloadsDefenseMeasureInfoBarActionButtonVisibility = Visibility.Visible;
 

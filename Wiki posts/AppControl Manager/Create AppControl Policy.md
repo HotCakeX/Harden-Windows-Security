@@ -62,6 +62,19 @@ There are different settings and options you can use to fine tune the policy acc
 
 This policy defends the system from malware that can launch itself automatically after being downloaded from the Internet and has the potential to protect against zero-click exploits. The user must ensure the file's safety and explicitly transfer it to a different folder before running it. The App Control policy employs a wildcard pattern to prevent any file from running in the Downloads folder.
 
+### Choose Downloads folders
+
+When you create the policy, AppControl Manager opens the **Choose Downloads folders** dialog and adds the Windows Downloads folder for the account running the app.
+
+When you run AppControl Manager as an administrator, it also checks for the signed-in desktop user's Downloads folder and adds it if available. This is especially useful with [Administrator Protection](https://learn.microsoft.com/windows/security/application-security/application-control/administrator-protection/), where the elevated app runs under a separate administrator account.
+
+1. Use **Add folders** to include other users' Downloads folders or a custom download location used by your browser.
+2. Use the trash icon next to a path to remove it from the list.
+3. Review the list, then choose **Create policy** or **Create and deploy**. The policy includes **every folder left in the list**. You need at least one folder to continue.
+
+> [!IMPORTANT]
+> Each rule applies to the listed folder and all its subfolders **for everyone on the device**, regardless of who owns the folder. To see what the policy would block before enforcing it, turn on **Audit** before creating the policy.
+
 <br>
 
 <img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">

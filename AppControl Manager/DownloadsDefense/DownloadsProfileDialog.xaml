@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<customUI:ContentDialogV2 x:Class="AppControlManager.DownloadsDefense.DownloadsProfileDialog"
+                          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                          xmlns:customUI="using:AppControlManager.CustomUIElements"
+                          Title="Choose Downloads folders"
+                          SecondaryButtonText="Add folders"
+                          SecondaryButtonClick="AddFolders"
+                          CloseButtonText="Cancel"
+                          DefaultButton="Close"
+                          IsPrimaryButtonEnabled="False">
+    <StackPanel Spacing="12" MaxWidth="480">
+        <TextBlock x:Name="Explanation" TextWrapping="Wrap" />
+        <ListView MaxHeight="360" ItemsSource="{x:Bind folders}" SelectionMode="None">
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{x:Bind}" TextWrapping="Wrap" FlowDirection="LeftToRight"
+                                   VerticalAlignment="Center" />
+                        <Button Grid.Column="1" Width="28" Height="28" Padding="0"
+                                Background="Transparent" BorderThickness="0"
+                                Tag="{x:Bind}" Click="RemoveFolder"
+                                ToolTipService.ToolTip="Remove folder from policy"
+                                AutomationProperties.Name="Remove folder from policy"
+                                AutomationProperties.HelpText="{x:Bind}">
+                            <FontIcon Glyph="&#xE74D;" FontSize="14" />
+                        </Button>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <TextBlock x:Name="Summary" Text="Folders in policy: 0"
+                   Style="{StaticResource CaptionTextBlockStyle}"
+                   TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+    </StackPanel>
+</customUI:ContentDialogV2>

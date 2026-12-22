@@ -72,6 +72,12 @@ When you run AppControl Manager as an administrator, it also checks for the sign
 2. Use the trash icon next to a path to remove it from the list.
 3. Review the list, then choose **Create policy** or **Create and deploy**. The policy includes **every folder left in the list**. You need at least one folder to continue.
 
+<div align="center">
+
+<img alt="Downloads Defense Measures" src="https://github.com/user-attachments/assets/3724012d-a9ab-49a9-ab12-6dc74537cb1e" />
+
+</div>
+
 > [!IMPORTANT]
 > Each rule applies to the listed folder and all its subfolders **for everyone on the device**, regardless of who owns the folder. To see what the policy would block before enforcing it, turn on **Audit** before creating the policy.
 

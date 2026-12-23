@@ -642,7 +642,15 @@ internal sealed partial class CertificateCheckingVM : ViewModelBase
 				try
 				{
 					using X509Store store = new(storeName, loc);
-					store.Open(OpenFlags.OpenExistingOnly | OpenFlags.IncludeArchived | OpenFlags.MaxAllowed);
+					try
+					{
+						store.Open(OpenFlags.OpenExistingOnly | OpenFlags.IncludeArchived | OpenFlags.MaxAllowed);
+					}
+					catch (CryptographicException ex) when (ex.HResult == CommonCore.Signing.Structure.ERROR_FILE_NOT_FOUND_HRESULT)
+					{
+						// Not every known store exists in both locations so gracefully skip them.
+						continue;
+					}
 
 					X509Certificate2Collection certs = store.Certificates;
 					for (int i = 0; i < certs.Count; i++)

@@ -173,7 +173,7 @@
                     <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                         <FontIcon Glyph="&#xE8A9;" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
                         <TextBlock VerticalAlignment="Center">
-                                <Run Text="Exports: " />
+                                <Run x:Uid="ExportsCountText" />
                                 <Run Text="{x:Bind ViewModel.ExportedFunctions.Count, Mode=OneWay}" FontWeight="SemiBold" />
                         </TextBlock>
                     </StackPanel>
@@ -192,11 +192,11 @@
                     <FontIcon Glyph="&#xE7C3;"
                               HorizontalAlignment="Center"
                               FontSize="40" />
-                    <TextBlock Text="No exported functions are available for the current DLL selection or search."
+                    <TextBlock x:Uid="NoExportedFunctionsText"
                                Style="{StaticResource SubtitleTextBlockStyle}"
                                HorizontalAlignment="Center"
                                TextAlignment="Center" />
-                    <TextBlock Text="Select one or more DLL files or directories to populate the export list."
+                    <TextBlock x:Uid="PopulateExportsHint"
                                TextWrapping="WrapWholeWords"
                                TextAlignment="Center"
                                Opacity="0.75" />
@@ -225,19 +225,19 @@
                                     Style="{StaticResource ListViewHeaderButton}"
                                     Click="{x:Bind ViewModel.HeaderColumnSortingButton_Click}"
                                     Visibility="{x:Bind ViewModel.ColumnManager.ColumnVisibilities[0], Mode=OneWay}" />
-                            <Button Content="Export"
+                            <Button x:Uid="ExportColumnHeaderBtn"
                                     Tag="ExportName"
                                     Grid.Column="1"
                                     Style="{StaticResource ListViewHeaderButton}"
                                     Click="{x:Bind ViewModel.HeaderColumnSortingButton_Click}"
                                     Visibility="{x:Bind ViewModel.ColumnManager.ColumnVisibilities[1], Mode=OneWay}" />
-                            <Button Content="Ordinal"
+                            <Button x:Uid="OrdinalColumnHeaderBtn"
                                     Tag="Ordinal"
                                     Grid.Column="2"
                                     Style="{StaticResource ListViewHeaderButton}"
                                     Click="{x:Bind ViewModel.HeaderColumnSortingButton_Click}"
                                     Visibility="{x:Bind ViewModel.ColumnManager.ColumnVisibilities[2], Mode=OneWay}" />
-                            <Button Content="Forwarder"
+                            <Button x:Uid="ForwarderColumnHeaderBtn"
                                     Tag="ForwarderText"
                                     Grid.Column="3"
                                     Style="{StaticResource ListViewHeaderButton}"

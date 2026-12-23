@@ -8402,4 +8402,1402 @@ Thumbprint: {3}</value>
   <data name="DNSLogsToggleButton.AutomationProperties.HelpText" xml:space="preserve">
     <value>نمایش یا پنهان‌کردن گزارش‌ها</value>
   </data>
+  <data name="AuditNoAuditingItem.Content" xml:space="preserve">
+    <value>بدون ممیزی</value>
+  </data>
+  <data name="AuditSuccessItem.Content" xml:space="preserve">
+    <value>موفقیت</value>
+  </data>
+  <data name="AuditFailureItem.Content" xml:space="preserve">
+    <value>شکست</value>
+  </data>
+  <data name="AuditSuccessFailureItem.Content" xml:space="preserve">
+    <value>موفقیت و شکست</value>
+  </data>
+  <data name="ApplyChangesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>اعمال تغییرات</value>
+  </data>
+  <data name="MitigationsRegistryTab.Text" xml:space="preserve">
+    <value>رجیستری</value>
+  </data>
+  <data name="MitigationsRunningProcessesTab.Text" xml:space="preserve">
+    <value>فرایندهای در حال اجرا</value>
+  </data>
+  <data name="MitigationsRecommendedTab.Text" xml:space="preserve">
+    <value>توصیه‌شده</value>
+  </data>
+  <data name="MitigationsBinaryScanTab.Text" xml:space="preserve">
+    <value>اسکن فایل‌های دودویی</value>
+  </data>
+  <data name="ProcessColumnHeaderBtn.Content" xml:space="preserve">
+    <value>فرآیند</value>
+  </data>
+  <data name="ConfiguredColumnHeaderBtn.Content" xml:space="preserve">
+    <value>پیکربندی‌شده</value>
+  </data>
+  <data name="EnabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>فعال</value>
+  </data>
+  <data name="DisabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>غیرفعال</value>
+  </data>
+  <data name="ForcedColumnHeaderBtn.Content" xml:space="preserve">
+    <value>اجباری</value>
+  </data>
+  <data name="SummaryColumnHeaderBtn.Content" xml:space="preserve">
+    <value>خلاصه</value>
+  </data>
+  <data name="SecondsNumberBox.Header" xml:space="preserve">
+    <value>ثانیه</value>
+  </data>
+  <data name="PathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>مسیر</value>
+  </data>
+  <data name="ExploitMitigationsHeading.Text" xml:space="preserve">
+    <value>اقدامات محافظتی در برابر سوءاستفاده از آسیب‌پذیری‌ها</value>
+  </data>
+  <data name="ApplyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>اعمال همهٔ اقدامات محافظتی برای این برنامه</value>
+  </data>
+  <data name="VerifyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>بررسی همهٔ اقدامات محافظتی این برنامه</value>
+  </data>
+  <data name="RemoveProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>حذف فقط این اقدامات محافظتی از این برنامه</value>
+  </data>
+  <data name="CurrentMitigationLabel.Text" xml:space="preserve">
+    <value>وضعیت فعلی:</value>
+  </data>
+  <data name="ApplyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>اعمال این اقدام محافظتی</value>
+  </data>
+  <data name="VerifyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>بررسی این اقدام محافظتی</value>
+  </data>
+  <data name="RemoveMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>حذف این اقدام محافظتی</value>
+  </data>
+  <data name="BinaryPathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>مسیر فایل دودویی</value>
+  </data>
+  <data name="HighEntropyColumnHeaderBtn.Content" xml:space="preserve">
+    <value>آنتروپی بالا</value>
+  </data>
+  <data name="ConfiguredLabel.Text" xml:space="preserve">
+    <value>پیکربندی‌شده</value>
+  </data>
+  <data name="EnabledLabel.Text" xml:space="preserve">
+    <value>فعال</value>
+  </data>
+  <data name="UnsetLabel.Text" xml:space="preserve">
+    <value>تنظیم‌نشده</value>
+  </data>
+  <data name="DisabledLabel.Text" xml:space="preserve">
+    <value>غیرفعال</value>
+  </data>
+  <data name="ForcedLabel.Text" xml:space="preserve">
+    <value>اجباری</value>
+  </data>
+  <data name="SystemMitigationDetailsHeading.Text" xml:space="preserve">
+    <value>جزئیات اقدامات محافظتی سیستم</value>
+  </data>
+  <data name="DownloadWindowsISOLink.Content" xml:space="preserve">
+    <value>دانلود فایل‌های ISO ویندوز</value>
+  </data>
+  <data name="BootPartitionLabel.Text" xml:space="preserve">
+    <value>پارتیشن BOOT (حداقل ۲ و حداکثر ۳۲ گیگابایت)</value>
+  </data>
+  <data name="DataPartitionLabel.Text" xml:space="preserve">
+    <value>پارتیشن DATA (حداقل ۱۰ گیگابایت)</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Header" xml:space="preserve">
+    <value>پرس‌وجوهای تفصیلی DNS</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Description" xml:space="preserve">
+    <value>مشاهدهٔ زمان و نوع پرس‌وجو، دامنه، کارخواه، مدت تفکیک نام و تعداد تجمعی.</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.AutomationProperties.Name" xml:space="preserve">
+    <value>پرس‌وجوهای تفصیلی DNS</value>
+  </data>
+  <data name="DNSOpenEdgeManagementButton.Content" xml:space="preserve">
+    <value>باز کردن مدیریت Edge</value>
+  </data>
+  <data name="DNSOverHttpsHeading.Text" xml:space="preserve">
+    <value>DNS روی HTTPS</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>حذف گواهی</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.AutomationProperties.Name" xml:space="preserve">
+    <value>حذف گواهی</value>
+  </data>
+  <data name="DNSLiveUpdateCheckBox.Content" xml:space="preserve">
+    <value>به‌روزرسانی زنده</value>
+  </data>
+  <data name="DNSDomainTotalsButton.Content" xml:space="preserve">
+    <value>مجموع به تفکیک دامنه</value>
+  </data>
+  <data name="DNSDomainTotalsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>جابه‌جایی بین پرس‌وجوهای تکی و تعداد تجمعی پرس‌وجوها برای هر دامنه</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.Header" xml:space="preserve">
+    <value>حداکثر تعداد پرس‌وجوهای نگهداری‌شده</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.AutomationProperties.Name" xml:space="preserve">
+    <value>حداکثر تعداد پرس‌وجوهای نگهداری‌شده، از ۱ تا ۵۰۰۰۰۰</value>
+  </data>
+  <data name="DNSQueryLimitDescription.Text" xml:space="preserve">
+    <value>پیش‌فرض: ۵۰٬۰۰۰. حداکثر: ۵۰۰٬۰۰۰. این محدودیت در همین فایل JSON ذخیره می‌شود. سرور در حال اجرا تغییرات را فوراً اعمال می‌کند. کاهش حد مجاز باعث حذف قدیمی‌ترین رکوردها می‌شود.</value>
+  </data>
+  <data name="DNSIndividualQueriesList.AutomationProperties.Name" xml:space="preserve">
+    <value>پرس‌وجوهای تکی DNS</value>
+  </data>
+  <data name="TimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>زمان</value>
+  </data>
+  <data name="DomainColumnHeaderBtn.Content" xml:space="preserve">
+    <value>دامنه</value>
+  </data>
+  <data name="ClientColumnHeaderBtn.Content" xml:space="preserve">
+    <value>کارخواه</value>
+  </data>
+  <data name="ResolutionTimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>زمان تفکیک نام</value>
+  </data>
+  <data name="DNSDomainTotalsList.AutomationProperties.Name" xml:space="preserve">
+    <value>تعداد تجمعی پرس‌وجوهای DNS به تفکیک دامنه</value>
+  </data>
+  <data name="CountColumnHeaderBtn.Content" xml:space="preserve">
+    <value>تعداد</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.Label" xml:space="preserve">
+    <value>ضبط رسانه</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>باز کردن یک صفحهٔ وب و افزودن ویدیوهای پخش‌شده در آن به فهرست دانلودها</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.AutomationProperties.Name" xml:space="preserve">
+    <value>ضبط رسانه</value>
+  </data>
+  <data name="DateAddedMenuFlyoutItem.Text" xml:space="preserve">
+    <value>تاریخ افزودن</value>
+  </data>
+  <data name="SelectAllDownloadsButton.Label" xml:space="preserve">
+    <value>انتخاب همه</value>
+  </data>
+  <data name="SelectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>انتخاب همهٔ دانلودها</value>
+  </data>
+  <data name="SelectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>انتخاب همهٔ دانلودها</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.Label" xml:space="preserve">
+    <value>لغو انتخاب همه</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>لغو انتخاب همهٔ دانلودها</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>لغو انتخاب همهٔ دانلودها</value>
+  </data>
+  <data name="DownloadPreviewHint.Text" xml:space="preserve">
+    <value>برای پیش‌نمایش، نشانگر را روی آن نگه دارید</value>
+  </data>
+  <data name="OpenSavedFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>باز کردن پوشهٔ ذخیره‌سازی</value>
+  </data>
+  <data name="MoreActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>اقدامات بیشتر</value>
+  </data>
+  <data name="OpenText.Text" xml:space="preserve">
+    <value>باز کردن</value>
+  </data>
+  <data name="DeleteFileMenuFlyoutItem.Text" xml:space="preserve">
+    <value>حذف فایل</value>
+  </data>
+  <data name="CopyDownloadLinkMenuFlyoutItem.Text" xml:space="preserve">
+    <value>کپی پیوند دانلود</value>
+  </data>
+  <data name="GetHashMenuFlyoutSubItem.Text" xml:space="preserve">
+    <value>محاسبهٔ هش</value>
+  </data>
+  <data name="RemoveDownloadMenuFlyoutItem.Text" xml:space="preserve">
+    <value>حذف مورد از فهرست</value>
+  </data>
+  <data name="DuplicateFinderTotalLabel.Text" xml:space="preserve">
+    <value>مجموع:</value>
+  </data>
+  <data name="DuplicatesLabel.Text" xml:space="preserve">
+    <value>موارد تکراری:</value>
+  </data>
+  <data name="SimilarityThresholdLabel.Text" xml:space="preserve">
+    <value>آستانهٔ شباهت (%)</value>
+  </data>
+  <data name="KeepOriginalLabel.Text" xml:space="preserve">
+    <value>نسخهٔ اصلی برای نگهداری:</value>
+  </data>
+  <data name="OriginalKeptLabel.Text" xml:space="preserve">
+    <value>نسخهٔ اصلی (نگه داشته می‌شود)</value>
+  </data>
+  <data name="DuplicatesToDeleteLabel.Text" xml:space="preserve">
+    <value>نسخه‌های تکراری (حذف خواهند شد)</value>
+  </data>
+  <data name="NoResultsYetText.Text" xml:space="preserve">
+    <value>هنوز نتیجه‌ای وجود ندارد</value>
+  </data>
+  <data name="StartText.Text" xml:space="preserve">
+    <value>شروع</value>
+  </data>
+  <data name="ImagePreviewHeader.Text" xml:space="preserve">
+    <value>پیش‌نمایش تصویر</value>
+  </data>
+  <data name="NoPhotoLoadedText.Text" xml:space="preserve">
+    <value>عکسی بارگذاری نشده است</value>
+  </data>
+  <data name="PhotoDropHint.Text" xml:space="preserve">
+    <value>یک تصویر JPG یا PNG را به اینجا بکشید و رها کنید (فقط هنگام اجرای برنامه بدون دسترسی ارتقایافته کار می‌کند) یا با دکمهٔ «مرور» یک تصویر انتخاب کنید.</value>
+  </data>
+  <data name="VaultTokensTab.Text" xml:space="preserve">
+    <value>توکن‌ها</value>
+  </data>
+  <data name="VaultSilosTab.Text" xml:space="preserve">
+    <value>محفظه‌ها</value>
+  </data>
+  <data name="ManagePasskeysMenuFlyoutItem.Text" xml:space="preserve">
+    <value>مدیریت کلیدهای عبور</value>
+  </data>
+  <data name="SelectQRImagesText.Text" xml:space="preserve">
+    <value>انتخاب تصاویر کد QR</value>
+  </data>
+  <data name="CaptureFromScreenMenuFlyoutItem.Text" xml:space="preserve">
+    <value>گرفتن تصویر از صفحه</value>
+  </data>
+  <data name="SelectScreenAreaMenuFlyoutItem.Text" xml:space="preserve">
+    <value>انتخاب بخشی از صفحه</value>
+  </data>
+  <data name="UnlockVaultWithPasskeyButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>باز کردن قفل گاوصندوق با یکی از کلیدهای عبور ثبت‌شدهٔ آن</value>
+  </data>
+  <data name="UnlockWithPasskeyText.Text" xml:space="preserve">
+    <value>باز کردن قفل با کلید عبور</value>
+  </data>
+  <data name="CancelText.Text" xml:space="preserve">
+    <value>لغو</value>
+  </data>
+  <data name="NewSiloText.Text" xml:space="preserve">
+    <value>محفظهٔ جدید</value>
+  </data>
+  <data name="OpenExistingSiloText.Text" xml:space="preserve">
+    <value>باز کردن محفظهٔ موجود</value>
+  </data>
+  <data name="LockAllSilosText.Text" xml:space="preserve">
+    <value>قفل کردن همهٔ محفظه‌ها</value>
+  </data>
+  <data name="SettingsText.Text" xml:space="preserve">
+    <value>تنظیمات</value>
+  </data>
+  <data name="DeleteSiloOriginalsToggle.Header" xml:space="preserve">
+    <value>حذف فایل‌های اصلی پس از افزودن آن‌ها به محفظه</value>
+  </data>
+  <data name="DeleteSiloOriginalsDescription.Text" xml:space="preserve">
+    <value>فایل‌های اصلی تنها پس از آنکه همهٔ فایل‌ها با موفقیت در محفظه نوشته شدند حذف می‌شوند. پوشه‌هایی که خالی می‌شوند نیز حذف می‌شوند. این کار داده‌ها را به‌طور امن از دیسک پاک نمی‌کند.</value>
+  </data>
+  <data name="RemoveSiloDriveSetupText.Text" xml:space="preserve">
+    <value>حذف تنظیمات درایو محفظه</value>
+  </data>
+  <data name="RemoveSiloDriveSetupDescription.Text" xml:space="preserve">
+    <value>مواردی را که هنگام راه‌اندازی اولیهٔ درایوهای محفظه به این رایانه اضافه شده‌اند حذف می‌کند. با باز کردن یک محفظه به‌عنوان درایو، راه‌اندازی دوباره انجام می‌شود.</value>
+  </data>
+  <data name="SiloDriveSelfTestText.Text" xml:space="preserve">
+    <value>اجرای خودآزمایی درایو محفظه</value>
+  </data>
+  <data name="SiloDriveSelfTestDescription.Text" xml:space="preserve">
+    <value>نحوهٔ ذخیرهٔ فایل‌ها در درایوهای محفظه را با محفظه‌های موقتی که پس از آزمایش حذف می‌شوند بررسی می‌کند و گزارش را در فایل SiloDriveSelfTest.txt روی دسکتاپ می‌نویسد.</value>
+  </data>
+  <data name="SiloActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>عملیات محفظه</value>
+  </data>
+  <data name="LockText.Text" xml:space="preserve">
+    <value>قفل کردن</value>
+  </data>
+  <data name="OpenAsDriveText.Text" xml:space="preserve">
+    <value>باز کردن به‌عنوان درایو</value>
+  </data>
+  <data name="OpenDriveInExplorerText.Text" xml:space="preserve">
+    <value>باز کردن درایو در کاوشگر فایل</value>
+  </data>
+  <data name="CloseDriveText.Text" xml:space="preserve">
+    <value>بستن درایو</value>
+  </data>
+  <data name="RenameText.Text" xml:space="preserve">
+    <value>تغییر نام</value>
+  </data>
+  <data name="ResizeText.Text" xml:space="preserve">
+    <value>تغییر اندازه</value>
+  </data>
+  <data name="ChangePasswordText.Text" xml:space="preserve">
+    <value>تغییر گذرواژه</value>
+  </data>
+  <data name="ShowInExplorerText.Text" xml:space="preserve">
+    <value>نمایش در کاوشگر فایل</value>
+  </data>
+  <data name="RemoveFromListText.Text" xml:space="preserve">
+    <value>حذف از فهرست</value>
+  </data>
+  <data name="DeleteSiloText.Text" xml:space="preserve">
+    <value>حذف محفظه</value>
+  </data>
+  <data name="NoSilosText.Text" xml:space="preserve">
+    <value>هنوز محفظه‌ای وجود ندارد</value>
+  </data>
+  <data name="NewSiloHint.Text" xml:space="preserve">
+    <value>محفظه یک فایل رمزگذاری‌شده با پسوند ‎.HSSEncryptedSilo است. محفظهٔ جدیدی بسازید یا یک محفظهٔ موجود را باز کنید.</value>
+  </data>
+  <data name="BackToSilosButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>بازگشت به فهرست محفظه‌ها</value>
+  </data>
+  <data name="SiloParentFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>رفتن به پوشهٔ والد در این محفظه (Backspace)</value>
+  </data>
+  <data name="AddFilesText.Text" xml:space="preserve">
+    <value>افزودن فایل‌ها</value>
+  </data>
+  <data name="AddFoldersText.Text" xml:space="preserve">
+    <value>افزودن پوشه‌ها</value>
+  </data>
+  <data name="NewFolderText.Text" xml:space="preserve">
+    <value>پوشهٔ جدید</value>
+  </data>
+  <data name="ExtractSelectedText.Text" xml:space="preserve">
+    <value>استخراج موارد انتخاب‌شده</value>
+  </data>
+  <data name="ExtractEverythingText.Text" xml:space="preserve">
+    <value>استخراج همه</value>
+  </data>
+  <data name="OpenAsTextLabel.Text" xml:space="preserve">
+    <value>باز کردن به‌صورت متن</value>
+  </data>
+  <data name="SiloText.Text" xml:space="preserve">
+    <value>محفظه</value>
+  </data>
+  <data name="RenameSiloText.Text" xml:space="preserve">
+    <value>تغییر نام محفظه</value>
+  </data>
+  <data name="SortDropDownButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>مرتب‌سازی</value>
+  </data>
+  <data name="DateModifiedText.Text" xml:space="preserve">
+    <value>تاریخ تغییر</value>
+  </data>
+  <data name="SortAscendingText.Text" xml:space="preserve">
+    <value>صعودی</value>
+  </data>
+  <data name="SortDescendingText.Text" xml:space="preserve">
+    <value>نزولی</value>
+  </data>
+  <data name="ShowAsListButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>نمایش به‌صورت فهرست</value>
+  </data>
+  <data name="ShowAsGridButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>نمایش به‌صورت شبکه</value>
+  </data>
+  <data name="MoveUpOneLevelText.Text" xml:space="preserve">
+    <value>انتقال به یک سطح بالاتر</value>
+  </data>
+  <data name="EmptyFolderText.Text" xml:space="preserve">
+    <value>این پوشه خالی است</value>
+  </data>
+  <data name="SiloDropFilesHint.Text" xml:space="preserve">
+    <value>فایل‌ها و پوشه‌ها را به اینجا بکشید و رها کنید (فقط هنگام اجرای برنامه بدون دسترسی ارتقایافته کار می‌کند) یا از دکمهٔ «افزودن فایل‌ها» استفاده کنید.</value>
+  </data>
+  <data name="FileHandleHeading.Text" xml:space="preserve">
+    <value>شناسه</value>
+  </data>
+  <data name="SidebarSplitView.AutomationProperties.LocalizedLandmarkType" xml:space="preserve">
+    <value>نوار کناری</value>
+  </data>
+  <data name="PowerModeLabel.Text" xml:space="preserve">
+    <value>حالت مصرف انرژی</value>
+  </data>
+  <data name="LiveGraphsWindow.Title" xml:space="preserve">
+    <value>اطلاعات زندهٔ سیستم</value>
+  </data>
+  <data name="TesseractBackgroundItem.Content" xml:space="preserve">
+    <value>تسرکت</value>
+  </data>
+  <data name="BlackHoleBackgroundItem.Content" xml:space="preserve">
+    <value>سیاه‌چاله</value>
+  </data>
+  <data name="BackgroundPresetComboBox.Header" xml:space="preserve">
+    <value>پیش‌تنظیم تسرکت</value>
+  </data>
+  <data name="GreenPresetItem.Content" xml:space="preserve">
+    <value>سبز</value>
+  </data>
+  <data name="BlueWhitePresetItem.Content" xml:space="preserve">
+    <value>آبی / سفید</value>
+  </data>
+  <data name="ChartAnimationsToggle.Header" xml:space="preserve">
+    <value>پویانمایی نمودارها</value>
+  </data>
+  <data name="PopOutChartButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>برای باز کردن در پنجره‌ای جداگانه کلیک کنید یا ضربه بزنید</value>
+  </data>
+  <data name="AppRamLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>حافظهٔ RAM برنامه</value>
+  </data>
+  <data name="MemoryUtilizationLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>مصرف حافظه</value>
+  </data>
+  <data name="StorageTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>دمای فضای ذخیره‌سازی</value>
+  </data>
+  <data name="CpuTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>دمای CPU</value>
+  </data>
+  <data name="CpuUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>مصرف CPU</value>
+  </data>
+  <data name="DiskActivityLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>نوشتن</value>
+  </data>
+  <data name="DiskActivityLiveGraph.SecondarySeriesName" xml:space="preserve">
+    <value>خواندن</value>
+  </data>
+  <data name="NetworkUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>مصرف شبکه</value>
+  </data>
+  <data name="TotalSystemPowerTitle.Text" xml:space="preserve">
+    <value>توان مصرفی کل سیستم</value>
+  </data>
+  <data name="TotalSystemPowerLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>توان مصرفی کل سیستم</value>
+  </data>
+  <data name="BatteryDischargeTitle.Text" xml:space="preserve">
+    <value>تخلیهٔ باتری</value>
+  </data>
+  <data name="BatteryDischargeLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>تخلیهٔ باتری</value>
+  </data>
+  <data name="WifiInterfaceLabel.Text" xml:space="preserve">
+    <value>رابط</value>
+  </data>
+  <data name="StateLabel.Text" xml:space="preserve">
+    <value>وضعیت</value>
+  </data>
+  <data name="WifiAuthLabel.Text" xml:space="preserve">
+    <value>احراز هویت</value>
+  </data>
+  <data name="WifiEncryptionLabel.Text" xml:space="preserve">
+    <value>رمزگذاری</value>
+  </data>
+  <data name="WifiConnectionLabel.Text" xml:space="preserve">
+    <value>اتصال</value>
+  </data>
+  <data name="WifiSharedKeyLabel.Text" xml:space="preserve">
+    <value>کلید مشترک</value>
+  </data>
+  <data name="OrientationPitchLabel.Text" xml:space="preserve">
+    <value>پیچ حول محور عرضی</value>
+  </data>
+  <data name="OrientationRollLabel.Text" xml:space="preserve">
+    <value>غلت</value>
+  </data>
+  <data name="OrientationYawLabel.Text" xml:space="preserve">
+    <value>انحراف سمت</value>
+  </data>
+  <data name="OrientationLabel.Text" xml:space="preserve">
+    <value>جهت‌گیری</value>
+  </data>
+  <data name="GyroscopeLabel.Text" xml:space="preserve">
+    <value>ژیروسکوپ</value>
+  </data>
+  <data name="CompassHeadingLabel.Text" xml:space="preserve">
+    <value>سمت</value>
+  </data>
+  <data name="MagneticNorthLabel.Text" xml:space="preserve">
+    <value>شمال مغناطیسی</value>
+  </data>
+  <data name="TrueNorthLabel.Text" xml:space="preserve">
+    <value>شمال حقیقی</value>
+  </data>
+  <data name="CompassAccuracyLabel.Text" xml:space="preserve">
+    <value>دقت</value>
+  </data>
+  <data name="NoteLabel.Text" xml:space="preserve">
+    <value>یادداشت</value>
+  </data>
+  <data name="LightRatingLabel.Text" xml:space="preserve">
+    <value>رده‌بندی</value>
+  </data>
+  <data name="SensorSessionLabel.Text" xml:space="preserve">
+    <value>نشست</value>
+  </data>
+  <data name="LightMeaningLabel.Text" xml:space="preserve">
+    <value>معنا</value>
+  </data>
+  <data name="QuickActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>اقدامات سریع</value>
+  </data>
+  <data name="DisplayedCountText.Text" xml:space="preserve">
+    <value> | نمایش‌داده‌شده: </value>
+  </data>
+  <data name="SelectPoliciesCountText.Text" xml:space="preserve">
+    <value>انتخاب خط‌مشی‌ها (</value>
+  </data>
+  <data name="DeleteAllButton.Content" xml:space="preserve">
+    <value>حذف همه</value>
+  </data>
+  <data name="UsersHeader.Text" xml:space="preserve">
+    <value>کاربران</value>
+  </data>
+  <data name="ManagedDevicesHeader.Text" xml:space="preserve">
+    <value>دستگاه‌های مدیریت‌شده</value>
+  </data>
+  <data name="RemoveAssignmentText.Text" xml:space="preserve">
+    <value>حذف تخصیص</value>
+  </data>
+  <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>بازگشت</value>
+  </data>
+  <data name="PlatformLabel.Text" xml:space="preserve">
+    <value>پلتفرم: </value>
+  </data>
+  <data name="TechnologiesLabel.Text" xml:space="preserve">
+    <value>فناوری‌ها: </value>
+  </data>
+  <data name="SettingsCountLabel.Text" xml:space="preserve">
+    <value>تنظیمات: </value>
+  </data>
+  <data name="PolicyIdLabel.Text" xml:space="preserve">
+    <value>شناسهٔ خط‌مشی: </value>
+  </data>
+  <data name="RemoveAllAssignmentsButton.Content" xml:space="preserve">
+    <value>حذف همهٔ تخصیص‌ها</value>
+  </data>
+  <data name="AddAssignmentButton.Content" xml:space="preserve">
+    <value>افزودن تخصیص</value>
+  </data>
+  <data name="AllUsersText.Text" xml:space="preserve">
+    <value>همهٔ کاربران</value>
+  </data>
+  <data name="AllDevicesText.Text" xml:space="preserve">
+    <value>همهٔ دستگاه‌ها</value>
+  </data>
+  <data name="AssignmentTargetsLabel.Text" xml:space="preserve">
+    <value>اهداف تخصیص: </value>
+  </data>
+  <data name="AssignmentTargetHeader.Text" xml:space="preserve">
+    <value>هدف تخصیص</value>
+  </data>
+  <data name="AssignmentDetailsHeader.Text" xml:space="preserve">
+    <value>جزئیات تخصیص</value>
+  </data>
+  <data name="OpenUrlButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>باز کردن نشانی اینترنتی</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.Text" xml:space="preserve">
+    <value>تنظیم دقیق</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
+    <value>فایل پشتیبان وضعیت سیستم را که قبلاً ایجاد شده است بررسی و ویرایش کنید و تغییرات را بدون اعمال روی سیستم در همان فایل ذخیره کنید.</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
+    <value>فایل پشتیبان وضعیت سیستم را که قبلاً ایجاد شده است بررسی و ویرایش کنید و تغییرات را بدون اعمال روی سیستم در همان فایل ذخیره کنید.</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>لغو</value>
+  </data>
+  <data name="VerificationResultsHeader.Text" xml:space="preserve">
+    <value>نتایج بررسی</value>
+  </data>
+  <data name="VerificationTotalItemsLabel.Text" xml:space="preserve">
+    <value>کل موارد:</value>
+  </data>
+  <data name="CompliantLabel.Text" xml:space="preserve">
+    <value>منطبق:</value>
+  </data>
+  <data name="NonCompliantLabel.Text" xml:space="preserve">
+    <value>نامنطبق:</value>
+  </data>
+  <data name="ComplianceScoreLabel.Text" xml:space="preserve">
+    <value>امتیاز انطباق</value>
+  </data>
+  <data name="AwesomeButton.Content" xml:space="preserve">
+    <value>عالی است!</value>
+  </data>
+  <data name="StateFieldLabel.Text" xml:space="preserve">
+    <value>وضعیت:</value>
+  </data>
+  <data name="NotConfiguredItem.Content" xml:space="preserve">
+    <value>پیکربندی نشده</value>
+  </data>
+  <data name="BlockItem.Content" xml:space="preserve">
+    <value>مسدود کردن</value>
+  </data>
+  <data name="AuditItem.Content" xml:space="preserve">
+    <value>ممیزی</value>
+  </data>
+  <data name="WarnItem.Content" xml:space="preserve">
+    <value>هشدار</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.Content" xml:space="preserve">
+    <value>گنجاندن زنجیره‌های نامعتبر</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>گواهی‌ها را حتی زمانی که ویندوز نمی‌تواند یک زنجیرهٔ کامل، معتبر و مورد اعتماد سیستم بسازد، در نظر بگیرید.</value>
+  </data>
+  <data name="PKCS7MessageLabel.Text" xml:space="preserve">
+    <value>پیام PKCS7:</value>
+  </data>
+  <data name="CertificateContentTypeLabel.Text" xml:space="preserve">
+    <value>  نوع محتوا: '1.3.6.1.4.1.311.10.1' فهرست گواهی‌های مورد اعتماد</value>
+  </data>
+  <data name="CertificateTrustListLabel.Text" xml:space="preserve">
+    <value>فهرست گواهی‌های مورد اعتماد:</value>
+  </data>
+  <data name="CertificateVersionLabel.Text" xml:space="preserve">
+    <value>نسخه:</value>
+  </data>
+  <data name="CertificateUsageEntriesLabel.Text" xml:space="preserve">
+    <value>مدخل‌های کاربرد:</value>
+  </data>
+  <data name="CertificateUsageLabel.Text" xml:space="preserve">
+    <value>کاربرد:</value>
+  </data>
+  <data name="CertificateSequenceNumberLabel.Text" xml:space="preserve">
+    <value>شمارهٔ توالی:</value>
+  </data>
+  <data name="CertificateThisUpdateLabel.Text" xml:space="preserve">
+    <value>به‌روزرسانی فعلی:</value>
+  </data>
+  <data name="CertificateNextUpdateLabel.Text" xml:space="preserve">
+    <value>به‌روزرسانی بعدی:</value>
+  </data>
+  <data name="CertificateSubjectAlgorithmLabel.Text" xml:space="preserve">
+    <value>الگوریتم موضوع:</value>
+  </data>
+  <data name="CertificateAlgorithmOidLabel.Text" xml:space="preserve">
+    <value>شناسهٔ شیء الگوریتم:</value>
+  </data>
+  <data name="CertificateAlgorithmParametersLabel.Text" xml:space="preserve">
+    <value>پارامترهای الگوریتم:</value>
+  </data>
+  <data name="CTLEntriesLabel.Text" xml:space="preserve">
+    <value>مدخل‌های CTL:</value>
+  </data>
+  <data name="IPv4SourceLink.Content" xml:space="preserve">
+    <value>منبع IPv4</value>
+  </data>
+  <data name="IPv6SourceLink.Content" xml:space="preserve">
+    <value>منبع IPv6</value>
+  </data>
+  <data name="EdgeManagementTab.Header" xml:space="preserve">
+    <value>مدیریت</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Header" xml:space="preserve">
+    <value>مدیریت خط‌مشی‌های DNS روی HTTPS</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Description" xml:space="preserve">
+    <value>«تازه‌سازی» کنترل‌های زیر را از خط‌مشی‌های فعلی رایانه پر می‌کند و تغییرات ذخیره‌نشده را جایگزین می‌کند. «اعمال» حالت انتخاب‌شده و الگوهای تفکیک‌کنندهٔ نام را ذخیره می‌کند.</value>
+  </data>
+  <data name="EdgeDnsModeCard.Header" xml:space="preserve">
+    <value>حالت DNS روی HTTPS</value>
+  </data>
+  <data name="EdgeDnsModeCard.Description" xml:space="preserve">
+    <value>حالت automatic بازگشت به اتصال ناامن را مجاز می‌کند. حالت secure به الگوی تفکیک‌کنندهٔ نام نیاز دارد و در صورت خطای DoH، تفکیک نام DNS ناموفق خواهد بود. حالت off قابلیت DoH را غیرفعال می‌کند.</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Header" xml:space="preserve">
+    <value>الگوهای تفکیک‌کنندهٔ DNS روی HTTPS</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Description" xml:space="preserve">
+    <value>یک یا چند الگوی URI برای HTTPS وارد کنید و آن‌ها را با فاصله یا خط جدید جدا کنید. اگر متغیر dns وجود داشته باشد، Edge از GET و در غیر این صورت از POST استفاده می‌کند. خالی گذاشتن این کادر، خط‌مشی الگوها را حذف می‌کند و در حالت secure مجاز نیست.</value>
+  </data>
+  <data name="EnableText.Text" xml:space="preserve">
+    <value>فعال کردن</value>
+  </data>
+  <data name="DisableText.Text" xml:space="preserve">
+    <value>غیرفعال کردن</value>
+  </data>
+  <data name="DescriptionFieldLabel.Text" xml:space="preserve">
+    <value>توضیحات:</value>
+  </data>
+  <data name="FilterByStatusText.Text" xml:space="preserve">
+    <value>فیلتر بر اساس وضعیت</value>
+  </data>
+  <data name="NotPresentStateText.Text" xml:space="preserve">
+    <value>موجود نیست</value>
+  </data>
+  <data name="UninstallPendingStateText.Text" xml:space="preserve">
+    <value>در انتظار حذف نصب</value>
+  </data>
+  <data name="StagedStateText.Text" xml:space="preserve">
+    <value>آماده‌سازی‌شده</value>
+  </data>
+  <data name="RemovedStateText.Text" xml:space="preserve">
+    <value>حذف‌شده</value>
+  </data>
+  <data name="InstallPendingStateText.Text" xml:space="preserve">
+    <value>در انتظار نصب</value>
+  </data>
+  <data name="SupersededStateText.Text" xml:space="preserve">
+    <value>جایگزین‌شده</value>
+  </data>
+  <data name="PartiallyInstalledStateText.Text" xml:space="preserve">
+    <value>نیمه‌نصب‌شده</value>
+  </data>
+  <data name="NotAvailableOnSystemText.Text" xml:space="preserve">
+    <value>در سیستم در دسترس نیست</value>
+  </data>
+  <data name="SelectionText.Text" xml:space="preserve">
+    <value>انتخاب</value>
+  </data>
+  <data name="ClearUpdatesButton.Content" xml:space="preserve">
+    <value>پاک کردن</value>
+  </data>
+  <data name="UpdateChangedLabel.Text" xml:space="preserve">
+    <value>زمان تغییر:</value>
+  </data>
+  <data name="UpdateRequiresRebootLabel.Text" xml:space="preserve">
+    <value>نیاز به راه‌اندازی مجدد:</value>
+  </data>
+  <data name="UpdateOverviewHeading.Text" xml:space="preserve">
+    <value>نمای کلی</value>
+  </data>
+  <data name="UpdatePriorityLabel.Text" xml:space="preserve">
+    <value>اولویت</value>
+  </data>
+  <data name="UpdateMinSizeLabel.Text" xml:space="preserve">
+    <value>حداقل اندازه</value>
+  </data>
+  <data name="UpdateMaxSizeLabel.Text" xml:space="preserve">
+    <value>حداکثر اندازه</value>
+  </data>
+  <data name="UpdateDeadlineLabel.Text" xml:space="preserve">
+    <value>مهلت</value>
+  </data>
+  <data name="UpdateMandatoryLabel.Text" xml:space="preserve">
+    <value>الزامی</value>
+  </data>
+  <data name="UpdateBetaLabel.Text" xml:space="preserve">
+    <value>نسخهٔ آزمایشی</value>
+  </data>
+  <data name="UpdateBrowseOnlyLabel.Text" xml:space="preserve">
+    <value>فقط مرور</value>
+  </data>
+  <data name="UpdateEulaAcceptedLabel.Text" xml:space="preserve">
+    <value>توافق‌نامهٔ مجوز کاربر نهایی پذیرفته شده</value>
+  </data>
+  <data name="UpdateRequiresSourceLabel.Text" xml:space="preserve">
+    <value>نیاز به منبع</value>
+  </data>
+  <data name="UpdateAutoSelectLabel.Text" xml:space="preserve">
+    <value>انتخاب خودکار در وب‌سایت‌ها</value>
+  </data>
+  <data name="UpdateSeverityLabel.Text" xml:space="preserve">
+    <value>شدت</value>
+  </data>
+  <data name="UpdateRevisionLabel.Text" xml:space="preserve">
+    <value>بازبینی</value>
+  </data>
+  <data name="UpdateUninstallableLabel.Text" xml:space="preserve">
+    <value>قابل حذف نصب</value>
+  </data>
+  <data name="UpdateRecommendedCpuLabel.Text" xml:space="preserve">
+    <value>پردازندهٔ پیشنهادی</value>
+  </data>
+  <data name="UpdateRecommendedMemoryLabel.Text" xml:space="preserve">
+    <value>حافظهٔ پیشنهادی</value>
+  </data>
+  <data name="UpdateRecommendedDiskLabel.Text" xml:space="preserve">
+    <value>فضای دیسک پیشنهادی</value>
+  </data>
+  <data name="UpdateAutoDownloadLabel.Text" xml:space="preserve">
+    <value>دانلود خودکار</value>
+  </data>
+  <data name="UpdateAutoSelectionLabel.Text" xml:space="preserve">
+    <value>انتخاب خودکار</value>
+  </data>
+  <data name="UpdateIdLabel.Text" xml:space="preserve">
+    <value>شناسهٔ به‌روزرسانی</value>
+  </data>
+  <data name="UpdateSupportUrlLabel.Text" xml:space="preserve">
+    <value>نشانی پشتیبانی</value>
+  </data>
+  <data name="UpdateClassificationHeading.Text" xml:space="preserve">
+    <value>طبقه‌بندی و محتوا</value>
+  </data>
+  <data name="UpdateBulletinsLabel.Text" xml:space="preserve">
+    <value>اطلاعیه‌ها</value>
+  </data>
+  <data name="UpdateLanguagesLabel.Text" xml:space="preserve">
+    <value>زبان‌ها</value>
+  </data>
+  <data name="UpdateSupersededIdsLabel.Text" xml:space="preserve">
+    <value>شناسه‌های به‌روزرسانی‌های جایگزین‌شده</value>
+  </data>
+  <data name="UpdateMoreInfoUrlsLabel.Text" xml:space="preserve">
+    <value>نشانی‌های اطلاعات بیشتر</value>
+  </data>
+  <data name="UpdateCategoriesLabel.Text" xml:space="preserve">
+    <value>دسته‌ها</value>
+  </data>
+  <data name="UpdateBundledUpdatesLabel.Text" xml:space="preserve">
+    <value>به‌روزرسانی‌های همراه</value>
+  </data>
+  <data name="UpdateDownloadContentsLabel.Text" xml:space="preserve">
+    <value>محتوای دانلود</value>
+  </data>
+  <data name="UpdateHandlerIdLabel.Text" xml:space="preserve">
+    <value>شناسهٔ پردازشگر</value>
+  </data>
+  <data name="UpdateReleaseNotesLabel.Text" xml:space="preserve">
+    <value>یادداشت‌های انتشار</value>
+  </data>
+  <data name="UpdateUninstallNotesLabel.Text" xml:space="preserve">
+    <value>یادداشت‌های حذف نصب</value>
+  </data>
+  <data name="UpdateUninstallStepsLabel.Text" xml:space="preserve">
+    <value>مراحل حذف نصب</value>
+  </data>
+  <data name="UpdateEulaTextLabel.Text" xml:space="preserve">
+    <value>متن توافق‌نامهٔ مجوز کاربر نهایی</value>
+  </data>
+  <data name="UpdateDriverDetailsLabel.Text" xml:space="preserve">
+    <value>جزئیات راه‌انداز</value>
+  </data>
+  <data name="UpdateBehaviorHeading.Text" xml:space="preserve">
+    <value>رفتار و توضیحات</value>
+  </data>
+  <data name="UpdateInstallBehaviorLabel.Text" xml:space="preserve">
+    <value>رفتار هنگام نصب</value>
+  </data>
+  <data name="UpdateUninstallBehaviorLabel.Text" xml:space="preserve">
+    <value>رفتار هنگام حذف نصب</value>
+  </data>
+  <data name="NoUpdatesLoadedText.Text" xml:space="preserve">
+    <value>هیچ به‌روزرسانی‌ای بارگذاری نشده است</value>
+  </data>
+  <data name="RetrieveUpdatesHint.Text" xml:space="preserve">
+    <value>برای دریافت به‌روزرسانی‌های موجود ویندوز، روی «دریافت به‌روزرسانی‌ها» کلیک کنید.</value>
+  </data>
+  <data name="ChangeLocationText.Text" xml:space="preserve">
+    <value>تغییر مکان</value>
+  </data>
+  <data name="RestoreDefaultText.Text" xml:space="preserve">
+    <value>بازیابی پیش‌فرض</value>
+  </data>
+  <data name="SandboxRamNumberBox.Header" xml:space="preserve">
+    <value>حافظهٔ RAM سفارشی (مگابایت)</value>
+  </data>
+  <data name="SandboxDisableInternetText.Text" xml:space="preserve">
+    <value>غیرفعال کردن دسترسی به اینترنت</value>
+  </data>
+  <data name="SandboxDisableInternetDescription.Text" xml:space="preserve">
+    <value>برای کاهش سطح حملهٔ محیط ایزوله، اتصال به شبکه را در آن غیرفعال می‌کند.</value>
+  </data>
+  <data name="SandboxVGpuText.Text" xml:space="preserve">
+    <value>فعال کردن vGPU</value>
+  </data>
+  <data name="SandboxVGpuDescription.Text" xml:space="preserve">
+    <value>امکان اشتراک‌گذاری پردازندهٔ گرافیکی با محیط ایزوله را فراهم می‌کند. در صورت غیرفعال بودن، Windows Sandbox از رندر نرم‌افزاری استفاده می‌کند.</value>
+  </data>
+  <data name="SandboxClipboardText.Text" xml:space="preserve">
+    <value>فعال کردن تغییر مسیر کلیپ‌بورد</value>
+  </data>
+  <data name="SandboxClipboardDescription.Text" xml:space="preserve">
+    <value>کلیپ‌بورد میزبان را با محیط ایزوله به اشتراک می‌گذارد تا بتوان متن و فایل‌ها را در هر دو جهت جای‌گذاری کرد.</value>
+  </data>
+  <data name="SandboxAudioInputText.Text" xml:space="preserve">
+    <value>فعال کردن ورودی صدا</value>
+  </data>
+  <data name="SandboxAudioInputDescription.Text" xml:space="preserve">
+    <value>ورودی میکروفون میزبان را برای برنامه‌هایی که به ضبط صدا نیاز دارند با محیط ایزوله به اشتراک می‌گذارد.</value>
+  </data>
+  <data name="SandboxVideoInputText.Text" xml:space="preserve">
+    <value>فعال کردن ورودی ویدیو</value>
+  </data>
+  <data name="SandboxVideoInputDescription.Text" xml:space="preserve">
+    <value>وب‌کم میزبان را برای برنامه‌هایی که به ورودی ویدیو نیاز دارند با محیط ایزوله به اشتراک می‌گذارد.</value>
+  </data>
+  <data name="SandboxPrinterText.Text" xml:space="preserve">
+    <value>فعال کردن تغییر مسیر چاپگر</value>
+  </data>
+  <data name="SandboxPrinterDescription.Text" xml:space="preserve">
+    <value>چاپگرهای میزبان را با محیط ایزوله به اشتراک می‌گذارد تا برنامه‌های داخل آن بتوانند چاپگرها را ببینند.</value>
+  </data>
+  <data name="SandboxProtectedClientText.Text" xml:space="preserve">
+    <value>فعال کردن حالت کارخواه محافظت‌شده</value>
+  </data>
+  <data name="SandboxProtectedClientDescription.Text" xml:space="preserve">
+    <value>با استفاده از جداسازی AppContainer، برنامهٔ Windows Sandbox را با تنظیمات امنیتی قوی‌تر برای نشست RDP اجرا می‌کند.</value>
+  </data>
+  <data name="SandboxExecutableComboBox.PlaceholderText" xml:space="preserve">
+    <value>فایل اجرایی اصلی را در پوشهٔ انتخاب‌شده انتخاب کنید.</value>
+  </data>
+  <data name="SandboxReadOnlyFolderToggle.Header" xml:space="preserve">
+    <value>نگاشت پوشهٔ انتخاب‌شدهٔ میزبان به‌صورت فقط‌خواندنی</value>
+  </data>
+  <data name="SandboxAutoLaunchToggle.Header" xml:space="preserve">
+    <value>اجرای خودکار برنامهٔ انتخاب‌شده هنگام راه‌اندازی محیط ایزوله</value>
+  </data>
+  <data name="SandboxPowerShellHeading.Text" xml:space="preserve">
+    <value>کد سفارشی PowerShell برای راه‌اندازی</value>
+  </data>
+  <data name="SandboxPowerShellDescription.Text" xml:space="preserve">
+    <value>در صورت تمایل می‌توانید هنگام راه‌اندازی محیط ایزوله کد سفارشی PowerShell اجرا کنید. اگر برنامه‌ای نگاشت شده و برای اجرای خودکار تنظیم شده است، انتخاب کنید کد پیش یا پس از اجرای برنامه اجرا شود.</value>
+  </data>
+  <data name="SandboxPowerShellToggle.Header" xml:space="preserve">
+    <value>اجرای کد سفارشی PowerShell هنگام راه‌اندازی محیط ایزوله</value>
+  </data>
+  <data name="SandboxNameLabel.Text" xml:space="preserve">
+    <value>نام محیط ایزوله</value>
+  </data>
+  <data name="SandboxMappedProgramLabel.Text" xml:space="preserve">
+    <value>برنامهٔ نگاشت‌شده</value>
+  </data>
+  <data name="SandboxPowerShellLabel.Text" xml:space="preserve">
+    <value>PowerShell سفارشی</value>
+  </data>
+  <data name="DateLabel.Text" xml:space="preserve">
+    <value>تاریخ</value>
+  </data>
+  <data name="SortByLabel.Text" xml:space="preserve">
+    <value>مرتب‌سازی بر اساس:</value>
+  </data>
+  <data name="ServiceStateSortItem.Content" xml:space="preserve">
+    <value>وضعیت</value>
+  </data>
+  <data name="ServiceStartTypeSortItem.Content" xml:space="preserve">
+    <value>نوع راه‌اندازی</value>
+  </data>
+  <data name="ToggleSortOrderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>تغییر ترتیب بین صعودی و نزولی</value>
+  </data>
+  <data name="AdvancedFiltersHeader.Text" xml:space="preserve">
+    <value>فیلترهای پیشرفته</value>
+  </data>
+  <data name="AllFiltersButton.Content" xml:space="preserve">
+    <value>همه</value>
+  </data>
+  <data name="AllFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>انتخاب همه</value>
+  </data>
+  <data name="NoFiltersButton.Content" xml:space="preserve">
+    <value>هیچ‌کدام</value>
+  </data>
+  <data name="NoFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>لغو انتخاب همه</value>
+  </data>
+  <data name="DynamicFilterCountsToggle.Header" xml:space="preserve">
+    <value>شمارش پویای نتایج هر فیلتر</value>
+  </data>
+  <data name="ServiceStateControlText.Text" xml:space="preserve">
+    <value>کنترل وضعیت</value>
+  </data>
+  <data name="StopText.Text" xml:space="preserve">
+    <value>توقف</value>
+  </data>
+  <data name="PauseText.Text" xml:space="preserve">
+    <value>مکث</value>
+  </data>
+  <data name="ResumeText.Text" xml:space="preserve">
+    <value>ازسرگیری</value>
+  </data>
+  <data name="RestartText.Text" xml:space="preserve">
+    <value>راه‌اندازی مجدد</value>
+  </data>
+  <data name="OpenInRegistryText.Text" xml:space="preserve">
+    <value>باز کردن در رجیستری</value>
+  </data>
+  <data name="BrowseText.Text" xml:space="preserve">
+    <value>مرور</value>
+  </data>
+  <data name="SearchText.Text" xml:space="preserve">
+    <value>جستجو</value>
+  </data>
+  <data name="SecurityText.Text" xml:space="preserve">
+    <value>امنیت</value>
+  </data>
+  <data name="DeleteServiceText.Text" xml:space="preserve">
+    <value>حذف سرویس</value>
+  </data>
+  <data name="ServiceExecutableLabel.Text" xml:space="preserve">
+    <value>فایل اجرایی:</value>
+  </data>
+  <data name="ServiceConfigurationDetailsTab.Text" xml:space="preserve">
+    <value>جزئیات پیکربندی</value>
+  </data>
+  <data name="ServicePeMetadataTab.Text" xml:space="preserve">
+    <value>فرادادهٔ فایل اجرایی قابل حمل (PE)</value>
+  </data>
+  <data name="CopyDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی توضیحات</value>
+  </data>
+  <data name="ServiceRawPathLabel.Text" xml:space="preserve">
+    <value>مسیر خام</value>
+  </data>
+  <data name="CopyRawPathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی مسیر خام</value>
+  </data>
+  <data name="ServiceProcessIdLabel.Text" xml:space="preserve">
+    <value>شناسهٔ فرایند (PID)</value>
+  </data>
+  <data name="CopyProcessIdButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی شناسهٔ فرایند</value>
+  </data>
+  <data name="ServiceStartTypeLabel.Text" xml:space="preserve">
+    <value>نوع راه‌اندازی</value>
+  </data>
+  <data name="SaveServiceConfigurationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ذخیرهٔ پیکربندی</value>
+  </data>
+  <data name="CopyServiceSelectionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی انتخاب</value>
+  </data>
+  <data name="ServiceTypeLabel.Text" xml:space="preserve">
+    <value>نوع سرویس</value>
+  </data>
+  <data name="ServiceErrorControlLabel.Text" xml:space="preserve">
+    <value>کنترل خطا</value>
+  </data>
+  <data name="ServiceLaunchProtectedLabel.Text" xml:space="preserve">
+    <value>اجرای محافظت‌شده</value>
+  </data>
+  <data name="ServiceGroupLabel.Text" xml:space="preserve">
+    <value>گروه سرویس</value>
+  </data>
+  <data name="CopyServiceGroupButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی گروه سرویس</value>
+  </data>
+  <data name="ServiceAccountLabel.Text" xml:space="preserve">
+    <value>حساب اجرای سرویس</value>
+  </data>
+  <data name="CopyServiceAccountButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی حساب اجرای سرویس</value>
+  </data>
+  <data name="ServiceExecutablePathLabel.Text" xml:space="preserve">
+    <value>مسیر فایل اجرایی</value>
+  </data>
+  <data name="FileSecurityButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>امنیت فایل</value>
+  </data>
+  <data name="CopyExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی مسیر فایل اجرایی</value>
+  </data>
+  <data name="ServiceFlagsLabel.Text" xml:space="preserve">
+    <value>پرچم‌های سرویس</value>
+  </data>
+  <data name="CopyServiceFlagsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی پرچم‌های سرویس</value>
+  </data>
+  <data name="ServiceControlsAcceptedLabel.Text" xml:space="preserve">
+    <value>فرمان‌های کنترلی پذیرفته‌شده</value>
+  </data>
+  <data name="CopyControlsAcceptedButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی فرمان‌های کنترلی پذیرفته‌شده</value>
+  </data>
+  <data name="CopyDependenciesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی وابستگی‌ها</value>
+  </data>
+  <data name="ServiceSidTypeLabel.Text" xml:space="preserve">
+    <value>نوع SID سرویس</value>
+  </data>
+  <data name="CopyServiceSidTypeButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی نوع SID سرویس</value>
+  </data>
+  <data name="ServicePrivilegesLabel.Text" xml:space="preserve">
+    <value>امتیازهای موردنیاز</value>
+  </data>
+  <data name="CopyRequiredPrivilegesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی امتیازهای موردنیاز</value>
+  </data>
+  <data name="ServicePreShutdownTimeoutLabel.Text" xml:space="preserve">
+    <value>مهلت پیش از خاموشی</value>
+  </data>
+  <data name="CopyPreShutdownTimeoutButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی مهلت پیش از خاموشی</value>
+  </data>
+  <data name="ServiceExitCodesLabel.Text" xml:space="preserve">
+    <value>کدهای خروج</value>
+  </data>
+  <data name="CopyExitCodesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی کدهای خروج</value>
+  </data>
+  <data name="ServiceTriggersLabel.Text" xml:space="preserve">
+    <value>محرک‌ها</value>
+  </data>
+  <data name="CopyTriggersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی محرک‌ها</value>
+  </data>
+  <data name="ServiceFailureActionsLabel.Text" xml:space="preserve">
+    <value>اقدامات هنگام خرابی</value>
+  </data>
+  <data name="CopyFailureActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی اقدامات هنگام خرابی</value>
+  </data>
+  <data name="ServiceFileDescriptionLabel.Text" xml:space="preserve">
+    <value>توضیحات فایل</value>
+  </data>
+  <data name="CopyFileDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی توضیحات فایل</value>
+  </data>
+  <data name="ServiceCompanyNameLabel.Text" xml:space="preserve">
+    <value>نام شرکت</value>
+  </data>
+  <data name="CopyCompanyNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی نام شرکت</value>
+  </data>
+  <data name="ServiceProductNameLabel.Text" xml:space="preserve">
+    <value>نام محصول</value>
+  </data>
+  <data name="CopyProductNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی نام محصول</value>
+  </data>
+  <data name="ServiceFileVersionLabel.Text" xml:space="preserve">
+    <value>نسخهٔ فایل</value>
+  </data>
+  <data name="CopyFileVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی نسخهٔ فایل</value>
+  </data>
+  <data name="ServiceProductVersionLabel.Text" xml:space="preserve">
+    <value>نسخهٔ محصول</value>
+  </data>
+  <data name="CopyProductVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی نسخهٔ محصول</value>
+  </data>
+  <data name="ServiceOriginalNameLabel.Text" xml:space="preserve">
+    <value>نام اصلی</value>
+  </data>
+  <data name="CopyOriginalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی نام اصلی</value>
+  </data>
+  <data name="ServiceInternalNameLabel.Text" xml:space="preserve">
+    <value>نام داخلی</value>
+  </data>
+  <data name="CopyInternalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی نام داخلی</value>
+  </data>
+  <data name="ServiceCopyrightLabel.Text" xml:space="preserve">
+    <value>حق نشر</value>
+  </data>
+  <data name="CopyCopyrightButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی حق نشر</value>
+  </data>
+  <data name="ServiceTrademarksLabel.Text" xml:space="preserve">
+    <value>نشان‌های تجاری</value>
+  </data>
+  <data name="CopyTrademarksButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی نشان‌های تجاری</value>
+  </data>
+  <data name="ServiceCommentsLabel.Text" xml:space="preserve">
+    <value>توضیحات تکمیلی</value>
+  </data>
+  <data name="CopyCommentsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی توضیحات تکمیلی</value>
+  </data>
+  <data name="ServicePrivateBuildLabel.Text" xml:space="preserve">
+    <value>ساخت خصوصی</value>
+  </data>
+  <data name="CopyPrivateBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی ساخت خصوصی</value>
+  </data>
+  <data name="ServiceSpecialBuildLabel.Text" xml:space="preserve">
+    <value>ساخت ویژه</value>
+  </data>
+  <data name="CopySpecialBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی ساخت ویژه</value>
+  </data>
+  <data name="NoServicesLoadedText.Text" xml:space="preserve">
+    <value>هیچ سرویسی بارگذاری نشده است</value>
+  </data>
+  <data name="LoadServicesHint.Text" xml:space="preserve">
+    <value>برای دریافت فهرست سرویس‌های سیستم روی «بارگذاری سرویس‌ها» کلیک کنید.</value>
+  </data>
+  <data name="ThinAcrylicBackdropItem.Content" xml:space="preserve">
+    <value>اکریلیک نازک</value>
+  </data>
+  <data name="CustomMicaBackdropItem.Content" xml:space="preserve">
+    <value>میکای سفارشی</value>
+  </data>
+  <data name="CustomBlurBackdropItem.Content" xml:space="preserve">
+    <value>تاری سفارشی</value>
+  </data>
+  <data name="SystemThemeItem.Content" xml:space="preserve">
+    <value>استفاده از تنظیم سیستم</value>
+  </data>
+  <data name="DarkThemeItem.Content" xml:space="preserve">
+    <value>تیره</value>
+  </data>
+  <data name="LightThemeItem.Content" xml:space="preserve">
+    <value>روشن</value>
+  </data>
+  <data name="AnimatedIconsItem.Content" xml:space="preserve">
+    <value>متحرک</value>
+  </data>
+  <data name="AccentIconsItem.Content" xml:space="preserve">
+    <value>رنگ تأکیدی ویندوز</value>
+  </data>
+  <data name="MonochromeIconsItem.Content" xml:space="preserve">
+    <value>تک‌رنگ</value>
+  </data>
+  <data name="LeftNavigationItem.Content" xml:space="preserve">
+    <value>چپ</value>
+  </data>
+  <data name="TopNavigationItem.Content" xml:space="preserve">
+    <value>بالا</value>
+  </data>
+  <data name="RainbowBorderItem.Content" xml:space="preserve">
+    <value>رنگین‌کمان</value>
+  </data>
+  <data name="CustomColorBorderItem.Content" xml:space="preserve">
+    <value>رنگ سفارشی</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Header" xml:space="preserve">
+    <value>افزونهٔ بستهٔ زبان‌های تکمیلی ۱</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Description" xml:space="preserve">
+    <value>پشتیبانی از زبان‌های بیشتری را اضافه می‌کند: اوکراینی، فارسی، ایتالیایی، چینی ماندارین، اندونزیایی و تایلندی.</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OnContent" xml:space="preserve">
+    <value>اضافه شده</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OffContent" xml:space="preserve">
+    <value>اضافه نشده</value>
+  </data>
+  <data name="Icons8WebsiteHyperLinkButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>سلب مسئولیت: مجوز تصاویر گرافیکی Icons8 که در این برنامهٔ متن‌باز استفاده شده‌اند فقط برای همین برنامه معتبر است. استخراج، کپی یا استفادهٔ مجدد از این تصاویر بدون مجوز معتبر Icons8 اکیداً ممنوع است. برای استفاده از تصاویر در پروژه‌های خود باید مجوز مناسب را مستقیماً از Icons8 دریافت کنید.</value>
+  </data>
+  <data name="TemporaryPathText.Text" xml:space="preserve">
+    <value>مسیر موقت</value>
+  </data>
+  <data name="SharedLocalPathText.Text" xml:space="preserve">
+    <value>مسیر محلی مشترک</value>
+  </data>
+  <data name="MachinePathText.Text" xml:space="preserve">
+    <value>مسیر رایانه</value>
+  </data>
+  <data name="LocalCachePathText.Text" xml:space="preserve">
+    <value>مسیر حافظهٔ نهان محلی</value>
+  </data>
+  <data name="LocalPathText.Text" xml:space="preserve">
+    <value>مسیر محلی</value>
+  </data>
+  <data name="PackageInstallationExpander.Header" xml:space="preserve">
+    <value>نصب بسته</value>
+  </data>
+  <data name="PackageInstallationExpander.Description" xml:space="preserve">
+    <value>نصب بستهٔ انتخاب‌شده با گزینه‌های نصب موجود.</value>
+  </data>
+  <data name="PackageInstallationExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>نصب بسته</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Header" xml:space="preserve">
+    <value>حذف امضاهای بسته</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Description" xml:space="preserve">
+    <value>ایجاد یک کپی بدون امضا با امکان حذف امضاهای بسته‌های تعبیه‌شده.</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>حذف امضاهای بسته</value>
+  </data>
+  <data name="SaveUnsignedCopyButton.Content" xml:space="preserve">
+    <value>ذخیرهٔ کپی بدون امضا</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Header" xml:space="preserve">
+    <value>حذف امضاهای بسته‌های داخلی</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Description" xml:space="preserve">
+    <value>در حالت «خاموش» فقط امضای مجموعه حذف می‌شود. در حالت «روشن» امضای بسته‌های محتوای تعبیه‌شده نیز حذف می‌شود. فقط برای فایل‌های MSIXBundle کاربرد دارد.</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OnContent" xml:space="preserve">
+    <value>روشن</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OffContent" xml:space="preserve">
+    <value>خاموش</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.AutomationProperties.Name" xml:space="preserve">
+    <value>حذف امضاهای بسته‌های داخل مجموعه</value>
+  </data>
+  <data name="PackageExplorerExpander.Header" xml:space="preserve">
+    <value>کاوشگر بسته</value>
+  </data>
+  <data name="PackageExplorerExpander.Description" xml:space="preserve">
+    <value>مرور محتوای بسته به‌صورت فقط‌خواندنی، از جمله فایل‌های داخل بسته‌های تعبیه‌شده.</value>
+  </data>
+  <data name="PackageExplorerExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>کاوشگر بسته</value>
+  </data>
+  <data name="SelectPackageToExploreText.Text" xml:space="preserve">
+    <value>بسته‌ای را برای مرور انتخاب کنید</value>
+  </data>
+  <data name="PackageExplorerHint.Text" xml:space="preserve">
+    <value>برای مرور فایل‌ها، پوشه‌ها و بسته‌های تعبیه‌شده، یک فایل MSIX یا MSIXBundle انتخاب کنید.</value>
+  </data>
+  <data name="PackageContentsTree.AutomationProperties.Name" xml:space="preserve">
+    <value>محتوای بسته</value>
+  </data>
+  <data name="PackageVersionsExpander.Header" xml:space="preserve">
+    <value>نسخه‌های بسته</value>
+  </data>
+  <data name="PackageVersionsExpander.Description" xml:space="preserve">
+    <value>هر بار یک نسخه را در فایل انتخاب‌شده ویرایش کنید. با هر بار انتخاب «ذخیره»، فایل تنها پس از بازسازی و اعتبارسنجی نوشته می‌شود. سایر بسته‌های داخلی و نسخه‌های ذخیره‌نشده تغییر نمی‌کنند. بستهٔ ویرایش‌شده بدون امضا است.</value>
+  </data>
+  <data name="PackageVersionsExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>نسخه‌های بسته</value>
+  </data>
+  <data name="SelectPackageToEditText.Text" xml:space="preserve">
+    <value>بسته‌ای را برای ویرایش نسخه‌ها انتخاب کنید</value>
+  </data>
+  <data name="PackageVersionsHint.Text" xml:space="preserve">
+    <value>برای بارگذاری نسخه‌ها یک فایل MSIX یا MSIXBundle انتخاب کنید.</value>
+  </data>
+  <data name="SavePackageVersionButton.Content" xml:space="preserve">
+    <value>ذخیره</value>
+  </data>
+  <data name="SavePackageVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>پس از اعتبارسنجی، فقط این نسخه را در فایل انتخاب‌شده ذخیره کنید.</value>
+  </data>
+  <data name="UnsignedPackageExpander.Header" xml:space="preserve">
+    <value>ایجاد بستهٔ MSIX بدون امضا</value>
+  </data>
+  <data name="UnsignedPackageExpander.Description" xml:space="preserve">
+    <value>این قابلیت آزمایش سریع برنامه‌ها را در طول توسعه آسان می‌کند. بستهٔ جدید برنامه کنار نسخهٔ اصلی ذخیره می‌شود و جای آن را نمی‌گیرد.</value>
+  </data>
+  <data name="UnsignedPackageExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>ایجاد کپی قابل نصب بدون امضا</value>
+  </data>
+  <data name="CreatePackageCopyButton.Content" xml:space="preserve">
+    <value>ایجاد کپی</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Header" xml:space="preserve">
+    <value>راهنمای Microsoft Learn</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Description" xml:space="preserve">
+    <value>برای مشاهدهٔ جزئیات فنی، راهنمای ایجاد بسته‌های MSIX بدون امضا را در مرورگر باز کنید.</value>
+  </data>
+  <data name="ExportsCountText.Text" xml:space="preserve">
+    <value>توابع صادرشده: </value>
+  </data>
+  <data name="NoExportedFunctionsText.Text" xml:space="preserve">
+    <value>برای فایل‌های DLL انتخاب‌شده یا جستجوی فعلی تابع صادرشده‌ای موجود نیست.</value>
+  </data>
+  <data name="PopulateExportsHint.Text" xml:space="preserve">
+    <value>برای پر کردن فهرست توابع صادرشده، یک یا چند فایل DLL یا پوشه انتخاب کنید.</value>
+  </data>
+  <data name="ExportColumnHeaderBtn.Content" xml:space="preserve">
+    <value>تابع صادرشده</value>
+  </data>
+  <data name="OrdinalColumnHeaderBtn.Content" xml:space="preserve">
+    <value>شمارهٔ ترتیبی</value>
+  </data>
+  <data name="ForwarderColumnHeaderBtn.Content" xml:space="preserve">
+    <value>مقصد ارجاع</value>
+  </data>
+  <data name="ItemsCountText.Text" xml:space="preserve">
+    <value>موارد: </value>
+  </data>
+  <data name="ItemsOfText.Text" xml:space="preserve">
+    <value> از </value>
+  </data>
 </root>

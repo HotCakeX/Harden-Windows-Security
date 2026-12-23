@@ -348,7 +348,11 @@ internal sealed partial class HomeVM : ViewModelBase, IDisposable
 	/// </summary>
 	internal void OpenLiveGraphsWindow(string? chartTarget)
 	{
-		_liveGraphsWindow ??= new HomeLiveGraphsWindow(this);
+		// Assign the localized title after XAML loads because x:Uid fails to set Window.Title.
+		_liveGraphsWindow ??= new HomeLiveGraphsWindow(this)
+		{
+			Title = Atlas.GetStr("LiveGraphsWindow/Title")
+		};
 		_liveGraphsWindow.Activate();
 		_isLiveGraphsTelemetryActive = true;
 		StartSharedTelemetryIfNeeded();

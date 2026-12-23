@@ -29,14 +29,14 @@
                      Unloaded="{x:Bind SectionSelectorBar_Unloaded}"
                      SelectionChanged="{x:Bind SectionSelectorBar_SelectionChanged}">
             <SelectorBarItem x:Name="TokensSelectorBarItem"
-                             Text="Tokens"
+                             x:Uid="VaultTokensTab"
                              Tag="Tokens">
                 <SelectorBarItem.Icon>
                     <FontIcon Glyph="&#xE8D7;" />
                 </SelectorBarItem.Icon>
             </SelectorBarItem>
             <SelectorBarItem x:Name="SilosSelectorBarItem"
-                             Text="Silos"
+                             x:Uid="VaultSilosTab"
                              Tag="Silos">
                 <SelectorBarItem.Icon>
                     <FontIcon Glyph="&#xE8B7;" />
@@ -148,7 +148,7 @@
                                         <FontIcon Glyph="&#xE8D7;" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
-                                <MenuFlyoutItem Text="Manage passkeys"
+                                <MenuFlyoutItem x:Uid="ManagePasskeysMenuFlyoutItem"
                                                 Click="{x:Bind ShowPasskeyManagementDialog}"
                                                 IsEnabled="{x:Bind IsManagePasskeysButtonEnabled, Mode=OneWay}">
                                     <MenuFlyoutItem.Icon>
@@ -203,18 +203,18 @@
                                  IsEnabled="{x:Bind IsQrImageScanEnabled, Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon Glyph="&#xED14;" FontSize="16" />
-                            <TextBlock Text="Select QR images" />
+                            <TextBlock x:Uid="SelectQRImagesText" />
                         </StackPanel>
                         <SplitButton.Flyout>
                             <MenuFlyout>
                                 <MenuFlyoutItem Click="{x:Bind AddTotpEntryFromScreenCapture}"
-                                                Text="Capture from screen">
+                                                x:Uid="CaptureFromScreenMenuFlyoutItem">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xE7F4;" />
                                     </MenuFlyoutItem.Icon>
                                 </MenuFlyoutItem>
                                 <MenuFlyoutItem Click="{x:Bind AddTotpEntryFromSnippingTool}"
-                                                Text="Select area from screen">
+                                                x:Uid="SelectScreenAreaMenuFlyoutItem">
                                     <MenuFlyoutItem.Icon>
                                         <FontIcon Glyph="&#xE722;" />
                                     </MenuFlyoutItem.Icon>
@@ -547,10 +547,10 @@
                                     <Button Click="{x:Bind UnlockWithPasskey}"
                                             IsEnabled="{x:Bind IsPasskeyUnlockButtonEnabled, Mode=OneWay}"
                                             Visibility="{x:Bind UnlockWithPasskeyButtonVisibility, Mode=OneWay}"
-                                            ToolTipService.ToolTip="Unlock the vault with one of its registered passkeys">
+                                            x:Uid="UnlockVaultWithPasskeyButton">
                                         <StackPanel Orientation="Horizontal" Spacing="8">
                                             <FontIcon Glyph="&#xE928;" FontSize="16" />
-                                            <TextBlock Text="Unlock with passkey" />
+                                            <TextBlock x:Uid="UnlockWithPasskeyText" />
                                         </StackPanel>
                                     </Button>
                                     <Button x:Uid="SecureVaultDeleteCurrentVaultOverlayButton"
@@ -624,7 +624,7 @@
                             IsEnabled="{x:Bind SilosVM.IsCancelEnabled, Mode=OneWay}">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <FontIcon Glyph="&#xE711;" FontSize="16" />
-                            <TextBlock Text="Cancel" />
+                            <TextBlock x:Uid="CancelText" />
                         </StackPanel>
                     </Button>
                 </Grid>
@@ -658,28 +658,28 @@
                                 IsEnabled="{x:Bind SilosVM.AreElementsEnabled, Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <FontIcon Glyph="&#xE710;" FontSize="16" />
-                                <TextBlock Text="New silo" />
+                                <TextBlock x:Uid="NewSiloText" />
                             </StackPanel>
                         </Button>
                         <Button Click="{x:Bind SilosVM.OpenExistingSilo_Click}"
                                 IsEnabled="{x:Bind SilosVM.AreElementsEnabled, Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <FontIcon Glyph="&#xE8E5;" FontSize="16" />
-                                <TextBlock Text="Open existing silo" />
+                                <TextBlock x:Uid="OpenExistingSiloText" />
                             </StackPanel>
                         </Button>
                         <Button Click="{x:Bind SilosVM.LockAllSilos_Click}"
                                 IsEnabled="{x:Bind SilosVM.AreElementsEnabled, Mode=OneWay}">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <FontIcon Glyph="&#xE72E;" FontSize="16" />
-                                <TextBlock Text="Lock all silos" />
+                                <TextBlock x:Uid="LockAllSilosText" />
                             </StackPanel>
                         </Button>
                         <DropDownButton>
                             <DropDownButton.Content>
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xE713;" FontSize="16" />
-                                    <TextBlock Text="Settings" />
+                                    <TextBlock x:Uid="SettingsText" />
                                 </StackPanel>
                             </DropDownButton.Content>
                             <DropDownButton.Flyout>
@@ -687,10 +687,10 @@
                                         Placement="Bottom">
                                     <StackPanel MaxWidth="420"
                                                 Spacing="8">
-                                        <ToggleSwitch Header="Delete the original files after they are added to a silo"
+                                        <ToggleSwitch x:Uid="DeleteSiloOriginalsToggle"
                                                       IsOn="{x:Bind SilosVM.AppSettings.SecureVaultSiloDeleteOriginalFiles, Mode=TwoWay}" />
                                         <TextBlock Style="{StaticResource CaptionTextBlockStyle}"
-                                                   Text="The originals are only deleted after every file was written to the silo successfully. Folders that become empty are deleted as well. Deleting doesn't securely wipe the data from the disk."
+                                                   x:Uid="DeleteSiloOriginalsDescription"
                                                    TextWrapping="WrapWholeWords" />
                                         <MenuFlyoutSeparator />
                                         <!-- Silo drive -->
@@ -698,21 +698,21 @@
                                                 IsEnabled="{x:Bind SilosVM.AreElementsEnabled, Mode=OneWay}">
                                             <StackPanel Orientation="Horizontal" Spacing="8">
                                                 <FontIcon Glyph="&#xEBC4;" FontSize="16" />
-                                                <TextBlock Text="Remove silo drive setup" />
+                                                <TextBlock x:Uid="RemoveSiloDriveSetupText" />
                                             </StackPanel>
                                         </Button>
                                         <TextBlock Style="{StaticResource CaptionTextBlockStyle}"
-                                                   Text="Removes what the one-time setup added to this computer for silo drives. Opening a silo as a drive sets it up again."
+                                                   x:Uid="RemoveSiloDriveSetupDescription"
                                                    TextWrapping="WrapWholeWords" />
                                         <Button Click="{x:Bind RunSiloDriveSelfTest_Click}"
                                                 IsEnabled="{x:Bind SilosVM.AreElementsEnabled, Mode=OneWay}">
                                             <StackPanel Orientation="Horizontal" Spacing="8">
                                                 <FontIcon Glyph="&#xE9D9;" FontSize="16" />
-                                                <TextBlock Text="Run silo drive self-test" />
+                                                <TextBlock x:Uid="SiloDriveSelfTestText" />
                                             </StackPanel>
                                         </Button>
                                         <TextBlock Style="{StaticResource CaptionTextBlockStyle}"
-                                                   Text="Tests how silo drives store files, on temporary silos that are deleted afterwards, and writes its report to SiloDriveSelfTest.txt on the desktop."
+                                                   x:Uid="SiloDriveSelfTestDescription"
                                                    TextWrapping="WrapWholeWords" />
                                     </StackPanel>
                                 </Flyout>
@@ -774,19 +774,19 @@
                                             Height="32"
                                             Padding="0"
                                             VerticalAlignment="Top"
-                                            ToolTipService.ToolTip="Silo actions">
+                                            x:Uid="SiloActionsButton">
                                         <FontIcon FontSize="14"
                                                   Glyph="&#xE712;" />
                                         <Button.Flyout>
                                             <MenuFlyout>
-                                                <MenuFlyoutItem Text="Open"
+                                                <MenuFlyoutItem x:Uid="OpenText"
                                                                 Tag="{x:Bind}"
                                                                 Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuOpen_Click}">
                                                     <MenuFlyoutItem.Icon>
                                                         <FontIcon Glyph="&#xE8E5;" />
                                                     </MenuFlyoutItem.Icon>
                                                 </MenuFlyoutItem>
-                                                <MenuFlyoutItem Text="Lock"
+                                                <MenuFlyoutItem x:Uid="LockText"
                                                                 Tag="{x:Bind}"
                                                                 IsEnabled="{x:Bind IsUnlockedState, Mode=OneWay}"
                                                                 Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuLock_Click}">
@@ -796,7 +796,7 @@
                                                 </MenuFlyoutItem>
                                                 <MenuFlyoutSeparator />
                                                 <!-- Silo drive -->
-                                                <MenuFlyoutItem Text="Open as drive"
+                                                <MenuFlyoutItem x:Uid="OpenAsDriveText"
                                                                 Tag="{x:Bind}"
                                                                 IsEnabled="{x:Bind IsUnlockedState, Mode=OneWay}"
                                                                 Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuOpenAsDrive_Click}">
@@ -804,7 +804,7 @@
                                                         <FontIcon Glyph="&#xEDA2;" />
                                                     </MenuFlyoutItem.Icon>
                                                 </MenuFlyoutItem>
-                                                <MenuFlyoutItem Text="Open drive in File Explorer"
+                                                <MenuFlyoutItem x:Uid="OpenDriveInExplorerText"
                                                                 Tag="{x:Bind}"
                                                                 IsEnabled="{x:Bind IsDriveOpen, Mode=OneWay}"
                                                                 Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuOpenDriveInExplorer_Click}">
@@ -812,7 +812,7 @@
                                                         <FontIcon Glyph="&#xEC50;" />
                                                     </MenuFlyoutItem.Icon>
                                                 </MenuFlyoutItem>
-                                                <MenuFlyoutItem Text="Close drive"
+                                                <MenuFlyoutItem x:Uid="CloseDriveText"
                                                                 Tag="{x:Bind}"
                                                                 IsEnabled="{x:Bind IsDriveOpen, Mode=OneWay}"
                                                                 Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuCloseDrive_Click}">
@@ -821,14 +821,14 @@
                                                     </MenuFlyoutItem.Icon>
                                                 </MenuFlyoutItem>
                                                 <MenuFlyoutSeparator />
-                                                <MenuFlyoutItem Text="Rename"
+                                                <MenuFlyoutItem x:Uid="RenameText"
                                                                 Tag="{x:Bind}"
                                                                 Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuRename_Click}">
                                                     <MenuFlyoutItem.Icon>
                                                         <FontIcon Glyph="&#xE8AC;" />
                                                     </MenuFlyoutItem.Icon>
                                                 </MenuFlyoutItem>
-                                                <MenuFlyoutItem Text="Resize"
+                                                <MenuFlyoutItem x:Uid="ResizeText"
                                                                 Tag="{x:Bind}"
                                                                 IsEnabled="{x:Bind IsUnlockedState, Mode=OneWay}"
                                                                 Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuResize_Click}">
@@ -836,7 +836,7 @@
                                                         <FontIcon Glyph="&#xE740;" />
                                                     </MenuFlyoutItem.Icon>
                                                 </MenuFlyoutItem>
-                                                <MenuFlyoutItem Text="Change password"
+                                                <MenuFlyoutItem x:Uid="ChangePasswordText"
                                                                 Tag="{x:Bind}"
                                                                 IsEnabled="{x:Bind IsUnlockedState, Mode=OneWay}"
                                                                 Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuChangePassword_Click}">
@@ -844,7 +844,7 @@
                                                         <FontIcon Glyph="&#xE8D7;" />
                                                     </MenuFlyoutItem.Icon>
                                                 </MenuFlyoutItem>
-                                                <MenuFlyoutItem Text="Manage passkeys"
+                                                <MenuFlyoutItem x:Uid="ManagePasskeysMenuFlyoutItem"
                                                                 Tag="{x:Bind}"
                                                                 IsEnabled="{x:Bind IsUnlockedState, Mode=OneWay}"
                                                                 Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuManagePasskeys_Click}">
@@ -852,7 +852,7 @@
                                                         <FontIcon Glyph="&#xE928;" />
                                                     </MenuFlyoutItem.Icon>
                                                 </MenuFlyoutItem>
-                                                <MenuFlyoutItem Text="Show in File Explorer"
+                                                <MenuFlyoutItem x:Uid="ShowInExplorerText"
                                                                 Tag="{x:Bind}"
                                                                 Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuShowInExplorer_Click}">
                                                     <MenuFlyoutItem.Icon>
@@ -860,14 +860,14 @@
                                                     </MenuFlyoutItem.Icon>
                                                 </MenuFlyoutItem>
                                                 <MenuFlyoutSeparator />
-                                                <MenuFlyoutItem Text="Remove from list"
+                                                <MenuFlyoutItem x:Uid="RemoveFromListText"
                                                                 Tag="{x:Bind}"
                                                                 Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuRemoveFromList_Click}">
                                                     <MenuFlyoutItem.Icon>
                                                         <FontIcon Glyph="&#xE894;" />
                                                     </MenuFlyoutItem.Icon>
                                                 </MenuFlyoutItem>
-                                                <MenuFlyoutItem Text="Delete silo"
+                                                <MenuFlyoutItem x:Uid="DeleteSiloText"
                                                                 Tag="{x:Bind}"
                                                                 Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloMenuDelete_Click}">
                                                     <MenuFlyoutItem.Icon>
@@ -914,12 +914,12 @@
                                   Glyph="&#xE72E;" />
                         <TextBlock HorizontalAlignment="Center"
                                    Style="{StaticResource SubtitleTextBlockStyle}"
-                                   Text="No silos yet" />
+                                   x:Uid="NoSilosText" />
                         <TextBlock MaxWidth="420"
                                    HorizontalAlignment="Center"
                                    Style="{StaticResource BodyTextBlockStyle}"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="A silo is an encrypted container file with the .HSSEncryptedSilo extension. Create a new silo, or open an existing one."
+                                   x:Uid="NewSiloHint"
                                    TextAlignment="Center"
                                    TextWrapping="Wrap" />
                     </StackPanel>
@@ -954,14 +954,14 @@
                     </Grid.ColumnDefinitions>
                     <Button Grid.Column="0"
                             VerticalAlignment="Center"
-                            ToolTipService.ToolTip="Back to the list of silos"
+                            x:Uid="BackToSilosButton"
                             Click="{x:Bind BackToSilos_Click}">
                         <FontIcon FontSize="16"
                                   Glyph="&#xE72B;" />
                     </Button>
                     <Button Grid.Column="1"
                             VerticalAlignment="Center"
-                            ToolTipService.ToolTip="Go up to the parent folder inside this silo (Backspace)"
+                            x:Uid="SiloParentFolderButton"
                             IsEnabled="{x:Bind SilosVM.CanNavigateUp, Mode=OneWay}"
                             Click="{x:Bind SilosVM.NavigateUp_Click}">
                         <FontIcon FontSize="16"
@@ -1003,17 +1003,17 @@
                                          IsEnabled="{x:Bind SilosVM.AreElementsEnabled, Mode=OneWay}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xE710;" FontSize="16" />
-                                    <TextBlock Text="Add files" />
+                                    <TextBlock x:Uid="AddFilesText" />
                                 </StackPanel>
                                 <SplitButton.Flyout>
                                     <MenuFlyout>
-                                        <MenuFlyoutItem Text="Add folders"
+                                        <MenuFlyoutItem x:Uid="AddFoldersText"
                                                         Click="{x:Bind SilosVM.AddFolders_Click}">
                                             <MenuFlyoutItem.Icon>
                                                 <FontIcon Glyph="&#xE8F4;" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
-                                        <MenuFlyoutItem Text="New folder"
+                                        <MenuFlyoutItem x:Uid="NewFolderText"
                                                         Click="{x:Bind SilosVM.NewFolder_Click}">
                                             <MenuFlyoutItem.Icon>
                                                 <FontIcon Glyph="&#xE8B7;" />
@@ -1026,11 +1026,11 @@
                                          IsEnabled="{x:Bind SilosVM.AreElementsEnabled, Mode=OneWay}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xE896;" FontSize="16" />
-                                    <TextBlock Text="Extract selected" />
+                                    <TextBlock x:Uid="ExtractSelectedText" />
                                 </StackPanel>
                                 <SplitButton.Flyout>
                                     <MenuFlyout>
-                                        <MenuFlyoutItem Text="Extract everything"
+                                        <MenuFlyoutItem x:Uid="ExtractEverythingText"
                                                         Click="{x:Bind SilosVM.ExtractAll_Click}">
                                             <MenuFlyoutItem.Icon>
                                                 <FontIcon Glyph="&#xE896;" />
@@ -1043,68 +1043,68 @@
                                     IsEnabled="{x:Bind SilosVM.CanOpenSelectedEntry, Mode=OneWay}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xE8E5;" FontSize="16" />
-                                    <TextBlock Text="Open" />
+                                    <TextBlock x:Uid="OpenText" />
                                 </StackPanel>
                             </Button>
                             <Button Click="{x:Bind SilosVM.OpenSelectedAsText_Click}"
                                     IsEnabled="{x:Bind SilosVM.CanOpenSelectedEntryAsText, Mode=OneWay}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xE8A5;" FontSize="16" />
-                                    <TextBlock Text="Open as text" />
+                                    <TextBlock x:Uid="OpenAsTextLabel" />
                                 </StackPanel>
                             </Button>
                             <Button Click="{x:Bind SilosVM.RenameSelected_Click}"
                                     IsEnabled="{x:Bind SilosVM.HasSingleSelectedEntry, Mode=OneWay}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xE8AC;" FontSize="16" />
-                                    <TextBlock Text="Rename" />
+                                    <TextBlock x:Uid="RenameText" />
                                 </StackPanel>
                             </Button>
                             <Button Click="{x:Bind SilosVM.RemoveSelected_Click}"
                                     IsEnabled="{x:Bind SilosVM.HasSelectedEntries, Mode=OneWay}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xE74D;" FontSize="16" />
-                                    <TextBlock Text="Remove" />
+                                    <TextBlock x:Uid="RemoveText" />
                                 </StackPanel>
                             </Button>
-                            <Button ToolTipService.ToolTip="Silo actions">
+                            <Button x:Uid="SiloActionsButton">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xE712;" FontSize="16" />
-                                    <TextBlock Text="Silo" />
+                                    <TextBlock x:Uid="SiloText" />
                                 </StackPanel>
                                 <Button.Flyout>
                                     <MenuFlyout>
-                                        <MenuFlyoutItem Text="Lock"
+                                        <MenuFlyoutItem x:Uid="LockText"
                                                         Click="{x:Bind SilosVM.SiloMenuLock_Click}">
                                             <MenuFlyoutItem.Icon>
                                                 <FontIcon Glyph="&#xE72E;" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
-                                        <MenuFlyoutItem Text="Resize"
+                                        <MenuFlyoutItem x:Uid="ResizeText"
                                                         Click="{x:Bind SilosVM.SiloMenuResize_Click}">
                                             <MenuFlyoutItem.Icon>
                                                 <FontIcon Glyph="&#xE740;" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
-                                        <MenuFlyoutItem Text="Change password"
+                                        <MenuFlyoutItem x:Uid="ChangePasswordText"
                                                         Click="{x:Bind SilosVM.SiloMenuChangePassword_Click}">
                                             <MenuFlyoutItem.Icon>
                                                 <FontIcon Glyph="&#xE8D7;" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
-                                        <MenuFlyoutItem Text="Manage passkeys"
+                                        <MenuFlyoutItem x:Uid="ManagePasskeysMenuFlyoutItem"
                                                         Click="{x:Bind SilosVM.SiloMenuManagePasskeys_Click}">
                                             <MenuFlyoutItem.Icon>
                                                 <FontIcon Glyph="&#xE928;" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
-                                        <MenuFlyoutItem Text="Rename silo"
+                                        <MenuFlyoutItem x:Uid="RenameSiloText"
                                                         Click="{x:Bind SilosVM.SiloMenuRename_Click}">
                                             <MenuFlyoutItem.Icon>
                                                 <FontIcon Glyph="&#xE8AC;" />
                                             </MenuFlyoutItem.Icon>
                                         </MenuFlyoutItem>
-                                        <MenuFlyoutItem Text="Show in File Explorer"
+                                        <MenuFlyoutItem x:Uid="ShowInExplorerText"
                                                         Click="{x:Bind SilosVM.SiloMenuShowInExplorer_Click}">
                                             <MenuFlyoutItem.Icon>
                                                 <FontIcon Glyph="&#xE838;" />
@@ -1119,38 +1119,38 @@
                                     Orientation="Horizontal"
                                     Spacing="4"
                                     VerticalAlignment="Center">
-                            <DropDownButton ToolTipService.ToolTip="Sort">
+                            <DropDownButton x:Uid="SortDropDownButton">
                                 <FontIcon FontSize="16"
                                           Glyph="&#xE8CB;" />
                                 <DropDownButton.Flyout>
                                     <MenuFlyout Placement="Bottom">
-                                        <RadioMenuFlyoutItem Text="Name"
+                                        <RadioMenuFlyoutItem x:Uid="NameHeader"
                                                              GroupName="SiloSortBy"
                                                              IsChecked="{x:Bind SilosVM.IsSortedByName, Mode=OneWay}"
                                                              Click="{x:Bind SilosVM.SortByName_Click}" />
-                                        <RadioMenuFlyoutItem Text="Date modified"
+                                        <RadioMenuFlyoutItem x:Uid="DateModifiedText"
                                                              GroupName="SiloSortBy"
                                                              IsChecked="{x:Bind SilosVM.IsSortedByDate, Mode=OneWay}"
                                                              Click="{x:Bind SilosVM.SortByDate_Click}" />
                                         <MenuFlyoutSeparator />
-                                        <RadioMenuFlyoutItem Text="Ascending"
+                                        <RadioMenuFlyoutItem x:Uid="SortAscendingText"
                                                              GroupName="SiloSortOrder"
                                                              IsChecked="{x:Bind SilosVM.IsSortAscending, Mode=OneWay}"
                                                              Click="{x:Bind SilosVM.SortAscending_Click}" />
-                                        <RadioMenuFlyoutItem Text="Descending"
+                                        <RadioMenuFlyoutItem x:Uid="SortDescendingText"
                                                              GroupName="SiloSortOrder"
                                                              IsChecked="{x:Bind SilosVM.IsSortDescending, Mode=OneWay}"
                                                              Click="{x:Bind SilosVM.SortDescending_Click}" />
                                     </MenuFlyout>
                                 </DropDownButton.Flyout>
                             </DropDownButton>
-                            <ToggleButton ToolTipService.ToolTip="Show as list"
+                            <ToggleButton x:Uid="ShowAsListButton"
                                           IsChecked="{x:Bind SilosVM.IsListLayout, Mode=OneWay}"
                                           Click="{x:Bind ListLayoutButton_Click}">
                                 <FontIcon FontSize="16"
                                           Glyph="&#xE8FD;" />
                             </ToggleButton>
-                            <ToggleButton ToolTipService.ToolTip="Show as grid"
+                            <ToggleButton x:Uid="ShowAsGridButton"
                                           IsChecked="{x:Bind SilosVM.IsGridLayout, Mode=OneWay}"
                                           Click="{x:Bind GridLayoutButton_Click}">
                                 <FontIcon FontSize="16"
@@ -1185,7 +1185,7 @@
                                   Drop="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloFolder_Drop}">
                                 <Grid.ContextFlyout>
                                     <MenuFlyout>
-                                        <MenuFlyoutItem Text="Move up one level"
+                                        <MenuFlyoutItem x:Uid="MoveUpOneLevelText"
                                                         Tag="{x:Bind}"
                                                         IsEnabled="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.CanNavigateUp, Mode=OneWay}"
                                                         Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.MoveEntryUp_Click}">
@@ -1247,7 +1247,7 @@
                                         Drop="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.SiloFolder_Drop}">
                                 <StackPanel.ContextFlyout>
                                     <MenuFlyout>
-                                        <MenuFlyoutItem Text="Move up one level"
+                                        <MenuFlyoutItem x:Uid="MoveUpOneLevelText"
                                                         Tag="{x:Bind}"
                                                         IsEnabled="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.CanNavigateUp, Mode=OneWay}"
                                                         Click="{x:Bind vm:ViewModelProvider.SecureVaultSilosVM.MoveEntryUp_Click}">
@@ -1299,12 +1299,12 @@
                                   Glyph="&#xE8B7;" />
                         <TextBlock HorizontalAlignment="Center"
                                    Style="{StaticResource SubtitleTextBlockStyle}"
-                                   Text="This folder is empty" />
+                                   x:Uid="EmptyFolderText" />
                         <TextBlock MaxWidth="400"
                                    HorizontalAlignment="Center"
                                    Style="{StaticResource BodyTextBlockStyle}"
                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                   Text="Drag and drop files and folders here (works only when running unelevated), or use the Add files button."
+                                   x:Uid="SiloDropFilesHint"
                                    TextAlignment="Center"
                                    TextWrapping="Wrap" />
                     </StackPanel>

@@ -54,7 +54,7 @@
                                        VerticalAlignment="Center"
                                        HorizontalAlignment="Center" />
                             <Button Grid.Column="4"
-                                    Content="Remove"
+                                    x:Uid="RemoveButton"
                                     Tag="{x:Bind}"
                                     VerticalAlignment="Center"
                                     HorizontalAlignment="Center"
@@ -106,7 +106,7 @@
                                                 Spacing="6">
                                         <FontIcon Glyph="&#xE8EC;"
                                                   FontSize="13" />
-                                        <TextBlock Text="Type"
+                                        <TextBlock x:Uid="Type"
                                                    FontSize="12"
                                                    Opacity="0.7" />
                                     </StackPanel>
@@ -121,7 +121,7 @@
                                                 Spacing="6">
                                         <FontIcon Glyph="&#xE716;"
                                                   FontSize="13" />
-                                        <TextBlock Text="Users"
+                                        <TextBlock x:Uid="UsersHeader"
                                                    FontSize="12"
                                                    Opacity="0.7" />
                                     </StackPanel>
@@ -136,7 +136,7 @@
                                                 Spacing="6">
                                         <FontIcon Glyph="&#xE770;"
                                                   FontSize="13" />
-                                        <TextBlock Text="Managed devices"
+                                        <TextBlock x:Uid="ManagedDevicesHeader"
                                                    FontSize="12"
                                                    Opacity="0.7" />
                                     </StackPanel>
@@ -155,7 +155,7 @@
                                             Spacing="7">
                                     <FontIcon Glyph="&#xE74D;"
                                               FontSize="14" />
-                                    <TextBlock Text="Remove assignment" />
+                                    <TextBlock x:Uid="RemoveAssignmentText" />
                                 </StackPanel>
                             </Button>
                         </Grid>
@@ -195,7 +195,7 @@
                     Height="40"
                     VerticalAlignment="Top"
                     Style="{StaticResource TitleBarBackButtonStyle}"
-                    ToolTipService.ToolTip="Back"
+                    x:Uid="BackButton"
                     Click="{x:Bind BackButton_Click}" />
 
             <StackPanel Grid.Column="1"
@@ -210,24 +210,24 @@
                 <StackPanel Orientation="Horizontal"
                             Spacing="12">
                     <TextBlock>
-                        <Run Text="Platform: " />
+                        <Run x:Uid="PlatformLabel" />
                         <Run Text="{x:Bind ViewModel.PolicyDetailsPolicy.Platforms, Mode=OneWay}"
                              FontWeight="SemiBold" />
                     </TextBlock>
                     <TextBlock>
-                        <Run Text="Technologies: " />
+                        <Run x:Uid="TechnologiesLabel" />
                         <Run Text="{x:Bind ViewModel.PolicyDetailsPolicy.Technologies, Mode=OneWay}"
                              FontWeight="SemiBold" />
                     </TextBlock>
                     <TextBlock>
-                        <Run Text="Settings: " />
+                        <Run x:Uid="SettingsCountLabel" />
                         <Run Text="{x:Bind ViewModel.PolicyDetailsPolicy.SettingCount, Mode=OneWay}"
                              FontWeight="SemiBold" />
                     </TextBlock>
                 </StackPanel>
                 <TextBlock FontSize="11"
                            Opacity="0.65">
-                    <Run Text="Policy ID: " />
+                    <Run x:Uid="PolicyIdLabel" />
                     <Run Text="{x:Bind ViewModel.PolicyDetailsPolicy.Id, Mode=OneWay}" />
                 </TextBlock>
             </StackPanel>
@@ -237,7 +237,7 @@
                              Orientation="Horizontal"
                              HorizontalSpacing="10"
                              VerticalSpacing="10">
-            <Button Content="Refresh"
+            <Button x:Uid="LoopbackDialogRefreshButton"
                     IsEnabled="{x:Bind ViewModel.PolicyDetailsActionsEnabled, Mode=OneWay}"
                     Click="{x:Bind ViewModel.RefreshPolicyDetails_Click}">
                 <Button.KeyboardAccelerators>
@@ -252,7 +252,7 @@
                     </DataTemplate>
                 </Button.ContentTemplate>
             </Button>
-            <Button Content="Remove All Assignments"
+            <Button x:Uid="RemoveAllAssignmentsButton"
                     IsEnabled="{x:Bind ViewModel.PolicyDetailsActionsEnabled, Mode=OneWay}"
                     Click="{x:Bind ViewModel.RemoveAllPolicyAssignments_Click}">
                 <Button.ContentTemplate>
@@ -264,7 +264,7 @@
                     </DataTemplate>
                 </Button.ContentTemplate>
             </Button>
-            <DropDownButton Content="Add Assignment"
+            <DropDownButton x:Uid="AddAssignmentButton"
                             IsEnabled="{x:Bind ViewModel.PolicyDetailsActionsEnabled, Mode=OneWay}">
                 <DropDownButton.ContentTemplate>
                     <DataTemplate x:DataType="x:String">
@@ -276,13 +276,13 @@
                 </DropDownButton.ContentTemplate>
                 <DropDownButton.Flyout>
                     <MenuFlyout>
-                        <MenuFlyoutItem Text="All Users"
+                        <MenuFlyoutItem x:Uid="AllUsersText"
                                         Click="{x:Bind ViewModel.AddAllUsersPolicyAssignment_Click}">
                             <MenuFlyoutItem.Icon>
                                 <FontIcon Glyph="&#xE716;" />
                             </MenuFlyoutItem.Icon>
                         </MenuFlyoutItem>
-                        <MenuFlyoutItem Text="All Devices"
+                        <MenuFlyoutItem x:Uid="AllDevicesText"
                                         Click="{x:Bind ViewModel.AddAllDevicesPolicyAssignment_Click}">
                             <MenuFlyoutItem.Icon>
                                 <FontIcon Glyph="&#xE770;" />
@@ -295,7 +295,7 @@
                           Height="24"
                           IsActive="{x:Bind ViewModel.PolicyDetailsIsLoading, Mode=OneWay}" />
             <TextBlock VerticalAlignment="Center">
-                <Run Text="Assignment targets: " />
+                <Run x:Uid="AssignmentTargetsLabel" />
                 <Run Text="{x:Bind ViewModel.PolicyDetailsAssignments.Count, Mode=OneWay}"
                      FontWeight="SemiBold" />
             </TextBlock>
@@ -315,23 +315,23 @@
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="7">
                     <FontIcon Glyph="&#xE8A5;" FontSize="14" />
-                    <TextBlock Text="Assignment target" FontWeight="SemiBold" />
+                    <TextBlock x:Uid="AssignmentTargetHeader" FontWeight="SemiBold" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="7">
                     <FontIcon Glyph="&#xE8EC;" FontSize="14" />
-                    <TextBlock Text="Type" FontWeight="SemiBold" />
+                    <TextBlock x:Uid="Type" FontWeight="SemiBold" />
                 </StackPanel>
                 <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="7">
                     <FontIcon Glyph="&#xE716;" FontSize="14" />
-                    <TextBlock Text="Users" FontWeight="SemiBold" />
+                    <TextBlock x:Uid="UsersHeader" FontWeight="SemiBold" />
                 </StackPanel>
                 <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="7">
                     <FontIcon Glyph="&#xE770;" FontSize="14" />
-                    <TextBlock Text="Managed devices" FontWeight="SemiBold" />
+                    <TextBlock x:Uid="ManagedDevicesHeader" FontWeight="SemiBold" />
                 </StackPanel>
                 <StackPanel Grid.Column="4" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="7">
                     <FontIcon Glyph="&#xE74D;" FontSize="14" />
-                    <TextBlock Text="Action" FontWeight="SemiBold" />
+                    <TextBlock x:Uid="ActionHeader" FontWeight="SemiBold" />
                 </StackPanel>
             </Grid>
             <StackPanel x:Name="CompactAssignmentHeader"
@@ -340,7 +340,7 @@
                         Orientation="Horizontal"
                         Spacing="7">
                 <FontIcon Glyph="&#xE8A5;" FontSize="14" />
-                <TextBlock Text="Assignment details" FontWeight="SemiBold" />
+                <TextBlock x:Uid="AssignmentDetailsHeader" FontWeight="SemiBold" />
             </StackPanel>
         </Grid>
 

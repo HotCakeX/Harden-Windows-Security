@@ -44,7 +44,7 @@
                                                   ListViewItemsSource="{x:Bind ViewModel.ListViewItemsSource, Mode=OneWay}" />
                 </Grid>
             </TabViewItem>
-            <TabViewItem x:Name="ManagementTab" Header="Management" IsClosable="False" MinHeight="40">
+            <TabViewItem x:Name="ManagementTab" x:Uid="EdgeManagementTab" IsClosable="False" MinHeight="40">
                 <TabViewItem.IconSource>
                     <SymbolIconSource Symbol="Setting" />
                 </TabViewItem.IconSource>
@@ -54,8 +54,7 @@
                             <EntranceThemeTransition FromVerticalOffset="50" />
                             <RepositionThemeTransition IsStaggeringEnabled="False" />
                         </StackPanel.ChildrenTransitions>
-                        <CCToolKit:SettingsCard Header="Manage DNS-over-HTTPS policies"
-                                               Description="Refresh fills the controls below from current machine policies and replaces unsaved edits. Apply saves the selected mode and resolver templates."
+                        <CCToolKit:SettingsCard x:Uid="EdgeDnsPoliciesCard"
                                                IsClickEnabled="False"
                                                IsActionIconVisible="False"
                                                IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}">
@@ -69,8 +68,7 @@
                                 </Button>
                             </CCToolKit:WrapPanel>
                         </CCToolKit:SettingsCard>
-                        <customUI:SettingsCardV2 Header="DNS-over-HTTPS mode"
-                                                 Description="Automatic permits insecure fallback. Secure requires a resolver template and fails DNS resolution on DoH errors. Off disables DoH."
+                        <customUI:SettingsCardV2 x:Uid="EdgeDnsModeCard"
                                                  IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}">
                             <ComboBox IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}"
                                       SelectedIndex="{x:Bind ViewModel.DnsModeSelectedIndex, Mode=TwoWay}">
@@ -79,8 +77,7 @@
                                 <ComboBoxItem Content="off" />
                             </ComboBox>
                         </customUI:SettingsCardV2>
-                        <CCToolKit:SettingsCard Header="DNS-over-HTTPS resolver templates"
-                                               Description="Enter one or more HTTPS URI templates, separated by spaces or new lines. A dns variable uses GET; otherwise Edge uses POST. Leaving this blank removes the templates policy and is not allowed with secure mode."
+                        <CCToolKit:SettingsCard x:Uid="EdgeDnsResolverTemplatesCard"
                                                ContentAlignment="Vertical"
                                                HorizontalContentAlignment="Stretch"
                                                IsClickEnabled="False"

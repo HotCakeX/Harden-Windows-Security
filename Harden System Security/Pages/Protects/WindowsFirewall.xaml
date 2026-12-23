@@ -104,7 +104,7 @@
                                             </MenuFlyout.SystemBackdrop>
 
                                             <!-- Direction Section Header -->
-                                            <MenuFlyoutItem Text="Direction"
+                                            <MenuFlyoutItem x:Uid="DirectionHeader"
                                                             Style="{StaticResource MenuFlyoutSectionHeaderStyle}" />
 
                                             <RadioMenuFlyoutItem x:Uid="FirewallInboundDirectionRadioMenuFlyoutItem"
@@ -137,7 +137,7 @@
                                             <MenuFlyoutSeparator/>
 
                                             <!-- Action Section Header -->
-                                            <MenuFlyoutItem Text="Action"
+                                            <MenuFlyoutItem x:Uid="ActionHeader"
                                                             Style="{StaticResource MenuFlyoutSectionHeaderStyle}" />
 
                                             <RadioMenuFlyoutItem x:Uid="FirewallAllowActionRadioMenuFlyoutItem"
@@ -161,7 +161,7 @@
                                             <MenuFlyoutSeparator/>
 
                                             <!-- Store Location Section Header -->
-                                            <MenuFlyoutItem Text="Store Location"
+                                            <MenuFlyoutItem x:Uid="StoreLocationHeader"
                                                             Style="{StaticResource MenuFlyoutSectionHeaderStyle}" />
 
                                             <RadioMenuFlyoutItem x:Uid="FirewallGroupPolicyStoreRadioMenuFlyoutItem"
@@ -185,7 +185,7 @@
                                             <MenuFlyoutSeparator/>
 
                                             <!-- Selection Section Header -->
-                                            <MenuFlyoutItem Text="Selection"
+                                            <MenuFlyoutItem x:Uid="SelectionText"
                                                             Style="{StaticResource MenuFlyoutSectionHeaderStyle}" />
 
                                             <MenuFlyoutItem x:Uid="FirewallSelectProgramsMenuFlyoutItem"

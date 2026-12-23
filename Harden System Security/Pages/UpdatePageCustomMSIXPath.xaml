@@ -15,9 +15,7 @@
             </StackPanel.ChildrenTransitions>
             <!-- Package Installer -->
             <CCToolKit:SettingsExpander IsExpanded="True"
-                                        Header="Package installation"
-                                        Description="Install a selected package using the existing installation options."
-                                        AutomationProperties.Name="Package installation"
+                                        x:Uid="PackageInstallationExpander"
                                         HorizontalAlignment="Stretch"
                                         IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}">
                 <CCToolKit:SettingsExpander.HeaderIcon>
@@ -112,9 +110,7 @@
             </CCToolKit:SettingsExpander>
             <!-- Package signature removal -->
             <CCToolKit:SettingsExpander IsExpanded="False"
-                                        Header="Remove package signatures"
-                                        Description="Create an unsigned copy, with optional removal of embedded package signatures."
-                                        AutomationProperties.Name="Remove package signatures"
+                                        x:Uid="RemovePackageSignaturesExpander"
                                         HorizontalAlignment="Stretch"
                                         IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}">
                 <CCToolKit:SettingsExpander.HeaderIcon>
@@ -170,7 +166,7 @@
                                 </Flyout>
                             </customUI:ButtonV2.Flyout>
                         </customUI:ButtonV2>
-                        <Button Content="Save unsigned copy"
+                        <Button x:Uid="SaveUnsignedCopyButton"
                                 IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}"
                                 Style="{StaticResource AccentButtonStyle}"
                                 Click="{x:Bind ViewModel.RemovePackageSignature_Click}">
@@ -195,21 +191,17 @@
                                         IsClosable="{x:Bind ViewModel.PackageSignatureRemovalInfoBar.IsClosable, Mode=OneWay}" />
                 </CCToolKit:SettingsExpander.ItemsHeader>
                 <CCToolKit:SettingsExpander.Items>
-                    <CCToolKit:SettingsCard Header="Remove inner package signatures"
-                                            Description="Off removes only the bundle signature. On also removes embedded payload-package signatures. Applies only to MSIXBundle files.">
+                    <CCToolKit:SettingsCard x:Uid="RemoveInnerSignaturesCard">
                         <ToggleSwitch IsOn="{x:Bind ViewModel.RemoveInnerPackageSignatures, Mode=TwoWay}"
                                       IsEnabled="{x:Bind ViewModel.SignatureSelectionIsBundle, Mode=OneWay}"
-                                      x:Uid="ToggleSwitchGeneral"
-                                      AutomationProperties.Name="Remove signatures from inner bundle packages" />
+                                      x:Uid="RemoveInnerSignaturesToggle" />
                     </CCToolKit:SettingsCard>
                 </CCToolKit:SettingsExpander.Items>
             </CCToolKit:SettingsExpander>
 
             <!-- Package content explorer -->
             <CCToolKit:SettingsExpander IsExpanded="False"
-                                        Header="Package explorer"
-                                        Description="Read-only browsing of package contents, including files inside embedded packages."
-                                        AutomationProperties.Name="Package explorer"
+                                        x:Uid="PackageExplorerExpander"
                                         HorizontalAlignment="Stretch"
                                         IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}">
                 <CCToolKit:SettingsExpander.HeaderIcon>
@@ -290,11 +282,11 @@
                                                   IsHitTestVisible="False"
                                                   AutomationProperties.AccessibilityView="Raw" />
                                     </Border>
-                                    <TextBlock Text="Select a package to explore"
+                                    <TextBlock x:Uid="SelectPackageToExploreText"
                                                Style="{StaticResource SubtitleTextBlockStyle}"
                                                TextAlignment="Center"
                                                TextWrapping="Wrap" />
-                                    <TextBlock Text="Choose an MSIX or MSIXBundle to browse its files, folders, and embedded packages."
+                                    <TextBlock x:Uid="PackageExplorerHint"
                                                Style="{StaticResource BodyTextBlockStyle}"
                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                TextAlignment="Center"
@@ -309,7 +301,7 @@
                                       IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}"
                                       MinHeight="200"
                                       MaxHeight="600"
-                                      AutomationProperties.Name="Package contents">
+                                      x:Uid="PackageContentsTree">
                                 <TreeView.ItemTemplate>
                                     <DataTemplate x:DataType="signing:PackageExplorerItem">
                                         <TreeViewItem ItemsSource="{x:Bind Children}"
@@ -357,9 +349,7 @@
             </CCToolKit:SettingsExpander>
             <!-- Package version editor -->
             <CCToolKit:SettingsExpander IsExpanded="False"
-                                        Header="Package versions"
-                                        Description="Edit one version at a time in the selected file. Each Save writes this selected file only after rebuilding and validation. Other inner packages and unsaved versions are not changed. The modified package is unsigned."
-                                        AutomationProperties.Name="Package versions"
+                                        x:Uid="PackageVersionsExpander"
                                         HorizontalAlignment="Stretch"
                                         ItemsSource="{x:Bind ViewModel.PackageVersionItems}"
                                         IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}">
@@ -440,11 +430,11 @@
                                               IsHitTestVisible="False"
                                               AutomationProperties.AccessibilityView="Raw" />
                                 </Border>
-                                <TextBlock Text="Select a package to edit versions"
+                                <TextBlock x:Uid="SelectPackageToEditText"
                                            Style="{StaticResource SubtitleTextBlockStyle}"
                                            TextAlignment="Center"
                                            TextWrapping="Wrap" />
-                                <TextBlock Text="Choose an MSIX or MSIXBundle to load its versions."
+                                <TextBlock x:Uid="PackageVersionsHint"
                                            Style="{StaticResource BodyTextBlockStyle}"
                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                            TextAlignment="Center"
@@ -466,9 +456,8 @@
                                          MinWidth="190"
                                          IsSpellCheckEnabled="False"
                                          AutomationProperties.Name="{x:Bind DisplayName}" />
-                                <Button Content="Save"
-                                        Click="{x:Bind Save_Click}"
-                                        ToolTipService.ToolTip="Save only this version in the selected file after validation." />
+                                <Button x:Uid="SavePackageVersionButton"
+                                        Click="{x:Bind Save_Click}" />
                             </CCToolKit:WrapPanel>
                         </CCToolKit:SettingsCard>
                     </DataTemplate>
@@ -477,9 +466,7 @@
 
             <!-- Unsigned installable package -->
             <CCToolKit:SettingsExpander IsExpanded="False"
-                                        Header="Create an unsigned MSIX package"
-                                        Description="This feature is intended to make it easier for you to quickly test apps during development. The new app package will be saved beside the original without replacing it."
-                                        AutomationProperties.Name="Create an unsigned installable copy"
+                                        x:Uid="UnsignedPackageExpander"
                                         HorizontalAlignment="Stretch"
                                         IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}">
                 <CCToolKit:SettingsExpander.HeaderIcon>
@@ -519,7 +506,7 @@
                                 </Flyout>
                             </customUI:ButtonV2.Flyout>
                         </customUI:ButtonV2>
-                        <Button Content="Create copy"
+                        <Button x:Uid="CreatePackageCopyButton"
                                 Style="{StaticResource AccentButtonStyle}"
                                 IsEnabled="{x:Bind ViewModel.CanCreateUnsignedInstallableCopy(ViewModel.UnsignedInstallablePackagePath, ViewModel.ElementsAreEnabled), Mode=OneWay}"
                                 Click="{x:Bind ViewModel.CreateUnsignedInstallableCopy_Click}" />
@@ -533,8 +520,7 @@
                                         IsClosable="{x:Bind ViewModel.UnsignedInstallableInfoBar.IsClosable, Mode=OneWay}" />
                 </CCToolKit:SettingsExpander.ItemsHeader>
                 <CCToolKit:SettingsExpander.Items>
-                    <CCToolKit:SettingsCard Header="Microsoft Learn Guide"
-                                            Description="Open the unsigned MSIX packaging guide in your browser for technical details."
+                    <CCToolKit:SettingsCard x:Uid="MicrosoftLearnGuideCard"
                                             IsClickEnabled="True"
                                             Click="{x:Bind ViewModel.OpenUnsignedMsixGuide_Click}">
                         <CCToolKit:SettingsCard.HeaderIcon>

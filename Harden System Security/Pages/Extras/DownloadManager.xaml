@@ -58,9 +58,7 @@
             <AppBarButton Click="{x:Bind ViewModel.ShowMediaCaptureDialogAsync}"
                           VerticalAlignment="Center"
                           HorizontalAlignment="Center"
-                          Label="Media Capture"
-                          ToolTipService.ToolTip="Open a web page and add the videos it plays to the download list"
-                          AutomationProperties.Name="Media Capture">
+                          x:Uid="MediaCaptureAppBarButton">
                 <AppBarButton.Icon>
                     <FontIcon Glyph="&#xE714;" />
                 </AppBarButton.Icon>
@@ -76,11 +74,11 @@
                 </AppBarButton.Icon>
                 <AppBarButton.Flyout>
                     <MenuFlyout Placement="Bottom">
-                        <MenuFlyoutItem Text="Name"
+                        <MenuFlyoutItem x:Uid="NameHeader"
                                         Click="{x:Bind ViewModel.SortByNameMenuFlyoutItem_Click}" />
-                        <MenuFlyoutItem Text="Size"
+                        <MenuFlyoutItem x:Uid="SizeHeader"
                                         Click="{x:Bind ViewModel.SortBySizeMenuFlyoutItem_Click}" />
-                        <MenuFlyoutItem Text="Date added"
+                        <MenuFlyoutItem x:Uid="DateAddedMenuFlyoutItem"
                                         Click="{x:Bind ViewModel.SortByDateAddedMenuFlyoutItem_Click}" />
                     </MenuFlyout>
                 </AppBarButton.Flyout>
@@ -157,23 +155,19 @@
             </AppBarElementContainer>
 
             <AppBarButton VerticalAlignment="Center"
-                          Label="Select all"
+                          x:Uid="SelectAllDownloadsButton"
                           HorizontalAlignment="Center"
                           Click="{x:Bind SelectAllDownloadsAppBarButton_Click}"
-                          IsEnabled="{x:Bind ViewModel.CanSelectAllDownloads, Mode=OneWay}"
-                          ToolTipService.ToolTip="Select all downloads"
-                          AutomationProperties.Name="Select all downloads">
+                          IsEnabled="{x:Bind ViewModel.CanSelectAllDownloads, Mode=OneWay}">
                 <AppBarButton.Icon>
                     <SymbolIcon Symbol="SelectAll" />
                 </AppBarButton.Icon>
             </AppBarButton>
             <AppBarButton VerticalAlignment="Center"
-                          Label="Deselect all"
+                          x:Uid="DeselectAllDownloadsButton"
                           HorizontalAlignment="Center"
                           Click="{x:Bind DeselectAllDownloadsAppBarButton_Click}"
-                          IsEnabled="{x:Bind ViewModel.CanDeselectAllDownloads, Mode=OneWay}"
-                          ToolTipService.ToolTip="Deselect all downloads"
-                          AutomationProperties.Name="Deselect all downloads">
+                          IsEnabled="{x:Bind ViewModel.CanDeselectAllDownloads, Mode=OneWay}">
                 <AppBarButton.Icon>
                     <FontIcon Glyph="&#xE8E6;" />
                 </AppBarButton.Icon>
@@ -299,7 +293,7 @@
                                                 Visibility="{x:Bind VideoPreviewHintVisibility, Mode=OneWay}">
                                             <StackPanel Orientation="Horizontal" Spacing="4">
                                                 <FontIcon Glyph="&#xE768;" FontSize="12" />
-                                                <TextBlock Text="Hover to preview" FontSize="11"
+                                                <TextBlock x:Uid="DownloadPreviewHint" FontSize="11"
                                                            Style="{StaticResource CaptionTextBlockStyle}" />
                                             </StackPanel>
                                         </Border>
@@ -327,7 +321,7 @@
 
                                         <Button Tag="{x:Bind}"
                                                 Click="{x:Bind vm:ViewModelProvider.DownloadManagerVM.OpenContainingFolderButton_Click}"
-                                                ToolTipService.ToolTip="Open saved folder">
+                                                x:Uid="OpenSavedFolderButton">
                                             <FontIcon Glyph="&#xE8B7;" />
                                         </Button>
 
@@ -338,11 +332,11 @@
                                             <FontIcon Glyph="{x:Bind PauseOrResumeGlyph, Mode=OneWay}" />
                                         </Button>
 
-                                        <Button ToolTipService.ToolTip="More actions">
+                                        <Button x:Uid="MoreActionsButton">
                                             <FontIcon Glyph="&#xE712;" />
                                             <Button.Flyout>
                                                 <MenuFlyout>
-                                                    <MenuFlyoutItem Text="Open"
+                                                    <MenuFlyoutItem x:Uid="OpenText"
                                                                     Tag="{x:Bind}"
                                                                     Click="{x:Bind vm:ViewModelProvider.DownloadManagerVM.OpenDownloadedFileMenuItem_Click}"
                                                                     IsEnabled="{x:Bind IsFileAvailable, Mode=OneWay}">
@@ -350,14 +344,14 @@
                                                             <FontIcon Glyph="&#xE7AC;" />
                                                         </MenuFlyoutItem.Icon>
                                                     </MenuFlyoutItem>
-                                                    <MenuFlyoutItem Text="Delete file"
+                                                    <MenuFlyoutItem x:Uid="DeleteFileMenuFlyoutItem"
                                                                     Tag="{x:Bind}"
                                                                     Click="{x:Bind vm:ViewModelProvider.DownloadManagerVM.DeleteDownloadedFileMenuItem_Click}">
                                                         <MenuFlyoutItem.Icon>
                                                             <SymbolIcon Symbol="Delete" />
                                                         </MenuFlyoutItem.Icon>
                                                     </MenuFlyoutItem>
-                                                    <MenuFlyoutItem Text="Copy download link"
+                                                    <MenuFlyoutItem x:Uid="CopyDownloadLinkMenuFlyoutItem"
                                                                     Tag="{x:Bind}"
                                                                     Click="{x:Bind vm:ViewModelProvider.DownloadManagerVM.CopyDownloadLinkMenuItem_Click}">
                                                         <MenuFlyoutItem.Icon>
@@ -372,7 +366,7 @@
                                                             <FontIcon Glyph="&#xE8AC;" />
                                                         </MenuFlyoutItem.Icon>
                                                     </MenuFlyoutItem>
-                                                    <MenuFlyoutSubItem Text="Get Hash"
+                                                    <MenuFlyoutSubItem x:Uid="GetHashMenuFlyoutSubItem"
                                                                        IsEnabled="{x:Bind IsFileAvailable, Mode=OneWay}">
                                                         <MenuFlyoutSubItem.Icon>
                                                             <FontIcon Glyph="&#xEF3D;" />
@@ -394,7 +388,7 @@
                                                                         Tag="{x:Bind}"
                                                                         Click="{x:Bind vm:ViewModelProvider.DownloadManagerVM.ShowSha3512MenuItem_Click}" />
                                                     </MenuFlyoutSubItem>
-                                                    <MenuFlyoutItem Text="Remove item from list"
+                                                    <MenuFlyoutItem x:Uid="RemoveDownloadMenuFlyoutItem"
                                                                     Tag="{x:Bind}"
                                                                     Click="{x:Bind vm:ViewModelProvider.DownloadManagerVM.RemoveFromListMenuItem_Click}">
                                                         <MenuFlyoutItem.Icon>

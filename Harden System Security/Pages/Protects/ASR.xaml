@@ -74,7 +74,7 @@
                             </Grid.ColumnDefinitions>
 
                             <TextBlock Grid.Column="0"
-                                       Text="State:"
+                                       x:Uid="StateFieldLabel"
                                        VerticalAlignment="Center"
                                        Margin="0,0,12,0"
                                        Style="{ThemeResource BodyTextBlockStyle}"/>
@@ -83,10 +83,10 @@
                                       SelectedIndex="{x:Bind StateIndex, Mode=TwoWay}"
                                       HorizontalAlignment="Left"
                                       MinWidth="140">
-                                <ComboBoxItem Content="Not Configured"/>
-                                <ComboBoxItem Content="Block"/>
-                                <ComboBoxItem Content="Audit"/>
-                                <ComboBoxItem Content="Warn"/>
+                                <ComboBoxItem x:Uid="NotConfiguredItem"/>
+                                <ComboBoxItem x:Uid="BlockItem"/>
+                                <ComboBoxItem x:Uid="AuditItem"/>
+                                <ComboBoxItem x:Uid="WarnItem"/>
                             </ComboBox>
                         </Grid>
 

@@ -78,7 +78,7 @@
                             <Button Click="{x:Bind ViewModel.BrowseSandboxStorageDirectory_Click}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xEC51;" FontSize="16" />
-                                    <TextBlock Text="Change location" />
+                                    <TextBlock x:Uid="ChangeLocationText" />
                                 </StackPanel>
                             </Button>
 
@@ -86,7 +86,7 @@
                                     IsEnabled="{x:Bind ViewModel.IsUsingCustomSandboxStorageDirectory, Mode=OneWay}">
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <FontIcon Glyph="&#xE777;" FontSize="16" />
-                                    <TextBlock Text="Restore default" />
+                                    <TextBlock x:Uid="RestoreDefaultText" />
                                 </StackPanel>
                             </Button>
 
@@ -139,7 +139,7 @@
                                Maximum="{x:Bind ViewModel.MaxAllowedSelectedRAM, Mode=OneWay}"
                                SmallChange="512"
                                LargeChange="1024"
-                               Header="Custom RAM (MB)"
+                               x:Uid="SandboxRamNumberBox"
                                MaxWidth="400"
                                SpinButtonPlacementMode="Inline" />
 
@@ -186,11 +186,11 @@
                                               HorizontalScrollBarVisibility="Disabled"
                                               HorizontalScrollMode="Disabled">
                                     <StackPanel Spacing="6">
-                                        <TextBlock Text="Disable internet access"
+                                        <TextBlock x:Uid="SandboxDisableInternetText"
                                                    FontWeight="Bold"
                                                    Style="{StaticResource BodyStrongTextBlockStyle}"
                                                    TextWrapping="WrapWholeWords" />
-                                        <TextBlock Text="Disables networking in the sandbox to decrease the attack surface exposed by the sandbox."
+                                        <TextBlock x:Uid="SandboxDisableInternetDescription"
                                                    TextWrapping="WrapWholeWords" />
                                     </StackPanel>
                                 </ScrollViewer>
@@ -216,11 +216,11 @@
                                               HorizontalScrollBarVisibility="Disabled"
                                               HorizontalScrollMode="Disabled">
                                     <StackPanel Spacing="6">
-                                        <TextBlock Text="Enable vGPU"
+                                        <TextBlock x:Uid="SandboxVGpuText"
                                                    FontWeight="Bold"
                                                    Style="{StaticResource BodyStrongTextBlockStyle}"
                                                    TextWrapping="WrapWholeWords" />
-                                        <TextBlock Text="Enables GPU sharing in the sandbox. If disabled, Windows Sandbox uses software rendering instead."
+                                        <TextBlock x:Uid="SandboxVGpuDescription"
                                                    TextWrapping="WrapWholeWords" />
                                     </StackPanel>
                                 </ScrollViewer>
@@ -246,11 +246,11 @@
                                               HorizontalScrollBarVisibility="Disabled"
                                               HorizontalScrollMode="Disabled">
                                     <StackPanel Spacing="6">
-                                        <TextBlock Text="Enable clipboard redirection"
+                                        <TextBlock x:Uid="SandboxClipboardText"
                                                    FontWeight="Bold"
                                                    Style="{StaticResource BodyStrongTextBlockStyle}"
                                                    TextWrapping="WrapWholeWords" />
-                                        <TextBlock Text="Shares the host clipboard with the sandbox so text and files can be pasted back and forth."
+                                        <TextBlock x:Uid="SandboxClipboardDescription"
                                                    TextWrapping="WrapWholeWords" />
                                     </StackPanel>
                                 </ScrollViewer>
@@ -276,11 +276,11 @@
                                               HorizontalScrollBarVisibility="Disabled"
                                               HorizontalScrollMode="Disabled">
                                     <StackPanel Spacing="6">
-                                        <TextBlock Text="Enable audio input"
+                                        <TextBlock x:Uid="SandboxAudioInputText"
                                                    FontWeight="Bold"
                                                    Style="{StaticResource BodyStrongTextBlockStyle}"
                                                    TextWrapping="WrapWholeWords" />
-                                        <TextBlock Text="Shares the host microphone input with the sandbox for apps that need audio capture."
+                                        <TextBlock x:Uid="SandboxAudioInputDescription"
                                                    TextWrapping="WrapWholeWords" />
                                     </StackPanel>
                                 </ScrollViewer>
@@ -306,11 +306,11 @@
                                               HorizontalScrollBarVisibility="Disabled"
                                               HorizontalScrollMode="Disabled">
                                     <StackPanel Spacing="6">
-                                        <TextBlock Text="Enable video input"
+                                        <TextBlock x:Uid="SandboxVideoInputText"
                                                    FontWeight="Bold"
                                                    Style="{StaticResource BodyStrongTextBlockStyle}"
                                                    TextWrapping="WrapWholeWords" />
-                                        <TextBlock Text="Shares the host webcam with the sandbox for apps that require video input."
+                                        <TextBlock x:Uid="SandboxVideoInputDescription"
                                                    TextWrapping="WrapWholeWords" />
                                     </StackPanel>
                                 </ScrollViewer>
@@ -336,11 +336,11 @@
                                               HorizontalScrollBarVisibility="Disabled"
                                               HorizontalScrollMode="Disabled">
                                     <StackPanel Spacing="6">
-                                        <TextBlock Text="Enable printer redirection"
+                                        <TextBlock x:Uid="SandboxPrinterText"
                                                    FontWeight="Bold"
                                                    Style="{StaticResource BodyStrongTextBlockStyle}"
                                                    TextWrapping="WrapWholeWords" />
-                                        <TextBlock Text="Shares printers from the host into the sandbox so apps inside it can see them."
+                                        <TextBlock x:Uid="SandboxPrinterDescription"
                                                    TextWrapping="WrapWholeWords" />
                                     </StackPanel>
                                 </ScrollViewer>
@@ -366,11 +366,11 @@
                                               HorizontalScrollBarVisibility="Disabled"
                                               HorizontalScrollMode="Disabled">
                                     <StackPanel Spacing="6">
-                                        <TextBlock Text="Enable protected client mode"
+                                        <TextBlock x:Uid="SandboxProtectedClientText"
                                                    FontWeight="Bold"
                                                    Style="{StaticResource BodyStrongTextBlockStyle}"
                                                    TextWrapping="WrapWholeWords" />
-                                        <TextBlock Text="Runs Windows Sandbox with increased security settings on the RDP session by using AppContainer isolation."
+                                        <TextBlock x:Uid="SandboxProtectedClientDescription"
                                                    TextWrapping="WrapWholeWords" />
                                     </StackPanel>
                                 </ScrollViewer>
@@ -432,7 +432,7 @@
                     <ComboBox ItemsSource="{x:Bind ViewModel.AvailableProgramExecutables, Mode=OneWay}"
                               SelectedItem="{x:Bind ViewModel.SelectedProgramExecutable, Mode=TwoWay}"
                               IsEnabled="{x:Bind ViewModel.HasProgramExecutableChoices, Mode=OneWay}"
-                              PlaceholderText="Select the main executable inside the chosen folder.">
+                              x:Uid="SandboxExecutableComboBox">
                         <ComboBox.ItemTemplate>
                             <DataTemplate x:DataType="vm:WindowsSandboxProgramOption">
                                 <StackPanel Spacing="2">
@@ -446,11 +446,11 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
 
-                    <ToggleSwitch Header="Map the selected host folder as read-only"
+                    <ToggleSwitch x:Uid="SandboxReadOnlyFolderToggle"
                                   IsOn="{x:Bind ViewModel.IsProgramFolderReadOnly, Mode=TwoWay}"
                                   IsEnabled="{x:Bind ViewModel.HasProgramFolderSelection, Mode=OneWay}" />
 
-                    <ToggleSwitch Header="Run the selected program automatically when the sandbox starts"
+                    <ToggleSwitch x:Uid="SandboxAutoLaunchToggle"
                                   IsOn="{x:Bind ViewModel.RunMappedProgramOnStartup, Mode=TwoWay}"
                                   IsEnabled="{x:Bind ViewModel.HasProgramFolderSelection, Mode=OneWay}" />
                 </StackPanel>
@@ -462,14 +462,14 @@
                     CornerRadius="10"
                     Padding="16">
                 <StackPanel Spacing="12">
-                    <TextBlock Text="Custom PowerShell startup code"
+                    <TextBlock x:Uid="SandboxPowerShellHeading"
                                Style="{StaticResource SubtitleTextBlockStyle}" />
 
-                    <TextBlock Text="Optionally run custom PowerShell code when the sandbox starts. If a mapped program is configured and set to auto-launch, choose whether the custom code runs before or after that launch."
+                    <TextBlock x:Uid="SandboxPowerShellDescription"
                                TextWrapping="Wrap"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
 
-                    <ToggleSwitch Header="Run custom PowerShell code when the sandbox starts"
+                    <ToggleSwitch x:Uid="SandboxPowerShellToggle"
                                   IsOn="{x:Bind ViewModel.RunCustomPowerShellOnStartup, Mode=TwoWay}" />
 
                     <ComboBox ItemsSource="{x:Bind vm:SandboxMakerVM.CustomPowerShellLaunchTimingOptions, Mode=OneTime}"
@@ -598,7 +598,7 @@
                                         BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
                                     <StackPanel Spacing="10">
                                         <StackPanel Spacing="2">
-                                            <TextBlock Text="Sandbox name"
+                                            <TextBlock x:Uid="SandboxNameLabel"
                                                        FontSize="12"
                                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                             <TextBlock Text="{x:Bind Name}"
@@ -618,7 +618,7 @@
                                             </StackPanel>
 
                                             <StackPanel Spacing="2">
-                                                <TextBlock Text="Mapped program"
+                                                <TextBlock x:Uid="SandboxMappedProgramLabel"
                                                            FontSize="12"
                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                                 <TextBlock Text="{x:Bind ProgramDisplayText}"
@@ -628,7 +628,7 @@
                                             </StackPanel>
 
                                             <StackPanel Spacing="2">
-                                                <TextBlock Text="Custom PowerShell"
+                                                <TextBlock x:Uid="SandboxPowerShellLabel"
                                                            FontSize="12"
                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                                 <TextBlock Text="{x:Bind CustomPowerShellDisplayText}"
@@ -638,7 +638,7 @@
                                             </StackPanel>
 
                                             <StackPanel Spacing="2">
-                                                <TextBlock Text="Date"
+                                                <TextBlock x:Uid="DateLabel"
                                                            FontSize="12"
                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                                 <TextBlock Text="{x:Bind SavedAtDisplayText}"
@@ -646,7 +646,7 @@
                                             </StackPanel>
 
                                             <StackPanel Spacing="2">
-                                                <TextBlock Text="Timezone"
+                                                <TextBlock x:Uid="TimeZone"
                                                            FontSize="12"
                                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                                 <TextBlock Text="{x:Bind TimeZoneDisplayText}"

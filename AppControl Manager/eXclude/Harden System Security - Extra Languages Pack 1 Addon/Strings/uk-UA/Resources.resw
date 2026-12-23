@@ -8402,4 +8402,1402 @@
   <data name="DNSLogsToggleButton.AutomationProperties.HelpText" xml:space="preserve">
     <value>Показати або приховати журнали</value>
   </data>
+  <data name="AuditNoAuditingItem.Content" xml:space="preserve">
+    <value>Без аудиту</value>
+  </data>
+  <data name="AuditSuccessItem.Content" xml:space="preserve">
+    <value>Успіх</value>
+  </data>
+  <data name="AuditFailureItem.Content" xml:space="preserve">
+    <value>Невдача</value>
+  </data>
+  <data name="AuditSuccessFailureItem.Content" xml:space="preserve">
+    <value>Успіх і невдача</value>
+  </data>
+  <data name="ApplyChangesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Застосувати зміни</value>
+  </data>
+  <data name="MitigationsRegistryTab.Text" xml:space="preserve">
+    <value>Реєстр</value>
+  </data>
+  <data name="MitigationsRunningProcessesTab.Text" xml:space="preserve">
+    <value>Запущені процеси</value>
+  </data>
+  <data name="MitigationsRecommendedTab.Text" xml:space="preserve">
+    <value>Рекомендований</value>
+  </data>
+  <data name="MitigationsBinaryScanTab.Text" xml:space="preserve">
+    <value>Сканування двійкових файлів</value>
+  </data>
+  <data name="ProcessColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Процес</value>
+  </data>
+  <data name="ConfiguredColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Налаштовано</value>
+  </data>
+  <data name="EnabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Увімкнено</value>
+  </data>
+  <data name="DisabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
+  <data name="ForcedColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Примусово застосовано</value>
+  </data>
+  <data name="SummaryColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Зведення</value>
+  </data>
+  <data name="SecondsNumberBox.Header" xml:space="preserve">
+    <value>Секунди</value>
+  </data>
+  <data name="PathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Шлях</value>
+  </data>
+  <data name="ExploitMitigationsHeading.Text" xml:space="preserve">
+    <value>Захист від експлойтів</value>
+  </data>
+  <data name="ApplyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Застосувати всі заходи захисту до цієї програми</value>
+  </data>
+  <data name="VerifyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Перевірити всі заходи захисту для цієї програми</value>
+  </data>
+  <data name="RemoveProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Вилучити лише ці заходи захисту для цієї програми</value>
+  </data>
+  <data name="CurrentMitigationLabel.Text" xml:space="preserve">
+    <value>Поточний стан:</value>
+  </data>
+  <data name="ApplyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Застосувати цей захід захисту</value>
+  </data>
+  <data name="VerifyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Перевірити цей захід захисту</value>
+  </data>
+  <data name="RemoveMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Вилучити цей захід захисту</value>
+  </data>
+  <data name="BinaryPathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Шлях до двійкового файлу</value>
+  </data>
+  <data name="HighEntropyColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Висока ентропія</value>
+  </data>
+  <data name="ConfiguredLabel.Text" xml:space="preserve">
+    <value>Налаштовано</value>
+  </data>
+  <data name="EnabledLabel.Text" xml:space="preserve">
+    <value>Увімкнено</value>
+  </data>
+  <data name="UnsetLabel.Text" xml:space="preserve">
+    <value>Не задано</value>
+  </data>
+  <data name="DisabledLabel.Text" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
+  <data name="ForcedLabel.Text" xml:space="preserve">
+    <value>Примусово застосовано</value>
+  </data>
+  <data name="SystemMitigationDetailsHeading.Text" xml:space="preserve">
+    <value>Відомості про заходи захисту системи</value>
+  </data>
+  <data name="DownloadWindowsISOLink.Content" xml:space="preserve">
+    <value>Завантажити ISO-файли Windows</value>
+  </data>
+  <data name="BootPartitionLabel.Text" xml:space="preserve">
+    <value>Розділ BOOT (мін. 2 ГБ, макс. 32 ГБ)</value>
+  </data>
+  <data name="DataPartitionLabel.Text" xml:space="preserve">
+    <value>Розділ DATA (мін. 10 ГБ)</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Header" xml:space="preserve">
+    <value>Докладні запити DNS</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Description" xml:space="preserve">
+    <value>Перегляд часу й типу запиту, домену, клієнта, тривалості розпізнавання імені та загальної кількості запитів.</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.AutomationProperties.Name" xml:space="preserve">
+    <value>Докладні запити DNS</value>
+  </data>
+  <data name="DNSOpenEdgeManagementButton.Content" xml:space="preserve">
+    <value>Відкрити керування Edge</value>
+  </data>
+  <data name="DNSOverHttpsHeading.Text" xml:space="preserve">
+    <value>DNS через HTTPS</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Видалити сертифікат</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Видалити сертифікат</value>
+  </data>
+  <data name="DNSLiveUpdateCheckBox.Content" xml:space="preserve">
+    <value>Оновлення в реальному часі</value>
+  </data>
+  <data name="DNSDomainTotalsButton.Content" xml:space="preserve">
+    <value>Підсумки за доменами</value>
+  </data>
+  <data name="DNSDomainTotalsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Перемикатися між окремими запитами й загальною кількістю запитів для кожного домену</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.Header" xml:space="preserve">
+    <value>Максимальна кількість збережених запитів</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Максимальна кількість збережених запитів, від 1 до 500000</value>
+  </data>
+  <data name="DNSQueryLimitDescription.Text" xml:space="preserve">
+    <value>Типове значення: 50 000. Максимум: 500 000. Обмеження зберігається в цьому файлі JSON. Запущений сервер застосовує зміни негайно. Зменшення ліміту видаляє найстаріші записи.</value>
+  </data>
+  <data name="DNSIndividualQueriesList.AutomationProperties.Name" xml:space="preserve">
+    <value>Окремі запити DNS</value>
+  </data>
+  <data name="TimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Час</value>
+  </data>
+  <data name="DomainColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Домен</value>
+  </data>
+  <data name="ClientColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Клієнт</value>
+  </data>
+  <data name="ResolutionTimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Час розпізнавання</value>
+  </data>
+  <data name="DNSDomainTotalsList.AutomationProperties.Name" xml:space="preserve">
+    <value>Загальна кількість запитів DNS за доменами</value>
+  </data>
+  <data name="CountColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Кількість</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.Label" xml:space="preserve">
+    <value>Захоплення медіа</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Відкрити вебсторінку й додати відео, що відтворюються на ній, до списку завантажень</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Захоплення медіа</value>
+  </data>
+  <data name="DateAddedMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Дата додавання</value>
+  </data>
+  <data name="SelectAllDownloadsButton.Label" xml:space="preserve">
+    <value>Вибрати всі</value>
+  </data>
+  <data name="SelectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Вибрати всі завантаження</value>
+  </data>
+  <data name="SelectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Вибрати всі завантаження</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.Label" xml:space="preserve">
+    <value>Зняти все виділення</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Зняти виділення з усіх завантажень</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Зняти виділення з усіх завантажень</value>
+  </data>
+  <data name="DownloadPreviewHint.Text" xml:space="preserve">
+    <value>Наведіть вказівник для попереднього перегляду</value>
+  </data>
+  <data name="OpenSavedFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Відкрити папку збереження</value>
+  </data>
+  <data name="MoreActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Додаткові дії</value>
+  </data>
+  <data name="OpenText.Text" xml:space="preserve">
+    <value>Відкрити</value>
+  </data>
+  <data name="DeleteFileMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Видалити файл</value>
+  </data>
+  <data name="CopyDownloadLinkMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Копіювати посилання на завантаження</value>
+  </data>
+  <data name="GetHashMenuFlyoutSubItem.Text" xml:space="preserve">
+    <value>Обчислити хеш</value>
+  </data>
+  <data name="RemoveDownloadMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Вилучити елемент зі списку</value>
+  </data>
+  <data name="DuplicateFinderTotalLabel.Text" xml:space="preserve">
+    <value>Усього:</value>
+  </data>
+  <data name="DuplicatesLabel.Text" xml:space="preserve">
+    <value>Дублікати:</value>
+  </data>
+  <data name="SimilarityThresholdLabel.Text" xml:space="preserve">
+    <value>Поріг схожості (%)</value>
+  </data>
+  <data name="KeepOriginalLabel.Text" xml:space="preserve">
+    <value>Зберегти оригінал:</value>
+  </data>
+  <data name="OriginalKeptLabel.Text" xml:space="preserve">
+    <value>ОРИГІНАЛ (буде збережено)</value>
+  </data>
+  <data name="DuplicatesToDeleteLabel.Text" xml:space="preserve">
+    <value>ДУБЛІКАТИ (буде видалено)</value>
+  </data>
+  <data name="NoResultsYetText.Text" xml:space="preserve">
+    <value>Результатів ще немає</value>
+  </data>
+  <data name="StartText.Text" xml:space="preserve">
+    <value>Запустити</value>
+  </data>
+  <data name="ImagePreviewHeader.Text" xml:space="preserve">
+    <value>Попередній перегляд зображення</value>
+  </data>
+  <data name="NoPhotoLoadedText.Text" xml:space="preserve">
+    <value>Фото не завантажено</value>
+  </data>
+  <data name="PhotoDropHint.Text" xml:space="preserve">
+    <value>Перетягніть сюди зображення JPG або PNG (лише коли програма працює без підвищених прав) або виберіть його кнопкою «Огляд».</value>
+  </data>
+  <data name="VaultTokensTab.Text" xml:space="preserve">
+    <value>Токени</value>
+  </data>
+  <data name="VaultSilosTab.Text" xml:space="preserve">
+    <value>Контейнери</value>
+  </data>
+  <data name="ManagePasskeysMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Керування ключами доступу</value>
+  </data>
+  <data name="SelectQRImagesText.Text" xml:space="preserve">
+    <value>Вибрати зображення QR-кодів</value>
+  </data>
+  <data name="CaptureFromScreenMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Захопити з екрана</value>
+  </data>
+  <data name="SelectScreenAreaMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Вибрати область екрана</value>
+  </data>
+  <data name="UnlockVaultWithPasskeyButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Розблокувати сховище одним із зареєстрованих для нього ключів доступу</value>
+  </data>
+  <data name="UnlockWithPasskeyText.Text" xml:space="preserve">
+    <value>Розблокувати ключем доступу</value>
+  </data>
+  <data name="CancelText.Text" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="NewSiloText.Text" xml:space="preserve">
+    <value>Новий контейнер</value>
+  </data>
+  <data name="OpenExistingSiloText.Text" xml:space="preserve">
+    <value>Відкрити наявний контейнер</value>
+  </data>
+  <data name="LockAllSilosText.Text" xml:space="preserve">
+    <value>Заблокувати всі контейнери</value>
+  </data>
+  <data name="SettingsText.Text" xml:space="preserve">
+    <value>Параметри</value>
+  </data>
+  <data name="DeleteSiloOriginalsToggle.Header" xml:space="preserve">
+    <value>Видаляти вихідні файли після додавання до контейнера</value>
+  </data>
+  <data name="DeleteSiloOriginalsDescription.Text" xml:space="preserve">
+    <value>Оригінали видаляються лише після успішного запису всіх файлів у контейнер. Папки, які після цього стали порожніми, також видаляються. Таке видалення не забезпечує безпечного стирання даних із диска.</value>
+  </data>
+  <data name="RemoveSiloDriveSetupText.Text" xml:space="preserve">
+    <value>Видалити налаштування дисків-контейнерів</value>
+  </data>
+  <data name="RemoveSiloDriveSetupDescription.Text" xml:space="preserve">
+    <value>Видаляє компоненти, додані на цей комп’ютер під час початкового налаштування дисків-контейнерів. Якщо відкрити контейнер як диск, налаштування виконається знову.</value>
+  </data>
+  <data name="SiloDriveSelfTestText.Text" xml:space="preserve">
+    <value>Запустити самоперевірку дисків-контейнерів</value>
+  </data>
+  <data name="SiloDriveSelfTestDescription.Text" xml:space="preserve">
+    <value>Перевіряє зберігання файлів на дисках-контейнерах за допомогою тимчасових контейнерів, які потім видаляються. Звіт записується у файл SiloDriveSelfTest.txt на робочому столі.</value>
+  </data>
+  <data name="SiloActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Дії з контейнером</value>
+  </data>
+  <data name="LockText.Text" xml:space="preserve">
+    <value>Заблокувати</value>
+  </data>
+  <data name="OpenAsDriveText.Text" xml:space="preserve">
+    <value>Відкрити як диск</value>
+  </data>
+  <data name="OpenDriveInExplorerText.Text" xml:space="preserve">
+    <value>Відкрити диск у Файловому провіднику</value>
+  </data>
+  <data name="CloseDriveText.Text" xml:space="preserve">
+    <value>Закрити диск</value>
+  </data>
+  <data name="RenameText.Text" xml:space="preserve">
+    <value>Перейменувати</value>
+  </data>
+  <data name="ResizeText.Text" xml:space="preserve">
+    <value>Змінити розмір</value>
+  </data>
+  <data name="ChangePasswordText.Text" xml:space="preserve">
+    <value>Змінити пароль</value>
+  </data>
+  <data name="ShowInExplorerText.Text" xml:space="preserve">
+    <value>Показати у Файловому провіднику</value>
+  </data>
+  <data name="RemoveFromListText.Text" xml:space="preserve">
+    <value>Видалити зі списку</value>
+  </data>
+  <data name="DeleteSiloText.Text" xml:space="preserve">
+    <value>Видалити контейнер</value>
+  </data>
+  <data name="NoSilosText.Text" xml:space="preserve">
+    <value>Контейнерів ще немає</value>
+  </data>
+  <data name="NewSiloHint.Text" xml:space="preserve">
+    <value>Контейнер є зашифрованим файлом із розширенням .HSSEncryptedSilo. Створіть новий контейнер або відкрийте наявний.</value>
+  </data>
+  <data name="BackToSilosButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Назад до списку контейнерів</value>
+  </data>
+  <data name="SiloParentFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Перейти до батьківської папки в цьому контейнері (Backspace)</value>
+  </data>
+  <data name="AddFilesText.Text" xml:space="preserve">
+    <value>Додати файли</value>
+  </data>
+  <data name="AddFoldersText.Text" xml:space="preserve">
+    <value>Додати папки</value>
+  </data>
+  <data name="NewFolderText.Text" xml:space="preserve">
+    <value>Нова папка</value>
+  </data>
+  <data name="ExtractSelectedText.Text" xml:space="preserve">
+    <value>Видобути вибране</value>
+  </data>
+  <data name="ExtractEverythingText.Text" xml:space="preserve">
+    <value>Видобути все</value>
+  </data>
+  <data name="OpenAsTextLabel.Text" xml:space="preserve">
+    <value>Відкрити як текст</value>
+  </data>
+  <data name="SiloText.Text" xml:space="preserve">
+    <value>Контейнер</value>
+  </data>
+  <data name="RenameSiloText.Text" xml:space="preserve">
+    <value>Перейменувати контейнер</value>
+  </data>
+  <data name="SortDropDownButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Сортувати</value>
+  </data>
+  <data name="DateModifiedText.Text" xml:space="preserve">
+    <value>Дата змінення</value>
+  </data>
+  <data name="SortAscendingText.Text" xml:space="preserve">
+    <value>За зростанням</value>
+  </data>
+  <data name="SortDescendingText.Text" xml:space="preserve">
+    <value>За спаданням</value>
+  </data>
+  <data name="ShowAsListButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Показати списком</value>
+  </data>
+  <data name="ShowAsGridButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Показати сіткою</value>
+  </data>
+  <data name="MoveUpOneLevelText.Text" xml:space="preserve">
+    <value>Перемістити на рівень вище</value>
+  </data>
+  <data name="EmptyFolderText.Text" xml:space="preserve">
+    <value>Ця папка порожня</value>
+  </data>
+  <data name="SiloDropFilesHint.Text" xml:space="preserve">
+    <value>Перетягніть сюди файли й папки (лише коли програма працює без підвищених прав) або скористайтеся кнопкою «Додати файли».</value>
+  </data>
+  <data name="FileHandleHeading.Text" xml:space="preserve">
+    <value>Дескриптор</value>
+  </data>
+  <data name="SidebarSplitView.AutomationProperties.LocalizedLandmarkType" xml:space="preserve">
+    <value>Бічна панель</value>
+  </data>
+  <data name="PowerModeLabel.Text" xml:space="preserve">
+    <value>Режим живлення</value>
+  </data>
+  <data name="LiveGraphsWindow.Title" xml:space="preserve">
+    <value>Відомості про систему в реальному часі</value>
+  </data>
+  <data name="TesseractBackgroundItem.Content" xml:space="preserve">
+    <value>Тесеракт</value>
+  </data>
+  <data name="BlackHoleBackgroundItem.Content" xml:space="preserve">
+    <value>Чорна діра</value>
+  </data>
+  <data name="BackgroundPresetComboBox.Header" xml:space="preserve">
+    <value>Набір параметрів тесеракта</value>
+  </data>
+  <data name="GreenPresetItem.Content" xml:space="preserve">
+    <value>Зелений</value>
+  </data>
+  <data name="BlueWhitePresetItem.Content" xml:space="preserve">
+    <value>Синій / білий</value>
+  </data>
+  <data name="ChartAnimationsToggle.Header" xml:space="preserve">
+    <value>Анімація графіків</value>
+  </data>
+  <data name="PopOutChartButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Клацніть або торкніться, щоб відкрити в окремому вікні</value>
+  </data>
+  <data name="AppRamLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Оперативна пам’ять програми</value>
+  </data>
+  <data name="MemoryUtilizationLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Використання пам'яті</value>
+  </data>
+  <data name="StorageTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Температура сховища</value>
+  </data>
+  <data name="CpuTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Температура CPU</value>
+  </data>
+  <data name="CpuUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Використання CPU</value>
+  </data>
+  <data name="DiskActivityLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Запис</value>
+  </data>
+  <data name="DiskActivityLiveGraph.SecondarySeriesName" xml:space="preserve">
+    <value>Читання</value>
+  </data>
+  <data name="NetworkUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Використання мережі</value>
+  </data>
+  <data name="TotalSystemPowerTitle.Text" xml:space="preserve">
+    <value>Загальна потужність системи</value>
+  </data>
+  <data name="TotalSystemPowerLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Загальна потужність системи</value>
+  </data>
+  <data name="BatteryDischargeTitle.Text" xml:space="preserve">
+    <value>Розряджання батареї</value>
+  </data>
+  <data name="BatteryDischargeLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Розряджання батареї</value>
+  </data>
+  <data name="WifiInterfaceLabel.Text" xml:space="preserve">
+    <value>Інтерфейс</value>
+  </data>
+  <data name="StateLabel.Text" xml:space="preserve">
+    <value>Стан</value>
+  </data>
+  <data name="WifiAuthLabel.Text" xml:space="preserve">
+    <value>Автентифікація</value>
+  </data>
+  <data name="WifiEncryptionLabel.Text" xml:space="preserve">
+    <value>Шифрування</value>
+  </data>
+  <data name="WifiConnectionLabel.Text" xml:space="preserve">
+    <value>Підключення</value>
+  </data>
+  <data name="WifiSharedKeyLabel.Text" xml:space="preserve">
+    <value>Спільний ключ</value>
+  </data>
+  <data name="OrientationPitchLabel.Text" xml:space="preserve">
+    <value>Тангаж</value>
+  </data>
+  <data name="OrientationRollLabel.Text" xml:space="preserve">
+    <value>Крен</value>
+  </data>
+  <data name="OrientationYawLabel.Text" xml:space="preserve">
+    <value>Рискання</value>
+  </data>
+  <data name="OrientationLabel.Text" xml:space="preserve">
+    <value>Орієнтація</value>
+  </data>
+  <data name="GyroscopeLabel.Text" xml:space="preserve">
+    <value>Гіроскоп</value>
+  </data>
+  <data name="CompassHeadingLabel.Text" xml:space="preserve">
+    <value>Азимут</value>
+  </data>
+  <data name="MagneticNorthLabel.Text" xml:space="preserve">
+    <value>Магнітна північ</value>
+  </data>
+  <data name="TrueNorthLabel.Text" xml:space="preserve">
+    <value>Істинна північ</value>
+  </data>
+  <data name="CompassAccuracyLabel.Text" xml:space="preserve">
+    <value>Точність</value>
+  </data>
+  <data name="NoteLabel.Text" xml:space="preserve">
+    <value>Примітка</value>
+  </data>
+  <data name="LightRatingLabel.Text" xml:space="preserve">
+    <value>Оцінка</value>
+  </data>
+  <data name="SensorSessionLabel.Text" xml:space="preserve">
+    <value>Сеанс</value>
+  </data>
+  <data name="LightMeaningLabel.Text" xml:space="preserve">
+    <value>Значення</value>
+  </data>
+  <data name="QuickActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Швидкі дії</value>
+  </data>
+  <data name="DisplayedCountText.Text" xml:space="preserve">
+    <value> | Відображено: </value>
+  </data>
+  <data name="SelectPoliciesCountText.Text" xml:space="preserve">
+    <value>Вибрати політики (</value>
+  </data>
+  <data name="DeleteAllButton.Content" xml:space="preserve">
+    <value>Видалити все</value>
+  </data>
+  <data name="UsersHeader.Text" xml:space="preserve">
+    <value>Користувачі</value>
+  </data>
+  <data name="ManagedDevicesHeader.Text" xml:space="preserve">
+    <value>Керовані пристрої</value>
+  </data>
+  <data name="RemoveAssignmentText.Text" xml:space="preserve">
+    <value>Видалити призначення</value>
+  </data>
+  <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="PlatformLabel.Text" xml:space="preserve">
+    <value>Платформа: </value>
+  </data>
+  <data name="TechnologiesLabel.Text" xml:space="preserve">
+    <value>Технології: </value>
+  </data>
+  <data name="SettingsCountLabel.Text" xml:space="preserve">
+    <value>Параметри: </value>
+  </data>
+  <data name="PolicyIdLabel.Text" xml:space="preserve">
+    <value>Ідентифікатор політики: </value>
+  </data>
+  <data name="RemoveAllAssignmentsButton.Content" xml:space="preserve">
+    <value>Вилучити всі призначення</value>
+  </data>
+  <data name="AddAssignmentButton.Content" xml:space="preserve">
+    <value>Додати призначення</value>
+  </data>
+  <data name="AllUsersText.Text" xml:space="preserve">
+    <value>Усі користувачі</value>
+  </data>
+  <data name="AllDevicesText.Text" xml:space="preserve">
+    <value>Усі пристрої</value>
+  </data>
+  <data name="AssignmentTargetsLabel.Text" xml:space="preserve">
+    <value>Цілі призначення: </value>
+  </data>
+  <data name="AssignmentTargetHeader.Text" xml:space="preserve">
+    <value>Ціль призначення</value>
+  </data>
+  <data name="AssignmentDetailsHeader.Text" xml:space="preserve">
+    <value>Відомості про призначення</value>
+  </data>
+  <data name="OpenUrlButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Відкрити URL-адресу</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Точне налаштування</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Перегляньте й відредагуйте раніше створений файл резервної копії стану системи та збережіть у ньому зміни, не застосовуючи їх до системи.</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Перегляньте й відредагуйте раніше створений файл резервної копії стану системи та збережіть у ньому зміни, не застосовуючи їх до системи.</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>Скасувати</value>
+  </data>
+  <data name="VerificationResultsHeader.Text" xml:space="preserve">
+    <value>Результати перевірки</value>
+  </data>
+  <data name="VerificationTotalItemsLabel.Text" xml:space="preserve">
+    <value>Усього елементів:</value>
+  </data>
+  <data name="CompliantLabel.Text" xml:space="preserve">
+    <value>Відповідають вимогам:</value>
+  </data>
+  <data name="NonCompliantLabel.Text" xml:space="preserve">
+    <value>Не відповідають вимогам:</value>
+  </data>
+  <data name="ComplianceScoreLabel.Text" xml:space="preserve">
+    <value>Оцінка відповідності</value>
+  </data>
+  <data name="AwesomeButton.Content" xml:space="preserve">
+    <value>Чудово!</value>
+  </data>
+  <data name="StateFieldLabel.Text" xml:space="preserve">
+    <value>Стан:</value>
+  </data>
+  <data name="NotConfiguredItem.Content" xml:space="preserve">
+    <value>Не налаштовано</value>
+  </data>
+  <data name="BlockItem.Content" xml:space="preserve">
+    <value>Блокувати</value>
+  </data>
+  <data name="AuditItem.Content" xml:space="preserve">
+    <value>Аудит</value>
+  </data>
+  <data name="WarnItem.Content" xml:space="preserve">
+    <value>Попереджати</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.Content" xml:space="preserve">
+    <value>Включати недійсні ланцюжки</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Включати сертифікати, коли Windows не може побудувати повний і дійсний ланцюжок, якому довіряє система.</value>
+  </data>
+  <data name="PKCS7MessageLabel.Text" xml:space="preserve">
+    <value>Повідомлення PKCS7:</value>
+  </data>
+  <data name="CertificateContentTypeLabel.Text" xml:space="preserve">
+    <value>  Тип вмісту: '1.3.6.1.4.1.311.10.1' Список довірених сертифікатів</value>
+  </data>
+  <data name="CertificateTrustListLabel.Text" xml:space="preserve">
+    <value>Список довірених сертифікатів:</value>
+  </data>
+  <data name="CertificateVersionLabel.Text" xml:space="preserve">
+    <value>Версія:</value>
+  </data>
+  <data name="CertificateUsageEntriesLabel.Text" xml:space="preserve">
+    <value>Записи використання:</value>
+  </data>
+  <data name="CertificateUsageLabel.Text" xml:space="preserve">
+    <value>Використання:</value>
+  </data>
+  <data name="CertificateSequenceNumberLabel.Text" xml:space="preserve">
+    <value>Порядковий номер:</value>
+  </data>
+  <data name="CertificateThisUpdateLabel.Text" xml:space="preserve">
+    <value>Поточне оновлення:</value>
+  </data>
+  <data name="CertificateNextUpdateLabel.Text" xml:space="preserve">
+    <value>Наступне оновлення:</value>
+  </data>
+  <data name="CertificateSubjectAlgorithmLabel.Text" xml:space="preserve">
+    <value>Алгоритм суб’єкта:</value>
+  </data>
+  <data name="CertificateAlgorithmOidLabel.Text" xml:space="preserve">
+    <value>Ідентифікатор об’єкта алгоритму:</value>
+  </data>
+  <data name="CertificateAlgorithmParametersLabel.Text" xml:space="preserve">
+    <value>Параметри алгоритму:</value>
+  </data>
+  <data name="CTLEntriesLabel.Text" xml:space="preserve">
+    <value>Записи CTL:</value>
+  </data>
+  <data name="IPv4SourceLink.Content" xml:space="preserve">
+    <value>Джерело IPv4</value>
+  </data>
+  <data name="IPv6SourceLink.Content" xml:space="preserve">
+    <value>Джерело IPv6</value>
+  </data>
+  <data name="EdgeManagementTab.Header" xml:space="preserve">
+    <value>Керування</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Header" xml:space="preserve">
+    <value>Керування політиками DNS через HTTPS</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Description" xml:space="preserve">
+    <value>Кнопка «Оновити» заповнює поля нижче за поточними політиками комп’ютера й замінює незбережені зміни. Кнопка «Застосувати» зберігає вибраний режим і шаблони розпізнавача імен.</value>
+  </data>
+  <data name="EdgeDnsModeCard.Header" xml:space="preserve">
+    <value>Режим DNS через HTTPS</value>
+  </data>
+  <data name="EdgeDnsModeCard.Description" xml:space="preserve">
+    <value>Режим automatic дозволяє перехід на незахищене з’єднання. Режим secure потребує шаблону розпізнавача, і в разі помилок DoH розпізнавання імен DNS завершується невдачею. Режим off вимикає DoH.</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Header" xml:space="preserve">
+    <value>Шаблони розпізнавача DNS через HTTPS</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Description" xml:space="preserve">
+    <value>Введіть один або кілька шаблонів URI для HTTPS, розділяючи їх пробілами або розривами рядків. Якщо є змінна dns, Edge використовує GET, інакше POST. Якщо залишити поле порожнім, політику шаблонів буде вилучено. У режимі secure це заборонено.</value>
+  </data>
+  <data name="EnableText.Text" xml:space="preserve">
+    <value>Увімкнути</value>
+  </data>
+  <data name="DisableText.Text" xml:space="preserve">
+    <value>Вимкнути</value>
+  </data>
+  <data name="DescriptionFieldLabel.Text" xml:space="preserve">
+    <value>Опис:</value>
+  </data>
+  <data name="FilterByStatusText.Text" xml:space="preserve">
+    <value>Фільтрувати за станом</value>
+  </data>
+  <data name="NotPresentStateText.Text" xml:space="preserve">
+    <value>Відсутній</value>
+  </data>
+  <data name="UninstallPendingStateText.Text" xml:space="preserve">
+    <value>Очікує видалення</value>
+  </data>
+  <data name="StagedStateText.Text" xml:space="preserve">
+    <value>Підготовлено</value>
+  </data>
+  <data name="RemovedStateText.Text" xml:space="preserve">
+    <value>Видалено</value>
+  </data>
+  <data name="InstallPendingStateText.Text" xml:space="preserve">
+    <value>Очікує інсталяції</value>
+  </data>
+  <data name="SupersededStateText.Text" xml:space="preserve">
+    <value>Замінено</value>
+  </data>
+  <data name="PartiallyInstalledStateText.Text" xml:space="preserve">
+    <value>Частково інстальовано</value>
+  </data>
+  <data name="NotAvailableOnSystemText.Text" xml:space="preserve">
+    <value>Недоступний у системі</value>
+  </data>
+  <data name="SelectionText.Text" xml:space="preserve">
+    <value>Вибір</value>
+  </data>
+  <data name="ClearUpdatesButton.Content" xml:space="preserve">
+    <value>Очистити</value>
+  </data>
+  <data name="UpdateChangedLabel.Text" xml:space="preserve">
+    <value>Змінено:</value>
+  </data>
+  <data name="UpdateRequiresRebootLabel.Text" xml:space="preserve">
+    <value>Потрібне перезавантаження:</value>
+  </data>
+  <data name="UpdateOverviewHeading.Text" xml:space="preserve">
+    <value>Огляд</value>
+  </data>
+  <data name="UpdatePriorityLabel.Text" xml:space="preserve">
+    <value>Пріоритет</value>
+  </data>
+  <data name="UpdateMinSizeLabel.Text" xml:space="preserve">
+    <value>Мінімальний розмір</value>
+  </data>
+  <data name="UpdateMaxSizeLabel.Text" xml:space="preserve">
+    <value>Максимальний розмір</value>
+  </data>
+  <data name="UpdateDeadlineLabel.Text" xml:space="preserve">
+    <value>Кінцевий термін</value>
+  </data>
+  <data name="UpdateMandatoryLabel.Text" xml:space="preserve">
+    <value>Обов’язкове</value>
+  </data>
+  <data name="UpdateBetaLabel.Text" xml:space="preserve">
+    <value>Бета-версія</value>
+  </data>
+  <data name="UpdateBrowseOnlyLabel.Text" xml:space="preserve">
+    <value>Лише перегляд</value>
+  </data>
+  <data name="UpdateEulaAcceptedLabel.Text" xml:space="preserve">
+    <value>Ліцензійну угоду прийнято</value>
+  </data>
+  <data name="UpdateRequiresSourceLabel.Text" xml:space="preserve">
+    <value>Потрібне джерело</value>
+  </data>
+  <data name="UpdateAutoSelectLabel.Text" xml:space="preserve">
+    <value>Вибирати автоматично</value>
+  </data>
+  <data name="UpdateSeverityLabel.Text" xml:space="preserve">
+    <value>Критичність</value>
+  </data>
+  <data name="UpdateRevisionLabel.Text" xml:space="preserve">
+    <value>Редакція</value>
+  </data>
+  <data name="UpdateUninstallableLabel.Text" xml:space="preserve">
+    <value>Можна видалити</value>
+  </data>
+  <data name="UpdateRecommendedCpuLabel.Text" xml:space="preserve">
+    <value>Рекомендований процесор</value>
+  </data>
+  <data name="UpdateRecommendedMemoryLabel.Text" xml:space="preserve">
+    <value>Рекомендована пам’ять</value>
+  </data>
+  <data name="UpdateRecommendedDiskLabel.Text" xml:space="preserve">
+    <value>Рекомендоване місце на диску</value>
+  </data>
+  <data name="UpdateAutoDownloadLabel.Text" xml:space="preserve">
+    <value>Автоматичне завантаження</value>
+  </data>
+  <data name="UpdateAutoSelectionLabel.Text" xml:space="preserve">
+    <value>Автоматичний вибір</value>
+  </data>
+  <data name="UpdateIdLabel.Text" xml:space="preserve">
+    <value>Ідентифікатор оновлення</value>
+  </data>
+  <data name="UpdateSupportUrlLabel.Text" xml:space="preserve">
+    <value>URL-адреса підтримки</value>
+  </data>
+  <data name="UpdateClassificationHeading.Text" xml:space="preserve">
+    <value>Класифікація та вміст</value>
+  </data>
+  <data name="UpdateBulletinsLabel.Text" xml:space="preserve">
+    <value>Бюлетені</value>
+  </data>
+  <data name="UpdateLanguagesLabel.Text" xml:space="preserve">
+    <value>Мови</value>
+  </data>
+  <data name="UpdateSupersededIdsLabel.Text" xml:space="preserve">
+    <value>Ідентифікатори замінених оновлень</value>
+  </data>
+  <data name="UpdateMoreInfoUrlsLabel.Text" xml:space="preserve">
+    <value>URL-адреси з додатковими відомостями</value>
+  </data>
+  <data name="UpdateCategoriesLabel.Text" xml:space="preserve">
+    <value>Категорії</value>
+  </data>
+  <data name="UpdateBundledUpdatesLabel.Text" xml:space="preserve">
+    <value>Оновлення в пакеті</value>
+  </data>
+  <data name="UpdateDownloadContentsLabel.Text" xml:space="preserve">
+    <value>Вміст завантаження</value>
+  </data>
+  <data name="UpdateHandlerIdLabel.Text" xml:space="preserve">
+    <value>Ідентифікатор обробника</value>
+  </data>
+  <data name="UpdateReleaseNotesLabel.Text" xml:space="preserve">
+    <value>Нотатки до випуску</value>
+  </data>
+  <data name="UpdateUninstallNotesLabel.Text" xml:space="preserve">
+    <value>Примітки щодо видалення</value>
+  </data>
+  <data name="UpdateUninstallStepsLabel.Text" xml:space="preserve">
+    <value>Кроки видалення</value>
+  </data>
+  <data name="UpdateEulaTextLabel.Text" xml:space="preserve">
+    <value>Текст ліцензійної угоди</value>
+  </data>
+  <data name="UpdateDriverDetailsLabel.Text" xml:space="preserve">
+    <value>Відомості про драйвер</value>
+  </data>
+  <data name="UpdateBehaviorHeading.Text" xml:space="preserve">
+    <value>Поведінка й опис</value>
+  </data>
+  <data name="UpdateInstallBehaviorLabel.Text" xml:space="preserve">
+    <value>Поведінка під час інсталяції</value>
+  </data>
+  <data name="UpdateUninstallBehaviorLabel.Text" xml:space="preserve">
+    <value>Поведінка під час видалення</value>
+  </data>
+  <data name="NoUpdatesLoadedText.Text" xml:space="preserve">
+    <value>Оновлення не завантажено</value>
+  </data>
+  <data name="RetrieveUpdatesHint.Text" xml:space="preserve">
+    <value>Натисніть «Отримати оновлення», щоб отримати доступні оновлення Windows.</value>
+  </data>
+  <data name="ChangeLocationText.Text" xml:space="preserve">
+    <value>Змінити розташування</value>
+  </data>
+  <data name="RestoreDefaultText.Text" xml:space="preserve">
+    <value>Відновити стандартну</value>
+  </data>
+  <data name="SandboxRamNumberBox.Header" xml:space="preserve">
+    <value>Власний обсяг ОЗП (МБ)</value>
+  </data>
+  <data name="SandboxDisableInternetText.Text" xml:space="preserve">
+    <value>Вимкнути доступ до Інтернету</value>
+  </data>
+  <data name="SandboxDisableInternetDescription.Text" xml:space="preserve">
+    <value>Вимикає мережеві підключення в пісочниці, щоб зменшити поверхню атаки.</value>
+  </data>
+  <data name="SandboxVGpuText.Text" xml:space="preserve">
+    <value>Увімкнути vGPU</value>
+  </data>
+  <data name="SandboxVGpuDescription.Text" xml:space="preserve">
+    <value>Дозволяє пісочниці спільно використовувати графічний процесор. Якщо параметр вимкнено, Пісочниця Windows використовує програмне відтворення графіки.</value>
+  </data>
+  <data name="SandboxClipboardText.Text" xml:space="preserve">
+    <value>Увімкнути переспрямування буфера обміну</value>
+  </data>
+  <data name="SandboxClipboardDescription.Text" xml:space="preserve">
+    <value>Надає пісочниці доступ до буфера обміну основної системи, щоб вставляти текст і файли в обох напрямках.</value>
+  </data>
+  <data name="SandboxAudioInputText.Text" xml:space="preserve">
+    <value>Увімкнути аудіовхід</value>
+  </data>
+  <data name="SandboxAudioInputDescription.Text" xml:space="preserve">
+    <value>Надає пісочниці доступ до мікрофона основної системи для програм, яким потрібно записувати звук.</value>
+  </data>
+  <data name="SandboxVideoInputText.Text" xml:space="preserve">
+    <value>Увімкнути відеовхід</value>
+  </data>
+  <data name="SandboxVideoInputDescription.Text" xml:space="preserve">
+    <value>Надає пісочниці доступ до вебкамери основної системи для програм, яким потрібне відео.</value>
+  </data>
+  <data name="SandboxPrinterText.Text" xml:space="preserve">
+    <value>Увімкнути переспрямування принтерів</value>
+  </data>
+  <data name="SandboxPrinterDescription.Text" xml:space="preserve">
+    <value>Надає пісочниці спільний доступ до принтерів основної системи, щоб їх бачили програми в пісочниці.</value>
+  </data>
+  <data name="SandboxProtectedClientText.Text" xml:space="preserve">
+    <value>Увімкнути режим захищеного клієнта</value>
+  </data>
+  <data name="SandboxProtectedClientDescription.Text" xml:space="preserve">
+    <value>Запускає Пісочницю Windows із посиленими параметрами безпеки сеансу RDP завдяки ізоляції AppContainer.</value>
+  </data>
+  <data name="SandboxExecutableComboBox.PlaceholderText" xml:space="preserve">
+    <value>Виберіть основний виконуваний файл у вибраній папці.</value>
+  </data>
+  <data name="SandboxReadOnlyFolderToggle.Header" xml:space="preserve">
+    <value>Підключити вибрану папку основної системи лише для читання</value>
+  </data>
+  <data name="SandboxAutoLaunchToggle.Header" xml:space="preserve">
+    <value>Автоматично запускати вибрану програму під час запуску пісочниці</value>
+  </data>
+  <data name="SandboxPowerShellHeading.Text" xml:space="preserve">
+    <value>Власний код PowerShell для запуску</value>
+  </data>
+  <data name="SandboxPowerShellDescription.Text" xml:space="preserve">
+    <value>За бажанням під час запуску пісочниці можна виконати власний код PowerShell. Якщо для підключеної програми налаштовано автоматичний запуск, виберіть, чи виконувати код до запуску програми, чи після нього.</value>
+  </data>
+  <data name="SandboxPowerShellToggle.Header" xml:space="preserve">
+    <value>Виконувати власний код PowerShell під час запуску пісочниці</value>
+  </data>
+  <data name="SandboxNameLabel.Text" xml:space="preserve">
+    <value>Назва пісочниці</value>
+  </data>
+  <data name="SandboxMappedProgramLabel.Text" xml:space="preserve">
+    <value>Підключена програма</value>
+  </data>
+  <data name="SandboxPowerShellLabel.Text" xml:space="preserve">
+    <value>Власний код PowerShell</value>
+  </data>
+  <data name="DateLabel.Text" xml:space="preserve">
+    <value>Дата</value>
+  </data>
+  <data name="SortByLabel.Text" xml:space="preserve">
+    <value>Сортувати за:</value>
+  </data>
+  <data name="ServiceStateSortItem.Content" xml:space="preserve">
+    <value>Стан</value>
+  </data>
+  <data name="ServiceStartTypeSortItem.Content" xml:space="preserve">
+    <value>Тип запуску</value>
+  </data>
+  <data name="ToggleSortOrderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Перемикати сортування за зростанням і спаданням</value>
+  </data>
+  <data name="AdvancedFiltersHeader.Text" xml:space="preserve">
+    <value>Розширені фільтри</value>
+  </data>
+  <data name="AllFiltersButton.Content" xml:space="preserve">
+    <value>Усі</value>
+  </data>
+  <data name="AllFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Вибрати всі</value>
+  </data>
+  <data name="NoFiltersButton.Content" xml:space="preserve">
+    <value>Жодного</value>
+  </data>
+  <data name="NoFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Зняти все виділення</value>
+  </data>
+  <data name="DynamicFilterCountsToggle.Header" xml:space="preserve">
+    <value>Динамічні лічильники фільтрів</value>
+  </data>
+  <data name="ServiceStateControlText.Text" xml:space="preserve">
+    <value>Керування станом</value>
+  </data>
+  <data name="StopText.Text" xml:space="preserve">
+    <value>Зупинити</value>
+  </data>
+  <data name="PauseText.Text" xml:space="preserve">
+    <value>Призупинити</value>
+  </data>
+  <data name="ResumeText.Text" xml:space="preserve">
+    <value>Відновити</value>
+  </data>
+  <data name="RestartText.Text" xml:space="preserve">
+    <value>Перезапустити</value>
+  </data>
+  <data name="OpenInRegistryText.Text" xml:space="preserve">
+    <value>Відкрити в реєстрі</value>
+  </data>
+  <data name="BrowseText.Text" xml:space="preserve">
+    <value>Огляд</value>
+  </data>
+  <data name="SearchText.Text" xml:space="preserve">
+    <value>Пошук</value>
+  </data>
+  <data name="SecurityText.Text" xml:space="preserve">
+    <value>Безпека</value>
+  </data>
+  <data name="DeleteServiceText.Text" xml:space="preserve">
+    <value>Видалити службу</value>
+  </data>
+  <data name="ServiceExecutableLabel.Text" xml:space="preserve">
+    <value>Виконуваний файл:</value>
+  </data>
+  <data name="ServiceConfigurationDetailsTab.Text" xml:space="preserve">
+    <value>Відомості про конфігурацію</value>
+  </data>
+  <data name="ServicePeMetadataTab.Text" xml:space="preserve">
+    <value>Метадані виконуваного файлу формату PE</value>
+  </data>
+  <data name="CopyDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати опис</value>
+  </data>
+  <data name="ServiceRawPathLabel.Text" xml:space="preserve">
+    <value>Необроблений шлях</value>
+  </data>
+  <data name="CopyRawPathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати необроблений шлях</value>
+  </data>
+  <data name="ServiceProcessIdLabel.Text" xml:space="preserve">
+    <value>Ідентифікатор процесу (PID)</value>
+  </data>
+  <data name="CopyProcessIdButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати ідентифікатор процесу</value>
+  </data>
+  <data name="ServiceStartTypeLabel.Text" xml:space="preserve">
+    <value>Тип запуску</value>
+  </data>
+  <data name="SaveServiceConfigurationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Зберегти конфігурацію</value>
+  </data>
+  <data name="CopyServiceSelectionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати вибране</value>
+  </data>
+  <data name="ServiceTypeLabel.Text" xml:space="preserve">
+    <value>Тип служби</value>
+  </data>
+  <data name="ServiceErrorControlLabel.Text" xml:space="preserve">
+    <value>Контроль помилок</value>
+  </data>
+  <data name="ServiceLaunchProtectedLabel.Text" xml:space="preserve">
+    <value>Захищений запуск</value>
+  </data>
+  <data name="ServiceGroupLabel.Text" xml:space="preserve">
+    <value>Група служб</value>
+  </data>
+  <data name="CopyServiceGroupButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати групу служб</value>
+  </data>
+  <data name="ServiceAccountLabel.Text" xml:space="preserve">
+    <value>Обліковий запис запуску</value>
+  </data>
+  <data name="CopyServiceAccountButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати обліковий запис запуску</value>
+  </data>
+  <data name="ServiceExecutablePathLabel.Text" xml:space="preserve">
+    <value>Шлях до виконуваного файлу</value>
+  </data>
+  <data name="FileSecurityButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Безпека файлу</value>
+  </data>
+  <data name="CopyExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати шлях до виконуваного файлу</value>
+  </data>
+  <data name="ServiceFlagsLabel.Text" xml:space="preserve">
+    <value>Прапорці служби</value>
+  </data>
+  <data name="CopyServiceFlagsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати прапорці служби</value>
+  </data>
+  <data name="ServiceControlsAcceptedLabel.Text" xml:space="preserve">
+    <value>Підтримувані команди керування</value>
+  </data>
+  <data name="CopyControlsAcceptedButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати підтримувані команди керування</value>
+  </data>
+  <data name="CopyDependenciesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати залежності</value>
+  </data>
+  <data name="ServiceSidTypeLabel.Text" xml:space="preserve">
+    <value>Тип SID служби</value>
+  </data>
+  <data name="CopyServiceSidTypeButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати тип SID служби</value>
+  </data>
+  <data name="ServicePrivilegesLabel.Text" xml:space="preserve">
+    <value>Потрібні привілеї</value>
+  </data>
+  <data name="CopyRequiredPrivilegesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати потрібні привілеї</value>
+  </data>
+  <data name="ServicePreShutdownTimeoutLabel.Text" xml:space="preserve">
+    <value>Час очікування перед завершенням роботи</value>
+  </data>
+  <data name="CopyPreShutdownTimeoutButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати час очікування перед завершенням роботи</value>
+  </data>
+  <data name="ServiceExitCodesLabel.Text" xml:space="preserve">
+    <value>Коди виходу</value>
+  </data>
+  <data name="CopyExitCodesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати коди виходу</value>
+  </data>
+  <data name="ServiceTriggersLabel.Text" xml:space="preserve">
+    <value>Тригери</value>
+  </data>
+  <data name="CopyTriggersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати тригери</value>
+  </data>
+  <data name="ServiceFailureActionsLabel.Text" xml:space="preserve">
+    <value>Дії в разі збою</value>
+  </data>
+  <data name="CopyFailureActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати дії в разі збою</value>
+  </data>
+  <data name="ServiceFileDescriptionLabel.Text" xml:space="preserve">
+    <value>Опис файлу</value>
+  </data>
+  <data name="CopyFileDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати опис файлу</value>
+  </data>
+  <data name="ServiceCompanyNameLabel.Text" xml:space="preserve">
+    <value>Назва компанії</value>
+  </data>
+  <data name="CopyCompanyNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати назву компанії</value>
+  </data>
+  <data name="ServiceProductNameLabel.Text" xml:space="preserve">
+    <value>Назва продукту</value>
+  </data>
+  <data name="CopyProductNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати назву продукту</value>
+  </data>
+  <data name="ServiceFileVersionLabel.Text" xml:space="preserve">
+    <value>Версія файлу</value>
+  </data>
+  <data name="CopyFileVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати версію файлу</value>
+  </data>
+  <data name="ServiceProductVersionLabel.Text" xml:space="preserve">
+    <value>Версія продукту</value>
+  </data>
+  <data name="CopyProductVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати версію продукту</value>
+  </data>
+  <data name="ServiceOriginalNameLabel.Text" xml:space="preserve">
+    <value>Вихідне ім’я</value>
+  </data>
+  <data name="CopyOriginalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати вихідне ім’я</value>
+  </data>
+  <data name="ServiceInternalNameLabel.Text" xml:space="preserve">
+    <value>Внутрішнє ім’я</value>
+  </data>
+  <data name="CopyInternalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати внутрішнє ім’я</value>
+  </data>
+  <data name="ServiceCopyrightLabel.Text" xml:space="preserve">
+    <value>Авторські права</value>
+  </data>
+  <data name="CopyCopyrightButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати відомості про авторські права</value>
+  </data>
+  <data name="ServiceTrademarksLabel.Text" xml:space="preserve">
+    <value>Торговельні марки</value>
+  </data>
+  <data name="CopyTrademarksButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати торговельні марки</value>
+  </data>
+  <data name="ServiceCommentsLabel.Text" xml:space="preserve">
+    <value>Коментарі</value>
+  </data>
+  <data name="CopyCommentsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати коментарі</value>
+  </data>
+  <data name="ServicePrivateBuildLabel.Text" xml:space="preserve">
+    <value>Приватна збірка</value>
+  </data>
+  <data name="CopyPrivateBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати дані приватної збірки</value>
+  </data>
+  <data name="ServiceSpecialBuildLabel.Text" xml:space="preserve">
+    <value>Спеціальна збірка</value>
+  </data>
+  <data name="CopySpecialBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати дані спеціальної збірки</value>
+  </data>
+  <data name="NoServicesLoadedText.Text" xml:space="preserve">
+    <value>Служби не завантажено</value>
+  </data>
+  <data name="LoadServicesHint.Text" xml:space="preserve">
+    <value>Натисніть «Завантажити служби», щоб отримати список системних служб.</value>
+  </data>
+  <data name="ThinAcrylicBackdropItem.Content" xml:space="preserve">
+    <value>Тонкий акрил</value>
+  </data>
+  <data name="CustomMicaBackdropItem.Content" xml:space="preserve">
+    <value>Власний ефект Mica</value>
+  </data>
+  <data name="CustomBlurBackdropItem.Content" xml:space="preserve">
+    <value>Власне розмиття</value>
+  </data>
+  <data name="SystemThemeItem.Content" xml:space="preserve">
+    <value>Використовувати системний параметр</value>
+  </data>
+  <data name="DarkThemeItem.Content" xml:space="preserve">
+    <value>Темна</value>
+  </data>
+  <data name="LightThemeItem.Content" xml:space="preserve">
+    <value>Світла</value>
+  </data>
+  <data name="AnimatedIconsItem.Content" xml:space="preserve">
+    <value>Анімовані</value>
+  </data>
+  <data name="AccentIconsItem.Content" xml:space="preserve">
+    <value>Колір акценту Windows</value>
+  </data>
+  <data name="MonochromeIconsItem.Content" xml:space="preserve">
+    <value>Одноколірні</value>
+  </data>
+  <data name="LeftNavigationItem.Content" xml:space="preserve">
+    <value>Ліворуч</value>
+  </data>
+  <data name="TopNavigationItem.Content" xml:space="preserve">
+    <value>Угорі</value>
+  </data>
+  <data name="RainbowBorderItem.Content" xml:space="preserve">
+    <value>Веселка</value>
+  </data>
+  <data name="CustomColorBorderItem.Content" xml:space="preserve">
+    <value>Власний колір</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Header" xml:space="preserve">
+    <value>Додаток «Пакет додаткових мов 1»</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Description" xml:space="preserve">
+    <value>Додає підтримку таких мов: української, перської, італійської, мандаринської китайської, індонезійської та тайської.</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OnContent" xml:space="preserve">
+    <value>Додано</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OffContent" xml:space="preserve">
+    <value>Не додано</value>
+  </data>
+  <data name="Icons8WebsiteHyperLinkButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Застереження: ліцензія на графіку Icons8, використану в цій програмі з відкритим кодом, поширюється лише на цю програму. Видобувати, копіювати або повторно використовувати ці графічні матеріали без чинної ліцензії Icons8 суворо заборонено. Щоб додати графіку до власних проєктів, потрібно отримати відповідну ліцензію безпосередньо від Icons8.</value>
+  </data>
+  <data name="TemporaryPathText.Text" xml:space="preserve">
+    <value>Тимчасовий шлях</value>
+  </data>
+  <data name="SharedLocalPathText.Text" xml:space="preserve">
+    <value>Спільний локальний шлях</value>
+  </data>
+  <data name="MachinePathText.Text" xml:space="preserve">
+    <value>Шлях комп’ютера</value>
+  </data>
+  <data name="LocalCachePathText.Text" xml:space="preserve">
+    <value>Шлях до локального кешу</value>
+  </data>
+  <data name="LocalPathText.Text" xml:space="preserve">
+    <value>Локальний шлях</value>
+  </data>
+  <data name="PackageInstallationExpander.Header" xml:space="preserve">
+    <value>Інсталяція пакета</value>
+  </data>
+  <data name="PackageInstallationExpander.Description" xml:space="preserve">
+    <value>Інсталювати вибраний пакет із наявними параметрами інсталяції.</value>
+  </data>
+  <data name="PackageInstallationExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Інсталяція пакета</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Header" xml:space="preserve">
+    <value>Вилучити підписи пакетів</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Description" xml:space="preserve">
+    <value>Створити непідписану копію з можливістю вилучити підписи вбудованих пакетів.</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Вилучити підписи пакетів</value>
+  </data>
+  <data name="SaveUnsignedCopyButton.Content" xml:space="preserve">
+    <value>Зберегти непідписану копію</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Header" xml:space="preserve">
+    <value>Вилучити підписи внутрішніх пакетів</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Description" xml:space="preserve">
+    <value>У стані «Вимкнено» вилучається лише підпис набору. У стані «Увімкнено» також вилучаються підписи вбудованих пакетів вмісту. Застосовується лише до файлів MSIXBundle.</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OnContent" xml:space="preserve">
+    <value>Увімкнено</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OffContent" xml:space="preserve">
+    <value>Вимкнено</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.AutomationProperties.Name" xml:space="preserve">
+    <value>Вилучити підписи з пакетів усередині набору</value>
+  </data>
+  <data name="PackageExplorerExpander.Header" xml:space="preserve">
+    <value>Провідник пакетів</value>
+  </data>
+  <data name="PackageExplorerExpander.Description" xml:space="preserve">
+    <value>Перегляд вмісту пакета лише для читання, зокрема файлів у вбудованих пакетах.</value>
+  </data>
+  <data name="PackageExplorerExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Провідник пакетів</value>
+  </data>
+  <data name="SelectPackageToExploreText.Text" xml:space="preserve">
+    <value>Виберіть пакет для перегляду</value>
+  </data>
+  <data name="PackageExplorerHint.Text" xml:space="preserve">
+    <value>Виберіть MSIX або MSIXBundle, щоб переглянути його файли, папки та вбудовані пакети.</value>
+  </data>
+  <data name="PackageContentsTree.AutomationProperties.Name" xml:space="preserve">
+    <value>Вміст пакета</value>
+  </data>
+  <data name="PackageVersionsExpander.Header" xml:space="preserve">
+    <value>Версії пакета</value>
+  </data>
+  <data name="PackageVersionsExpander.Description" xml:space="preserve">
+    <value>Редагуйте по одній версії у вибраному файлі. Після кожного натискання «Зберегти» файл записується лише після повторного збирання й перевірки. Інші внутрішні пакети й незбережені версії не змінюються. Змінений пакет не має підпису.</value>
+  </data>
+  <data name="PackageVersionsExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Версії пакета</value>
+  </data>
+  <data name="SelectPackageToEditText.Text" xml:space="preserve">
+    <value>Виберіть пакет для редагування версій</value>
+  </data>
+  <data name="PackageVersionsHint.Text" xml:space="preserve">
+    <value>Виберіть MSIX або MSIXBundle, щоб завантажити його версії.</value>
+  </data>
+  <data name="SavePackageVersionButton.Content" xml:space="preserve">
+    <value>Зберегти</value>
+  </data>
+  <data name="SavePackageVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Після перевірки зберегти лише цю версію у вибраному файлі.</value>
+  </data>
+  <data name="UnsignedPackageExpander.Header" xml:space="preserve">
+    <value>Створити непідписаний пакет MSIX</value>
+  </data>
+  <data name="UnsignedPackageExpander.Description" xml:space="preserve">
+    <value>Ця функція спрощує швидке тестування програм під час розробки. Новий пакет програми буде збережено поруч із вихідним, не замінюючи його.</value>
+  </data>
+  <data name="UnsignedPackageExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Створити непідписану копію для інсталяції</value>
+  </data>
+  <data name="CreatePackageCopyButton.Content" xml:space="preserve">
+    <value>Створити копію</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Header" xml:space="preserve">
+    <value>Посібник Microsoft Learn</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Description" xml:space="preserve">
+    <value>Відкрийте в браузері посібник зі створення непідписаних пакетів MSIX, щоб переглянути технічні відомості.</value>
+  </data>
+  <data name="ExportsCountText.Text" xml:space="preserve">
+    <value>Експортовані функції: </value>
+  </data>
+  <data name="NoExportedFunctionsText.Text" xml:space="preserve">
+    <value>Для вибраних DLL або поточного пошуку немає експортованих функцій.</value>
+  </data>
+  <data name="PopulateExportsHint.Text" xml:space="preserve">
+    <value>Виберіть один або кілька файлів DLL чи каталогів, щоб заповнити список експортованих функцій.</value>
+  </data>
+  <data name="ExportColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Експорт</value>
+  </data>
+  <data name="OrdinalColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Порядковий номер</value>
+  </data>
+  <data name="ForwarderColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Ціль переспрямування</value>
+  </data>
+  <data name="ItemsCountText.Text" xml:space="preserve">
+    <value>Елементи: </value>
+  </data>
+  <data name="ItemsOfText.Text" xml:space="preserve">
+    <value> з </value>
+  </data>
 </root>

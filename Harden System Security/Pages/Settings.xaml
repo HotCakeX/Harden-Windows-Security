@@ -79,9 +79,9 @@
                                 <x:String>Mica Alt</x:String>
                                 <x:String>Mica</x:String>
                                 <x:String>Acrylic</x:String>
-                                <x:String>Thin Acrylic</x:String>
-                                <x:String>Custom Mica</x:String>
-                                <x:String>Custom Blur</x:String>
+                                <ComboBoxItem x:Uid="ThinAcrylicBackdropItem" />
+                                <ComboBoxItem x:Uid="CustomMicaBackdropItem" />
+                                <ComboBoxItem x:Uid="CustomBlurBackdropItem" />
                             </ComboBox>
                         </customUI:SettingsCardV2>
 
@@ -231,9 +231,9 @@
                                 <FontIcon Glyph="&#xE706;" />
                             </customUI:SettingsCardV2.HeaderIcon>
                             <ComboBox SelectedIndex="{x:Bind ViewModel.AppThemeComboBoxSelectedIndex, Mode=TwoWay}">
-                                <x:String>Use System Setting</x:String>
-                                <x:String>Dark</x:String>
-                                <x:String>Light</x:String>
+                                <ComboBoxItem x:Uid="SystemThemeItem" />
+                                <ComboBoxItem x:Uid="DarkThemeItem" />
+                                <ComboBoxItem x:Uid="LightThemeItem" />
                             </ComboBox>
                         </customUI:SettingsCardV2>
 
@@ -242,9 +242,9 @@
                                 <FontIcon Glyph="&#xE8D3;" />
                             </customUI:SettingsCardV2.HeaderIcon>
                             <ComboBox SelectedIndex="{x:Bind ViewModel.IconsStylesComboBoxSelectedIndex, Mode=TwoWay}">
-                                <x:String>Animated</x:String>
-                                <x:String>Windows Accent</x:String>
-                                <x:String>Monochromatic</x:String>
+                                <ComboBoxItem x:Uid="AnimatedIconsItem" />
+                                <ComboBoxItem x:Uid="AccentIconsItem" />
+                                <ComboBoxItem x:Uid="MonochromeIconsItem" />
                             </ComboBox>
                         </customUI:SettingsCardV2>
 
@@ -253,8 +253,8 @@
                                 <FontIcon Glyph="&#xE90C;" />
                             </customUI:SettingsCardV2.HeaderIcon>
                             <ComboBox SelectedIndex="{x:Bind ViewModel.NavigationMenuLocationComboBoxSelectedIndex, Mode=TwoWay}">
-                                <x:String>Left</x:String>
-                                <x:String>Top</x:String>
+                                <ComboBoxItem x:Uid="LeftNavigationItem" />
+                                <ComboBoxItem x:Uid="TopNavigationItem" />
                             </ComboBox>
                         </customUI:SettingsCardV2>
 
@@ -268,12 +268,12 @@
                                           Margin="0,0,0,8"
                                           HorizontalAlignment="Center"
                                           SelectedIndex="0">
-                                    <x:String>Rainbow</x:String>
-                                    <x:String>Custom Color</x:String>
+                                    <ComboBoxItem x:Uid="RainbowBorderItem" Tag="Rainbow" />
+                                    <ComboBoxItem x:Uid="CustomColorBorderItem" Tag="Custom Color" />
                                 </ComboBox>
 
                                 <!-- SwitchPresenter binds to a TargetValue -->
-                                <CCToolKit:SwitchPresenter TargetValue="{x:Bind BorderTypeSelection.SelectedItem, Mode=OneWay}">
+                                <CCToolKit:SwitchPresenter TargetValue="{x:Bind ((ComboBoxItem)BorderTypeSelection.SelectedItem).Tag, Mode=OneWay}">
                                     <!--And then only dynamically displays the Case with the matching TargetValue -->
 
                                     <CCToolKit:Case TargetValue="Rainbow">
@@ -500,8 +500,7 @@
                             <ToggleSwitch IsOn="{x:Bind ViewModel.UIFlowDirectionToggleSwitch, Mode=TwoWay}"
                                       x:Uid="UIFlowDirectionToggleSwitch" />
                         </customUI:SettingsCardV2>
-                        <customUI:SettingsCardV2 Header="Extra Languages Pack 1 Add-on"
-                                                 Description="Adds support for additional languages: Ukrainian, Persian, Italian, Mandarin Chinese, Indonesian and Thai."
+                        <customUI:SettingsCardV2 x:Uid="ExtraLanguagesPack1SettingsCard"
                                                  IsEnabled="{x:Bind ViewModel.ExtraLanguagesPack1ToggleIsEnabled, Mode=OneWay}">
                             <customUI:SettingsCardV2.HeaderIcon>
                                 <FontIcon Glyph="&#xE8AB;" />
@@ -512,8 +511,7 @@
                                              Margin="0,5,0,0"
                                              Value="{x:Bind ViewModel.LanguageAddonsOperationProgressValue, Mode=OneWay}"
                                              Visibility="{x:Bind ViewModel.LanguageAddonsOperationProgressVisibility, Mode=OneWay}" />
-                                <ToggleSwitch OnContent="Added"
-                                              OffContent="Not Added"
+                                <ToggleSwitch x:Uid="ExtraLanguagesPack1ToggleSwitch"
                                               Loaded="{x:Bind ViewModel.ExtraLanguagesPack1ToggleSwitch_Loaded}"
                                               Toggled="{x:Bind ViewModel.ManageExtraLanguagesPack1}"
                                               IsEnabled="{x:Bind ViewModel.ExtraLanguagesPack1ToggleIsEnabled, Mode=OneWay}"/>
@@ -615,8 +613,7 @@
                     </HyperlinkButton>
 
                     <HyperlinkButton x:Uid="Icons8WebsiteHyperLinkButton"
-                                     NavigateUri="https://icons8.com"
-                                     ToolTipService.ToolTip="Disclaimer: Icons8 graphics used in this open-source app are only licensed to this app. Extracting, copying, or reusing these graphic assets is strictly prohibited without a valid Icons8 license. If you would like to include the graphics in your own projects, you will need to obtain the appropriate license directly from Icons8.">
+                                     NavigateUri="https://icons8.com">
                         <HyperlinkButton.ContentTemplate>
                             <DataTemplate x:DataType="x:String">
                                 <StackPanel Orientation="Horizontal" Spacing="8">

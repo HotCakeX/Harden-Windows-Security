@@ -8402,4 +8402,1402 @@
   <data name="DNSLogsToggleButton.AutomationProperties.HelpText" xml:space="preserve">
     <value>लॉग दिखाएँ या छिपाएँ</value>
   </data>
+  <data name="AuditNoAuditingItem.Content" xml:space="preserve">
+    <value>कोई ऑडिटिंग नहीं</value>
+  </data>
+  <data name="AuditSuccessItem.Content" xml:space="preserve">
+    <value>सफलता</value>
+  </data>
+  <data name="AuditFailureItem.Content" xml:space="preserve">
+    <value>विफलता</value>
+  </data>
+  <data name="AuditSuccessFailureItem.Content" xml:space="preserve">
+    <value>सफलता और विफलता</value>
+  </data>
+  <data name="ApplyChangesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>बदलाव लागू करें</value>
+  </data>
+  <data name="MitigationsRegistryTab.Text" xml:space="preserve">
+    <value>रजिस्ट्री</value>
+  </data>
+  <data name="MitigationsRunningProcessesTab.Text" xml:space="preserve">
+    <value>चल रही प्रक्रियाएँ</value>
+  </data>
+  <data name="MitigationsRecommendedTab.Text" xml:space="preserve">
+    <value>अनुशंसित</value>
+  </data>
+  <data name="MitigationsBinaryScanTab.Text" xml:space="preserve">
+    <value>बाइनरी फ़ाइलों की स्कैनिंग</value>
+  </data>
+  <data name="ProcessColumnHeaderBtn.Content" xml:space="preserve">
+    <value>प्रक्रिया</value>
+  </data>
+  <data name="ConfiguredColumnHeaderBtn.Content" xml:space="preserve">
+    <value>कॉन्फ़िगर किए गए</value>
+  </data>
+  <data name="EnabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>सक्षम</value>
+  </data>
+  <data name="DisabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>अक्षम</value>
+  </data>
+  <data name="ForcedColumnHeaderBtn.Content" xml:space="preserve">
+    <value>बलपूर्वक लागू</value>
+  </data>
+  <data name="SummaryColumnHeaderBtn.Content" xml:space="preserve">
+    <value>सारांश</value>
+  </data>
+  <data name="SecondsNumberBox.Header" xml:space="preserve">
+    <value>सेकंड</value>
+  </data>
+  <data name="PathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>पथ</value>
+  </data>
+  <data name="ExploitMitigationsHeading.Text" xml:space="preserve">
+    <value>एक्सप्लॉइट से बचाव के उपाय</value>
+  </data>
+  <data name="ApplyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>इस प्रोग्राम के लिए बचाव के सभी उपाय लागू करें</value>
+  </data>
+  <data name="VerifyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>इस प्रोग्राम के लिए बचाव के सभी उपायों का सत्यापन करें</value>
+  </data>
+  <data name="RemoveProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>इस प्रोग्राम से केवल ये बचाव उपाय हटाएँ</value>
+  </data>
+  <data name="CurrentMitigationLabel.Text" xml:space="preserve">
+    <value>वर्तमान स्थिति:</value>
+  </data>
+  <data name="ApplyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>बचाव का यह उपाय लागू करें</value>
+  </data>
+  <data name="VerifyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>बचाव के इस उपाय का सत्यापन करें</value>
+  </data>
+  <data name="RemoveMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>बचाव का यह उपाय हटाएँ</value>
+  </data>
+  <data name="BinaryPathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>बाइनरी फ़ाइल का पथ</value>
+  </data>
+  <data name="HighEntropyColumnHeaderBtn.Content" xml:space="preserve">
+    <value>उच्च एंट्रॉपी</value>
+  </data>
+  <data name="ConfiguredLabel.Text" xml:space="preserve">
+    <value>कॉन्फ़िगर किए गए</value>
+  </data>
+  <data name="EnabledLabel.Text" xml:space="preserve">
+    <value>सक्षम</value>
+  </data>
+  <data name="UnsetLabel.Text" xml:space="preserve">
+    <value>सेट नहीं है</value>
+  </data>
+  <data name="DisabledLabel.Text" xml:space="preserve">
+    <value>अक्षम</value>
+  </data>
+  <data name="ForcedLabel.Text" xml:space="preserve">
+    <value>बलपूर्वक लागू</value>
+  </data>
+  <data name="SystemMitigationDetailsHeading.Text" xml:space="preserve">
+    <value>सिस्टम के बचाव उपायों का विवरण</value>
+  </data>
+  <data name="DownloadWindowsISOLink.Content" xml:space="preserve">
+    <value>Windows की ISO फ़ाइलें डाउनलोड करें</value>
+  </data>
+  <data name="BootPartitionLabel.Text" xml:space="preserve">
+    <value>BOOT विभाजन (न्यूनतम 2 GB, अधिकतम 32 GB)</value>
+  </data>
+  <data name="DataPartitionLabel.Text" xml:space="preserve">
+    <value>DATA विभाजन (न्यूनतम 10 GB)</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Header" xml:space="preserve">
+    <value>DNS क्वेरी का विवरण</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Description" xml:space="preserve">
+    <value>क्वेरी का समय, प्रकार, डोमेन, क्लाइंट, नाम समाधान की अवधि और संचयी संख्या देखें।</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.AutomationProperties.Name" xml:space="preserve">
+    <value>DNS क्वेरी का विवरण</value>
+  </data>
+  <data name="DNSOpenEdgeManagementButton.Content" xml:space="preserve">
+    <value>Edge प्रबंधन खोलें</value>
+  </data>
+  <data name="DNSOverHttpsHeading.Text" xml:space="preserve">
+    <value>HTTPS पर DNS</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>प्रमाणपत्र हटाएं</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.AutomationProperties.Name" xml:space="preserve">
+    <value>प्रमाणपत्र हटाएं</value>
+  </data>
+  <data name="DNSLiveUpdateCheckBox.Content" xml:space="preserve">
+    <value>लाइव अपडेट</value>
+  </data>
+  <data name="DNSDomainTotalsButton.Content" xml:space="preserve">
+    <value>डोमेन के अनुसार कुल संख्या</value>
+  </data>
+  <data name="DNSDomainTotalsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>अलग-अलग क्वेरी और हर डोमेन की संचयी संख्या के बीच स्विच करें</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.Header" xml:space="preserve">
+    <value>सहेजी जाने वाली क्वेरी की अधिकतम संख्या</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.AutomationProperties.Name" xml:space="preserve">
+    <value>सहेजी जाने वाली क्वेरी की अधिकतम संख्या, 1 से 500000 तक</value>
+  </data>
+  <data name="DNSQueryLimitDescription.Text" xml:space="preserve">
+    <value>डिफ़ॉल्ट: 50,000. अधिकतम: 500,000. सीमा इस JSON फ़ाइल में सहेजी जाती है। चालू सर्वर बदलाव तुरंत लागू करता है। सीमा घटाने पर सबसे पुराने रिकॉर्ड हटा दिए जाते हैं।</value>
+  </data>
+  <data name="DNSIndividualQueriesList.AutomationProperties.Name" xml:space="preserve">
+    <value>अलग-अलग DNS क्वेरी</value>
+  </data>
+  <data name="TimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>समय</value>
+  </data>
+  <data name="DomainColumnHeaderBtn.Content" xml:space="preserve">
+    <value>डोमेन</value>
+  </data>
+  <data name="ClientColumnHeaderBtn.Content" xml:space="preserve">
+    <value>क्लाइंट</value>
+  </data>
+  <data name="ResolutionTimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>नाम समाधान का समय</value>
+  </data>
+  <data name="DNSDomainTotalsList.AutomationProperties.Name" xml:space="preserve">
+    <value>डोमेन के अनुसार DNS क्वेरी की संचयी संख्या</value>
+  </data>
+  <data name="CountColumnHeaderBtn.Content" xml:space="preserve">
+    <value>संख्या</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.Label" xml:space="preserve">
+    <value>मीडिया कैप्चर</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>वेब पेज खोलें और उस पर चलने वाले वीडियो डाउनलोड सूची में जोड़ें</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.AutomationProperties.Name" xml:space="preserve">
+    <value>मीडिया कैप्चर</value>
+  </data>
+  <data name="DateAddedMenuFlyoutItem.Text" xml:space="preserve">
+    <value>जोड़ने की तारीख</value>
+  </data>
+  <data name="SelectAllDownloadsButton.Label" xml:space="preserve">
+    <value>सभी का चयन करें</value>
+  </data>
+  <data name="SelectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>सभी डाउनलोड चुनें</value>
+  </data>
+  <data name="SelectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>सभी डाउनलोड चुनें</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.Label" xml:space="preserve">
+    <value>सभी का चयन हटाएँ</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>सभी डाउनलोड का चयन हटाएँ</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>सभी डाउनलोड का चयन हटाएँ</value>
+  </data>
+  <data name="DownloadPreviewHint.Text" xml:space="preserve">
+    <value>पूर्वावलोकन के लिए पॉइंटर ले जाएँ</value>
+  </data>
+  <data name="OpenSavedFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>वह फ़ोल्डर खोलें जहाँ फ़ाइल सहेजी गई है</value>
+  </data>
+  <data name="MoreActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>अधिक क्रियाएं</value>
+  </data>
+  <data name="OpenText.Text" xml:space="preserve">
+    <value>खोलें</value>
+  </data>
+  <data name="DeleteFileMenuFlyoutItem.Text" xml:space="preserve">
+    <value>फ़ाइल हटाएँ</value>
+  </data>
+  <data name="CopyDownloadLinkMenuFlyoutItem.Text" xml:space="preserve">
+    <value>डाउनलोड लिंक कॉपी करें</value>
+  </data>
+  <data name="GetHashMenuFlyoutSubItem.Text" xml:space="preserve">
+    <value>हैश प्राप्त करें</value>
+  </data>
+  <data name="RemoveDownloadMenuFlyoutItem.Text" xml:space="preserve">
+    <value>सूची से आइटम हटाएँ</value>
+  </data>
+  <data name="DuplicateFinderTotalLabel.Text" xml:space="preserve">
+    <value>कुल:</value>
+  </data>
+  <data name="DuplicatesLabel.Text" xml:space="preserve">
+    <value>डुप्लिकेट:</value>
+  </data>
+  <data name="SimilarityThresholdLabel.Text" xml:space="preserve">
+    <value>समानता की सीमा (%)</value>
+  </data>
+  <data name="KeepOriginalLabel.Text" xml:space="preserve">
+    <value>मूल फ़ाइल रखें:</value>
+  </data>
+  <data name="OriginalKeptLabel.Text" xml:space="preserve">
+    <value>मूल (रखी जाएगी)</value>
+  </data>
+  <data name="DuplicatesToDeleteLabel.Text" xml:space="preserve">
+    <value>डुप्लिकेट (हटाए जाएँगे)</value>
+  </data>
+  <data name="NoResultsYetText.Text" xml:space="preserve">
+    <value>अभी कोई परिणाम नहीं है</value>
+  </data>
+  <data name="StartText.Text" xml:space="preserve">
+    <value>शुरू करें</value>
+  </data>
+  <data name="ImagePreviewHeader.Text" xml:space="preserve">
+    <value>छवि का पूर्वावलोकन</value>
+  </data>
+  <data name="NoPhotoLoadedText.Text" xml:space="preserve">
+    <value>कोई फ़ोटो लोड नहीं हुई</value>
+  </data>
+  <data name="PhotoDropHint.Text" xml:space="preserve">
+    <value>यहाँ JPG या PNG छवि खींचकर छोड़ें (यह केवल तब काम करता है जब ऐप उन्नत विशेषाधिकारों के बिना चल रहा हो) या छवि चुनने के लिए “ब्राउज़ करें” बटन का उपयोग करें।</value>
+  </data>
+  <data name="VaultTokensTab.Text" xml:space="preserve">
+    <value>टोकन</value>
+  </data>
+  <data name="VaultSilosTab.Text" xml:space="preserve">
+    <value>साइलो</value>
+  </data>
+  <data name="ManagePasskeysMenuFlyoutItem.Text" xml:space="preserve">
+    <value>पासकी प्रबंधित करें</value>
+  </data>
+  <data name="SelectQRImagesText.Text" xml:space="preserve">
+    <value>QR कोड की छवियाँ चुनें</value>
+  </data>
+  <data name="CaptureFromScreenMenuFlyoutItem.Text" xml:space="preserve">
+    <value>स्क्रीन से कैप्चर करें</value>
+  </data>
+  <data name="SelectScreenAreaMenuFlyoutItem.Text" xml:space="preserve">
+    <value>स्क्रीन का क्षेत्र चुनें</value>
+  </data>
+  <data name="UnlockVaultWithPasskeyButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>वॉल्ट को उसकी किसी पंजीकृत पासकी से अनलॉक करें</value>
+  </data>
+  <data name="UnlockWithPasskeyText.Text" xml:space="preserve">
+    <value>पासकी से अनलॉक करें</value>
+  </data>
+  <data name="CancelText.Text" xml:space="preserve">
+    <value>रद्द करें</value>
+  </data>
+  <data name="NewSiloText.Text" xml:space="preserve">
+    <value>नया साइलो</value>
+  </data>
+  <data name="OpenExistingSiloText.Text" xml:space="preserve">
+    <value>मौजूदा साइलो खोलें</value>
+  </data>
+  <data name="LockAllSilosText.Text" xml:space="preserve">
+    <value>सभी साइलो लॉक करें</value>
+  </data>
+  <data name="SettingsText.Text" xml:space="preserve">
+    <value>सेटिंग्स</value>
+  </data>
+  <data name="DeleteSiloOriginalsToggle.Header" xml:space="preserve">
+    <value>साइलो में जोड़ने के बाद मूल फ़ाइलें हटाएँ</value>
+  </data>
+  <data name="DeleteSiloOriginalsDescription.Text" xml:space="preserve">
+    <value>मूल फ़ाइलें तभी हटाई जाती हैं जब सभी फ़ाइलें साइलो में सफलतापूर्वक लिख दी जाती हैं। खाली हो जाने वाले फ़ोल्डर भी हटा दिए जाते हैं। इस तरह हटाने से डिस्क पर मौजूद डेटा सुरक्षित रूप से नहीं मिटता।</value>
+  </data>
+  <data name="RemoveSiloDriveSetupText.Text" xml:space="preserve">
+    <value>साइलो ड्राइव का सेटअप हटाएँ</value>
+  </data>
+  <data name="RemoveSiloDriveSetupDescription.Text" xml:space="preserve">
+    <value>साइलो ड्राइव के एक बार किए गए सेटअप से इस कंप्यूटर पर जोड़ी गई चीज़ें हटाता है। साइलो को ड्राइव के रूप में खोलने पर सेटअप फिर से हो जाता है।</value>
+  </data>
+  <data name="SiloDriveSelfTestText.Text" xml:space="preserve">
+    <value>साइलो ड्राइव का स्व-परीक्षण चलाएँ</value>
+  </data>
+  <data name="SiloDriveSelfTestDescription.Text" xml:space="preserve">
+    <value>अस्थायी साइलो में जाँचता है कि साइलो ड्राइव फ़ाइलें कैसे सहेजती हैं। परीक्षण के बाद अस्थायी साइलो हटा दिए जाते हैं और रिपोर्ट डेस्कटॉप पर SiloDriveSelfTest.txt में सहेजी जाती है।</value>
+  </data>
+  <data name="SiloActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>साइलो की कार्रवाइयाँ</value>
+  </data>
+  <data name="LockText.Text" xml:space="preserve">
+    <value>लॉक करें</value>
+  </data>
+  <data name="OpenAsDriveText.Text" xml:space="preserve">
+    <value>ड्राइव के रूप में खोलें</value>
+  </data>
+  <data name="OpenDriveInExplorerText.Text" xml:space="preserve">
+    <value>फ़ाइल एक्सप्लोरर में ड्राइव खोलें</value>
+  </data>
+  <data name="CloseDriveText.Text" xml:space="preserve">
+    <value>ड्राइव बंद करें</value>
+  </data>
+  <data name="RenameText.Text" xml:space="preserve">
+    <value>नाम बदलें</value>
+  </data>
+  <data name="ResizeText.Text" xml:space="preserve">
+    <value>आकार बदलें</value>
+  </data>
+  <data name="ChangePasswordText.Text" xml:space="preserve">
+    <value>पासवर्ड बदलें</value>
+  </data>
+  <data name="ShowInExplorerText.Text" xml:space="preserve">
+    <value>फ़ाइल एक्सप्लोरर में दिखाएँ</value>
+  </data>
+  <data name="RemoveFromListText.Text" xml:space="preserve">
+    <value>सूची से हटाएँ</value>
+  </data>
+  <data name="DeleteSiloText.Text" xml:space="preserve">
+    <value>साइलो हटाएँ</value>
+  </data>
+  <data name="NoSilosText.Text" xml:space="preserve">
+    <value>अभी कोई साइलो नहीं है</value>
+  </data>
+  <data name="NewSiloHint.Text" xml:space="preserve">
+    <value>साइलो एक एन्क्रिप्टेड कंटेनर फ़ाइल है जिसका एक्सटेंशन .HSSEncryptedSilo है। नया साइलो बनाएँ या मौजूदा साइलो खोलें।</value>
+  </data>
+  <data name="BackToSilosButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>साइलो की सूची पर वापस जाएँ</value>
+  </data>
+  <data name="SiloParentFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>इस साइलो के अंदर पैरेंट फ़ोल्डर में जाएँ (Backspace)</value>
+  </data>
+  <data name="AddFilesText.Text" xml:space="preserve">
+    <value>फ़ाइलें जोड़ें</value>
+  </data>
+  <data name="AddFoldersText.Text" xml:space="preserve">
+    <value>फ़ोल्डर जोड़ें</value>
+  </data>
+  <data name="NewFolderText.Text" xml:space="preserve">
+    <value>नया फ़ोल्डर</value>
+  </data>
+  <data name="ExtractSelectedText.Text" xml:space="preserve">
+    <value>चयनित आइटम निकालें</value>
+  </data>
+  <data name="ExtractEverythingText.Text" xml:space="preserve">
+    <value>सभी निकालें</value>
+  </data>
+  <data name="OpenAsTextLabel.Text" xml:space="preserve">
+    <value>टेक्स्ट के रूप में खोलें</value>
+  </data>
+  <data name="SiloText.Text" xml:space="preserve">
+    <value>साइलो</value>
+  </data>
+  <data name="RenameSiloText.Text" xml:space="preserve">
+    <value>साइलो का नाम बदलें</value>
+  </data>
+  <data name="SortDropDownButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>क्रमबद्ध करें</value>
+  </data>
+  <data name="DateModifiedText.Text" xml:space="preserve">
+    <value>बदलाव की तारीख</value>
+  </data>
+  <data name="SortAscendingText.Text" xml:space="preserve">
+    <value>आरोही</value>
+  </data>
+  <data name="SortDescendingText.Text" xml:space="preserve">
+    <value>अवरोही</value>
+  </data>
+  <data name="ShowAsListButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>सूची के रूप में दिखाएँ</value>
+  </data>
+  <data name="ShowAsGridButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ग्रिड के रूप में दिखाएँ</value>
+  </data>
+  <data name="MoveUpOneLevelText.Text" xml:space="preserve">
+    <value>एक स्तर ऊपर ले जाएँ</value>
+  </data>
+  <data name="EmptyFolderText.Text" xml:space="preserve">
+    <value>यह फ़ोल्डर खाली है</value>
+  </data>
+  <data name="SiloDropFilesHint.Text" xml:space="preserve">
+    <value>फ़ाइलें और फ़ोल्डर यहाँ खींचकर छोड़ें (यह केवल तब काम करता है जब ऐप उन्नत विशेषाधिकारों के बिना चल रहा हो) या “फ़ाइलें जोड़ें” बटन का उपयोग करें।</value>
+  </data>
+  <data name="FileHandleHeading.Text" xml:space="preserve">
+    <value>हैंडल</value>
+  </data>
+  <data name="SidebarSplitView.AutomationProperties.LocalizedLandmarkType" xml:space="preserve">
+    <value>साइडबार</value>
+  </data>
+  <data name="PowerModeLabel.Text" xml:space="preserve">
+    <value>पावर मोड</value>
+  </data>
+  <data name="LiveGraphsWindow.Title" xml:space="preserve">
+    <value>सिस्टम की रीयल-टाइम जानकारी</value>
+  </data>
+  <data name="TesseractBackgroundItem.Content" xml:space="preserve">
+    <value>टेसरैक्ट</value>
+  </data>
+  <data name="BlackHoleBackgroundItem.Content" xml:space="preserve">
+    <value>ब्लैक होल</value>
+  </data>
+  <data name="BackgroundPresetComboBox.Header" xml:space="preserve">
+    <value>टेसरैक्ट प्रीसेट</value>
+  </data>
+  <data name="GreenPresetItem.Content" xml:space="preserve">
+    <value>हरा</value>
+  </data>
+  <data name="BlueWhitePresetItem.Content" xml:space="preserve">
+    <value>नीला / सफ़ेद</value>
+  </data>
+  <data name="ChartAnimationsToggle.Header" xml:space="preserve">
+    <value>चार्ट एनिमेशन</value>
+  </data>
+  <data name="PopOutChartButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>अलग विंडो में खोलने के लिए क्लिक या टैप करें</value>
+  </data>
+  <data name="AppRamLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>ऐप की RAM</value>
+  </data>
+  <data name="MemoryUtilizationLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>मेमोरी उपयोग</value>
+  </data>
+  <data name="StorageTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>स्टोरेज तापमान</value>
+  </data>
+  <data name="CpuTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>CPU तापमान</value>
+  </data>
+  <data name="CpuUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>CPU उपयोग</value>
+  </data>
+  <data name="DiskActivityLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>लिखना</value>
+  </data>
+  <data name="DiskActivityLiveGraph.SecondarySeriesName" xml:space="preserve">
+    <value>पढ़ना</value>
+  </data>
+  <data name="NetworkUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>नेटवर्क उपयोग</value>
+  </data>
+  <data name="TotalSystemPowerTitle.Text" xml:space="preserve">
+    <value>सिस्टम की कुल बिजली खपत</value>
+  </data>
+  <data name="TotalSystemPowerLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>सिस्टम की कुल बिजली खपत</value>
+  </data>
+  <data name="BatteryDischargeTitle.Text" xml:space="preserve">
+    <value>बैटरी डिस्चार्ज</value>
+  </data>
+  <data name="BatteryDischargeLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>बैटरी डिस्चार्ज</value>
+  </data>
+  <data name="WifiInterfaceLabel.Text" xml:space="preserve">
+    <value>इंटरफ़ेस</value>
+  </data>
+  <data name="StateLabel.Text" xml:space="preserve">
+    <value>स्थिति</value>
+  </data>
+  <data name="WifiAuthLabel.Text" xml:space="preserve">
+    <value>प्रमाणीकरण</value>
+  </data>
+  <data name="WifiEncryptionLabel.Text" xml:space="preserve">
+    <value>एन्क्रिप्शन</value>
+  </data>
+  <data name="WifiConnectionLabel.Text" xml:space="preserve">
+    <value>कनेक्शन</value>
+  </data>
+  <data name="WifiSharedKeyLabel.Text" xml:space="preserve">
+    <value>साझी कुंजी</value>
+  </data>
+  <data name="OrientationPitchLabel.Text" xml:space="preserve">
+    <value>पिच</value>
+  </data>
+  <data name="OrientationRollLabel.Text" xml:space="preserve">
+    <value>रोल</value>
+  </data>
+  <data name="OrientationYawLabel.Text" xml:space="preserve">
+    <value>यॉ</value>
+  </data>
+  <data name="OrientationLabel.Text" xml:space="preserve">
+    <value>अभिविन्यास</value>
+  </data>
+  <data name="GyroscopeLabel.Text" xml:space="preserve">
+    <value>जायरोस्कोप</value>
+  </data>
+  <data name="CompassHeadingLabel.Text" xml:space="preserve">
+    <value>दिशा कोण</value>
+  </data>
+  <data name="MagneticNorthLabel.Text" xml:space="preserve">
+    <value>चुंबकीय उत्तर</value>
+  </data>
+  <data name="TrueNorthLabel.Text" xml:space="preserve">
+    <value>वास्तविक उत्तर</value>
+  </data>
+  <data name="CompassAccuracyLabel.Text" xml:space="preserve">
+    <value>सटीकता</value>
+  </data>
+  <data name="NoteLabel.Text" xml:space="preserve">
+    <value>नोट</value>
+  </data>
+  <data name="LightRatingLabel.Text" xml:space="preserve">
+    <value>रेटिंग</value>
+  </data>
+  <data name="SensorSessionLabel.Text" xml:space="preserve">
+    <value>सत्र</value>
+  </data>
+  <data name="LightMeaningLabel.Text" xml:space="preserve">
+    <value>अर्थ</value>
+  </data>
+  <data name="QuickActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>त्वरित कार्रवाइयाँ</value>
+  </data>
+  <data name="DisplayedCountText.Text" xml:space="preserve">
+    <value> | प्रदर्शित: </value>
+  </data>
+  <data name="SelectPoliciesCountText.Text" xml:space="preserve">
+    <value>नीतियाँ चुनें (</value>
+  </data>
+  <data name="DeleteAllButton.Content" xml:space="preserve">
+    <value>सभी हटाएँ</value>
+  </data>
+  <data name="UsersHeader.Text" xml:space="preserve">
+    <value>उपयोगकर्ता</value>
+  </data>
+  <data name="ManagedDevicesHeader.Text" xml:space="preserve">
+    <value>प्रबंधित डिवाइस</value>
+  </data>
+  <data name="RemoveAssignmentText.Text" xml:space="preserve">
+    <value>असाइनमेंट हटाएँ</value>
+  </data>
+  <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>पीछे</value>
+  </data>
+  <data name="PlatformLabel.Text" xml:space="preserve">
+    <value>प्लैटफ़ॉर्म: </value>
+  </data>
+  <data name="TechnologiesLabel.Text" xml:space="preserve">
+    <value>तकनीकें: </value>
+  </data>
+  <data name="SettingsCountLabel.Text" xml:space="preserve">
+    <value>सेटिंग्स: </value>
+  </data>
+  <data name="PolicyIdLabel.Text" xml:space="preserve">
+    <value>नीति आईडी: </value>
+  </data>
+  <data name="RemoveAllAssignmentsButton.Content" xml:space="preserve">
+    <value>सभी असाइनमेंट हटाएँ</value>
+  </data>
+  <data name="AddAssignmentButton.Content" xml:space="preserve">
+    <value>असाइनमेंट जोड़ें</value>
+  </data>
+  <data name="AllUsersText.Text" xml:space="preserve">
+    <value>सभी उपयोगकर्ता</value>
+  </data>
+  <data name="AllDevicesText.Text" xml:space="preserve">
+    <value>सभी डिवाइस</value>
+  </data>
+  <data name="AssignmentTargetsLabel.Text" xml:space="preserve">
+    <value>असाइनमेंट के लक्ष्य: </value>
+  </data>
+  <data name="AssignmentTargetHeader.Text" xml:space="preserve">
+    <value>असाइनमेंट का लक्ष्य</value>
+  </data>
+  <data name="AssignmentDetailsHeader.Text" xml:space="preserve">
+    <value>असाइनमेंट का विवरण</value>
+  </data>
+  <data name="OpenUrlButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>URL खोलें</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.Text" xml:space="preserve">
+    <value>बारीकी से समायोजित करें</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
+    <value>पहले बनाई गई सिस्टम स्थिति की बैकअप फ़ाइल की समीक्षा करें, उसमें बदलाव करें और उन्हें सिस्टम पर लागू किए बिना उसी फ़ाइल में सहेजें।</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
+    <value>पहले बनाई गई सिस्टम स्थिति की बैकअप फ़ाइल की समीक्षा करें, उसमें बदलाव करें और उन्हें सिस्टम पर लागू किए बिना उसी फ़ाइल में सहेजें।</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>रद्द करें</value>
+  </data>
+  <data name="VerificationResultsHeader.Text" xml:space="preserve">
+    <value>सत्यापन के परिणाम</value>
+  </data>
+  <data name="VerificationTotalItemsLabel.Text" xml:space="preserve">
+    <value>कुल आइटम:</value>
+  </data>
+  <data name="CompliantLabel.Text" xml:space="preserve">
+    <value>अनुपालक:</value>
+  </data>
+  <data name="NonCompliantLabel.Text" xml:space="preserve">
+    <value>गैर-अनुपालक:</value>
+  </data>
+  <data name="ComplianceScoreLabel.Text" xml:space="preserve">
+    <value>अनुपालन स्कोर</value>
+  </data>
+  <data name="AwesomeButton.Content" xml:space="preserve">
+    <value>बहुत बढ़िया!</value>
+  </data>
+  <data name="StateFieldLabel.Text" xml:space="preserve">
+    <value>स्थिति:</value>
+  </data>
+  <data name="NotConfiguredItem.Content" xml:space="preserve">
+    <value>कॉन्फ़िगर नहीं किया गया</value>
+  </data>
+  <data name="BlockItem.Content" xml:space="preserve">
+    <value>ब्लॉक करें</value>
+  </data>
+  <data name="AuditItem.Content" xml:space="preserve">
+    <value>ऑडिट करें</value>
+  </data>
+  <data name="WarnItem.Content" xml:space="preserve">
+    <value>चेतावनी दें</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.Content" xml:space="preserve">
+    <value>अमान्य चेन शामिल करें</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>जब Windows ऐसी पूर्ण और मान्य चेन नहीं बना पाता जिस पर सिस्टम भरोसा करता हो, तब भी प्रमाणपत्र शामिल करें।</value>
+  </data>
+  <data name="PKCS7MessageLabel.Text" xml:space="preserve">
+    <value>PKCS7 संदेश:</value>
+  </data>
+  <data name="CertificateContentTypeLabel.Text" xml:space="preserve">
+    <value>  सामग्री का प्रकार: '1.3.6.1.4.1.311.10.1' विश्वसनीय प्रमाणपत्रों की सूची</value>
+  </data>
+  <data name="CertificateTrustListLabel.Text" xml:space="preserve">
+    <value>विश्वसनीय प्रमाणपत्रों की सूची:</value>
+  </data>
+  <data name="CertificateVersionLabel.Text" xml:space="preserve">
+    <value>संस्करण:</value>
+  </data>
+  <data name="CertificateUsageEntriesLabel.Text" xml:space="preserve">
+    <value>उपयोग की प्रविष्टियाँ:</value>
+  </data>
+  <data name="CertificateUsageLabel.Text" xml:space="preserve">
+    <value>उपयोग:</value>
+  </data>
+  <data name="CertificateSequenceNumberLabel.Text" xml:space="preserve">
+    <value>अनुक्रम संख्या:</value>
+  </data>
+  <data name="CertificateThisUpdateLabel.Text" xml:space="preserve">
+    <value>वर्तमान अपडेट:</value>
+  </data>
+  <data name="CertificateNextUpdateLabel.Text" xml:space="preserve">
+    <value>अगला अपडेट:</value>
+  </data>
+  <data name="CertificateSubjectAlgorithmLabel.Text" xml:space="preserve">
+    <value>विषय का एल्गोरिदम:</value>
+  </data>
+  <data name="CertificateAlgorithmOidLabel.Text" xml:space="preserve">
+    <value>एल्गोरिदम की ऑब्जेक्ट आईडी:</value>
+  </data>
+  <data name="CertificateAlgorithmParametersLabel.Text" xml:space="preserve">
+    <value>एल्गोरिदम के पैरामीटर:</value>
+  </data>
+  <data name="CTLEntriesLabel.Text" xml:space="preserve">
+    <value>CTL प्रविष्टियाँ:</value>
+  </data>
+  <data name="IPv4SourceLink.Content" xml:space="preserve">
+    <value>IPv4 स्रोत</value>
+  </data>
+  <data name="IPv6SourceLink.Content" xml:space="preserve">
+    <value>IPv6 स्रोत</value>
+  </data>
+  <data name="EdgeManagementTab.Header" xml:space="preserve">
+    <value>प्रबंधन</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Header" xml:space="preserve">
+    <value>HTTPS पर DNS की नीतियाँ प्रबंधित करें</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Description" xml:space="preserve">
+    <value>“ताज़ा करें” कंप्यूटर की मौजूदा नीतियों के आधार पर नीचे के नियंत्रण भरता है और बिना सहेजे बदलावों को बदल देता है। “लागू करें” से चुना हुआ मोड और रिज़ॉल्वर टेम्पलेट सहेजे जाते हैं।</value>
+  </data>
+  <data name="EdgeDnsModeCard.Header" xml:space="preserve">
+    <value>HTTPS पर DNS का मोड</value>
+  </data>
+  <data name="EdgeDnsModeCard.Description" xml:space="preserve">
+    <value>automatic मोड असुरक्षित कनेक्शन पर लौटने देता है। secure मोड में रिज़ॉल्वर टेम्पलेट ज़रूरी है और DoH त्रुटि होने पर DNS नाम समाधान विफल हो जाता है। off मोड DoH को बंद करता है।</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Header" xml:space="preserve">
+    <value>HTTPS पर DNS के रिज़ॉल्वर टेम्पलेट</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Description" xml:space="preserve">
+    <value>एक या अधिक HTTPS URI टेम्पलेट दर्ज करें और उन्हें स्पेस या नई लाइन से अलग करें। dns वेरिएबल होने पर Edge, GET का उपयोग करता है, अन्यथा POST का। इसे खाली छोड़ने से टेम्पलेट नीति हट जाती है। secure मोड में इसे खाली नहीं छोड़ सकते।</value>
+  </data>
+  <data name="EnableText.Text" xml:space="preserve">
+    <value>सक्षम करें</value>
+  </data>
+  <data name="DisableText.Text" xml:space="preserve">
+    <value>अक्षम करें</value>
+  </data>
+  <data name="DescriptionFieldLabel.Text" xml:space="preserve">
+    <value>विवरण:</value>
+  </data>
+  <data name="FilterByStatusText.Text" xml:space="preserve">
+    <value>स्थिति के अनुसार फ़िल्टर करें</value>
+  </data>
+  <data name="NotPresentStateText.Text" xml:space="preserve">
+    <value>मौजूद नहीं</value>
+  </data>
+  <data name="UninstallPendingStateText.Text" xml:space="preserve">
+    <value>अनइंस्टॉल लंबित</value>
+  </data>
+  <data name="StagedStateText.Text" xml:space="preserve">
+    <value>इंस्टॉल के लिए तैयार</value>
+  </data>
+  <data name="RemovedStateText.Text" xml:space="preserve">
+    <value>हटाया गया</value>
+  </data>
+  <data name="InstallPendingStateText.Text" xml:space="preserve">
+    <value>इंस्टॉल लंबित</value>
+  </data>
+  <data name="SupersededStateText.Text" xml:space="preserve">
+    <value>प्रतिस्थापित</value>
+  </data>
+  <data name="PartiallyInstalledStateText.Text" xml:space="preserve">
+    <value>आंशिक रूप से इंस्टॉल किया गया</value>
+  </data>
+  <data name="NotAvailableOnSystemText.Text" xml:space="preserve">
+    <value>सिस्टम पर उपलब्ध नहीं</value>
+  </data>
+  <data name="SelectionText.Text" xml:space="preserve">
+    <value>चयन</value>
+  </data>
+  <data name="ClearUpdatesButton.Content" xml:space="preserve">
+    <value>साफ़ करें</value>
+  </data>
+  <data name="UpdateChangedLabel.Text" xml:space="preserve">
+    <value>बदलाव की तारीख:</value>
+  </data>
+  <data name="UpdateRequiresRebootLabel.Text" xml:space="preserve">
+    <value>पुनरारंभ आवश्यक:</value>
+  </data>
+  <data name="UpdateOverviewHeading.Text" xml:space="preserve">
+    <value>अवलोकन</value>
+  </data>
+  <data name="UpdatePriorityLabel.Text" xml:space="preserve">
+    <value>प्राथमिकता</value>
+  </data>
+  <data name="UpdateMinSizeLabel.Text" xml:space="preserve">
+    <value>न्यूनतम आकार</value>
+  </data>
+  <data name="UpdateMaxSizeLabel.Text" xml:space="preserve">
+    <value>अधिकतम आकार</value>
+  </data>
+  <data name="UpdateDeadlineLabel.Text" xml:space="preserve">
+    <value>समय सीमा</value>
+  </data>
+  <data name="UpdateMandatoryLabel.Text" xml:space="preserve">
+    <value>अनिवार्य</value>
+  </data>
+  <data name="UpdateBetaLabel.Text" xml:space="preserve">
+    <value>बीटा</value>
+  </data>
+  <data name="UpdateBrowseOnlyLabel.Text" xml:space="preserve">
+    <value>केवल ब्राउज़ करने के लिए</value>
+  </data>
+  <data name="UpdateEulaAcceptedLabel.Text" xml:space="preserve">
+    <value>EULA स्वीकार किया गया</value>
+  </data>
+  <data name="UpdateRequiresSourceLabel.Text" xml:space="preserve">
+    <value>स्रोत आवश्यक</value>
+  </data>
+  <data name="UpdateAutoSelectLabel.Text" xml:space="preserve">
+    <value>अपने आप चुनें</value>
+  </data>
+  <data name="UpdateSeverityLabel.Text" xml:space="preserve">
+    <value>गंभीरता</value>
+  </data>
+  <data name="UpdateRevisionLabel.Text" xml:space="preserve">
+    <value>संशोधन</value>
+  </data>
+  <data name="UpdateUninstallableLabel.Text" xml:space="preserve">
+    <value>अनइंस्टॉल किया जा सकता है</value>
+  </data>
+  <data name="UpdateRecommendedCpuLabel.Text" xml:space="preserve">
+    <value>अनुशंसित CPU</value>
+  </data>
+  <data name="UpdateRecommendedMemoryLabel.Text" xml:space="preserve">
+    <value>अनुशंसित मेमोरी</value>
+  </data>
+  <data name="UpdateRecommendedDiskLabel.Text" xml:space="preserve">
+    <value>अनुशंसित डिस्क स्थान</value>
+  </data>
+  <data name="UpdateAutoDownloadLabel.Text" xml:space="preserve">
+    <value>स्वचालित डाउनलोड</value>
+  </data>
+  <data name="UpdateAutoSelectionLabel.Text" xml:space="preserve">
+    <value>स्वचालित चयन</value>
+  </data>
+  <data name="UpdateIdLabel.Text" xml:space="preserve">
+    <value>अपडेट आईडी</value>
+  </data>
+  <data name="UpdateSupportUrlLabel.Text" xml:space="preserve">
+    <value>समर्थन URL</value>
+  </data>
+  <data name="UpdateClassificationHeading.Text" xml:space="preserve">
+    <value>वर्गीकरण और सामग्री</value>
+  </data>
+  <data name="UpdateBulletinsLabel.Text" xml:space="preserve">
+    <value>बुलेटिन</value>
+  </data>
+  <data name="UpdateLanguagesLabel.Text" xml:space="preserve">
+    <value>भाषाएँ</value>
+  </data>
+  <data name="UpdateSupersededIdsLabel.Text" xml:space="preserve">
+    <value>प्रतिस्थापित अपडेट की आईडी</value>
+  </data>
+  <data name="UpdateMoreInfoUrlsLabel.Text" xml:space="preserve">
+    <value>अधिक जानकारी के URL</value>
+  </data>
+  <data name="UpdateCategoriesLabel.Text" xml:space="preserve">
+    <value>श्रेणियाँ</value>
+  </data>
+  <data name="UpdateBundledUpdatesLabel.Text" xml:space="preserve">
+    <value>बंडल में शामिल अपडेट</value>
+  </data>
+  <data name="UpdateDownloadContentsLabel.Text" xml:space="preserve">
+    <value>डाउनलोड की सामग्री</value>
+  </data>
+  <data name="UpdateHandlerIdLabel.Text" xml:space="preserve">
+    <value>हैंडलर आईडी</value>
+  </data>
+  <data name="UpdateReleaseNotesLabel.Text" xml:space="preserve">
+    <value>रिलीज़ नोट्स</value>
+  </data>
+  <data name="UpdateUninstallNotesLabel.Text" xml:space="preserve">
+    <value>अनइंस्टॉल करने के नोट्स</value>
+  </data>
+  <data name="UpdateUninstallStepsLabel.Text" xml:space="preserve">
+    <value>अनइंस्टॉल करने के चरण</value>
+  </data>
+  <data name="UpdateEulaTextLabel.Text" xml:space="preserve">
+    <value>EULA का पाठ</value>
+  </data>
+  <data name="UpdateDriverDetailsLabel.Text" xml:space="preserve">
+    <value>ड्राइवर का विवरण</value>
+  </data>
+  <data name="UpdateBehaviorHeading.Text" xml:space="preserve">
+    <value>व्यवहार और विवरण</value>
+  </data>
+  <data name="UpdateInstallBehaviorLabel.Text" xml:space="preserve">
+    <value>इंस्टॉल के दौरान व्यवहार</value>
+  </data>
+  <data name="UpdateUninstallBehaviorLabel.Text" xml:space="preserve">
+    <value>अनइंस्टॉल के दौरान व्यवहार</value>
+  </data>
+  <data name="NoUpdatesLoadedText.Text" xml:space="preserve">
+    <value>कोई अपडेट लोड नहीं हुआ</value>
+  </data>
+  <data name="RetrieveUpdatesHint.Text" xml:space="preserve">
+    <value>उपलब्ध Windows अपडेट पाने के लिए “अपडेट प्राप्त करें” पर क्लिक करें।</value>
+  </data>
+  <data name="ChangeLocationText.Text" xml:space="preserve">
+    <value>स्थान बदलें</value>
+  </data>
+  <data name="RestoreDefaultText.Text" xml:space="preserve">
+    <value>डिफ़ॉल्ट पुनर्स्थापित करें</value>
+  </data>
+  <data name="SandboxRamNumberBox.Header" xml:space="preserve">
+    <value>कस्टम RAM (MB)</value>
+  </data>
+  <data name="SandboxDisableInternetText.Text" xml:space="preserve">
+    <value>इंटरनेट एक्सेस अक्षम करें</value>
+  </data>
+  <data name="SandboxDisableInternetDescription.Text" xml:space="preserve">
+    <value>सैंडबॉक्स पर हमले की संभावनाएँ कम करने के लिए उसमें नेटवर्किंग अक्षम करता है।</value>
+  </data>
+  <data name="SandboxVGpuText.Text" xml:space="preserve">
+    <value>vGPU सक्षम करें</value>
+  </data>
+  <data name="SandboxVGpuDescription.Text" xml:space="preserve">
+    <value>सैंडबॉक्स के साथ GPU साझा करने देता है। अक्षम होने पर Windows Sandbox इसके बजाय सॉफ़्टवेयर रेंडरिंग का उपयोग करता है।</value>
+  </data>
+  <data name="SandboxClipboardText.Text" xml:space="preserve">
+    <value>क्लिपबोर्ड रीडायरेक्शन सक्षम करें</value>
+  </data>
+  <data name="SandboxClipboardDescription.Text" xml:space="preserve">
+    <value>होस्ट का क्लिपबोर्ड सैंडबॉक्स के साथ साझा करता है ताकि टेक्स्ट और फ़ाइलें दोनों ओर पेस्ट की जा सकें।</value>
+  </data>
+  <data name="SandboxAudioInputText.Text" xml:space="preserve">
+    <value>ऑडियो इनपुट सक्षम करें</value>
+  </data>
+  <data name="SandboxAudioInputDescription.Text" xml:space="preserve">
+    <value>ऑडियो कैप्चर करने वाले ऐप के लिए होस्ट के माइक्रोफ़ोन का इनपुट सैंडबॉक्स के साथ साझा करता है।</value>
+  </data>
+  <data name="SandboxVideoInputText.Text" xml:space="preserve">
+    <value>वीडियो इनपुट सक्षम करें</value>
+  </data>
+  <data name="SandboxVideoInputDescription.Text" xml:space="preserve">
+    <value>वीडियो इनपुट की ज़रूरत वाले ऐप के लिए होस्ट का वेबकैम सैंडबॉक्स के साथ साझा करता है।</value>
+  </data>
+  <data name="SandboxPrinterText.Text" xml:space="preserve">
+    <value>प्रिंटर रीडायरेक्शन सक्षम करें</value>
+  </data>
+  <data name="SandboxPrinterDescription.Text" xml:space="preserve">
+    <value>होस्ट के प्रिंटर सैंडबॉक्स के साथ साझा करता है ताकि उसमें चलने वाले ऐप इन्हें देख सकें।</value>
+  </data>
+  <data name="SandboxProtectedClientText.Text" xml:space="preserve">
+    <value>सुरक्षित क्लाइंट मोड सक्षम करें</value>
+  </data>
+  <data name="SandboxProtectedClientDescription.Text" xml:space="preserve">
+    <value>AppContainer आइसोलेशन का उपयोग करके RDP सत्र की सुरक्षा सेटिंग्स को बढ़ाकर Windows Sandbox चलाता है।</value>
+  </data>
+  <data name="SandboxExecutableComboBox.PlaceholderText" xml:space="preserve">
+    <value>चुने गए फ़ोल्डर में मुख्य निष्पादन योग्य फ़ाइल चुनें।</value>
+  </data>
+  <data name="SandboxReadOnlyFolderToggle.Header" xml:space="preserve">
+    <value>होस्ट के चुने गए फ़ोल्डर को केवल पढ़ने के लिए मैप करें</value>
+  </data>
+  <data name="SandboxAutoLaunchToggle.Header" xml:space="preserve">
+    <value>सैंडबॉक्स शुरू होते ही चुना गया प्रोग्राम अपने आप चलाएँ</value>
+  </data>
+  <data name="SandboxPowerShellHeading.Text" xml:space="preserve">
+    <value>स्टार्टअप के लिए कस्टम PowerShell कोड</value>
+  </data>
+  <data name="SandboxPowerShellDescription.Text" xml:space="preserve">
+    <value>सैंडबॉक्स शुरू होने पर आप कस्टम PowerShell कोड चला सकते हैं। यदि किसी मैप किए गए प्रोग्राम को अपने आप चलने के लिए सेट किया है, तो चुनें कि कस्टम कोड उसके शुरू होने से पहले चले या बाद में।</value>
+  </data>
+  <data name="SandboxPowerShellToggle.Header" xml:space="preserve">
+    <value>सैंडबॉक्स शुरू होने पर कस्टम PowerShell कोड चलाएँ</value>
+  </data>
+  <data name="SandboxNameLabel.Text" xml:space="preserve">
+    <value>सैंडबॉक्स नाम</value>
+  </data>
+  <data name="SandboxMappedProgramLabel.Text" xml:space="preserve">
+    <value>मैप किया गया प्रोग्राम</value>
+  </data>
+  <data name="SandboxPowerShellLabel.Text" xml:space="preserve">
+    <value>कस्टम PowerShell</value>
+  </data>
+  <data name="DateLabel.Text" xml:space="preserve">
+    <value>दिनांक</value>
+  </data>
+  <data name="SortByLabel.Text" xml:space="preserve">
+    <value>इसके अनुसार क्रमबद्ध करें:</value>
+  </data>
+  <data name="ServiceStateSortItem.Content" xml:space="preserve">
+    <value>स्थिति</value>
+  </data>
+  <data name="ServiceStartTypeSortItem.Content" xml:space="preserve">
+    <value>स्टार्टअप प्रकार</value>
+  </data>
+  <data name="ToggleSortOrderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>आरोही और अवरोही क्रम के बीच स्विच करें</value>
+  </data>
+  <data name="AdvancedFiltersHeader.Text" xml:space="preserve">
+    <value>उन्नत फ़िल्टर</value>
+  </data>
+  <data name="AllFiltersButton.Content" xml:space="preserve">
+    <value>सभी</value>
+  </data>
+  <data name="AllFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>सभी का चयन करें</value>
+  </data>
+  <data name="NoFiltersButton.Content" xml:space="preserve">
+    <value>कोई नहीं</value>
+  </data>
+  <data name="NoFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>सभी का चयन हटाएँ</value>
+  </data>
+  <data name="DynamicFilterCountsToggle.Header" xml:space="preserve">
+    <value>हर फ़िल्टर के लिए बदलती हुई संख्या</value>
+  </data>
+  <data name="ServiceStateControlText.Text" xml:space="preserve">
+    <value>स्थिति नियंत्रण</value>
+  </data>
+  <data name="StopText.Text" xml:space="preserve">
+    <value>रोकें</value>
+  </data>
+  <data name="PauseText.Text" xml:space="preserve">
+    <value>विराम दें</value>
+  </data>
+  <data name="ResumeText.Text" xml:space="preserve">
+    <value>फिर शुरू करें</value>
+  </data>
+  <data name="RestartText.Text" xml:space="preserve">
+    <value>पुनरारंभ करें</value>
+  </data>
+  <data name="OpenInRegistryText.Text" xml:space="preserve">
+    <value>रजिस्ट्री में खोलें</value>
+  </data>
+  <data name="BrowseText.Text" xml:space="preserve">
+    <value>ब्राउज़ करें</value>
+  </data>
+  <data name="SearchText.Text" xml:space="preserve">
+    <value>खोजें</value>
+  </data>
+  <data name="SecurityText.Text" xml:space="preserve">
+    <value>सुरक्षा</value>
+  </data>
+  <data name="DeleteServiceText.Text" xml:space="preserve">
+    <value>सेवा हटाएँ</value>
+  </data>
+  <data name="ServiceExecutableLabel.Text" xml:space="preserve">
+    <value>निष्पादन योग्य फ़ाइल:</value>
+  </data>
+  <data name="ServiceConfigurationDetailsTab.Text" xml:space="preserve">
+    <value>कॉन्फ़िगरेशन विवरण</value>
+  </data>
+  <data name="ServicePeMetadataTab.Text" xml:space="preserve">
+    <value>पोर्टेबल एक्ज़ीक्यूटेबल (PE) मेटाडेटा</value>
+  </data>
+  <data name="CopyDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>विवरण कॉपी करें</value>
+  </data>
+  <data name="ServiceRawPathLabel.Text" xml:space="preserve">
+    <value>मूल पथ</value>
+  </data>
+  <data name="CopyRawPathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>मूल पथ कॉपी करें</value>
+  </data>
+  <data name="ServiceProcessIdLabel.Text" xml:space="preserve">
+    <value>प्रक्रिया आईडी (PID)</value>
+  </data>
+  <data name="CopyProcessIdButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>प्रक्रिया आईडी कॉपी करें</value>
+  </data>
+  <data name="ServiceStartTypeLabel.Text" xml:space="preserve">
+    <value>स्टार्टअप प्रकार</value>
+  </data>
+  <data name="SaveServiceConfigurationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>कॉन्फ़िगरेशन सहेजें</value>
+  </data>
+  <data name="CopyServiceSelectionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>चयन कॉपी करें</value>
+  </data>
+  <data name="ServiceTypeLabel.Text" xml:space="preserve">
+    <value>सेवा का प्रकार</value>
+  </data>
+  <data name="ServiceErrorControlLabel.Text" xml:space="preserve">
+    <value>त्रुटि नियंत्रण</value>
+  </data>
+  <data name="ServiceLaunchProtectedLabel.Text" xml:space="preserve">
+    <value>सुरक्षित लॉन्च</value>
+  </data>
+  <data name="ServiceGroupLabel.Text" xml:space="preserve">
+    <value>सेवा समूह</value>
+  </data>
+  <data name="CopyServiceGroupButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>सेवा समूह कॉपी करें</value>
+  </data>
+  <data name="ServiceAccountLabel.Text" xml:space="preserve">
+    <value>सेवा चलाने वाला खाता</value>
+  </data>
+  <data name="CopyServiceAccountButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>सेवा चलाने वाला खाता कॉपी करें</value>
+  </data>
+  <data name="ServiceExecutablePathLabel.Text" xml:space="preserve">
+    <value>निष्पादन योग्य फ़ाइल का पथ</value>
+  </data>
+  <data name="FileSecurityButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>फ़ाइल सुरक्षा</value>
+  </data>
+  <data name="CopyExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>निष्पादन योग्य फ़ाइल का पथ कॉपी करें</value>
+  </data>
+  <data name="ServiceFlagsLabel.Text" xml:space="preserve">
+    <value>सेवा फ़्लैग</value>
+  </data>
+  <data name="CopyServiceFlagsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>सेवा फ़्लैग कॉपी करें</value>
+  </data>
+  <data name="ServiceControlsAcceptedLabel.Text" xml:space="preserve">
+    <value>स्वीकृत नियंत्रण</value>
+  </data>
+  <data name="CopyControlsAcceptedButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>स्वीकृत नियंत्रण कॉपी करें</value>
+  </data>
+  <data name="CopyDependenciesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>निर्भरताएँ कॉपी करें</value>
+  </data>
+  <data name="ServiceSidTypeLabel.Text" xml:space="preserve">
+    <value>सेवा का SID प्रकार</value>
+  </data>
+  <data name="CopyServiceSidTypeButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>सेवा का SID प्रकार कॉपी करें</value>
+  </data>
+  <data name="ServicePrivilegesLabel.Text" xml:space="preserve">
+    <value>आवश्यक विशेषाधिकार</value>
+  </data>
+  <data name="CopyRequiredPrivilegesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>आवश्यक विशेषाधिकार कॉपी करें</value>
+  </data>
+  <data name="ServicePreShutdownTimeoutLabel.Text" xml:space="preserve">
+    <value>शटडाउन से पहले की समय सीमा</value>
+  </data>
+  <data name="CopyPreShutdownTimeoutButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>शटडाउन से पहले की समय सीमा कॉपी करें</value>
+  </data>
+  <data name="ServiceExitCodesLabel.Text" xml:space="preserve">
+    <value>निकास कोड</value>
+  </data>
+  <data name="CopyExitCodesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>निकास कोड कॉपी करें</value>
+  </data>
+  <data name="ServiceTriggersLabel.Text" xml:space="preserve">
+    <value>ट्रिगर</value>
+  </data>
+  <data name="CopyTriggersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ट्रिगर कॉपी करें</value>
+  </data>
+  <data name="ServiceFailureActionsLabel.Text" xml:space="preserve">
+    <value>विफलता पर कार्रवाइयाँ</value>
+  </data>
+  <data name="CopyFailureActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>विफलता पर कार्रवाइयाँ कॉपी करें</value>
+  </data>
+  <data name="ServiceFileDescriptionLabel.Text" xml:space="preserve">
+    <value>फ़ाइल का विवरण</value>
+  </data>
+  <data name="CopyFileDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>फ़ाइल का विवरण कॉपी करें</value>
+  </data>
+  <data name="ServiceCompanyNameLabel.Text" xml:space="preserve">
+    <value>कंपनी का नाम</value>
+  </data>
+  <data name="CopyCompanyNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>कंपनी का नाम कॉपी करें</value>
+  </data>
+  <data name="ServiceProductNameLabel.Text" xml:space="preserve">
+    <value>उत्पाद का नाम</value>
+  </data>
+  <data name="CopyProductNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>उत्पाद का नाम कॉपी करें</value>
+  </data>
+  <data name="ServiceFileVersionLabel.Text" xml:space="preserve">
+    <value>फ़ाइल का संस्करण</value>
+  </data>
+  <data name="CopyFileVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>फ़ाइल का संस्करण कॉपी करें</value>
+  </data>
+  <data name="ServiceProductVersionLabel.Text" xml:space="preserve">
+    <value>उत्पाद का संस्करण</value>
+  </data>
+  <data name="CopyProductVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>उत्पाद का संस्करण कॉपी करें</value>
+  </data>
+  <data name="ServiceOriginalNameLabel.Text" xml:space="preserve">
+    <value>मूल नाम</value>
+  </data>
+  <data name="CopyOriginalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>मूल नाम कॉपी करें</value>
+  </data>
+  <data name="ServiceInternalNameLabel.Text" xml:space="preserve">
+    <value>आंतरिक नाम</value>
+  </data>
+  <data name="CopyInternalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>आंतरिक नाम कॉपी करें</value>
+  </data>
+  <data name="ServiceCopyrightLabel.Text" xml:space="preserve">
+    <value>कॉपीराइट</value>
+  </data>
+  <data name="CopyCopyrightButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>कॉपीराइट कॉपी करें</value>
+  </data>
+  <data name="ServiceTrademarksLabel.Text" xml:space="preserve">
+    <value>ट्रेडमार्क</value>
+  </data>
+  <data name="CopyTrademarksButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ट्रेडमार्क कॉपी करें</value>
+  </data>
+  <data name="ServiceCommentsLabel.Text" xml:space="preserve">
+    <value>टिप्पणियाँ</value>
+  </data>
+  <data name="CopyCommentsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>टिप्पणियाँ कॉपी करें</value>
+  </data>
+  <data name="ServicePrivateBuildLabel.Text" xml:space="preserve">
+    <value>निजी बिल्ड</value>
+  </data>
+  <data name="CopyPrivateBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>निजी बिल्ड कॉपी करें</value>
+  </data>
+  <data name="ServiceSpecialBuildLabel.Text" xml:space="preserve">
+    <value>विशेष बिल्ड</value>
+  </data>
+  <data name="CopySpecialBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>विशेष बिल्ड कॉपी करें</value>
+  </data>
+  <data name="NoServicesLoadedText.Text" xml:space="preserve">
+    <value>कोई सेवा लोड नहीं हुई</value>
+  </data>
+  <data name="LoadServicesHint.Text" xml:space="preserve">
+    <value>सिस्टम सेवाओं की सूची पाने के लिए “सेवाएँ लोड करें” पर क्लिक करें।</value>
+  </data>
+  <data name="ThinAcrylicBackdropItem.Content" xml:space="preserve">
+    <value>पतला ऐक्रेलिक</value>
+  </data>
+  <data name="CustomMicaBackdropItem.Content" xml:space="preserve">
+    <value>कस्टम माइका</value>
+  </data>
+  <data name="CustomBlurBackdropItem.Content" xml:space="preserve">
+    <value>कस्टम धुंधलापन</value>
+  </data>
+  <data name="SystemThemeItem.Content" xml:space="preserve">
+    <value>सिस्टम की सेटिंग का उपयोग करें</value>
+  </data>
+  <data name="DarkThemeItem.Content" xml:space="preserve">
+    <value>गहरा</value>
+  </data>
+  <data name="LightThemeItem.Content" xml:space="preserve">
+    <value>हल्का</value>
+  </data>
+  <data name="AnimatedIconsItem.Content" xml:space="preserve">
+    <value>एनिमेटेड</value>
+  </data>
+  <data name="AccentIconsItem.Content" xml:space="preserve">
+    <value>Windows का एक्सेंट रंग</value>
+  </data>
+  <data name="MonochromeIconsItem.Content" xml:space="preserve">
+    <value>एकरंगी</value>
+  </data>
+  <data name="LeftNavigationItem.Content" xml:space="preserve">
+    <value>बाएँ</value>
+  </data>
+  <data name="TopNavigationItem.Content" xml:space="preserve">
+    <value>ऊपर</value>
+  </data>
+  <data name="RainbowBorderItem.Content" xml:space="preserve">
+    <value>इंद्रधनुष</value>
+  </data>
+  <data name="CustomColorBorderItem.Content" xml:space="preserve">
+    <value>कस्टम रंग</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Header" xml:space="preserve">
+    <value>अतिरिक्त भाषा पैक 1 ऐड-ऑन</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Description" xml:space="preserve">
+    <value>इन अतिरिक्त भाषाओं का समर्थन जोड़ता है: यूक्रेनी, फ़ारसी, इतालवी, मंदारिन चीनी, इंडोनेशियाई और थाई।</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OnContent" xml:space="preserve">
+    <value>जोड़ा गया</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OffContent" xml:space="preserve">
+    <value>नहीं जोड़ा गया</value>
+  </data>
+  <data name="Icons8WebsiteHyperLinkButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>अस्वीकरण: इस ओपन-सोर्स ऐप में उपयोग किए गए Icons8 के ग्राफ़िक्स का लाइसेंस केवल इसी ऐप के लिए है। Icons8 के मान्य लाइसेंस के बिना इन ग्राफ़िक्स को निकालना, कॉपी करना या दोबारा उपयोग करना सख़्त मना है। अपने प्रोजेक्ट में इन्हें शामिल करने के लिए आपको सीधे Icons8 से उपयुक्त लाइसेंस लेना होगा।</value>
+  </data>
+  <data name="TemporaryPathText.Text" xml:space="preserve">
+    <value>अस्थायी पथ</value>
+  </data>
+  <data name="SharedLocalPathText.Text" xml:space="preserve">
+    <value>साझा स्थानीय पथ</value>
+  </data>
+  <data name="MachinePathText.Text" xml:space="preserve">
+    <value>कंप्यूटर का पथ</value>
+  </data>
+  <data name="LocalCachePathText.Text" xml:space="preserve">
+    <value>स्थानीय कैश का पथ</value>
+  </data>
+  <data name="LocalPathText.Text" xml:space="preserve">
+    <value>स्थानीय पथ</value>
+  </data>
+  <data name="PackageInstallationExpander.Header" xml:space="preserve">
+    <value>पैकेज इंस्टॉलेशन</value>
+  </data>
+  <data name="PackageInstallationExpander.Description" xml:space="preserve">
+    <value>मौजूदा इंस्टॉलेशन विकल्पों से चुना हुआ पैकेज इंस्टॉल करें।</value>
+  </data>
+  <data name="PackageInstallationExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>पैकेज इंस्टॉलेशन</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Header" xml:space="preserve">
+    <value>पैकेज के हस्ताक्षर हटाएँ</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Description" xml:space="preserve">
+    <value>बिना हस्ताक्षर वाली कॉपी बनाएँ। चाहें तो एम्बेड किए गए पैकेज के हस्ताक्षर भी हटाएँ।</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>पैकेज के हस्ताक्षर हटाएँ</value>
+  </data>
+  <data name="SaveUnsignedCopyButton.Content" xml:space="preserve">
+    <value>बिना हस्ताक्षर वाली कॉपी सहेजें</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Header" xml:space="preserve">
+    <value>अंदर के पैकेज के हस्ताक्षर हटाएँ</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Description" xml:space="preserve">
+    <value>“बंद” करने पर केवल बंडल के हस्ताक्षर हटते हैं। “चालू” करने पर एम्बेड किए गए पेलोड पैकेज के हस्ताक्षर भी हटते हैं। यह केवल MSIXBundle फ़ाइलों पर लागू होता है।</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OnContent" xml:space="preserve">
+    <value>चालू</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OffContent" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.AutomationProperties.Name" xml:space="preserve">
+    <value>बंडल में शामिल पैकेज के हस्ताक्षर हटाएँ</value>
+  </data>
+  <data name="PackageExplorerExpander.Header" xml:space="preserve">
+    <value>पैकेज एक्सप्लोरर</value>
+  </data>
+  <data name="PackageExplorerExpander.Description" xml:space="preserve">
+    <value>एम्बेड किए गए पैकेज की फ़ाइलों सहित पैकेज की सामग्री केवल पढ़ने के मोड में देखें।</value>
+  </data>
+  <data name="PackageExplorerExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>पैकेज एक्सप्लोरर</value>
+  </data>
+  <data name="SelectPackageToExploreText.Text" xml:space="preserve">
+    <value>देखने के लिए पैकेज चुनें</value>
+  </data>
+  <data name="PackageExplorerHint.Text" xml:space="preserve">
+    <value>फ़ाइलें, फ़ोल्डर और एम्बेड किए गए पैकेज देखने के लिए MSIX या MSIXBundle चुनें।</value>
+  </data>
+  <data name="PackageContentsTree.AutomationProperties.Name" xml:space="preserve">
+    <value>पैकेज की सामग्री</value>
+  </data>
+  <data name="PackageVersionsExpander.Header" xml:space="preserve">
+    <value>पैकेज के संस्करण</value>
+  </data>
+  <data name="PackageVersionsExpander.Description" xml:space="preserve">
+    <value>चुनी हुई फ़ाइल में एक बार में एक संस्करण संपादित करें। “सहेजें” दबाने पर फ़ाइल दोबारा बनाने और सत्यापन के बाद ही लिखी जाती है। अन्य आंतरिक पैकेज और बिना सहेजे संस्करण नहीं बदलते। संशोधित पैकेज पर हस्ताक्षर नहीं होते।</value>
+  </data>
+  <data name="PackageVersionsExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>पैकेज के संस्करण</value>
+  </data>
+  <data name="SelectPackageToEditText.Text" xml:space="preserve">
+    <value>संस्करण संपादित करने के लिए पैकेज चुनें</value>
+  </data>
+  <data name="PackageVersionsHint.Text" xml:space="preserve">
+    <value>संस्करण लोड करने के लिए MSIX या MSIXBundle चुनें।</value>
+  </data>
+  <data name="SavePackageVersionButton.Content" xml:space="preserve">
+    <value>सहेजें</value>
+  </data>
+  <data name="SavePackageVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>सत्यापन के बाद चुनी हुई फ़ाइल में केवल यह संस्करण सहेजें।</value>
+  </data>
+  <data name="UnsignedPackageExpander.Header" xml:space="preserve">
+    <value>बिना हस्ताक्षर वाला MSIX पैकेज बनाएँ</value>
+  </data>
+  <data name="UnsignedPackageExpander.Description" xml:space="preserve">
+    <value>यह सुविधा विकास के दौरान ऐप का तेज़ी से परीक्षण करना आसान बनाती है। नया ऐप पैकेज मूल पैकेज को बदले बिना उसी फ़ोल्डर में सहेजा जाएगा।</value>
+  </data>
+  <data name="UnsignedPackageExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>बिना हस्ताक्षर वाली इंस्टॉल करने योग्य कॉपी बनाएँ</value>
+  </data>
+  <data name="CreatePackageCopyButton.Content" xml:space="preserve">
+    <value>कॉपी बनाएँ</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Header" xml:space="preserve">
+    <value>Microsoft Learn मार्गदर्शिका</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Description" xml:space="preserve">
+    <value>तकनीकी विवरण के लिए ब्राउज़र में बिना हस्ताक्षर वाले MSIX पैकेज बनाने की मार्गदर्शिका खोलें।</value>
+  </data>
+  <data name="ExportsCountText.Text" xml:space="preserve">
+    <value>निर्यात: </value>
+  </data>
+  <data name="NoExportedFunctionsText.Text" xml:space="preserve">
+    <value>चुनी गई DLL फ़ाइलों या मौजूदा खोज के लिए कोई निर्यात किया गया फ़ंक्शन उपलब्ध नहीं है।</value>
+  </data>
+  <data name="PopulateExportsHint.Text" xml:space="preserve">
+    <value>निर्यात सूची भरने के लिए एक या अधिक DLL फ़ाइलें या डायरेक्टरी चुनें।</value>
+  </data>
+  <data name="ExportColumnHeaderBtn.Content" xml:space="preserve">
+    <value>निर्यात</value>
+  </data>
+  <data name="OrdinalColumnHeaderBtn.Content" xml:space="preserve">
+    <value>क्रम संख्या</value>
+  </data>
+  <data name="ForwarderColumnHeaderBtn.Content" xml:space="preserve">
+    <value>फ़ॉरवर्डर</value>
+  </data>
+  <data name="ItemsCountText.Text" xml:space="preserve">
+    <value>आइटम: </value>
+  </data>
+  <data name="ItemsOfText.Text" xml:space="preserve">
+    <value> / </value>
+  </data>
 </root>

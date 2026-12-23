@@ -222,11 +222,9 @@
                         </StackPanel>
                     </customUI:SettingsCardV2>
 
-                    <CCToolKit:SettingsCard Header="Detailed DNS queries"
-                                            Description="View query time, type, domain, client, resolution duration and cumulative count."
+                    <CCToolKit:SettingsCard x:Uid="DNSDetailedQueriesSettingsCard"
                                             IsClickEnabled="True"
-                                            Click="{x:Bind OpenDetailedQueries_Click}"
-                                            AutomationProperties.Name="Detailed DNS queries"/>
+                                            Click="{x:Bind OpenDetailedQueries_Click}"/>
 
                     <!-- Whether only the root domains are saved, such as microsoft.com for azure.homefront.microsoft.com.
                          Bound directly to the app settings so the option is remembered. -->
@@ -358,7 +356,7 @@
                             IsOpen="{x:Bind ViewModel.MainInfoBar.IsOpen, Mode=TwoWay}"
                             IsClosable="{x:Bind ViewModel.MainInfoBar.IsClosable, Mode=OneWay}">
             <customUI:InfoBarV2.ActionButton>
-                <Button Content="Open Edge Management"
+                <Button x:Uid="DNSOpenEdgeManagementButton"
                         Visibility="{x:Bind ViewModel.EdgeManagementActionVisibility, Mode=OneWay}"
                         Click="{x:Bind ViewModel.OpenEdgeManagement_Click}" />
             </customUI:InfoBarV2.ActionButton>
@@ -387,7 +385,7 @@
                         <FontIcon Glyph="&#xEABC;"/>
                     </SelectorBarItem.Icon>
                 </SelectorBarItem>
-                <SelectorBarItem Text="DNS over HTTPS"
+                <SelectorBarItem x:Uid="DNSOverHttpsHeading"
                                  IsSelected="{x:Bind ViewModel.DohSectionIsSelected, Mode=OneTime}">
                     <SelectorBarItem.Icon>
                         <FontIcon Glyph="&#xE72E;"/>
@@ -657,7 +655,7 @@
                                               FontSize="20"
                                               Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
                                     <TextBlock Grid.Column="1"
-                                               Text="DNS over HTTPS"
+                                               x:Uid="DNSOverHttpsHeading"
                                                VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis"
                                                Style="{StaticResource SubtitleTextBlockStyle}"/>
@@ -715,8 +713,7 @@
                                                                     VerticalAlignment="Center"
                                                                     Tag="{x:Bind}"
                                                                     Click="DeleteDohCertificate_Click"
-                                                                    ToolTipService.ToolTip="Delete certificate"
-                                                                    AutomationProperties.Name="Delete certificate">
+                                                                    x:Uid="DNSDeleteCertificateButton">
                                                                 <FontIcon Glyph="&#xE74D;"
                                                                           FontSize="16"/>
                                                             </Button>

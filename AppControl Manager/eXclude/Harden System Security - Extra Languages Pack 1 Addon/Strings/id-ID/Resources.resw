@@ -8402,4 +8402,1402 @@ Thumbprint: {3}</value>
   <data name="DNSLogsToggleButton.AutomationProperties.HelpText" xml:space="preserve">
     <value>Tampilkan atau sembunyikan log</value>
   </data>
+  <data name="AuditNoAuditingItem.Content" xml:space="preserve">
+    <value>Tidak ada audit</value>
+  </data>
+  <data name="AuditSuccessItem.Content" xml:space="preserve">
+    <value>Berhasil</value>
+  </data>
+  <data name="AuditFailureItem.Content" xml:space="preserve">
+    <value>Gagal</value>
+  </data>
+  <data name="AuditSuccessFailureItem.Content" xml:space="preserve">
+    <value>Berhasil dan gagal</value>
+  </data>
+  <data name="ApplyChangesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Terapkan perubahan</value>
+  </data>
+  <data name="MitigationsRegistryTab.Text" xml:space="preserve">
+    <value>Registri</value>
+  </data>
+  <data name="MitigationsRunningProcessesTab.Text" xml:space="preserve">
+    <value>Proses yang berjalan</value>
+  </data>
+  <data name="MitigationsRecommendedTab.Text" xml:space="preserve">
+    <value>Disarankan</value>
+  </data>
+  <data name="MitigationsBinaryScanTab.Text" xml:space="preserve">
+    <value>Pemindaian biner</value>
+  </data>
+  <data name="ProcessColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Proses</value>
+  </data>
+  <data name="ConfiguredColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Dikonfigurasi</value>
+  </data>
+  <data name="EnabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Diaktifkan</value>
+  </data>
+  <data name="DisabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Dinonaktifkan</value>
+  </data>
+  <data name="ForcedColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Dipaksakan</value>
+  </data>
+  <data name="SummaryColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Ringkasan</value>
+  </data>
+  <data name="SecondsNumberBox.Header" xml:space="preserve">
+    <value>Detik</value>
+  </data>
+  <data name="PathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Jalur</value>
+  </data>
+  <data name="ExploitMitigationsHeading.Text" xml:space="preserve">
+    <value>Mitigasi eksploitasi</value>
+  </data>
+  <data name="ApplyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Terapkan semua mitigasi untuk program ini</value>
+  </data>
+  <data name="VerifyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Verifikasi semua mitigasi untuk program ini</value>
+  </data>
+  <data name="RemoveProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Hapus hanya mitigasi ini dari program ini</value>
+  </data>
+  <data name="CurrentMitigationLabel.Text" xml:space="preserve">
+    <value>Saat ini:</value>
+  </data>
+  <data name="ApplyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Terapkan mitigasi ini</value>
+  </data>
+  <data name="VerifyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Verifikasi mitigasi ini</value>
+  </data>
+  <data name="RemoveMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Hapus mitigasi ini</value>
+  </data>
+  <data name="BinaryPathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Jalur berkas biner</value>
+  </data>
+  <data name="HighEntropyColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Entropi tinggi</value>
+  </data>
+  <data name="ConfiguredLabel.Text" xml:space="preserve">
+    <value>Dikonfigurasi</value>
+  </data>
+  <data name="EnabledLabel.Text" xml:space="preserve">
+    <value>Diaktifkan</value>
+  </data>
+  <data name="UnsetLabel.Text" xml:space="preserve">
+    <value>Belum diatur</value>
+  </data>
+  <data name="DisabledLabel.Text" xml:space="preserve">
+    <value>Dinonaktifkan</value>
+  </data>
+  <data name="ForcedLabel.Text" xml:space="preserve">
+    <value>Dipaksakan</value>
+  </data>
+  <data name="SystemMitigationDetailsHeading.Text" xml:space="preserve">
+    <value>Detail mitigasi sistem</value>
+  </data>
+  <data name="DownloadWindowsISOLink.Content" xml:space="preserve">
+    <value>Unduh file ISO Windows</value>
+  </data>
+  <data name="BootPartitionLabel.Text" xml:space="preserve">
+    <value>Partisi BOOT (min. 2 GB, maks. 32 GB)</value>
+  </data>
+  <data name="DataPartitionLabel.Text" xml:space="preserve">
+    <value>Partisi DATA (min. 10 GB)</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Header" xml:space="preserve">
+    <value>Kueri DNS terperinci</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Description" xml:space="preserve">
+    <value>Lihat waktu dan jenis kueri, domain, klien, durasi resolusi, dan jumlah kumulatif.</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.AutomationProperties.Name" xml:space="preserve">
+    <value>Kueri DNS terperinci</value>
+  </data>
+  <data name="DNSOpenEdgeManagementButton.Content" xml:space="preserve">
+    <value>Buka pengelolaan Edge</value>
+  </data>
+  <data name="DNSOverHttpsHeading.Text" xml:space="preserve">
+    <value>DNS melalui HTTPS</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Hapus Sertifikat</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Hapus Sertifikat</value>
+  </data>
+  <data name="DNSLiveUpdateCheckBox.Content" xml:space="preserve">
+    <value>Pembaruan langsung</value>
+  </data>
+  <data name="DNSDomainTotalsButton.Content" xml:space="preserve">
+    <value>Total per domain</value>
+  </data>
+  <data name="DNSDomainTotalsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Beralih antara kueri individual dan jumlah kumulatif per domain</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.Header" xml:space="preserve">
+    <value>Jumlah maksimum kueri yang disimpan</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Jumlah maksimum kueri yang disimpan, 1 hingga 500000</value>
+  </data>
+  <data name="DNSQueryLimitDescription.Text" xml:space="preserve">
+    <value>Bawaan: 50.000. Maksimum: 500.000. Batas disimpan dalam file JSON ini. Server yang sedang berjalan langsung menerapkan perubahan. Menurunkan batas akan menghapus catatan terlama.</value>
+  </data>
+  <data name="DNSIndividualQueriesList.AutomationProperties.Name" xml:space="preserve">
+    <value>Kueri DNS individual</value>
+  </data>
+  <data name="TimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Waktu</value>
+  </data>
+  <data name="DomainColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Domain</value>
+  </data>
+  <data name="ClientColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Klien</value>
+  </data>
+  <data name="ResolutionTimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Waktu resolusi</value>
+  </data>
+  <data name="DNSDomainTotalsList.AutomationProperties.Name" xml:space="preserve">
+    <value>Jumlah kumulatif kueri DNS per domain</value>
+  </data>
+  <data name="CountColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Jumlah</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.Label" xml:space="preserve">
+    <value>Pengambilan media</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Buka halaman web dan tambahkan video yang diputar di sana ke daftar unduhan</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Pengambilan media</value>
+  </data>
+  <data name="DateAddedMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Tanggal ditambahkan</value>
+  </data>
+  <data name="SelectAllDownloadsButton.Label" xml:space="preserve">
+    <value>Pilih semua</value>
+  </data>
+  <data name="SelectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Pilih semua unduhan</value>
+  </data>
+  <data name="SelectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Pilih semua unduhan</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.Label" xml:space="preserve">
+    <value>Batalkan semua pilihan</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Batalkan pilihan semua unduhan</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Batalkan pilihan semua unduhan</value>
+  </data>
+  <data name="DownloadPreviewHint.Text" xml:space="preserve">
+    <value>Arahkan penunjuk untuk melihat pratinjau</value>
+  </data>
+  <data name="OpenSavedFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Buka folder penyimpanan</value>
+  </data>
+  <data name="MoreActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tindakan lainnya</value>
+  </data>
+  <data name="OpenText.Text" xml:space="preserve">
+    <value>Buka</value>
+  </data>
+  <data name="DeleteFileMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Hapus file</value>
+  </data>
+  <data name="CopyDownloadLinkMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Salin tautan unduhan</value>
+  </data>
+  <data name="GetHashMenuFlyoutSubItem.Text" xml:space="preserve">
+    <value>Dapatkan hash</value>
+  </data>
+  <data name="RemoveDownloadMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Hapus item dari daftar</value>
+  </data>
+  <data name="DuplicateFinderTotalLabel.Text" xml:space="preserve">
+    <value>Total:</value>
+  </data>
+  <data name="DuplicatesLabel.Text" xml:space="preserve">
+    <value>Duplikat:</value>
+  </data>
+  <data name="SimilarityThresholdLabel.Text" xml:space="preserve">
+    <value>Ambang kemiripan (%)</value>
+  </data>
+  <data name="KeepOriginalLabel.Text" xml:space="preserve">
+    <value>Pertahankan yang asli:</value>
+  </data>
+  <data name="OriginalKeptLabel.Text" xml:space="preserve">
+    <value>ASLI (dipertahankan)</value>
+  </data>
+  <data name="DuplicatesToDeleteLabel.Text" xml:space="preserve">
+    <value>DUPLIKAT (akan dihapus)</value>
+  </data>
+  <data name="NoResultsYetText.Text" xml:space="preserve">
+    <value>Belum ada hasil</value>
+  </data>
+  <data name="StartText.Text" xml:space="preserve">
+    <value>Mulai</value>
+  </data>
+  <data name="ImagePreviewHeader.Text" xml:space="preserve">
+    <value>Pratinjau gambar</value>
+  </data>
+  <data name="NoPhotoLoadedText.Text" xml:space="preserve">
+    <value>Belum ada foto yang dimuat</value>
+  </data>
+  <data name="PhotoDropHint.Text" xml:space="preserve">
+    <value>Seret dan letakkan gambar JPG atau PNG di sini (hanya berfungsi jika aplikasi dijalankan tanpa hak istimewa yang ditingkatkan), atau gunakan tombol “Ramban” untuk memilih gambar.</value>
+  </data>
+  <data name="VaultTokensTab.Text" xml:space="preserve">
+    <value>Token</value>
+  </data>
+  <data name="VaultSilosTab.Text" xml:space="preserve">
+    <value>Kontainer</value>
+  </data>
+  <data name="ManagePasskeysMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Kelola kunci sandi</value>
+  </data>
+  <data name="SelectQRImagesText.Text" xml:space="preserve">
+    <value>Pilih gambar kode QR</value>
+  </data>
+  <data name="CaptureFromScreenMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Ambil dari layar</value>
+  </data>
+  <data name="SelectScreenAreaMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Pilih area layar</value>
+  </data>
+  <data name="UnlockVaultWithPasskeyButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Buka kunci brankas dengan salah satu kunci sandi yang terdaftar untuk brankas ini</value>
+  </data>
+  <data name="UnlockWithPasskeyText.Text" xml:space="preserve">
+    <value>Buka kunci dengan kunci sandi</value>
+  </data>
+  <data name="CancelText.Text" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="NewSiloText.Text" xml:space="preserve">
+    <value>Kontainer baru</value>
+  </data>
+  <data name="OpenExistingSiloText.Text" xml:space="preserve">
+    <value>Buka kontainer yang ada</value>
+  </data>
+  <data name="LockAllSilosText.Text" xml:space="preserve">
+    <value>Kunci semua kontainer</value>
+  </data>
+  <data name="SettingsText.Text" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="DeleteSiloOriginalsToggle.Header" xml:space="preserve">
+    <value>Hapus file asli setelah ditambahkan ke kontainer</value>
+  </data>
+  <data name="DeleteSiloOriginalsDescription.Text" xml:space="preserve">
+    <value>File asli hanya dihapus setelah semua file berhasil ditulis ke kontainer. Folder yang menjadi kosong juga dihapus. Penghapusan ini tidak menghapus data dari disk secara aman.</value>
+  </data>
+  <data name="RemoveSiloDriveSetupText.Text" xml:space="preserve">
+    <value>Hapus penyiapan drive kontainer</value>
+  </data>
+  <data name="RemoveSiloDriveSetupDescription.Text" xml:space="preserve">
+    <value>Menghapus komponen yang ditambahkan ke komputer ini saat penyiapan awal drive kontainer. Membuka kontainer sebagai drive akan menyiapkannya kembali.</value>
+  </data>
+  <data name="SiloDriveSelfTestText.Text" xml:space="preserve">
+    <value>Jalankan uji mandiri drive kontainer</value>
+  </data>
+  <data name="SiloDriveSelfTestDescription.Text" xml:space="preserve">
+    <value>Menguji cara drive kontainer menyimpan file menggunakan kontainer sementara yang dihapus setelah pengujian. Laporan ditulis ke SiloDriveSelfTest.txt di desktop.</value>
+  </data>
+  <data name="SiloActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tindakan kontainer</value>
+  </data>
+  <data name="LockText.Text" xml:space="preserve">
+    <value>Kunci</value>
+  </data>
+  <data name="OpenAsDriveText.Text" xml:space="preserve">
+    <value>Buka sebagai drive</value>
+  </data>
+  <data name="OpenDriveInExplorerText.Text" xml:space="preserve">
+    <value>Buka drive di File Explorer</value>
+  </data>
+  <data name="CloseDriveText.Text" xml:space="preserve">
+    <value>Tutup drive</value>
+  </data>
+  <data name="RenameText.Text" xml:space="preserve">
+    <value>Ganti Nama</value>
+  </data>
+  <data name="ResizeText.Text" xml:space="preserve">
+    <value>Ubah ukuran</value>
+  </data>
+  <data name="ChangePasswordText.Text" xml:space="preserve">
+    <value>Ubah kata sandi</value>
+  </data>
+  <data name="ShowInExplorerText.Text" xml:space="preserve">
+    <value>Tampilkan di File Explorer</value>
+  </data>
+  <data name="RemoveFromListText.Text" xml:space="preserve">
+    <value>Hapus dari daftar</value>
+  </data>
+  <data name="DeleteSiloText.Text" xml:space="preserve">
+    <value>Hapus kontainer</value>
+  </data>
+  <data name="NoSilosText.Text" xml:space="preserve">
+    <value>Belum ada kontainer</value>
+  </data>
+  <data name="NewSiloHint.Text" xml:space="preserve">
+    <value>Kontainer adalah file penampung terenkripsi dengan ekstensi .HSSEncryptedSilo. Buat kontainer baru atau buka yang sudah ada.</value>
+  </data>
+  <data name="BackToSilosButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kembali ke daftar kontainer</value>
+  </data>
+  <data name="SiloParentFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Naik ke folder induk di dalam kontainer ini (Backspace)</value>
+  </data>
+  <data name="AddFilesText.Text" xml:space="preserve">
+    <value>Tambahkan file</value>
+  </data>
+  <data name="AddFoldersText.Text" xml:space="preserve">
+    <value>Tambahkan folder</value>
+  </data>
+  <data name="NewFolderText.Text" xml:space="preserve">
+    <value>Folder baru</value>
+  </data>
+  <data name="ExtractSelectedText.Text" xml:space="preserve">
+    <value>Ekstrak yang dipilih</value>
+  </data>
+  <data name="ExtractEverythingText.Text" xml:space="preserve">
+    <value>Ekstrak semua</value>
+  </data>
+  <data name="OpenAsTextLabel.Text" xml:space="preserve">
+    <value>Buka sebagai teks</value>
+  </data>
+  <data name="SiloText.Text" xml:space="preserve">
+    <value>Kontainer</value>
+  </data>
+  <data name="RenameSiloText.Text" xml:space="preserve">
+    <value>Ubah nama kontainer</value>
+  </data>
+  <data name="SortDropDownButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Urutkan</value>
+  </data>
+  <data name="DateModifiedText.Text" xml:space="preserve">
+    <value>Tanggal diubah</value>
+  </data>
+  <data name="SortAscendingText.Text" xml:space="preserve">
+    <value>Menaik</value>
+  </data>
+  <data name="SortDescendingText.Text" xml:space="preserve">
+    <value>Menurun</value>
+  </data>
+  <data name="ShowAsListButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tampilkan sebagai daftar</value>
+  </data>
+  <data name="ShowAsGridButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tampilkan sebagai kisi</value>
+  </data>
+  <data name="MoveUpOneLevelText.Text" xml:space="preserve">
+    <value>Pindahkan satu tingkat ke atas</value>
+  </data>
+  <data name="EmptyFolderText.Text" xml:space="preserve">
+    <value>Folder ini kosong</value>
+  </data>
+  <data name="SiloDropFilesHint.Text" xml:space="preserve">
+    <value>Seret dan letakkan file serta folder di sini (hanya berfungsi jika aplikasi dijalankan tanpa hak istimewa yang ditingkatkan), atau gunakan tombol “Tambahkan file”.</value>
+  </data>
+  <data name="FileHandleHeading.Text" xml:space="preserve">
+    <value>Pengenal</value>
+  </data>
+  <data name="SidebarSplitView.AutomationProperties.LocalizedLandmarkType" xml:space="preserve">
+    <value>Bilah sisi</value>
+  </data>
+  <data name="PowerModeLabel.Text" xml:space="preserve">
+    <value>Mode daya</value>
+  </data>
+  <data name="LiveGraphsWindow.Title" xml:space="preserve">
+    <value>Informasi sistem real-time</value>
+  </data>
+  <data name="TesseractBackgroundItem.Content" xml:space="preserve">
+    <value>Teserak</value>
+  </data>
+  <data name="BlackHoleBackgroundItem.Content" xml:space="preserve">
+    <value>Lubang hitam</value>
+  </data>
+  <data name="BackgroundPresetComboBox.Header" xml:space="preserve">
+    <value>Prasetel teserak</value>
+  </data>
+  <data name="GreenPresetItem.Content" xml:space="preserve">
+    <value>Hijau</value>
+  </data>
+  <data name="BlueWhitePresetItem.Content" xml:space="preserve">
+    <value>Biru / Putih</value>
+  </data>
+  <data name="ChartAnimationsToggle.Header" xml:space="preserve">
+    <value>Animasi grafik</value>
+  </data>
+  <data name="PopOutChartButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Klik atau ketuk untuk membuka di jendela terpisah</value>
+  </data>
+  <data name="AppRamLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>RAM aplikasi</value>
+  </data>
+  <data name="MemoryUtilizationLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Utilisasi Memori</value>
+  </data>
+  <data name="StorageTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Suhu Penyimpanan</value>
+  </data>
+  <data name="CpuTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Temperatur CPU</value>
+  </data>
+  <data name="CpuUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Penggunaan CPU</value>
+  </data>
+  <data name="DiskActivityLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Tulis</value>
+  </data>
+  <data name="DiskActivityLiveGraph.SecondarySeriesName" xml:space="preserve">
+    <value>Baca</value>
+  </data>
+  <data name="NetworkUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Penggunaan Jaringan</value>
+  </data>
+  <data name="TotalSystemPowerTitle.Text" xml:space="preserve">
+    <value>Daya total sistem</value>
+  </data>
+  <data name="TotalSystemPowerLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Daya total sistem</value>
+  </data>
+  <data name="BatteryDischargeTitle.Text" xml:space="preserve">
+    <value>Pengosongan baterai</value>
+  </data>
+  <data name="BatteryDischargeLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Pengosongan baterai</value>
+  </data>
+  <data name="WifiInterfaceLabel.Text" xml:space="preserve">
+    <value>Antarmuka</value>
+  </data>
+  <data name="StateLabel.Text" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="WifiAuthLabel.Text" xml:space="preserve">
+    <value>Autentikasi</value>
+  </data>
+  <data name="WifiEncryptionLabel.Text" xml:space="preserve">
+    <value>Enkripsi</value>
+  </data>
+  <data name="WifiConnectionLabel.Text" xml:space="preserve">
+    <value>Koneksi</value>
+  </data>
+  <data name="WifiSharedKeyLabel.Text" xml:space="preserve">
+    <value>Kunci bersama</value>
+  </data>
+  <data name="OrientationPitchLabel.Text" xml:space="preserve">
+    <value>Angguk</value>
+  </data>
+  <data name="OrientationRollLabel.Text" xml:space="preserve">
+    <value>Guling</value>
+  </data>
+  <data name="OrientationYawLabel.Text" xml:space="preserve">
+    <value>Geleng</value>
+  </data>
+  <data name="OrientationLabel.Text" xml:space="preserve">
+    <value>Orientasi</value>
+  </data>
+  <data name="GyroscopeLabel.Text" xml:space="preserve">
+    <value>Giroskop</value>
+  </data>
+  <data name="CompassHeadingLabel.Text" xml:space="preserve">
+    <value>Arah kompas</value>
+  </data>
+  <data name="MagneticNorthLabel.Text" xml:space="preserve">
+    <value>Utara magnetis</value>
+  </data>
+  <data name="TrueNorthLabel.Text" xml:space="preserve">
+    <value>Utara sejati</value>
+  </data>
+  <data name="CompassAccuracyLabel.Text" xml:space="preserve">
+    <value>Akurasi</value>
+  </data>
+  <data name="NoteLabel.Text" xml:space="preserve">
+    <value>Catatan</value>
+  </data>
+  <data name="LightRatingLabel.Text" xml:space="preserve">
+    <value>Peringkat</value>
+  </data>
+  <data name="SensorSessionLabel.Text" xml:space="preserve">
+    <value>Sesi</value>
+  </data>
+  <data name="LightMeaningLabel.Text" xml:space="preserve">
+    <value>Arti</value>
+  </data>
+  <data name="QuickActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tindakan cepat</value>
+  </data>
+  <data name="DisplayedCountText.Text" xml:space="preserve">
+    <value> | Ditampilkan: </value>
+  </data>
+  <data name="SelectPoliciesCountText.Text" xml:space="preserve">
+    <value>Pilih kebijakan (</value>
+  </data>
+  <data name="DeleteAllButton.Content" xml:space="preserve">
+    <value>Hapus Semua</value>
+  </data>
+  <data name="UsersHeader.Text" xml:space="preserve">
+    <value>Pengguna</value>
+  </data>
+  <data name="ManagedDevicesHeader.Text" xml:space="preserve">
+    <value>Perangkat terkelola</value>
+  </data>
+  <data name="RemoveAssignmentText.Text" xml:space="preserve">
+    <value>Hapus penetapan</value>
+  </data>
+  <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kembali</value>
+  </data>
+  <data name="PlatformLabel.Text" xml:space="preserve">
+    <value>Platform: </value>
+  </data>
+  <data name="TechnologiesLabel.Text" xml:space="preserve">
+    <value>Teknologi: </value>
+  </data>
+  <data name="SettingsCountLabel.Text" xml:space="preserve">
+    <value>Pengaturan: </value>
+  </data>
+  <data name="PolicyIdLabel.Text" xml:space="preserve">
+    <value>ID kebijakan: </value>
+  </data>
+  <data name="RemoveAllAssignmentsButton.Content" xml:space="preserve">
+    <value>Hapus semua penetapan</value>
+  </data>
+  <data name="AddAssignmentButton.Content" xml:space="preserve">
+    <value>Tambahkan penetapan</value>
+  </data>
+  <data name="AllUsersText.Text" xml:space="preserve">
+    <value>Semua pengguna</value>
+  </data>
+  <data name="AllDevicesText.Text" xml:space="preserve">
+    <value>Semua perangkat</value>
+  </data>
+  <data name="AssignmentTargetsLabel.Text" xml:space="preserve">
+    <value>Target penetapan: </value>
+  </data>
+  <data name="AssignmentTargetHeader.Text" xml:space="preserve">
+    <value>Target penetapan</value>
+  </data>
+  <data name="AssignmentDetailsHeader.Text" xml:space="preserve">
+    <value>Detail penetapan</value>
+  </data>
+  <data name="OpenUrlButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Buka URL</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Sesuaikan secara terperinci</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tinjau dan ubah file cadangan status sistem yang telah dibuat, lalu simpan perubahan di file tersebut tanpa menerapkannya ke sistem.</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Tinjau dan ubah file cadangan status sistem yang telah dibuat, lalu simpan perubahan di file tersebut tanpa menerapkannya ke sistem.</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="VerificationResultsHeader.Text" xml:space="preserve">
+    <value>Hasil verifikasi</value>
+  </data>
+  <data name="VerificationTotalItemsLabel.Text" xml:space="preserve">
+    <value>Total item:</value>
+  </data>
+  <data name="CompliantLabel.Text" xml:space="preserve">
+    <value>Sesuai:</value>
+  </data>
+  <data name="NonCompliantLabel.Text" xml:space="preserve">
+    <value>Tidak sesuai:</value>
+  </data>
+  <data name="ComplianceScoreLabel.Text" xml:space="preserve">
+    <value>Skor kepatuhan</value>
+  </data>
+  <data name="AwesomeButton.Content" xml:space="preserve">
+    <value>Hebat!</value>
+  </data>
+  <data name="StateFieldLabel.Text" xml:space="preserve">
+    <value>Status:</value>
+  </data>
+  <data name="NotConfiguredItem.Content" xml:space="preserve">
+    <value>Tidak dikonfigurasi</value>
+  </data>
+  <data name="BlockItem.Content" xml:space="preserve">
+    <value>Blok</value>
+  </data>
+  <data name="AuditItem.Content" xml:space="preserve">
+    <value>Audit</value>
+  </data>
+  <data name="WarnItem.Content" xml:space="preserve">
+    <value>Beri peringatan</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.Content" xml:space="preserve">
+    <value>Sertakan rantai tidak valid</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sertakan sertifikat saat Windows tidak dapat membentuk rantai yang lengkap, valid, dan dipercaya sistem.</value>
+  </data>
+  <data name="PKCS7MessageLabel.Text" xml:space="preserve">
+    <value>Pesan PKCS7:</value>
+  </data>
+  <data name="CertificateContentTypeLabel.Text" xml:space="preserve">
+    <value>  Jenis konten: '1.3.6.1.4.1.311.10.1' Daftar kepercayaan sertifikat</value>
+  </data>
+  <data name="CertificateTrustListLabel.Text" xml:space="preserve">
+    <value>Daftar kepercayaan sertifikat:</value>
+  </data>
+  <data name="CertificateVersionLabel.Text" xml:space="preserve">
+    <value>Versi:</value>
+  </data>
+  <data name="CertificateUsageEntriesLabel.Text" xml:space="preserve">
+    <value>Entri penggunaan:</value>
+  </data>
+  <data name="CertificateUsageLabel.Text" xml:space="preserve">
+    <value>Penggunaan:</value>
+  </data>
+  <data name="CertificateSequenceNumberLabel.Text" xml:space="preserve">
+    <value>Nomor urut:</value>
+  </data>
+  <data name="CertificateThisUpdateLabel.Text" xml:space="preserve">
+    <value>Pembaruan saat ini:</value>
+  </data>
+  <data name="CertificateNextUpdateLabel.Text" xml:space="preserve">
+    <value>Pembaruan berikutnya:</value>
+  </data>
+  <data name="CertificateSubjectAlgorithmLabel.Text" xml:space="preserve">
+    <value>Algoritma subjek:</value>
+  </data>
+  <data name="CertificateAlgorithmOidLabel.Text" xml:space="preserve">
+    <value>ID objek algoritma:</value>
+  </data>
+  <data name="CertificateAlgorithmParametersLabel.Text" xml:space="preserve">
+    <value>Parameter algoritma:</value>
+  </data>
+  <data name="CTLEntriesLabel.Text" xml:space="preserve">
+    <value>Entri CTL:</value>
+  </data>
+  <data name="IPv4SourceLink.Content" xml:space="preserve">
+    <value>Sumber IPv4</value>
+  </data>
+  <data name="IPv6SourceLink.Content" xml:space="preserve">
+    <value>Sumber IPv6</value>
+  </data>
+  <data name="EdgeManagementTab.Header" xml:space="preserve">
+    <value>Manajemen</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Header" xml:space="preserve">
+    <value>Kelola kebijakan DNS melalui HTTPS</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Description" xml:space="preserve">
+    <value>“Segarkan” mengisi kontrol di bawah ini dari kebijakan komputer saat ini dan menimpa perubahan yang belum disimpan. “Terapkan” menyimpan mode yang dipilih dan templat resolver.</value>
+  </data>
+  <data name="EdgeDnsModeCard.Header" xml:space="preserve">
+    <value>Mode DNS melalui HTTPS</value>
+  </data>
+  <data name="EdgeDnsModeCard.Description" xml:space="preserve">
+    <value>Mode automatic mengizinkan peralihan ke koneksi yang tidak aman. Mode secure memerlukan templat resolver dan menggagalkan resolusi DNS jika terjadi kesalahan DoH. Mode off menonaktifkan DoH.</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Header" xml:space="preserve">
+    <value>Templat resolver DNS melalui HTTPS</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Description" xml:space="preserve">
+    <value>Masukkan satu atau beberapa templat URI HTTPS, dipisahkan dengan spasi atau baris baru. Jika ada variabel dns, Edge menggunakan GET. Jika tidak, Edge menggunakan POST. Mengosongkan kolom ini menghapus kebijakan templat dan tidak diizinkan dalam mode secure.</value>
+  </data>
+  <data name="EnableText.Text" xml:space="preserve">
+    <value>Aktifkan</value>
+  </data>
+  <data name="DisableText.Text" xml:space="preserve">
+    <value>Nonaktifkan</value>
+  </data>
+  <data name="DescriptionFieldLabel.Text" xml:space="preserve">
+    <value>Deskripsi:</value>
+  </data>
+  <data name="FilterByStatusText.Text" xml:space="preserve">
+    <value>Filter menurut status</value>
+  </data>
+  <data name="NotPresentStateText.Text" xml:space="preserve">
+    <value>Tidak ada</value>
+  </data>
+  <data name="UninstallPendingStateText.Text" xml:space="preserve">
+    <value>Menunggu penghapusan instalasi</value>
+  </data>
+  <data name="StagedStateText.Text" xml:space="preserve">
+    <value>Disiapkan</value>
+  </data>
+  <data name="RemovedStateText.Text" xml:space="preserve">
+    <value>Dihapus</value>
+  </data>
+  <data name="InstallPendingStateText.Text" xml:space="preserve">
+    <value>Menunggu penginstalan</value>
+  </data>
+  <data name="SupersededStateText.Text" xml:space="preserve">
+    <value>Digantikan</value>
+  </data>
+  <data name="PartiallyInstalledStateText.Text" xml:space="preserve">
+    <value>Terinstal sebagian</value>
+  </data>
+  <data name="NotAvailableOnSystemText.Text" xml:space="preserve">
+    <value>Tidak tersedia di sistem</value>
+  </data>
+  <data name="SelectionText.Text" xml:space="preserve">
+    <value>Pilihan</value>
+  </data>
+  <data name="ClearUpdatesButton.Content" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="UpdateChangedLabel.Text" xml:space="preserve">
+    <value>Diubah:</value>
+  </data>
+  <data name="UpdateRequiresRebootLabel.Text" xml:space="preserve">
+    <value>Perlu mulai ulang:</value>
+  </data>
+  <data name="UpdateOverviewHeading.Text" xml:space="preserve">
+    <value>Gambaran umum</value>
+  </data>
+  <data name="UpdatePriorityLabel.Text" xml:space="preserve">
+    <value>Prioritas</value>
+  </data>
+  <data name="UpdateMinSizeLabel.Text" xml:space="preserve">
+    <value>Ukuran minimum</value>
+  </data>
+  <data name="UpdateMaxSizeLabel.Text" xml:space="preserve">
+    <value>Ukuran maksimum</value>
+  </data>
+  <data name="UpdateDeadlineLabel.Text" xml:space="preserve">
+    <value>Tenggat</value>
+  </data>
+  <data name="UpdateMandatoryLabel.Text" xml:space="preserve">
+    <value>Wajib</value>
+  </data>
+  <data name="UpdateBetaLabel.Text" xml:space="preserve">
+    <value>Versi beta</value>
+  </data>
+  <data name="UpdateBrowseOnlyLabel.Text" xml:space="preserve">
+    <value>Hanya untuk penelusuran</value>
+  </data>
+  <data name="UpdateEulaAcceptedLabel.Text" xml:space="preserve">
+    <value>EULA diterima</value>
+  </data>
+  <data name="UpdateRequiresSourceLabel.Text" xml:space="preserve">
+    <value>Memerlukan sumber</value>
+  </data>
+  <data name="UpdateAutoSelectLabel.Text" xml:space="preserve">
+    <value>Pilih otomatis</value>
+  </data>
+  <data name="UpdateSeverityLabel.Text" xml:space="preserve">
+    <value>Tingkat keparahan</value>
+  </data>
+  <data name="UpdateRevisionLabel.Text" xml:space="preserve">
+    <value>Revisi</value>
+  </data>
+  <data name="UpdateUninstallableLabel.Text" xml:space="preserve">
+    <value>Dapat dihapus instalasinya</value>
+  </data>
+  <data name="UpdateRecommendedCpuLabel.Text" xml:space="preserve">
+    <value>CPU yang disarankan</value>
+  </data>
+  <data name="UpdateRecommendedMemoryLabel.Text" xml:space="preserve">
+    <value>Memori yang disarankan</value>
+  </data>
+  <data name="UpdateRecommendedDiskLabel.Text" xml:space="preserve">
+    <value>Ruang disk yang disarankan</value>
+  </data>
+  <data name="UpdateAutoDownloadLabel.Text" xml:space="preserve">
+    <value>Unduhan otomatis</value>
+  </data>
+  <data name="UpdateAutoSelectionLabel.Text" xml:space="preserve">
+    <value>Pemilihan otomatis</value>
+  </data>
+  <data name="UpdateIdLabel.Text" xml:space="preserve">
+    <value>ID pembaruan</value>
+  </data>
+  <data name="UpdateSupportUrlLabel.Text" xml:space="preserve">
+    <value>URL dukungan</value>
+  </data>
+  <data name="UpdateClassificationHeading.Text" xml:space="preserve">
+    <value>Klasifikasi dan konten</value>
+  </data>
+  <data name="UpdateBulletinsLabel.Text" xml:space="preserve">
+    <value>Buletin</value>
+  </data>
+  <data name="UpdateLanguagesLabel.Text" xml:space="preserve">
+    <value>Bahasa</value>
+  </data>
+  <data name="UpdateSupersededIdsLabel.Text" xml:space="preserve">
+    <value>ID pembaruan yang digantikan</value>
+  </data>
+  <data name="UpdateMoreInfoUrlsLabel.Text" xml:space="preserve">
+    <value>URL informasi selengkapnya</value>
+  </data>
+  <data name="UpdateCategoriesLabel.Text" xml:space="preserve">
+    <value>Kategori</value>
+  </data>
+  <data name="UpdateBundledUpdatesLabel.Text" xml:space="preserve">
+    <value>Pembaruan dalam bundel</value>
+  </data>
+  <data name="UpdateDownloadContentsLabel.Text" xml:space="preserve">
+    <value>Isi unduhan</value>
+  </data>
+  <data name="UpdateHandlerIdLabel.Text" xml:space="preserve">
+    <value>ID penangan</value>
+  </data>
+  <data name="UpdateReleaseNotesLabel.Text" xml:space="preserve">
+    <value>Catatan Rilis</value>
+  </data>
+  <data name="UpdateUninstallNotesLabel.Text" xml:space="preserve">
+    <value>Catatan penghapusan instalasi</value>
+  </data>
+  <data name="UpdateUninstallStepsLabel.Text" xml:space="preserve">
+    <value>Langkah penghapusan instalasi</value>
+  </data>
+  <data name="UpdateEulaTextLabel.Text" xml:space="preserve">
+    <value>Teks EULA</value>
+  </data>
+  <data name="UpdateDriverDetailsLabel.Text" xml:space="preserve">
+    <value>Detail driver</value>
+  </data>
+  <data name="UpdateBehaviorHeading.Text" xml:space="preserve">
+    <value>Perilaku dan deskripsi</value>
+  </data>
+  <data name="UpdateInstallBehaviorLabel.Text" xml:space="preserve">
+    <value>Perilaku penginstalan</value>
+  </data>
+  <data name="UpdateUninstallBehaviorLabel.Text" xml:space="preserve">
+    <value>Perilaku penghapusan instalasi</value>
+  </data>
+  <data name="NoUpdatesLoadedText.Text" xml:space="preserve">
+    <value>Belum ada pembaruan yang dimuat</value>
+  </data>
+  <data name="RetrieveUpdatesHint.Text" xml:space="preserve">
+    <value>Klik “Ambil pemutakhiran” untuk mengambil pembaruan Windows yang tersedia.</value>
+  </data>
+  <data name="ChangeLocationText.Text" xml:space="preserve">
+    <value>Ubah lokasi</value>
+  </data>
+  <data name="RestoreDefaultText.Text" xml:space="preserve">
+    <value>Kembalikan bawaan</value>
+  </data>
+  <data name="SandboxRamNumberBox.Header" xml:space="preserve">
+    <value>RAM kustom (MB)</value>
+  </data>
+  <data name="SandboxDisableInternetText.Text" xml:space="preserve">
+    <value>Nonaktifkan akses internet</value>
+  </data>
+  <data name="SandboxDisableInternetDescription.Text" xml:space="preserve">
+    <value>Menonaktifkan jaringan di sandbox untuk mengurangi permukaan serangannya.</value>
+  </data>
+  <data name="SandboxVGpuText.Text" xml:space="preserve">
+    <value>Aktifkan vGPU</value>
+  </data>
+  <data name="SandboxVGpuDescription.Text" xml:space="preserve">
+    <value>Mengaktifkan berbagi GPU dengan sandbox. Jika dinonaktifkan, Windows Sandbox menggunakan perenderan perangkat lunak.</value>
+  </data>
+  <data name="SandboxClipboardText.Text" xml:space="preserve">
+    <value>Aktifkan pengalihan papan klip</value>
+  </data>
+  <data name="SandboxClipboardDescription.Text" xml:space="preserve">
+    <value>Membagikan papan klip host dengan sandbox agar teks dan file dapat ditempelkan dua arah.</value>
+  </data>
+  <data name="SandboxAudioInputText.Text" xml:space="preserve">
+    <value>Aktifkan input audio</value>
+  </data>
+  <data name="SandboxAudioInputDescription.Text" xml:space="preserve">
+    <value>Membagikan input mikrofon host dengan sandbox untuk aplikasi yang perlu merekam audio.</value>
+  </data>
+  <data name="SandboxVideoInputText.Text" xml:space="preserve">
+    <value>Aktifkan input video</value>
+  </data>
+  <data name="SandboxVideoInputDescription.Text" xml:space="preserve">
+    <value>Membagikan kamera web host dengan sandbox untuk aplikasi yang memerlukan input video.</value>
+  </data>
+  <data name="SandboxPrinterText.Text" xml:space="preserve">
+    <value>Aktifkan pengalihan printer</value>
+  </data>
+  <data name="SandboxPrinterDescription.Text" xml:space="preserve">
+    <value>Membagikan printer dari host ke sandbox agar aplikasi di dalamnya dapat melihat printer tersebut.</value>
+  </data>
+  <data name="SandboxProtectedClientText.Text" xml:space="preserve">
+    <value>Aktifkan mode klien terlindungi</value>
+  </data>
+  <data name="SandboxProtectedClientDescription.Text" xml:space="preserve">
+    <value>Menjalankan Windows Sandbox dengan pengaturan keamanan yang ditingkatkan untuk sesi RDP melalui isolasi AppContainer.</value>
+  </data>
+  <data name="SandboxExecutableComboBox.PlaceholderText" xml:space="preserve">
+    <value>Pilih file utama yang dapat dieksekusi di folder yang dipilih.</value>
+  </data>
+  <data name="SandboxReadOnlyFolderToggle.Header" xml:space="preserve">
+    <value>Petakan folder host yang dipilih sebagai baca-saja</value>
+  </data>
+  <data name="SandboxAutoLaunchToggle.Header" xml:space="preserve">
+    <value>Jalankan program yang dipilih secara otomatis saat sandbox dimulai</value>
+  </data>
+  <data name="SandboxPowerShellHeading.Text" xml:space="preserve">
+    <value>Kode PowerShell kustom saat startup</value>
+  </data>
+  <data name="SandboxPowerShellDescription.Text" xml:space="preserve">
+    <value>Anda dapat menjalankan kode PowerShell kustom saat sandbox dimulai. Jika program yang dipetakan diatur agar berjalan otomatis, pilih apakah kode dijalankan sebelum atau sesudah program dimulai.</value>
+  </data>
+  <data name="SandboxPowerShellToggle.Header" xml:space="preserve">
+    <value>Jalankan kode PowerShell kustom saat sandbox dimulai</value>
+  </data>
+  <data name="SandboxNameLabel.Text" xml:space="preserve">
+    <value>Nama sandbox</value>
+  </data>
+  <data name="SandboxMappedProgramLabel.Text" xml:space="preserve">
+    <value>Program yang dipetakan</value>
+  </data>
+  <data name="SandboxPowerShellLabel.Text" xml:space="preserve">
+    <value>PowerShell kustom</value>
+  </data>
+  <data name="DateLabel.Text" xml:space="preserve">
+    <value>Tanggal</value>
+  </data>
+  <data name="SortByLabel.Text" xml:space="preserve">
+    <value>Urutkan menurut:</value>
+  </data>
+  <data name="ServiceStateSortItem.Content" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ServiceStartTypeSortItem.Content" xml:space="preserve">
+    <value>Jenis startup</value>
+  </data>
+  <data name="ToggleSortOrderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Beralih antara urutan menaik dan menurun</value>
+  </data>
+  <data name="AdvancedFiltersHeader.Text" xml:space="preserve">
+    <value>Filter lanjutan</value>
+  </data>
+  <data name="AllFiltersButton.Content" xml:space="preserve">
+    <value>Semua</value>
+  </data>
+  <data name="AllFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Pilih semua</value>
+  </data>
+  <data name="NoFiltersButton.Content" xml:space="preserve">
+    <value>Tidak ada</value>
+  </data>
+  <data name="NoFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Batalkan semua pilihan</value>
+  </data>
+  <data name="DynamicFilterCountsToggle.Header" xml:space="preserve">
+    <value>Jumlah dinamis per filter</value>
+  </data>
+  <data name="ServiceStateControlText.Text" xml:space="preserve">
+    <value>Kontrol status</value>
+  </data>
+  <data name="StopText.Text" xml:space="preserve">
+    <value>Hentikan</value>
+  </data>
+  <data name="PauseText.Text" xml:space="preserve">
+    <value>Jeda</value>
+  </data>
+  <data name="ResumeText.Text" xml:space="preserve">
+    <value>Lanjutkan</value>
+  </data>
+  <data name="RestartText.Text" xml:space="preserve">
+    <value>Mulai ulang</value>
+  </data>
+  <data name="OpenInRegistryText.Text" xml:space="preserve">
+    <value>Buka di Registri</value>
+  </data>
+  <data name="BrowseText.Text" xml:space="preserve">
+    <value>Ramban</value>
+  </data>
+  <data name="SearchText.Text" xml:space="preserve">
+    <value>Cari</value>
+  </data>
+  <data name="SecurityText.Text" xml:space="preserve">
+    <value>Keamanan</value>
+  </data>
+  <data name="DeleteServiceText.Text" xml:space="preserve">
+    <value>Hapus layanan</value>
+  </data>
+  <data name="ServiceExecutableLabel.Text" xml:space="preserve">
+    <value>File yang dapat dieksekusi:</value>
+  </data>
+  <data name="ServiceConfigurationDetailsTab.Text" xml:space="preserve">
+    <value>Detail konfigurasi</value>
+  </data>
+  <data name="ServicePeMetadataTab.Text" xml:space="preserve">
+    <value>Metadata file eksekusi portabel (PE)</value>
+  </data>
+  <data name="CopyDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin deskripsi</value>
+  </data>
+  <data name="ServiceRawPathLabel.Text" xml:space="preserve">
+    <value>Jalur mentah</value>
+  </data>
+  <data name="CopyRawPathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin jalur mentah</value>
+  </data>
+  <data name="ServiceProcessIdLabel.Text" xml:space="preserve">
+    <value>ID proses (PID)</value>
+  </data>
+  <data name="CopyProcessIdButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin ID proses</value>
+  </data>
+  <data name="ServiceStartTypeLabel.Text" xml:space="preserve">
+    <value>Jenis startup</value>
+  </data>
+  <data name="SaveServiceConfigurationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Simpan konfigurasi</value>
+  </data>
+  <data name="CopyServiceSelectionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin pilihan</value>
+  </data>
+  <data name="ServiceTypeLabel.Text" xml:space="preserve">
+    <value>Jenis layanan</value>
+  </data>
+  <data name="ServiceErrorControlLabel.Text" xml:space="preserve">
+    <value>Kontrol kesalahan</value>
+  </data>
+  <data name="ServiceLaunchProtectedLabel.Text" xml:space="preserve">
+    <value>Peluncuran terlindungi</value>
+  </data>
+  <data name="ServiceGroupLabel.Text" xml:space="preserve">
+    <value>Grup layanan</value>
+  </data>
+  <data name="CopyServiceGroupButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin grup layanan</value>
+  </data>
+  <data name="ServiceAccountLabel.Text" xml:space="preserve">
+    <value>Akun yang menjalankan layanan</value>
+  </data>
+  <data name="CopyServiceAccountButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin akun yang menjalankan layanan</value>
+  </data>
+  <data name="ServiceExecutablePathLabel.Text" xml:space="preserve">
+    <value>Jalur file yang dapat dieksekusi</value>
+  </data>
+  <data name="FileSecurityButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Keamanan file</value>
+  </data>
+  <data name="CopyExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin jalur file yang dapat dieksekusi</value>
+  </data>
+  <data name="ServiceFlagsLabel.Text" xml:space="preserve">
+    <value>Penanda layanan</value>
+  </data>
+  <data name="CopyServiceFlagsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin penanda layanan</value>
+  </data>
+  <data name="ServiceControlsAcceptedLabel.Text" xml:space="preserve">
+    <value>Kontrol yang diterima</value>
+  </data>
+  <data name="CopyControlsAcceptedButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin kontrol yang diterima</value>
+  </data>
+  <data name="CopyDependenciesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin dependensi</value>
+  </data>
+  <data name="ServiceSidTypeLabel.Text" xml:space="preserve">
+    <value>Jenis SID layanan</value>
+  </data>
+  <data name="CopyServiceSidTypeButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin jenis SID layanan</value>
+  </data>
+  <data name="ServicePrivilegesLabel.Text" xml:space="preserve">
+    <value>Hak istimewa yang diperlukan</value>
+  </data>
+  <data name="CopyRequiredPrivilegesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin hak istimewa yang diperlukan</value>
+  </data>
+  <data name="ServicePreShutdownTimeoutLabel.Text" xml:space="preserve">
+    <value>Batas waktu sebelum pematian</value>
+  </data>
+  <data name="CopyPreShutdownTimeoutButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin batas waktu sebelum pematian</value>
+  </data>
+  <data name="ServiceExitCodesLabel.Text" xml:space="preserve">
+    <value>Kode keluar</value>
+  </data>
+  <data name="CopyExitCodesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin kode keluar</value>
+  </data>
+  <data name="ServiceTriggersLabel.Text" xml:space="preserve">
+    <value>Pemicu</value>
+  </data>
+  <data name="CopyTriggersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin pemicu</value>
+  </data>
+  <data name="ServiceFailureActionsLabel.Text" xml:space="preserve">
+    <value>Tindakan saat gagal</value>
+  </data>
+  <data name="CopyFailureActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin tindakan saat gagal</value>
+  </data>
+  <data name="ServiceFileDescriptionLabel.Text" xml:space="preserve">
+    <value>Deskripsi file</value>
+  </data>
+  <data name="CopyFileDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin deskripsi file</value>
+  </data>
+  <data name="ServiceCompanyNameLabel.Text" xml:space="preserve">
+    <value>Nama perusahaan</value>
+  </data>
+  <data name="CopyCompanyNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin nama perusahaan</value>
+  </data>
+  <data name="ServiceProductNameLabel.Text" xml:space="preserve">
+    <value>Nama produk</value>
+  </data>
+  <data name="CopyProductNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin nama produk</value>
+  </data>
+  <data name="ServiceFileVersionLabel.Text" xml:space="preserve">
+    <value>Versi file</value>
+  </data>
+  <data name="CopyFileVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin versi file</value>
+  </data>
+  <data name="ServiceProductVersionLabel.Text" xml:space="preserve">
+    <value>Versi produk</value>
+  </data>
+  <data name="CopyProductVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin versi produk</value>
+  </data>
+  <data name="ServiceOriginalNameLabel.Text" xml:space="preserve">
+    <value>Nama asli</value>
+  </data>
+  <data name="CopyOriginalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin nama asli</value>
+  </data>
+  <data name="ServiceInternalNameLabel.Text" xml:space="preserve">
+    <value>Nama internal</value>
+  </data>
+  <data name="CopyInternalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin nama internal</value>
+  </data>
+  <data name="ServiceCopyrightLabel.Text" xml:space="preserve">
+    <value>Hak cipta</value>
+  </data>
+  <data name="CopyCopyrightButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin hak cipta</value>
+  </data>
+  <data name="ServiceTrademarksLabel.Text" xml:space="preserve">
+    <value>Merek dagang</value>
+  </data>
+  <data name="CopyTrademarksButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin merek dagang</value>
+  </data>
+  <data name="ServiceCommentsLabel.Text" xml:space="preserve">
+    <value>Komentar</value>
+  </data>
+  <data name="CopyCommentsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin komentar</value>
+  </data>
+  <data name="ServicePrivateBuildLabel.Text" xml:space="preserve">
+    <value>Build privat</value>
+  </data>
+  <data name="CopyPrivateBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin build privat</value>
+  </data>
+  <data name="ServiceSpecialBuildLabel.Text" xml:space="preserve">
+    <value>Build khusus</value>
+  </data>
+  <data name="CopySpecialBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin build khusus</value>
+  </data>
+  <data name="NoServicesLoadedText.Text" xml:space="preserve">
+    <value>Belum ada layanan yang dimuat</value>
+  </data>
+  <data name="LoadServicesHint.Text" xml:space="preserve">
+    <value>Klik “Muat Layanan” untuk mengambil daftar layanan sistem.</value>
+  </data>
+  <data name="ThinAcrylicBackdropItem.Content" xml:space="preserve">
+    <value>Akrilik tipis</value>
+  </data>
+  <data name="CustomMicaBackdropItem.Content" xml:space="preserve">
+    <value>Mika kustom</value>
+  </data>
+  <data name="CustomBlurBackdropItem.Content" xml:space="preserve">
+    <value>Buram kustom</value>
+  </data>
+  <data name="SystemThemeItem.Content" xml:space="preserve">
+    <value>Gunakan pengaturan sistem</value>
+  </data>
+  <data name="DarkThemeItem.Content" xml:space="preserve">
+    <value>Gelap</value>
+  </data>
+  <data name="LightThemeItem.Content" xml:space="preserve">
+    <value>Terang</value>
+  </data>
+  <data name="AnimatedIconsItem.Content" xml:space="preserve">
+    <value>Beranimasi</value>
+  </data>
+  <data name="AccentIconsItem.Content" xml:space="preserve">
+    <value>Warna aksen Windows</value>
+  </data>
+  <data name="MonochromeIconsItem.Content" xml:space="preserve">
+    <value>Monokromatik</value>
+  </data>
+  <data name="LeftNavigationItem.Content" xml:space="preserve">
+    <value>Kiri</value>
+  </data>
+  <data name="TopNavigationItem.Content" xml:space="preserve">
+    <value>Atas</value>
+  </data>
+  <data name="RainbowBorderItem.Content" xml:space="preserve">
+    <value>Pelangi</value>
+  </data>
+  <data name="CustomColorBorderItem.Content" xml:space="preserve">
+    <value>Warna kustom</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Header" xml:space="preserve">
+    <value>Add-on paket bahasa tambahan 1</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Description" xml:space="preserve">
+    <value>Menambahkan dukungan untuk bahasa lain: Ukraina, Persia, Italia, Mandarin, Indonesia, dan Thai.</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OnContent" xml:space="preserve">
+    <value>Ditambahkan</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OffContent" xml:space="preserve">
+    <value>Belum ditambahkan</value>
+  </data>
+  <data name="Icons8WebsiteHyperLinkButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Penafian: Grafis Icons8 yang digunakan dalam aplikasi sumber terbuka ini hanya dilisensikan untuk aplikasi ini. Dilarang keras mengekstrak, menyalin, atau menggunakan kembali aset grafis ini tanpa lisensi Icons8 yang sah. Untuk menyertakan grafis tersebut dalam proyek Anda sendiri, Anda harus mendapatkan lisensi yang sesuai langsung dari Icons8.</value>
+  </data>
+  <data name="TemporaryPathText.Text" xml:space="preserve">
+    <value>Jalur sementara</value>
+  </data>
+  <data name="SharedLocalPathText.Text" xml:space="preserve">
+    <value>Jalur lokal bersama</value>
+  </data>
+  <data name="MachinePathText.Text" xml:space="preserve">
+    <value>Jalur komputer</value>
+  </data>
+  <data name="LocalCachePathText.Text" xml:space="preserve">
+    <value>Jalur cache lokal</value>
+  </data>
+  <data name="LocalPathText.Text" xml:space="preserve">
+    <value>Jalur lokal</value>
+  </data>
+  <data name="PackageInstallationExpander.Header" xml:space="preserve">
+    <value>Penginstalan paket</value>
+  </data>
+  <data name="PackageInstallationExpander.Description" xml:space="preserve">
+    <value>Instal paket yang dipilih dengan opsi penginstalan yang ada.</value>
+  </data>
+  <data name="PackageInstallationExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Penginstalan paket</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Header" xml:space="preserve">
+    <value>Hapus tanda tangan paket</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Description" xml:space="preserve">
+    <value>Buat salinan tanpa tanda tangan, dengan opsi menghapus tanda tangan paket yang disematkan.</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Hapus tanda tangan paket</value>
+  </data>
+  <data name="SaveUnsignedCopyButton.Content" xml:space="preserve">
+    <value>Simpan salinan tanpa tanda tangan</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Header" xml:space="preserve">
+    <value>Hapus tanda tangan paket internal</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Description" xml:space="preserve">
+    <value>“Nonaktif” hanya menghapus tanda tangan bundel. “Aktif” juga menghapus tanda tangan paket muatan yang disematkan. Hanya berlaku untuk file MSIXBundle.</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OnContent" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OffContent" xml:space="preserve">
+    <value>Nonaktif</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.AutomationProperties.Name" xml:space="preserve">
+    <value>Hapus tanda tangan dari paket di dalam bundel</value>
+  </data>
+  <data name="PackageExplorerExpander.Header" xml:space="preserve">
+    <value>Penjelajah paket</value>
+  </data>
+  <data name="PackageExplorerExpander.Description" xml:space="preserve">
+    <value>Telusuri isi paket dalam mode baca-saja, termasuk file di dalam paket yang disematkan.</value>
+  </data>
+  <data name="PackageExplorerExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Penjelajah paket</value>
+  </data>
+  <data name="SelectPackageToExploreText.Text" xml:space="preserve">
+    <value>Pilih paket untuk dijelajahi</value>
+  </data>
+  <data name="PackageExplorerHint.Text" xml:space="preserve">
+    <value>Pilih MSIX atau MSIXBundle untuk menelusuri file, folder, dan paket yang disematkan di dalamnya.</value>
+  </data>
+  <data name="PackageContentsTree.AutomationProperties.Name" xml:space="preserve">
+    <value>Isi paket</value>
+  </data>
+  <data name="PackageVersionsExpander.Header" xml:space="preserve">
+    <value>Versi paket</value>
+  </data>
+  <data name="PackageVersionsExpander.Description" xml:space="preserve">
+    <value>Edit satu versi dalam satu waktu di file yang dipilih. Setiap kali “Simpan” dipilih, file hanya ditulis setelah dibuat ulang dan divalidasi. Paket internal lainnya dan versi yang belum disimpan tidak diubah. Paket yang diubah tidak ditandatangani.</value>
+  </data>
+  <data name="PackageVersionsExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Versi paket</value>
+  </data>
+  <data name="SelectPackageToEditText.Text" xml:space="preserve">
+    <value>Pilih paket untuk mengedit versi</value>
+  </data>
+  <data name="PackageVersionsHint.Text" xml:space="preserve">
+    <value>Pilih MSIX atau MSIXBundle untuk memuat versinya.</value>
+  </data>
+  <data name="SavePackageVersionButton.Content" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="SavePackageVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Simpan hanya versi ini dalam file yang dipilih setelah validasi.</value>
+  </data>
+  <data name="UnsignedPackageExpander.Header" xml:space="preserve">
+    <value>Buat paket MSIX tanpa tanda tangan</value>
+  </data>
+  <data name="UnsignedPackageExpander.Description" xml:space="preserve">
+    <value>Fitur ini memudahkan pengujian aplikasi secara cepat selama pengembangan. Paket aplikasi baru akan disimpan di samping paket asli tanpa menggantikannya.</value>
+  </data>
+  <data name="UnsignedPackageExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Buat salinan tanpa tanda tangan yang dapat diinstal</value>
+  </data>
+  <data name="CreatePackageCopyButton.Content" xml:space="preserve">
+    <value>Buat salinan</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Header" xml:space="preserve">
+    <value>Panduan Microsoft Learn</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Description" xml:space="preserve">
+    <value>Buka panduan pengemasan MSIX tanpa tanda tangan di browser Anda untuk melihat detail teknis.</value>
+  </data>
+  <data name="ExportsCountText.Text" xml:space="preserve">
+    <value>Ekspor: </value>
+  </data>
+  <data name="NoExportedFunctionsText.Text" xml:space="preserve">
+    <value>Tidak ada fungsi yang diekspor untuk pilihan DLL atau pencarian saat ini.</value>
+  </data>
+  <data name="PopulateExportsHint.Text" xml:space="preserve">
+    <value>Pilih satu atau beberapa file DLL atau direktori untuk mengisi daftar ekspor.</value>
+  </data>
+  <data name="ExportColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Ekspor</value>
+  </data>
+  <data name="OrdinalColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Nomor urut</value>
+  </data>
+  <data name="ForwarderColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Tujuan penerusan</value>
+  </data>
+  <data name="ItemsCountText.Text" xml:space="preserve">
+    <value>Butir: </value>
+  </data>
+  <data name="ItemsOfText.Text" xml:space="preserve">
+    <value> dari </value>
+  </data>
 </root>

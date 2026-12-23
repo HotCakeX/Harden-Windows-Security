@@ -8402,4 +8402,1402 @@
   <data name="DNSLogsToggleButton.AutomationProperties.HelpText" xml:space="preserve">
     <value>显示或隐藏日志</value>
   </data>
+  <data name="AuditNoAuditingItem.Content" xml:space="preserve">
+    <value>无审计</value>
+  </data>
+  <data name="AuditSuccessItem.Content" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="AuditFailureItem.Content" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="AuditSuccessFailureItem.Content" xml:space="preserve">
+    <value>成功和失败</value>
+  </data>
+  <data name="ApplyChangesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>应用更改</value>
+  </data>
+  <data name="MitigationsRegistryTab.Text" xml:space="preserve">
+    <value>注册表</value>
+  </data>
+  <data name="MitigationsRunningProcessesTab.Text" xml:space="preserve">
+    <value>正在运行的进程</value>
+  </data>
+  <data name="MitigationsRecommendedTab.Text" xml:space="preserve">
+    <value>推荐</value>
+  </data>
+  <data name="MitigationsBinaryScanTab.Text" xml:space="preserve">
+    <value>二进制文件扫描</value>
+  </data>
+  <data name="ProcessColumnHeaderBtn.Content" xml:space="preserve">
+    <value>进程</value>
+  </data>
+  <data name="ConfiguredColumnHeaderBtn.Content" xml:space="preserve">
+    <value>已配置</value>
+  </data>
+  <data name="EnabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>已启用</value>
+  </data>
+  <data name="DisabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>已禁用</value>
+  </data>
+  <data name="ForcedColumnHeaderBtn.Content" xml:space="preserve">
+    <value>强制实施</value>
+  </data>
+  <data name="SummaryColumnHeaderBtn.Content" xml:space="preserve">
+    <value>摘要</value>
+  </data>
+  <data name="SecondsNumberBox.Header" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="PathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>路径</value>
+  </data>
+  <data name="ExploitMitigationsHeading.Text" xml:space="preserve">
+    <value>漏洞利用缓解措施</value>
+  </data>
+  <data name="ApplyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>为此程序应用所有缓解措施</value>
+  </data>
+  <data name="VerifyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>验证此程序的所有缓解措施</value>
+  </data>
+  <data name="RemoveProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>仅移除此程序的这些缓解措施</value>
+  </data>
+  <data name="CurrentMitigationLabel.Text" xml:space="preserve">
+    <value>当前状态：</value>
+  </data>
+  <data name="ApplyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>应用此缓解措施</value>
+  </data>
+  <data name="VerifyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>验证此缓解措施</value>
+  </data>
+  <data name="RemoveMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>移除此缓解措施</value>
+  </data>
+  <data name="BinaryPathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>二进制文件路径</value>
+  </data>
+  <data name="HighEntropyColumnHeaderBtn.Content" xml:space="preserve">
+    <value>高熵</value>
+  </data>
+  <data name="ConfiguredLabel.Text" xml:space="preserve">
+    <value>已配置</value>
+  </data>
+  <data name="EnabledLabel.Text" xml:space="preserve">
+    <value>已启用</value>
+  </data>
+  <data name="UnsetLabel.Text" xml:space="preserve">
+    <value>未设置</value>
+  </data>
+  <data name="DisabledLabel.Text" xml:space="preserve">
+    <value>已禁用</value>
+  </data>
+  <data name="ForcedLabel.Text" xml:space="preserve">
+    <value>强制实施</value>
+  </data>
+  <data name="SystemMitigationDetailsHeading.Text" xml:space="preserve">
+    <value>系统缓解措施详细信息</value>
+  </data>
+  <data name="DownloadWindowsISOLink.Content" xml:space="preserve">
+    <value>下载 Windows ISO 文件</value>
+  </data>
+  <data name="BootPartitionLabel.Text" xml:space="preserve">
+    <value>BOOT 分区（最小 2 GB，最大 32 GB）</value>
+  </data>
+  <data name="DataPartitionLabel.Text" xml:space="preserve">
+    <value>DATA 分区（最小 10 GB）</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Header" xml:space="preserve">
+    <value>DNS 查询详情</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Description" xml:space="preserve">
+    <value>查看查询时间、类型、域名、客户端、解析耗时和累计次数。</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.AutomationProperties.Name" xml:space="preserve">
+    <value>DNS 查询详情</value>
+  </data>
+  <data name="DNSOpenEdgeManagementButton.Content" xml:space="preserve">
+    <value>打开 Edge 管理</value>
+  </data>
+  <data name="DNSOverHttpsHeading.Text" xml:space="preserve">
+    <value>通过 HTTPS 的 DNS</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>删除证书</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.AutomationProperties.Name" xml:space="preserve">
+    <value>删除证书</value>
+  </data>
+  <data name="DNSLiveUpdateCheckBox.Content" xml:space="preserve">
+    <value>实时更新</value>
+  </data>
+  <data name="DNSDomainTotalsButton.Content" xml:space="preserve">
+    <value>按域名汇总</value>
+  </data>
+  <data name="DNSDomainTotalsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>在单条查询与各域名的累计查询次数之间切换</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.Header" xml:space="preserve">
+    <value>最多保留的查询数</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.AutomationProperties.Name" xml:space="preserve">
+    <value>最多保留的查询数，1 到 500000</value>
+  </data>
+  <data name="DNSQueryLimitDescription.Text" xml:space="preserve">
+    <value>默认值：50,000。最大值：500,000。此限制保存在这个 JSON 文件中。正在运行的服务器会立即应用更改。降低上限会删除最早的记录。</value>
+  </data>
+  <data name="DNSIndividualQueriesList.AutomationProperties.Name" xml:space="preserve">
+    <value>单条 DNS 查询</value>
+  </data>
+  <data name="TimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="DomainColumnHeaderBtn.Content" xml:space="preserve">
+    <value>域名</value>
+  </data>
+  <data name="ClientColumnHeaderBtn.Content" xml:space="preserve">
+    <value>客户端</value>
+  </data>
+  <data name="ResolutionTimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>解析耗时</value>
+  </data>
+  <data name="DNSDomainTotalsList.AutomationProperties.Name" xml:space="preserve">
+    <value>各域名的累计 DNS 查询次数</value>
+  </data>
+  <data name="CountColumnHeaderBtn.Content" xml:space="preserve">
+    <value>次数</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.Label" xml:space="preserve">
+    <value>媒体捕获</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>打开网页，将其中播放的视频添加到下载列表</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.AutomationProperties.Name" xml:space="preserve">
+    <value>媒体捕获</value>
+  </data>
+  <data name="DateAddedMenuFlyoutItem.Text" xml:space="preserve">
+    <value>添加日期</value>
+  </data>
+  <data name="SelectAllDownloadsButton.Label" xml:space="preserve">
+    <value>全部选择</value>
+  </data>
+  <data name="SelectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>选择所有下载项</value>
+  </data>
+  <data name="SelectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>选择所有下载项</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.Label" xml:space="preserve">
+    <value>取消全选</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>取消选择所有下载项</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>取消选择所有下载项</value>
+  </data>
+  <data name="DownloadPreviewHint.Text" xml:space="preserve">
+    <value>悬停预览</value>
+  </data>
+  <data name="OpenSavedFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>打开保存文件的文件夹</value>
+  </data>
+  <data name="MoreActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>更多操作</value>
+  </data>
+  <data name="OpenText.Text" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="DeleteFileMenuFlyoutItem.Text" xml:space="preserve">
+    <value>删除文件</value>
+  </data>
+  <data name="CopyDownloadLinkMenuFlyoutItem.Text" xml:space="preserve">
+    <value>复制下载链接</value>
+  </data>
+  <data name="GetHashMenuFlyoutSubItem.Text" xml:space="preserve">
+    <value>获取哈希值</value>
+  </data>
+  <data name="RemoveDownloadMenuFlyoutItem.Text" xml:space="preserve">
+    <value>从列表中移除该项</value>
+  </data>
+  <data name="DuplicateFinderTotalLabel.Text" xml:space="preserve">
+    <value>共计:</value>
+  </data>
+  <data name="DuplicatesLabel.Text" xml:space="preserve">
+    <value>重复项：</value>
+  </data>
+  <data name="SimilarityThresholdLabel.Text" xml:space="preserve">
+    <value>相似度阈值 (%)</value>
+  </data>
+  <data name="KeepOriginalLabel.Text" xml:space="preserve">
+    <value>保留原图：</value>
+  </data>
+  <data name="OriginalKeptLabel.Text" xml:space="preserve">
+    <value>原图（保留）</value>
+  </data>
+  <data name="DuplicatesToDeleteLabel.Text" xml:space="preserve">
+    <value>重复项（将删除）</value>
+  </data>
+  <data name="NoResultsYetText.Text" xml:space="preserve">
+    <value>暂无结果</value>
+  </data>
+  <data name="StartText.Text" xml:space="preserve">
+    <value>启动</value>
+  </data>
+  <data name="ImagePreviewHeader.Text" xml:space="preserve">
+    <value>图像预览</value>
+  </data>
+  <data name="NoPhotoLoadedText.Text" xml:space="preserve">
+    <value>未加载照片</value>
+  </data>
+  <data name="PhotoDropHint.Text" xml:space="preserve">
+    <value>将 JPG 或 PNG 图像拖放到此处（仅在应用未以提升的权限运行时可用），或使用“浏览”按钮选择图像。</value>
+  </data>
+  <data name="VaultTokensTab.Text" xml:space="preserve">
+    <value>令牌</value>
+  </data>
+  <data name="VaultSilosTab.Text" xml:space="preserve">
+    <value>加密容器</value>
+  </data>
+  <data name="ManagePasskeysMenuFlyoutItem.Text" xml:space="preserve">
+    <value>管理通行密钥</value>
+  </data>
+  <data name="SelectQRImagesText.Text" xml:space="preserve">
+    <value>选择二维码图像</value>
+  </data>
+  <data name="CaptureFromScreenMenuFlyoutItem.Text" xml:space="preserve">
+    <value>从屏幕捕获</value>
+  </data>
+  <data name="SelectScreenAreaMenuFlyoutItem.Text" xml:space="preserve">
+    <value>选择屏幕区域</value>
+  </data>
+  <data name="UnlockVaultWithPasskeyButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>使用为此保管库注册的任一通行密钥解锁</value>
+  </data>
+  <data name="UnlockWithPasskeyText.Text" xml:space="preserve">
+    <value>使用通行密钥解锁</value>
+  </data>
+  <data name="CancelText.Text" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="NewSiloText.Text" xml:space="preserve">
+    <value>新建加密容器</value>
+  </data>
+  <data name="OpenExistingSiloText.Text" xml:space="preserve">
+    <value>打开现有加密容器</value>
+  </data>
+  <data name="LockAllSilosText.Text" xml:space="preserve">
+    <value>锁定所有加密容器</value>
+  </data>
+  <data name="SettingsText.Text" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="DeleteSiloOriginalsToggle.Header" xml:space="preserve">
+    <value>将文件添加到加密容器后删除原始文件</value>
+  </data>
+  <data name="DeleteSiloOriginalsDescription.Text" xml:space="preserve">
+    <value>只有所有文件都成功写入加密容器后，才会删除原始文件。由此变空的文件夹也会被删除。此操作不会安全擦除磁盘上的数据。</value>
+  </data>
+  <data name="RemoveSiloDriveSetupText.Text" xml:space="preserve">
+    <value>移除加密容器驱动器配置</value>
+  </data>
+  <data name="RemoveSiloDriveSetupDescription.Text" xml:space="preserve">
+    <value>移除首次设置加密容器驱动器时添加到此计算机的组件。将加密容器作为驱动器打开时会重新设置。</value>
+  </data>
+  <data name="SiloDriveSelfTestText.Text" xml:space="preserve">
+    <value>运行加密容器驱动器自检</value>
+  </data>
+  <data name="SiloDriveSelfTestDescription.Text" xml:space="preserve">
+    <value>使用临时加密容器测试容器驱动器如何存储文件，并将报告写入桌面上的 SiloDriveSelfTest.txt。测试后会删除这些临时容器。</value>
+  </data>
+  <data name="SiloActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>加密容器操作</value>
+  </data>
+  <data name="LockText.Text" xml:space="preserve">
+    <value>锁定</value>
+  </data>
+  <data name="OpenAsDriveText.Text" xml:space="preserve">
+    <value>作为驱动器打开</value>
+  </data>
+  <data name="OpenDriveInExplorerText.Text" xml:space="preserve">
+    <value>在文件资源管理器中打开驱动器</value>
+  </data>
+  <data name="CloseDriveText.Text" xml:space="preserve">
+    <value>关闭驱动器</value>
+  </data>
+  <data name="RenameText.Text" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="ResizeText.Text" xml:space="preserve">
+    <value>调整大小</value>
+  </data>
+  <data name="ChangePasswordText.Text" xml:space="preserve">
+    <value>更改密码</value>
+  </data>
+  <data name="ShowInExplorerText.Text" xml:space="preserve">
+    <value>在文件资源管理器中显示</value>
+  </data>
+  <data name="RemoveFromListText.Text" xml:space="preserve">
+    <value>从列表中删除</value>
+  </data>
+  <data name="DeleteSiloText.Text" xml:space="preserve">
+    <value>删除加密容器</value>
+  </data>
+  <data name="NoSilosText.Text" xml:space="preserve">
+    <value>暂无加密容器</value>
+  </data>
+  <data name="NewSiloHint.Text" xml:space="preserve">
+    <value>加密容器是扩展名为 .HSSEncryptedSilo 的加密容器文件。请新建加密容器或打开现有容器。</value>
+  </data>
+  <data name="BackToSilosButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>返回加密容器列表</value>
+  </data>
+  <data name="SiloParentFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>转到此加密容器内的上级文件夹 (Backspace)</value>
+  </data>
+  <data name="AddFilesText.Text" xml:space="preserve">
+    <value>添加文件</value>
+  </data>
+  <data name="AddFoldersText.Text" xml:space="preserve">
+    <value>添加文件夹</value>
+  </data>
+  <data name="NewFolderText.Text" xml:space="preserve">
+    <value>新建文件夹</value>
+  </data>
+  <data name="ExtractSelectedText.Text" xml:space="preserve">
+    <value>提取所选项</value>
+  </data>
+  <data name="ExtractEverythingText.Text" xml:space="preserve">
+    <value>全部提取</value>
+  </data>
+  <data name="OpenAsTextLabel.Text" xml:space="preserve">
+    <value>以文本形式打开</value>
+  </data>
+  <data name="SiloText.Text" xml:space="preserve">
+    <value>加密容器</value>
+  </data>
+  <data name="RenameSiloText.Text" xml:space="preserve">
+    <value>重命名加密容器</value>
+  </data>
+  <data name="SortDropDownButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>排序</value>
+  </data>
+  <data name="DateModifiedText.Text" xml:space="preserve">
+    <value>修改日期</value>
+  </data>
+  <data name="SortAscendingText.Text" xml:space="preserve">
+    <value>升序</value>
+  </data>
+  <data name="SortDescendingText.Text" xml:space="preserve">
+    <value>降序</value>
+  </data>
+  <data name="ShowAsListButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>显示为列表</value>
+  </data>
+  <data name="ShowAsGridButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>显示为网格</value>
+  </data>
+  <data name="MoveUpOneLevelText.Text" xml:space="preserve">
+    <value>移至上一级</value>
+  </data>
+  <data name="EmptyFolderText.Text" xml:space="preserve">
+    <value>此文件夹为空</value>
+  </data>
+  <data name="SiloDropFilesHint.Text" xml:space="preserve">
+    <value>将文件和文件夹拖放到此处（仅在应用未以提升的权限运行时可用），或使用“添加文件”按钮。</value>
+  </data>
+  <data name="FileHandleHeading.Text" xml:space="preserve">
+    <value>句柄</value>
+  </data>
+  <data name="SidebarSplitView.AutomationProperties.LocalizedLandmarkType" xml:space="preserve">
+    <value>边栏</value>
+  </data>
+  <data name="PowerModeLabel.Text" xml:space="preserve">
+    <value>电源模式</value>
+  </data>
+  <data name="LiveGraphsWindow.Title" xml:space="preserve">
+    <value>实时系统信息</value>
+  </data>
+  <data name="TesseractBackgroundItem.Content" xml:space="preserve">
+    <value>超立方体</value>
+  </data>
+  <data name="BlackHoleBackgroundItem.Content" xml:space="preserve">
+    <value>黑洞</value>
+  </data>
+  <data name="BackgroundPresetComboBox.Header" xml:space="preserve">
+    <value>超立方体预设</value>
+  </data>
+  <data name="GreenPresetItem.Content" xml:space="preserve">
+    <value>绿色</value>
+  </data>
+  <data name="BlueWhitePresetItem.Content" xml:space="preserve">
+    <value>蓝色 / 白色</value>
+  </data>
+  <data name="ChartAnimationsToggle.Header" xml:space="preserve">
+    <value>图表动画</value>
+  </data>
+  <data name="PopOutChartButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>单击或点击以在单独的窗口中打开</value>
+  </data>
+  <data name="AppRamLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>应用内存</value>
+  </data>
+  <data name="MemoryUtilizationLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>内存使用率</value>
+  </data>
+  <data name="StorageTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>存储温度</value>
+  </data>
+  <data name="CpuTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>CPU 温度</value>
+  </data>
+  <data name="CpuUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>CPU 使用率</value>
+  </data>
+  <data name="DiskActivityLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>写入</value>
+  </data>
+  <data name="DiskActivityLiveGraph.SecondarySeriesName" xml:space="preserve">
+    <value>读取</value>
+  </data>
+  <data name="NetworkUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>网络使用率</value>
+  </data>
+  <data name="TotalSystemPowerTitle.Text" xml:space="preserve">
+    <value>系统总功耗</value>
+  </data>
+  <data name="TotalSystemPowerLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>系统总功耗</value>
+  </data>
+  <data name="BatteryDischargeTitle.Text" xml:space="preserve">
+    <value>电池放电</value>
+  </data>
+  <data name="BatteryDischargeLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>电池放电</value>
+  </data>
+  <data name="WifiInterfaceLabel.Text" xml:space="preserve">
+    <value>接口</value>
+  </data>
+  <data name="StateLabel.Text" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="WifiAuthLabel.Text" xml:space="preserve">
+    <value>身份验证</value>
+  </data>
+  <data name="WifiEncryptionLabel.Text" xml:space="preserve">
+    <value>加密</value>
+  </data>
+  <data name="WifiConnectionLabel.Text" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="WifiSharedKeyLabel.Text" xml:space="preserve">
+    <value>共享密钥</value>
+  </data>
+  <data name="OrientationPitchLabel.Text" xml:space="preserve">
+    <value>俯仰角</value>
+  </data>
+  <data name="OrientationRollLabel.Text" xml:space="preserve">
+    <value>横滚角</value>
+  </data>
+  <data name="OrientationYawLabel.Text" xml:space="preserve">
+    <value>偏航角</value>
+  </data>
+  <data name="OrientationLabel.Text" xml:space="preserve">
+    <value>方向</value>
+  </data>
+  <data name="GyroscopeLabel.Text" xml:space="preserve">
+    <value>陀螺仪</value>
+  </data>
+  <data name="CompassHeadingLabel.Text" xml:space="preserve">
+    <value>航向</value>
+  </data>
+  <data name="MagneticNorthLabel.Text" xml:space="preserve">
+    <value>磁北</value>
+  </data>
+  <data name="TrueNorthLabel.Text" xml:space="preserve">
+    <value>真北</value>
+  </data>
+  <data name="CompassAccuracyLabel.Text" xml:space="preserve">
+    <value>精度</value>
+  </data>
+  <data name="NoteLabel.Text" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="LightRatingLabel.Text" xml:space="preserve">
+    <value>等级</value>
+  </data>
+  <data name="SensorSessionLabel.Text" xml:space="preserve">
+    <value>会话</value>
+  </data>
+  <data name="LightMeaningLabel.Text" xml:space="preserve">
+    <value>含义</value>
+  </data>
+  <data name="QuickActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>快速操作</value>
+  </data>
+  <data name="DisplayedCountText.Text" xml:space="preserve">
+    <value> | 已显示： </value>
+  </data>
+  <data name="SelectPoliciesCountText.Text" xml:space="preserve">
+    <value>选择策略 (</value>
+  </data>
+  <data name="DeleteAllButton.Content" xml:space="preserve">
+    <value>全部删除</value>
+  </data>
+  <data name="UsersHeader.Text" xml:space="preserve">
+    <value>用户</value>
+  </data>
+  <data name="ManagedDevicesHeader.Text" xml:space="preserve">
+    <value>受管理的设备</value>
+  </data>
+  <data name="RemoveAssignmentText.Text" xml:space="preserve">
+    <value>移除分配</value>
+  </data>
+  <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="PlatformLabel.Text" xml:space="preserve">
+    <value>平台： </value>
+  </data>
+  <data name="TechnologiesLabel.Text" xml:space="preserve">
+    <value>技术： </value>
+  </data>
+  <data name="SettingsCountLabel.Text" xml:space="preserve">
+    <value>设置： </value>
+  </data>
+  <data name="PolicyIdLabel.Text" xml:space="preserve">
+    <value>策略 ID： </value>
+  </data>
+  <data name="RemoveAllAssignmentsButton.Content" xml:space="preserve">
+    <value>移除所有分配</value>
+  </data>
+  <data name="AddAssignmentButton.Content" xml:space="preserve">
+    <value>添加分配</value>
+  </data>
+  <data name="AllUsersText.Text" xml:space="preserve">
+    <value>所有用户</value>
+  </data>
+  <data name="AllDevicesText.Text" xml:space="preserve">
+    <value>所有设备</value>
+  </data>
+  <data name="AssignmentTargetsLabel.Text" xml:space="preserve">
+    <value>分配目标： </value>
+  </data>
+  <data name="AssignmentTargetHeader.Text" xml:space="preserve">
+    <value>分配目标</value>
+  </data>
+  <data name="AssignmentDetailsHeader.Text" xml:space="preserve">
+    <value>分配详情</value>
+  </data>
+  <data name="OpenUrlButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>打开 URL</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.Text" xml:space="preserve">
+    <value>微调</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
+    <value>查看并修改之前创建的系统状态备份文件，将更改保存回原文件，而不应用到系统。</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
+    <value>查看并修改之前创建的系统状态备份文件，将更改保存回原文件，而不应用到系统。</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="VerificationResultsHeader.Text" xml:space="preserve">
+    <value>验证结果</value>
+  </data>
+  <data name="VerificationTotalItemsLabel.Text" xml:space="preserve">
+    <value>项目总数：</value>
+  </data>
+  <data name="CompliantLabel.Text" xml:space="preserve">
+    <value>合规：</value>
+  </data>
+  <data name="NonCompliantLabel.Text" xml:space="preserve">
+    <value>不合规：</value>
+  </data>
+  <data name="ComplianceScoreLabel.Text" xml:space="preserve">
+    <value>合规性评分</value>
+  </data>
+  <data name="AwesomeButton.Content" xml:space="preserve">
+    <value>太棒了！</value>
+  </data>
+  <data name="StateFieldLabel.Text" xml:space="preserve">
+    <value>状态：</value>
+  </data>
+  <data name="NotConfiguredItem.Content" xml:space="preserve">
+    <value>未配置</value>
+  </data>
+  <data name="BlockItem.Content" xml:space="preserve">
+    <value>阻止</value>
+  </data>
+  <data name="AuditItem.Content" xml:space="preserve">
+    <value>审核</value>
+  </data>
+  <data name="WarnItem.Content" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.Content" xml:space="preserve">
+    <value>包括无效的证书链</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>即使 Windows 无法构建完整、有效且受系统信任的证书链，也包括相应的证书。</value>
+  </data>
+  <data name="PKCS7MessageLabel.Text" xml:space="preserve">
+    <value>PKCS7 消息：</value>
+  </data>
+  <data name="CertificateContentTypeLabel.Text" xml:space="preserve">
+    <value>  内容类型：'1.3.6.1.4.1.311.10.1' 证书信任列表</value>
+  </data>
+  <data name="CertificateTrustListLabel.Text" xml:space="preserve">
+    <value>证书信任列表：</value>
+  </data>
+  <data name="CertificateVersionLabel.Text" xml:space="preserve">
+    <value>版本：</value>
+  </data>
+  <data name="CertificateUsageEntriesLabel.Text" xml:space="preserve">
+    <value>用途条目数：</value>
+  </data>
+  <data name="CertificateUsageLabel.Text" xml:space="preserve">
+    <value>用途：</value>
+  </data>
+  <data name="CertificateSequenceNumberLabel.Text" xml:space="preserve">
+    <value>序列号：</value>
+  </data>
+  <data name="CertificateThisUpdateLabel.Text" xml:space="preserve">
+    <value>本次更新：</value>
+  </data>
+  <data name="CertificateNextUpdateLabel.Text" xml:space="preserve">
+    <value>下次更新：</value>
+  </data>
+  <data name="CertificateSubjectAlgorithmLabel.Text" xml:space="preserve">
+    <value>主体算法：</value>
+  </data>
+  <data name="CertificateAlgorithmOidLabel.Text" xml:space="preserve">
+    <value>算法对象标识符：</value>
+  </data>
+  <data name="CertificateAlgorithmParametersLabel.Text" xml:space="preserve">
+    <value>算法参数：</value>
+  </data>
+  <data name="CTLEntriesLabel.Text" xml:space="preserve">
+    <value>CTL 条目数：</value>
+  </data>
+  <data name="IPv4SourceLink.Content" xml:space="preserve">
+    <value>IPv4 来源</value>
+  </data>
+  <data name="IPv6SourceLink.Content" xml:space="preserve">
+    <value>IPv6 来源</value>
+  </data>
+  <data name="EdgeManagementTab.Header" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Header" xml:space="preserve">
+    <value>管理 DNS over HTTPS 策略</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Description" xml:space="preserve">
+    <value>“刷新”使用当前计算机策略填充下方的控件，并覆盖未保存的更改。“应用”保存所选模式和解析器模板。</value>
+  </data>
+  <data name="EdgeDnsModeCard.Header" xml:space="preserve">
+    <value>DNS over HTTPS 模式</value>
+  </data>
+  <data name="EdgeDnsModeCard.Description" xml:space="preserve">
+    <value>automatic 模式允许回退到不安全的连接。secure 模式需要解析器模板，出现 DoH 错误时 DNS 解析将失败。off 模式会禁用 DoH。</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Header" xml:space="preserve">
+    <value>DNS over HTTPS 解析器模板</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Description" xml:space="preserve">
+    <value>输入一个或多个 HTTPS URI 模板，以空格或换行分隔。如果有 dns 变量，Edge 将使用 GET，否则使用 POST。留空会移除模板策略，secure 模式下不允许留空。</value>
+  </data>
+  <data name="EnableText.Text" xml:space="preserve">
+    <value>启用</value>
+  </data>
+  <data name="DisableText.Text" xml:space="preserve">
+    <value>禁用</value>
+  </data>
+  <data name="DescriptionFieldLabel.Text" xml:space="preserve">
+    <value>描述：</value>
+  </data>
+  <data name="FilterByStatusText.Text" xml:space="preserve">
+    <value>按状态筛选</value>
+  </data>
+  <data name="NotPresentStateText.Text" xml:space="preserve">
+    <value>不存在</value>
+  </data>
+  <data name="UninstallPendingStateText.Text" xml:space="preserve">
+    <value>等待卸载</value>
+  </data>
+  <data name="StagedStateText.Text" xml:space="preserve">
+    <value>已暂存</value>
+  </data>
+  <data name="RemovedStateText.Text" xml:space="preserve">
+    <value>已移除</value>
+  </data>
+  <data name="InstallPendingStateText.Text" xml:space="preserve">
+    <value>等待安装</value>
+  </data>
+  <data name="SupersededStateText.Text" xml:space="preserve">
+    <value>已被取代</value>
+  </data>
+  <data name="PartiallyInstalledStateText.Text" xml:space="preserve">
+    <value>部分安装</value>
+  </data>
+  <data name="NotAvailableOnSystemText.Text" xml:space="preserve">
+    <value>系统中不可用</value>
+  </data>
+  <data name="SelectionText.Text" xml:space="preserve">
+    <value>选择</value>
+  </data>
+  <data name="ClearUpdatesButton.Content" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="UpdateChangedLabel.Text" xml:space="preserve">
+    <value>更改时间：</value>
+  </data>
+  <data name="UpdateRequiresRebootLabel.Text" xml:space="preserve">
+    <value>需要重启：</value>
+  </data>
+  <data name="UpdateOverviewHeading.Text" xml:space="preserve">
+    <value>概述</value>
+  </data>
+  <data name="UpdatePriorityLabel.Text" xml:space="preserve">
+    <value>优先级</value>
+  </data>
+  <data name="UpdateMinSizeLabel.Text" xml:space="preserve">
+    <value>最小大小</value>
+  </data>
+  <data name="UpdateMaxSizeLabel.Text" xml:space="preserve">
+    <value>最大大小</value>
+  </data>
+  <data name="UpdateDeadlineLabel.Text" xml:space="preserve">
+    <value>截止时间</value>
+  </data>
+  <data name="UpdateMandatoryLabel.Text" xml:space="preserve">
+    <value>强制更新</value>
+  </data>
+  <data name="UpdateBetaLabel.Text" xml:space="preserve">
+    <value>测试版</value>
+  </data>
+  <data name="UpdateBrowseOnlyLabel.Text" xml:space="preserve">
+    <value>仅供浏览</value>
+  </data>
+  <data name="UpdateEulaAcceptedLabel.Text" xml:space="preserve">
+    <value>已接受最终用户许可协议</value>
+  </data>
+  <data name="UpdateRequiresSourceLabel.Text" xml:space="preserve">
+    <value>需要源文件</value>
+  </data>
+  <data name="UpdateAutoSelectLabel.Text" xml:space="preserve">
+    <value>自动选中</value>
+  </data>
+  <data name="UpdateSeverityLabel.Text" xml:space="preserve">
+    <value>严重性</value>
+  </data>
+  <data name="UpdateRevisionLabel.Text" xml:space="preserve">
+    <value>修订版本</value>
+  </data>
+  <data name="UpdateUninstallableLabel.Text" xml:space="preserve">
+    <value>可卸载</value>
+  </data>
+  <data name="UpdateRecommendedCpuLabel.Text" xml:space="preserve">
+    <value>建议的 CPU</value>
+  </data>
+  <data name="UpdateRecommendedMemoryLabel.Text" xml:space="preserve">
+    <value>建议的内存</value>
+  </data>
+  <data name="UpdateRecommendedDiskLabel.Text" xml:space="preserve">
+    <value>建议的磁盘空间</value>
+  </data>
+  <data name="UpdateAutoDownloadLabel.Text" xml:space="preserve">
+    <value>自动下载</value>
+  </data>
+  <data name="UpdateAutoSelectionLabel.Text" xml:space="preserve">
+    <value>自动选择</value>
+  </data>
+  <data name="UpdateIdLabel.Text" xml:space="preserve">
+    <value>更新 ID</value>
+  </data>
+  <data name="UpdateSupportUrlLabel.Text" xml:space="preserve">
+    <value>支持 URL</value>
+  </data>
+  <data name="UpdateClassificationHeading.Text" xml:space="preserve">
+    <value>分类和内容</value>
+  </data>
+  <data name="UpdateBulletinsLabel.Text" xml:space="preserve">
+    <value>公告</value>
+  </data>
+  <data name="UpdateLanguagesLabel.Text" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="UpdateSupersededIdsLabel.Text" xml:space="preserve">
+    <value>已被取代的更新 ID</value>
+  </data>
+  <data name="UpdateMoreInfoUrlsLabel.Text" xml:space="preserve">
+    <value>详细信息 URL</value>
+  </data>
+  <data name="UpdateCategoriesLabel.Text" xml:space="preserve">
+    <value>类别</value>
+  </data>
+  <data name="UpdateBundledUpdatesLabel.Text" xml:space="preserve">
+    <value>捆绑的更新</value>
+  </data>
+  <data name="UpdateDownloadContentsLabel.Text" xml:space="preserve">
+    <value>下载内容</value>
+  </data>
+  <data name="UpdateHandlerIdLabel.Text" xml:space="preserve">
+    <value>处理程序 ID</value>
+  </data>
+  <data name="UpdateReleaseNotesLabel.Text" xml:space="preserve">
+    <value>发行说明</value>
+  </data>
+  <data name="UpdateUninstallNotesLabel.Text" xml:space="preserve">
+    <value>卸载说明</value>
+  </data>
+  <data name="UpdateUninstallStepsLabel.Text" xml:space="preserve">
+    <value>卸载步骤</value>
+  </data>
+  <data name="UpdateEulaTextLabel.Text" xml:space="preserve">
+    <value>最终用户许可协议文本</value>
+  </data>
+  <data name="UpdateDriverDetailsLabel.Text" xml:space="preserve">
+    <value>驱动程序详情</value>
+  </data>
+  <data name="UpdateBehaviorHeading.Text" xml:space="preserve">
+    <value>行为和描述</value>
+  </data>
+  <data name="UpdateInstallBehaviorLabel.Text" xml:space="preserve">
+    <value>安装行为</value>
+  </data>
+  <data name="UpdateUninstallBehaviorLabel.Text" xml:space="preserve">
+    <value>卸载行为</value>
+  </data>
+  <data name="NoUpdatesLoadedText.Text" xml:space="preserve">
+    <value>尚未加载更新</value>
+  </data>
+  <data name="RetrieveUpdatesHint.Text" xml:space="preserve">
+    <value>单击“获取更新”以获取可用的 Windows 更新。</value>
+  </data>
+  <data name="ChangeLocationText.Text" xml:space="preserve">
+    <value>更改位置</value>
+  </data>
+  <data name="RestoreDefaultText.Text" xml:space="preserve">
+    <value>恢复默认</value>
+  </data>
+  <data name="SandboxRamNumberBox.Header" xml:space="preserve">
+    <value>自定义内存 (MB)</value>
+  </data>
+  <data name="SandboxDisableInternetText.Text" xml:space="preserve">
+    <value>禁用 Internet 访问</value>
+  </data>
+  <data name="SandboxDisableInternetDescription.Text" xml:space="preserve">
+    <value>禁用沙盒中的网络连接，以减少沙盒暴露的攻击面。</value>
+  </data>
+  <data name="SandboxVGpuText.Text" xml:space="preserve">
+    <value>启用 vGPU</value>
+  </data>
+  <data name="SandboxVGpuDescription.Text" xml:space="preserve">
+    <value>允许沙盒共享 GPU。禁用后，Windows 沙盒将改用软件呈现。</value>
+  </data>
+  <data name="SandboxClipboardText.Text" xml:space="preserve">
+    <value>启用剪贴板重定向</value>
+  </data>
+  <data name="SandboxClipboardDescription.Text" xml:space="preserve">
+    <value>与沙盒共享主机剪贴板，以便在主机和沙盒之间双向粘贴文本和文件。</value>
+  </data>
+  <data name="SandboxAudioInputText.Text" xml:space="preserve">
+    <value>启用音频输入</value>
+  </data>
+  <data name="SandboxAudioInputDescription.Text" xml:space="preserve">
+    <value>与沙盒共享主机的麦克风输入，供需要捕获音频的应用使用。</value>
+  </data>
+  <data name="SandboxVideoInputText.Text" xml:space="preserve">
+    <value>启用视频输入</value>
+  </data>
+  <data name="SandboxVideoInputDescription.Text" xml:space="preserve">
+    <value>与沙盒共享主机的网络摄像头，供需要视频输入的应用使用。</value>
+  </data>
+  <data name="SandboxPrinterText.Text" xml:space="preserve">
+    <value>启用打印机重定向</value>
+  </data>
+  <data name="SandboxPrinterDescription.Text" xml:space="preserve">
+    <value>与沙盒共享主机的打印机，使沙盒内的应用可以看到这些打印机。</value>
+  </data>
+  <data name="SandboxProtectedClientText.Text" xml:space="preserve">
+    <value>启用受保护的客户端模式</value>
+  </data>
+  <data name="SandboxProtectedClientDescription.Text" xml:space="preserve">
+    <value>使用 AppContainer 隔离来增强 RDP 会话的安全设置，并在此设置下运行 Windows 沙盒。</value>
+  </data>
+  <data name="SandboxExecutableComboBox.PlaceholderText" xml:space="preserve">
+    <value>请选择指定文件夹中的主可执行文件。</value>
+  </data>
+  <data name="SandboxReadOnlyFolderToggle.Header" xml:space="preserve">
+    <value>将所选主机文件夹映射为只读</value>
+  </data>
+  <data name="SandboxAutoLaunchToggle.Header" xml:space="preserve">
+    <value>沙盒启动时自动运行所选程序</value>
+  </data>
+  <data name="SandboxPowerShellHeading.Text" xml:space="preserve">
+    <value>自定义 PowerShell 启动代码</value>
+  </data>
+  <data name="SandboxPowerShellDescription.Text" xml:space="preserve">
+    <value>可以选择在沙盒启动时运行自定义 PowerShell 代码。如果已配置映射程序并设为自动启动，请选择在该程序启动之前还是之后运行自定义代码。</value>
+  </data>
+  <data name="SandboxPowerShellToggle.Header" xml:space="preserve">
+    <value>沙盒启动时运行自定义 PowerShell 代码</value>
+  </data>
+  <data name="SandboxNameLabel.Text" xml:space="preserve">
+    <value>沙盒名称</value>
+  </data>
+  <data name="SandboxMappedProgramLabel.Text" xml:space="preserve">
+    <value>映射的程序</value>
+  </data>
+  <data name="SandboxPowerShellLabel.Text" xml:space="preserve">
+    <value>自定义 PowerShell</value>
+  </data>
+  <data name="DateLabel.Text" xml:space="preserve">
+    <value>日期</value>
+  </data>
+  <data name="SortByLabel.Text" xml:space="preserve">
+    <value>排序依据：</value>
+  </data>
+  <data name="ServiceStateSortItem.Content" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="ServiceStartTypeSortItem.Content" xml:space="preserve">
+    <value>启动类型</value>
+  </data>
+  <data name="ToggleSortOrderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>在升序和降序之间切换</value>
+  </data>
+  <data name="AdvancedFiltersHeader.Text" xml:space="preserve">
+    <value>高级筛选器</value>
+  </data>
+  <data name="AllFiltersButton.Content" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="AllFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>全部选择</value>
+  </data>
+  <data name="NoFiltersButton.Content" xml:space="preserve">
+    <value>全不选</value>
+  </data>
+  <data name="NoFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>取消全选</value>
+  </data>
+  <data name="DynamicFilterCountsToggle.Header" xml:space="preserve">
+    <value>动态显示各筛选器的结果数</value>
+  </data>
+  <data name="ServiceStateControlText.Text" xml:space="preserve">
+    <value>状态控制</value>
+  </data>
+  <data name="StopText.Text" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="PauseText.Text" xml:space="preserve">
+    <value>暂停</value>
+  </data>
+  <data name="ResumeText.Text" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="RestartText.Text" xml:space="preserve">
+    <value>重新启动</value>
+  </data>
+  <data name="OpenInRegistryText.Text" xml:space="preserve">
+    <value>在注册表中打开</value>
+  </data>
+  <data name="BrowseText.Text" xml:space="preserve">
+    <value>浏览</value>
+  </data>
+  <data name="SearchText.Text" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="SecurityText.Text" xml:space="preserve">
+    <value>安全性</value>
+  </data>
+  <data name="DeleteServiceText.Text" xml:space="preserve">
+    <value>删除服务</value>
+  </data>
+  <data name="ServiceExecutableLabel.Text" xml:space="preserve">
+    <value>可执行文件：</value>
+  </data>
+  <data name="ServiceConfigurationDetailsTab.Text" xml:space="preserve">
+    <value>配置详情</value>
+  </data>
+  <data name="ServicePeMetadataTab.Text" xml:space="preserve">
+    <value>可移植可执行文件 (PE) 元数据</value>
+  </data>
+  <data name="CopyDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制描述</value>
+  </data>
+  <data name="ServiceRawPathLabel.Text" xml:space="preserve">
+    <value>原始路径</value>
+  </data>
+  <data name="CopyRawPathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制原始路径</value>
+  </data>
+  <data name="ServiceProcessIdLabel.Text" xml:space="preserve">
+    <value>进程 ID (PID)</value>
+  </data>
+  <data name="CopyProcessIdButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制进程 ID</value>
+  </data>
+  <data name="ServiceStartTypeLabel.Text" xml:space="preserve">
+    <value>启动类型</value>
+  </data>
+  <data name="SaveServiceConfigurationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>保存配置</value>
+  </data>
+  <data name="CopyServiceSelectionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制所选内容</value>
+  </data>
+  <data name="ServiceTypeLabel.Text" xml:space="preserve">
+    <value>服务类型</value>
+  </data>
+  <data name="ServiceErrorControlLabel.Text" xml:space="preserve">
+    <value>错误控制</value>
+  </data>
+  <data name="ServiceLaunchProtectedLabel.Text" xml:space="preserve">
+    <value>受保护的启动</value>
+  </data>
+  <data name="ServiceGroupLabel.Text" xml:space="preserve">
+    <value>服务组</value>
+  </data>
+  <data name="CopyServiceGroupButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制服务组</value>
+  </data>
+  <data name="ServiceAccountLabel.Text" xml:space="preserve">
+    <value>运行账户</value>
+  </data>
+  <data name="CopyServiceAccountButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制运行账户</value>
+  </data>
+  <data name="ServiceExecutablePathLabel.Text" xml:space="preserve">
+    <value>可执行文件路径</value>
+  </data>
+  <data name="FileSecurityButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>文件安全性</value>
+  </data>
+  <data name="CopyExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制可执行文件路径</value>
+  </data>
+  <data name="ServiceFlagsLabel.Text" xml:space="preserve">
+    <value>服务标志</value>
+  </data>
+  <data name="CopyServiceFlagsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制服务标志</value>
+  </data>
+  <data name="ServiceControlsAcceptedLabel.Text" xml:space="preserve">
+    <value>接受的控制命令</value>
+  </data>
+  <data name="CopyControlsAcceptedButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制接受的控制命令</value>
+  </data>
+  <data name="CopyDependenciesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制依赖项</value>
+  </data>
+  <data name="ServiceSidTypeLabel.Text" xml:space="preserve">
+    <value>服务 SID 类型</value>
+  </data>
+  <data name="CopyServiceSidTypeButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制服务 SID 类型</value>
+  </data>
+  <data name="ServicePrivilegesLabel.Text" xml:space="preserve">
+    <value>所需特权</value>
+  </data>
+  <data name="CopyRequiredPrivilegesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制所需特权</value>
+  </data>
+  <data name="ServicePreShutdownTimeoutLabel.Text" xml:space="preserve">
+    <value>关机前超时时间</value>
+  </data>
+  <data name="CopyPreShutdownTimeoutButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制关机前超时时间</value>
+  </data>
+  <data name="ServiceExitCodesLabel.Text" xml:space="preserve">
+    <value>退出代码</value>
+  </data>
+  <data name="CopyExitCodesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制退出代码</value>
+  </data>
+  <data name="ServiceTriggersLabel.Text" xml:space="preserve">
+    <value>触发器</value>
+  </data>
+  <data name="CopyTriggersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制触发器</value>
+  </data>
+  <data name="ServiceFailureActionsLabel.Text" xml:space="preserve">
+    <value>失败时的操作</value>
+  </data>
+  <data name="CopyFailureActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制失败时的操作</value>
+  </data>
+  <data name="ServiceFileDescriptionLabel.Text" xml:space="preserve">
+    <value>文件描述</value>
+  </data>
+  <data name="CopyFileDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制文件描述</value>
+  </data>
+  <data name="ServiceCompanyNameLabel.Text" xml:space="preserve">
+    <value>公司名称</value>
+  </data>
+  <data name="CopyCompanyNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制公司名称</value>
+  </data>
+  <data name="ServiceProductNameLabel.Text" xml:space="preserve">
+    <value>产品名称</value>
+  </data>
+  <data name="CopyProductNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制产品名称</value>
+  </data>
+  <data name="ServiceFileVersionLabel.Text" xml:space="preserve">
+    <value>文件版本</value>
+  </data>
+  <data name="CopyFileVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制文件版本</value>
+  </data>
+  <data name="ServiceProductVersionLabel.Text" xml:space="preserve">
+    <value>产品版本</value>
+  </data>
+  <data name="CopyProductVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制产品版本</value>
+  </data>
+  <data name="ServiceOriginalNameLabel.Text" xml:space="preserve">
+    <value>原始名称</value>
+  </data>
+  <data name="CopyOriginalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制原始名称</value>
+  </data>
+  <data name="ServiceInternalNameLabel.Text" xml:space="preserve">
+    <value>内部名称</value>
+  </data>
+  <data name="CopyInternalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制内部名称</value>
+  </data>
+  <data name="ServiceCopyrightLabel.Text" xml:space="preserve">
+    <value>版权</value>
+  </data>
+  <data name="CopyCopyrightButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制版权信息</value>
+  </data>
+  <data name="ServiceTrademarksLabel.Text" xml:space="preserve">
+    <value>商标</value>
+  </data>
+  <data name="CopyTrademarksButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制商标</value>
+  </data>
+  <data name="ServiceCommentsLabel.Text" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="CopyCommentsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制备注</value>
+  </data>
+  <data name="ServicePrivateBuildLabel.Text" xml:space="preserve">
+    <value>专用版本</value>
+  </data>
+  <data name="CopyPrivateBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制专用版本信息</value>
+  </data>
+  <data name="ServiceSpecialBuildLabel.Text" xml:space="preserve">
+    <value>特殊版本</value>
+  </data>
+  <data name="CopySpecialBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制特殊版本信息</value>
+  </data>
+  <data name="NoServicesLoadedText.Text" xml:space="preserve">
+    <value>尚未加载服务</value>
+  </data>
+  <data name="LoadServicesHint.Text" xml:space="preserve">
+    <value>单击“装入服务”以获取系统服务列表。</value>
+  </data>
+  <data name="ThinAcrylicBackdropItem.Content" xml:space="preserve">
+    <value>薄亚克力</value>
+  </data>
+  <data name="CustomMicaBackdropItem.Content" xml:space="preserve">
+    <value>自定义云母</value>
+  </data>
+  <data name="CustomBlurBackdropItem.Content" xml:space="preserve">
+    <value>自定义模糊</value>
+  </data>
+  <data name="SystemThemeItem.Content" xml:space="preserve">
+    <value>使用系统设置</value>
+  </data>
+  <data name="DarkThemeItem.Content" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="LightThemeItem.Content" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="AnimatedIconsItem.Content" xml:space="preserve">
+    <value>动态</value>
+  </data>
+  <data name="AccentIconsItem.Content" xml:space="preserve">
+    <value>Windows 主题色</value>
+  </data>
+  <data name="MonochromeIconsItem.Content" xml:space="preserve">
+    <value>单色</value>
+  </data>
+  <data name="LeftNavigationItem.Content" xml:space="preserve">
+    <value>左侧</value>
+  </data>
+  <data name="TopNavigationItem.Content" xml:space="preserve">
+    <value>顶部</value>
+  </data>
+  <data name="RainbowBorderItem.Content" xml:space="preserve">
+    <value>彩虹色</value>
+  </data>
+  <data name="CustomColorBorderItem.Content" xml:space="preserve">
+    <value>自定义颜色</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Header" xml:space="preserve">
+    <value>附加语言包 1 加载项</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Description" xml:space="preserve">
+    <value>新增对以下语言的支持：乌克兰语、波斯语、意大利语、中文（普通话）、印度尼西亚语和泰语。</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OnContent" xml:space="preserve">
+    <value>已添加</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OffContent" xml:space="preserve">
+    <value>未添加</value>
+  </data>
+  <data name="Icons8WebsiteHyperLinkButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>免责声明：此开源应用中使用的 Icons8 图形仅授权本应用使用。未经 Icons8 有效许可，严禁提取、复制或重复使用这些图形资源。如需将这些图形用于自己的项目，必须直接向 Icons8 获取相应的许可。</value>
+  </data>
+  <data name="TemporaryPathText.Text" xml:space="preserve">
+    <value>临时路径</value>
+  </data>
+  <data name="SharedLocalPathText.Text" xml:space="preserve">
+    <value>共享本地路径</value>
+  </data>
+  <data name="MachinePathText.Text" xml:space="preserve">
+    <value>计算机路径</value>
+  </data>
+  <data name="LocalCachePathText.Text" xml:space="preserve">
+    <value>本地缓存路径</value>
+  </data>
+  <data name="LocalPathText.Text" xml:space="preserve">
+    <value>本地路径</value>
+  </data>
+  <data name="PackageInstallationExpander.Header" xml:space="preserve">
+    <value>安装程序包</value>
+  </data>
+  <data name="PackageInstallationExpander.Description" xml:space="preserve">
+    <value>使用现有安装选项安装所选程序包。</value>
+  </data>
+  <data name="PackageInstallationExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>安装程序包</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Header" xml:space="preserve">
+    <value>移除程序包签名</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Description" xml:space="preserve">
+    <value>创建未签名的副本，可选择同时移除嵌入程序包的签名。</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>移除程序包签名</value>
+  </data>
+  <data name="SaveUnsignedCopyButton.Content" xml:space="preserve">
+    <value>保存未签名的副本</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Header" xml:space="preserve">
+    <value>移除内部程序包签名</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Description" xml:space="preserve">
+    <value>选择“关”时仅移除捆绑包的签名。选择“开”时还会移除嵌入的有效负载程序包的签名。仅适用于 MSIXBundle 文件。</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OnContent" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OffContent" xml:space="preserve">
+    <value>关</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.AutomationProperties.Name" xml:space="preserve">
+    <value>移除捆绑包内各程序包的签名</value>
+  </data>
+  <data name="PackageExplorerExpander.Header" xml:space="preserve">
+    <value>程序包资源管理器</value>
+  </data>
+  <data name="PackageExplorerExpander.Description" xml:space="preserve">
+    <value>以只读方式浏览程序包内容，包括嵌入程序包中的文件。</value>
+  </data>
+  <data name="PackageExplorerExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>程序包资源管理器</value>
+  </data>
+  <data name="SelectPackageToExploreText.Text" xml:space="preserve">
+    <value>选择要浏览的程序包</value>
+  </data>
+  <data name="PackageExplorerHint.Text" xml:space="preserve">
+    <value>选择 MSIX 或 MSIXBundle 以浏览其中的文件、文件夹和嵌入的程序包。</value>
+  </data>
+  <data name="PackageContentsTree.AutomationProperties.Name" xml:space="preserve">
+    <value>程序包内容</value>
+  </data>
+  <data name="PackageVersionsExpander.Header" xml:space="preserve">
+    <value>程序包版本</value>
+  </data>
+  <data name="PackageVersionsExpander.Description" xml:space="preserve">
+    <value>每次只能编辑所选文件中的一个版本。每次单击“保存”时，只有在重新生成并验证后才会写入所选文件。其他内部程序包和未保存的版本不会更改。修改后的程序包未签名。</value>
+  </data>
+  <data name="PackageVersionsExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>程序包版本</value>
+  </data>
+  <data name="SelectPackageToEditText.Text" xml:space="preserve">
+    <value>选择要编辑版本的程序包</value>
+  </data>
+  <data name="PackageVersionsHint.Text" xml:space="preserve">
+    <value>选择 MSIX 或 MSIXBundle 以加载其版本。</value>
+  </data>
+  <data name="SavePackageVersionButton.Content" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="SavePackageVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>验证后，仅将此版本保存到所选文件中。</value>
+  </data>
+  <data name="UnsignedPackageExpander.Header" xml:space="preserve">
+    <value>创建未签名的 MSIX 程序包</value>
+  </data>
+  <data name="UnsignedPackageExpander.Description" xml:space="preserve">
+    <value>此功能方便你在开发期间快速测试应用。新的应用包将保存在原始包所在的文件夹中，不会替换原始包。</value>
+  </data>
+  <data name="UnsignedPackageExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>创建可安装的未签名副本</value>
+  </data>
+  <data name="CreatePackageCopyButton.Content" xml:space="preserve">
+    <value>创建副本</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Header" xml:space="preserve">
+    <value>Microsoft Learn 指南</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Description" xml:space="preserve">
+    <value>在浏览器中打开未签名 MSIX 打包指南，了解技术详情。</value>
+  </data>
+  <data name="ExportsCountText.Text" xml:space="preserve">
+    <value>导出项： </value>
+  </data>
+  <data name="NoExportedFunctionsText.Text" xml:space="preserve">
+    <value>当前选定的 DLL 或搜索条件没有对应的导出函数。</value>
+  </data>
+  <data name="PopulateExportsHint.Text" xml:space="preserve">
+    <value>选择一个或多个 DLL 文件或目录以填充导出列表。</value>
+  </data>
+  <data name="ExportColumnHeaderBtn.Content" xml:space="preserve">
+    <value>导出项</value>
+  </data>
+  <data name="OrdinalColumnHeaderBtn.Content" xml:space="preserve">
+    <value>序号</value>
+  </data>
+  <data name="ForwarderColumnHeaderBtn.Content" xml:space="preserve">
+    <value>转发目标</value>
+  </data>
+  <data name="ItemsCountText.Text" xml:space="preserve">
+    <value>项目： </value>
+  </data>
+  <data name="ItemsOfText.Text" xml:space="preserve">
+    <value> / </value>
+  </data>
 </root>

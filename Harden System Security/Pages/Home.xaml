@@ -984,7 +984,7 @@
                                     <FontIcon Style="{StaticResource CardHeaderIconStyle}"
                                               Glyph="&#xE945;"/>
                                     <TextBlock Style="{StaticResource CardHeaderTextStyle}"
-                                               Text="Power Mode"/>
+                                               x:Uid="PowerModeLabel"/>
                                 </StackPanel>
                                 <TextBlock Grid.Row="1"
                                            Style="{StaticResource CardBodyTextStyle}"

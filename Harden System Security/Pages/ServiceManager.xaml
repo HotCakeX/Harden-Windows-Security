@@ -231,23 +231,23 @@
                     <AppBarSeparator VerticalAlignment="Center" Margin="0,4"/>
 
                     <!-- Sort Selection -->
-                    <TextBlock Text="Sort by:" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="4,0,0,0"/>
+                    <TextBlock x:Uid="SortByLabel" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="4,0,0,0"/>
 
                     <ComboBox SelectedIndex="{x:Bind ViewModel.SelectedSortIndex, Mode=TwoWay}"
                               VerticalAlignment="Center"
                               BorderThickness="0"
                               Background="Transparent"
                               Width="120">
-                        <ComboBoxItem Content="Name"/>
-                        <ComboBoxItem Content="State"/>
-                        <ComboBoxItem Content="Start Type"/>
+                        <ComboBoxItem x:Uid="NameColumnHeaderBtn"/>
+                        <ComboBoxItem x:Uid="ServiceStateSortItem"/>
+                        <ComboBoxItem x:Uid="ServiceStartTypeSortItem"/>
                     </ComboBox>
 
                     <ToggleButton IsChecked="{x:Bind ViewModel.IsSortDescending, Mode=TwoWay}"
                                   VerticalAlignment="Center"
                                   BorderThickness="0"
                                   Background="Transparent"
-                                  ToolTipService.ToolTip="Toggle Ascending/Descending">
+                                  x:Uid="ToggleSortOrderButton">
                         <FontIcon Glyph="{x:Bind ViewModel.SortDirectionIcon, Mode=OneWay}" FontSize="14"/>
                     </ToggleButton>
                 </StackPanel>
@@ -277,17 +277,17 @@
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock Text="Advanced Filters" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center"/>
+                        <TextBlock x:Uid="AdvancedFiltersHeader" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center"/>
 
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
-                            <Button Content="All" ToolTipService.ToolTip="Select All" Click="{x:Bind ViewModel.SelectAllFilters_Click}"/>
-                            <Button Content="None" ToolTipService.ToolTip="Deselect All" Click="{x:Bind ViewModel.DeselectAllFilters_Click}"/>
+                            <Button x:Uid="AllFiltersButton" Click="{x:Bind ViewModel.SelectAllFilters_Click}"/>
+                            <Button x:Uid="NoFiltersButton" Click="{x:Bind ViewModel.DeselectAllFilters_Click}"/>
                         </StackPanel>
                     </Grid>
 
                     <!-- Dynamic Counts Feature Toggle -->
                     <ToggleSwitch Grid.Row="1"
-                                  Header="Dynamic Filter Counts"
+                                  x:Uid="DynamicFilterCountsToggle"
                                   IsOn="{x:Bind ViewModel.IsDynamicCountEnabled, Mode=TwoWay}"
                                   Margin="0,0,0,16"/>
 
@@ -347,59 +347,59 @@
                                     <!-- Context Flyout for Right Click options -->
                                     <Expander.ContextFlyout>
                                         <MenuFlyout>
-                                            <MenuFlyoutSubItem Text="State Control">
+                                            <MenuFlyoutSubItem x:Uid="ServiceStateControlText">
                                                 <MenuFlyoutSubItem.Icon>
                                                     <FontIcon Glyph="&#xE768;"/>
                                                 </MenuFlyoutSubItem.Icon>
-                                                <MenuFlyoutItem Text="Start" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.StartService_Click}">
+                                                <MenuFlyoutItem x:Uid="StartText" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.StartService_Click}">
                                                     <MenuFlyoutItem.Icon>
                                                         <FontIcon Glyph="&#xE768;"/>
                                                     </MenuFlyoutItem.Icon>
                                                 </MenuFlyoutItem>
-                                                <MenuFlyoutItem Text="Stop" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.StopService_Click}">
+                                                <MenuFlyoutItem x:Uid="StopText" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.StopService_Click}">
                                                     <MenuFlyoutItem.Icon>
                                                         <FontIcon Glyph="&#xE71A;"/>
                                                     </MenuFlyoutItem.Icon>
                                                 </MenuFlyoutItem>
-                                                <MenuFlyoutItem Text="Pause" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.PauseService_Click}">
+                                                <MenuFlyoutItem x:Uid="PauseText" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.PauseService_Click}">
                                                     <MenuFlyoutItem.Icon>
                                                         <FontIcon Glyph="&#xE769;"/>
                                                     </MenuFlyoutItem.Icon>
                                                 </MenuFlyoutItem>
-                                                <MenuFlyoutItem Text="Resume" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.ResumeService_Click}">
+                                                <MenuFlyoutItem x:Uid="ResumeText" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.ResumeService_Click}">
                                                     <MenuFlyoutItem.Icon>
                                                         <FontIcon Glyph="&#xE768;"/>
                                                     </MenuFlyoutItem.Icon>
                                                 </MenuFlyoutItem>
-                                                <MenuFlyoutItem Text="Restart" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.RestartService_Click}">
+                                                <MenuFlyoutItem x:Uid="RestartText" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.RestartService_Click}">
                                                     <MenuFlyoutItem.Icon>
                                                         <FontIcon Glyph="&#xE72C;"/>
                                                     </MenuFlyoutItem.Icon>
                                                 </MenuFlyoutItem>
                                             </MenuFlyoutSubItem>
                                             <MenuFlyoutSeparator />
-                                            <MenuFlyoutItem Text="Open in Registry" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.OpenInRegistry_Click}">
+                                            <MenuFlyoutItem x:Uid="OpenInRegistryText" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.OpenInRegistry_Click}">
                                                 <MenuFlyoutItem.Icon>
                                                     <FontIcon Glyph="&#xE74C;"/>
                                                 </MenuFlyoutItem.Icon>
                                             </MenuFlyoutItem>
-                                            <MenuFlyoutItem Text="Browse" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.BrowseService_Click}">
+                                            <MenuFlyoutItem x:Uid="BrowseText" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.BrowseService_Click}">
                                                 <MenuFlyoutItem.Icon>
                                                     <FontIcon Glyph="&#xE8B7;"/>
                                                 </MenuFlyoutItem.Icon>
                                             </MenuFlyoutItem>
-                                            <MenuFlyoutItem Text="Search" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.SearchService_Click}">
+                                            <MenuFlyoutItem x:Uid="SearchText" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.SearchService_Click}">
                                                 <MenuFlyoutItem.Icon>
                                                     <FontIcon Glyph="&#xE721;"/>
                                                 </MenuFlyoutItem.Icon>
                                             </MenuFlyoutItem>
-                                            <MenuFlyoutItem Text="Security" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.SecurityService_Click}">
+                                            <MenuFlyoutItem x:Uid="SecurityText" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.SecurityService_Click}">
                                                 <MenuFlyoutItem.Icon>
                                                     <FontIcon Glyph="&#xEA18;"/>
                                                 </MenuFlyoutItem.Icon>
                                             </MenuFlyoutItem>
                                             <MenuFlyoutSeparator />
-                                            <MenuFlyoutItem Text="Delete Service" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.DeleteService_Click}">
+                                            <MenuFlyoutItem x:Uid="DeleteServiceText" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.DeleteService_Click}">
                                                 <MenuFlyoutItem.Icon>
                                                     <FontIcon Glyph="&#xE74D;" Foreground="{ThemeResource SystemFillColorCriticalBrush}"/>
                                                 </MenuFlyoutItem.Icon>
@@ -427,7 +427,7 @@
 
                                             <!-- Column 3: Executable Name -->
                                             <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
-                                                <TextBlock Text="Executable:" Style="{StaticResource CaptionTextBlockStyle}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                <TextBlock x:Uid="ServiceExecutableLabel" Style="{StaticResource CaptionTextBlockStyle}" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                                 <TextBlock Text="{x:Bind ExecutableName}" Style="{StaticResource BodyTextBlockStyle}" VerticalAlignment="Center" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind ExecutableName}"/>
                                             </StackPanel>
                                         </Grid>
@@ -440,12 +440,12 @@
                                             <!-- View Selector Bar -->
                                             <SelectorBar Loaded="{x:Bind vm:ViewModelProvider.ServiceManagerVM.SelectorBar_Loaded}"
                                                          SelectionChanged="{x:Bind vm:ViewModelProvider.ServiceManagerVM.SelectorBar_SelectionChanged}">
-                                                <SelectorBarItem Text="Configuration Details">
+                                                <SelectorBarItem x:Uid="ServiceConfigurationDetailsTab">
                                                     <SelectorBarItem.Icon>
                                                         <FontIcon Glyph="&#xE713;"/>
                                                     </SelectorBarItem.Icon>
                                                 </SelectorBarItem>
-                                                <SelectorBarItem Text="Portable Executable Metadata" Visibility="{x:Bind PeInfoVisibility, Mode=OneWay}">
+                                                <SelectorBarItem x:Uid="ServicePeMetadataTab" Visibility="{x:Bind PeInfoVisibility, Mode=OneWay}">
                                                     <SelectorBarItem.Icon>
                                                         <FontIcon Glyph="&#xE946;"/>
                                                     </SelectorBarItem.Icon>
@@ -467,8 +467,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Description" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Description" Tag="{x:Bind Item.Description}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="DescriptionHeader" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyDescriptionButton" Tag="{x:Bind Item.Description}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -490,8 +490,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Raw Path" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Raw Path" Tag="{x:Bind Item.RawPath}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceRawPathLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyRawPathButton" Tag="{x:Bind Item.RawPath}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -513,8 +513,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Process ID (PID)" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Process ID" Tag="{x:Bind Item.ProcessId}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceProcessIdLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyProcessIdButton" Tag="{x:Bind Item.ProcessId}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -537,11 +537,11 @@
                                                                 <ColumnDefinition Width="Auto"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Start Type" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" Visibility="{x:Bind StartTypeSaveVisibility, Mode=OneWay}" ToolTipService.ToolTip="Save Configuration" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.SaveStartType_Click}">
+                                                            <TextBlock x:Uid="ServiceStartTypeLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" Visibility="{x:Bind StartTypeSaveVisibility, Mode=OneWay}" x:Uid="SaveServiceConfigurationButton" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.SaveStartType_Click}">
                                                                 <FontIcon Glyph="&#xE74E;" FontSize="14" Foreground="{ThemeResource SystemFillColorSuccessBrush}"/>
                                                             </Button>
-                                                            <Button Grid.Column="2" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Selection" Tag="{x:Bind Item.StartType}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <Button Grid.Column="2" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyServiceSelectionButton" Tag="{x:Bind Item.StartType}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -562,11 +562,11 @@
                                                                 <ColumnDefinition Width="Auto"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Service Type" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" Visibility="{x:Bind ServiceTypeSaveVisibility, Mode=OneWay}" ToolTipService.ToolTip="Save Configuration" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.SaveServiceType_Click}">
+                                                            <TextBlock x:Uid="ServiceTypeLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" Visibility="{x:Bind ServiceTypeSaveVisibility, Mode=OneWay}" x:Uid="SaveServiceConfigurationButton" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.SaveServiceType_Click}">
                                                                 <FontIcon Glyph="&#xE74E;" FontSize="14" Foreground="{ThemeResource SystemFillColorSuccessBrush}"/>
                                                             </Button>
-                                                            <Button Grid.Column="2" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Selection" Tag="{x:Bind Item.ServiceType}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <Button Grid.Column="2" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyServiceSelectionButton" Tag="{x:Bind Item.ServiceType}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -587,11 +587,11 @@
                                                                 <ColumnDefinition Width="Auto"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Error Control" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" Visibility="{x:Bind ErrorControlSaveVisibility, Mode=OneWay}" ToolTipService.ToolTip="Save Configuration" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.SaveErrorControl_Click}">
+                                                            <TextBlock x:Uid="ServiceErrorControlLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" Visibility="{x:Bind ErrorControlSaveVisibility, Mode=OneWay}" x:Uid="SaveServiceConfigurationButton" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.SaveErrorControl_Click}">
                                                                 <FontIcon Glyph="&#xE74E;" FontSize="14" Foreground="{ThemeResource SystemFillColorSuccessBrush}"/>
                                                             </Button>
-                                                            <Button Grid.Column="2" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Selection" Tag="{x:Bind Item.ErrorControl}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <Button Grid.Column="2" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyServiceSelectionButton" Tag="{x:Bind Item.ErrorControl}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -612,11 +612,11 @@
                                                                 <ColumnDefinition Width="Auto"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Launch Protected" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" Visibility="{x:Bind LaunchProtectedSaveVisibility, Mode=OneWay}" ToolTipService.ToolTip="Save Configuration" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.SaveLaunchProtected_Click}">
+                                                            <TextBlock x:Uid="ServiceLaunchProtectedLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" Visibility="{x:Bind LaunchProtectedSaveVisibility, Mode=OneWay}" x:Uid="SaveServiceConfigurationButton" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.SaveLaunchProtected_Click}">
                                                                 <FontIcon Glyph="&#xE74E;" FontSize="14" Foreground="{ThemeResource SystemFillColorSuccessBrush}"/>
                                                             </Button>
-                                                            <Button Grid.Column="2" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Selection" Tag="{x:Bind Item.LaunchProtected}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <Button Grid.Column="2" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyServiceSelectionButton" Tag="{x:Bind Item.LaunchProtected}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -636,8 +636,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Service Group" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Service Group" Tag="{x:Bind Item.ServiceGroup}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceGroupLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyServiceGroupButton" Tag="{x:Bind Item.ServiceGroup}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -659,8 +659,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Run As Account" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Run As Account" Tag="{x:Bind Item.RunAsAccount}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceAccountLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyServiceAccountButton" Tag="{x:Bind Item.RunAsAccount}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -683,13 +683,13 @@
                                                                 <ColumnDefinition Width="Auto"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Executable Path" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <TextBlock x:Uid="ServiceExecutablePathLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
 
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="File Security" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.FileSecurity_Click}" Margin="0,0,4,0">
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="FileSecurityButton" Tag="{x:Bind}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.FileSecurity_Click}" Margin="0,0,4,0">
                                                                 <FontIcon Glyph="&#xEA18;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
 
-                                                            <Button Grid.Column="2" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Executable Path" Tag="{x:Bind Item.CleanPath}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <Button Grid.Column="2" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyExecutablePathButton" Tag="{x:Bind Item.CleanPath}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -711,8 +711,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Service Flags" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Service Flags" Tag="{x:Bind Item.ServiceFlags}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceFlagsLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyServiceFlagsButton" Tag="{x:Bind Item.ServiceFlags}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -734,8 +734,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Controls Accepted" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Controls Accepted" Tag="{x:Bind Item.ControlsAccepted}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceControlsAcceptedLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyControlsAcceptedButton" Tag="{x:Bind Item.ControlsAccepted}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -757,8 +757,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Dependencies" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Dependencies" Tag="{x:Bind Item.Dependencies}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="PFNDependenciesLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyDependenciesButton" Tag="{x:Bind Item.Dependencies}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -780,8 +780,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Service SID Type" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Service SID Type" Tag="{x:Bind Item.ServiceSidType}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceSidTypeLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyServiceSidTypeButton" Tag="{x:Bind Item.ServiceSidType}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -803,8 +803,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Required Privileges" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Required Privileges" Tag="{x:Bind Item.RequiredPrivileges}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServicePrivilegesLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyRequiredPrivilegesButton" Tag="{x:Bind Item.RequiredPrivileges}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -826,8 +826,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="PreShutdown Timeout" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy PreShutdown Timeout" Tag="{x:Bind Item.PreShutdownTimeout}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServicePreShutdownTimeoutLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyPreShutdownTimeoutButton" Tag="{x:Bind Item.PreShutdownTimeout}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -849,8 +849,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Exit Codes" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Exit Codes" Tag="{x:Bind Item.ExitCodes}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceExitCodesLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyExitCodesButton" Tag="{x:Bind Item.ExitCodes}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -872,8 +872,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Triggers" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Triggers" Tag="{x:Bind Item.Triggers}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceTriggersLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyTriggersButton" Tag="{x:Bind Item.Triggers}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -895,8 +895,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Failure Actions" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Failure Actions" Tag="{x:Bind Item.FailureActions}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceFailureActionsLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyFailureActionsButton" Tag="{x:Bind Item.FailureActions}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -923,8 +923,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="File Description" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy File Description" Tag="{x:Bind Item.PeDescription}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceFileDescriptionLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyFileDescriptionButton" Tag="{x:Bind Item.PeDescription}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -946,8 +946,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Company Name" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Company Name" Tag="{x:Bind Item.PeCompany}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceCompanyNameLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyCompanyNameButton" Tag="{x:Bind Item.PeCompany}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -969,8 +969,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Product Name" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Product Name" Tag="{x:Bind Item.PeProduct}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceProductNameLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyProductNameButton" Tag="{x:Bind Item.PeProduct}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -992,8 +992,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="File Version" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy File Version" Tag="{x:Bind Item.PeVersion}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceFileVersionLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyFileVersionButton" Tag="{x:Bind Item.PeVersion}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -1015,8 +1015,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Product Version" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Product Version" Tag="{x:Bind Item.PeProductVersion}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceProductVersionLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyProductVersionButton" Tag="{x:Bind Item.PeProductVersion}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -1038,8 +1038,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Original Name" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Original Name" Tag="{x:Bind Item.PeOriginalFilename}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceOriginalNameLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyOriginalNameButton" Tag="{x:Bind Item.PeOriginalFilename}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -1061,8 +1061,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Internal Name" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Internal Name" Tag="{x:Bind Item.PeInternalName}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceInternalNameLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyInternalNameButton" Tag="{x:Bind Item.PeInternalName}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -1084,8 +1084,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Copyright" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Copyright" Tag="{x:Bind Item.PeLegalCopyright}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceCopyrightLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyCopyrightButton" Tag="{x:Bind Item.PeLegalCopyright}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -1107,8 +1107,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Trademarks" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Trademarks" Tag="{x:Bind Item.PeLegalTrademarks}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceTrademarksLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyTrademarksButton" Tag="{x:Bind Item.PeLegalTrademarks}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -1130,8 +1130,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Comments" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Comments" Tag="{x:Bind Item.PeComments}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceCommentsLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyCommentsButton" Tag="{x:Bind Item.PeComments}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -1153,8 +1153,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Private Build" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Private Build" Tag="{x:Bind Item.PePrivateBuild}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServicePrivateBuildLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopyPrivateBuildButton" Tag="{x:Bind Item.PePrivateBuild}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -1176,8 +1176,8 @@
                                                                 <ColumnDefinition Width="*"/>
                                                                 <ColumnDefinition Width="Auto"/>
                                                             </Grid.ColumnDefinitions>
-                                                            <TextBlock Text="Special Build" Style="{StaticResource ConfigCardTitleStyle}"/>
-                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" ToolTipService.ToolTip="Copy Special Build" Tag="{x:Bind Item.PeSpecialBuild}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
+                                                            <TextBlock x:Uid="ServiceSpecialBuildLabel" Style="{StaticResource ConfigCardTitleStyle}"/>
+                                                            <Button Grid.Column="1" Style="{StaticResource ConfigCardCopyButtonStyle}" x:Uid="CopySpecialBuildButton" Tag="{x:Bind Item.PeSpecialBuild}" Click="{x:Bind vm:ViewModelProvider.ServiceManagerVM.CopyItem_Click}">
                                                                 <FontIcon Glyph="&#xE8C8;" FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                                                             </Button>
                                                         </Grid>
@@ -1209,8 +1209,8 @@
                             Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                         <StackPanel Spacing="16" HorizontalAlignment="Center">
                             <FontIcon Glyph="&#xE72C;" FontSize="52" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorTertiaryBrush}"/>
-                            <TextBlock Text="No services loaded" Style="{StaticResource SubtitleTextBlockStyle}" HorizontalAlignment="Center"/>
-                            <TextBlock Text="Click 'Load Services' to fetch the list of system services." Style="{StaticResource BodyTextBlockStyle}" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            <TextBlock x:Uid="NoServicesLoadedText" Style="{StaticResource SubtitleTextBlockStyle}" HorizontalAlignment="Center"/>
+                            <TextBlock x:Uid="LoadServicesHint" Style="{StaticResource BodyTextBlockStyle}" HorizontalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
                         </StackPanel>
                     </Border>
                 </Grid>

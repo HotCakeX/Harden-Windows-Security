@@ -177,7 +177,7 @@
                    DisplayMode="Inline"
                    PanePlacement="Left"
                    AutomationProperties.LandmarkType="Custom"
-                   AutomationProperties.LocalizedLandmarkType="Sidebar">
+                   x:Uid="SidebarSplitView">
 
             <SplitView.Pane>
                 <Border BorderThickness="1"

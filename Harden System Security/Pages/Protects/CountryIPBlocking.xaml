@@ -38,12 +38,12 @@
 
                 <!-- IPv4 and IPv6 hyperlink buttons -->
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <HyperlinkButton Content="IPv4 Source"
+                    <HyperlinkButton x:Uid="IPv4SourceLink"
                                      NavigateUri="{x:Bind IPv4Link}"
                                      FontSize="10"
                                      Padding="2"
                                      HorizontalAlignment="Left"/>
-                    <HyperlinkButton Content="IPv6 Source"
+                    <HyperlinkButton x:Uid="IPv6SourceLink"
                                      NavigateUri="{x:Bind IPv6Link}"
                                      FontSize="10"
                                      Padding="2"

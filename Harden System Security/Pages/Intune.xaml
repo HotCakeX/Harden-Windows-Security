@@ -100,7 +100,7 @@
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <FontIcon Glyph="&#xEA18;" />
                                 <TextBlock VerticalAlignment="Center">
-                                    <Run Text="Select policies (" />
+                                    <Run x:Uid="SelectPoliciesCountText" />
                                     <Run Text="{x:Bind ViewModel.SelectedPolicyFiles.Count, Mode=OneWay}" FontWeight="SemiBold" />
                                     <Run Text=")" />
                                 </TextBlock>
@@ -170,7 +170,7 @@
                         </Button.ContentTemplate>
                     </Button>
                     <Button VerticalAlignment="Center"
-                            Content="Delete All"
+                            x:Uid="DeleteAllButton"
                             IsEnabled="{x:Bind ViewModel.AreElementsEnabled, Mode=OneWay}"
                             Click="{x:Bind ViewModel.DeleteAllPolicies_Click}">
                         <Button.ContentTemplate>

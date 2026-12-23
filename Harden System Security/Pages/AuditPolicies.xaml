@@ -226,10 +226,10 @@
                             <ComboBox SelectedIndex="{x:Bind SelectedAuditSettingIndex, Mode=TwoWay}"
                                       MinWidth="160"
                                       VerticalAlignment="Center">
-                                <x:String>No Auditing</x:String>
-                                <x:String>Success</x:String>
-                                <x:String>Failure</x:String>
-                                <x:String>Success and Failure</x:String>
+                                <ComboBoxItem x:Uid="AuditNoAuditingItem" />
+                                <ComboBoxItem x:Uid="AuditSuccessItem" />
+                                <ComboBoxItem x:Uid="AuditFailureItem" />
+                                <ComboBoxItem x:Uid="AuditSuccessFailureItem" />
                             </ComboBox>
 
                             <!-- Apply button - only visible when changes pending -->
@@ -243,7 +243,7 @@
                                     BorderThickness="1"
                                     BorderBrush="{ThemeResource AccentButtonBorderBrush}"
                                     CornerRadius="4"
-                                    ToolTipService.ToolTip="Apply Changes">
+                                    x:Uid="ApplyChangesButton">
 
                                 <FontIcon Glyph="&#xE930;" FontSize="16" />
                             </Button>

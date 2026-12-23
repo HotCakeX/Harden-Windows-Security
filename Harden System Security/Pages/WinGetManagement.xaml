@@ -1295,9 +1295,10 @@
                                     <TextBlock FontSize="14"
                                                    FontWeight="SemiBold"
                                                    VerticalAlignment="Center">
-                                            <Run Text="Items: " />
+                                            <Run x:Uid="ItemsCountText" />
                                             <Run Text="{x:Bind ViewModel.SearchResultsCount, Mode=OneWay}" />
-                                            <Run Text=" | Selected: " />
+                                            <Run Text=" | " />
+                                            <Run x:Uid="SelectedItemText" />
                                             <Run Text="{x:Bind ViewModel.SelectedSearchResultsCount, Mode=OneWay}" />
                                     </TextBlock>
                                 </Border>
@@ -1471,11 +1472,12 @@
                                     <TextBlock FontSize="14"
                                                FontWeight="SemiBold"
                                                VerticalAlignment="Center">
-                                        <Run Text="Items: " />
+                                        <Run x:Uid="ItemsCountText" />
                                         <Run Text="{x:Bind ViewModel.InstalledProgramsCount, Mode=OneWay}" />
-                                        <Run Text=" of " />
+                                        <Run x:Uid="ItemsOfText" />
                                         <Run Text="{x:Bind ViewModel.InstalledProgramsTotalCount, Mode=OneWay}" />
-                                        <Run Text=" | Selected: " />
+                                        <Run Text=" | " />
+                                        <Run x:Uid="SelectedItemText" />
                                         <Run Text="{x:Bind ViewModel.SelectedInstalledProgramsCount, Mode=OneWay}" />
                                     </TextBlock>
                                 </Border>
@@ -1878,9 +1880,10 @@
                                 <TextBlock FontSize="14"
                                            FontWeight="SemiBold"
                                            VerticalAlignment="Center">
-                                    <Run Text="Items: " />
+                                    <Run x:Uid="ItemsCountText" />
                                     <Run Text="{x:Bind ViewModel.SourcesCount, Mode=OneWay}" />
-                                    <Run Text=" | Selected: " />
+                                    <Run Text=" | " />
+                                    <Run x:Uid="SelectedItemText" />
                                     <Run Text="{x:Bind ViewModel.SelectedSourcesCount, Mode=OneWay}" />
                                 </TextBlock>
                             </Border>

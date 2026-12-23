@@ -8402,4 +8402,1402 @@
   <data name="DNSLogsToggleButton.AutomationProperties.HelpText" xml:space="preserve">
     <value>ലോഗുകൾ കാണിക്കുക അല്ലെങ്കിൽ മറയ്ക്കുക</value>
   </data>
+  <data name="AuditNoAuditingItem.Content" xml:space="preserve">
+    <value>ഓഡിറ്റിംഗ് ഇല്ല</value>
+  </data>
+  <data name="AuditSuccessItem.Content" xml:space="preserve">
+    <value>വിജയം</value>
+  </data>
+  <data name="AuditFailureItem.Content" xml:space="preserve">
+    <value>പരാജയം</value>
+  </data>
+  <data name="AuditSuccessFailureItem.Content" xml:space="preserve">
+    <value>വിജയവും പരാജയവും</value>
+  </data>
+  <data name="ApplyChangesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>മാറ്റങ്ങൾ പ്രയോഗിക്കുക</value>
+  </data>
+  <data name="MitigationsRegistryTab.Text" xml:space="preserve">
+    <value>രജിസ്ട്രി</value>
+  </data>
+  <data name="MitigationsRunningProcessesTab.Text" xml:space="preserve">
+    <value>പ്രവർത്തിക്കുന്ന പ്രോസസ്സുകൾ</value>
+  </data>
+  <data name="MitigationsRecommendedTab.Text" xml:space="preserve">
+    <value>ശുപാർശിത</value>
+  </data>
+  <data name="MitigationsBinaryScanTab.Text" xml:space="preserve">
+    <value>ബൈനറി ഫയൽ സ്കാൻ</value>
+  </data>
+  <data name="ProcessColumnHeaderBtn.Content" xml:space="preserve">
+    <value>പ്രക്രിയ</value>
+  </data>
+  <data name="ConfiguredColumnHeaderBtn.Content" xml:space="preserve">
+    <value>ക്രമീകരിച്ചവ</value>
+  </data>
+  <data name="EnabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>പ്രവർത്തനക്ഷമമായവ</value>
+  </data>
+  <data name="DisabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>പ്രവർത്തനരഹിതമായവ</value>
+  </data>
+  <data name="ForcedColumnHeaderBtn.Content" xml:space="preserve">
+    <value>നിർബന്ധിതമായി പ്രയോഗിച്ചവ</value>
+  </data>
+  <data name="SummaryColumnHeaderBtn.Content" xml:space="preserve">
+    <value>സംഗ്രഹം</value>
+  </data>
+  <data name="SecondsNumberBox.Header" xml:space="preserve">
+    <value>സെക്കൻഡ്</value>
+  </data>
+  <data name="PathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>പാത</value>
+  </data>
+  <data name="ExploitMitigationsHeading.Text" xml:space="preserve">
+    <value>എക്സ്പ്ലോയിറ്റ് പ്രതിരോധ നടപടികൾ</value>
+  </data>
+  <data name="ApplyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഈ പ്രോഗ്രാമിന് എല്ലാ പ്രതിരോധ നടപടികളും പ്രയോഗിക്കുക</value>
+  </data>
+  <data name="VerifyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഈ പ്രോഗ്രാമിന്റെ എല്ലാ പ്രതിരോധ നടപടികളും പരിശോധിക്കുക</value>
+  </data>
+  <data name="RemoveProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഈ പ്രോഗ്രാമിൽ നിന്ന് ഈ പ്രതിരോധ നടപടികൾ മാത്രം നീക്കം ചെയ്യുക</value>
+  </data>
+  <data name="CurrentMitigationLabel.Text" xml:space="preserve">
+    <value>നിലവിലെ സ്ഥിതി:</value>
+  </data>
+  <data name="ApplyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഈ പ്രതിരോധ നടപടി പ്രയോഗിക്കുക</value>
+  </data>
+  <data name="VerifyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഈ പ്രതിരോധ നടപടി പരിശോധിക്കുക</value>
+  </data>
+  <data name="RemoveMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഈ പ്രതിരോധ നടപടി നീക്കം ചെയ്യുക</value>
+  </data>
+  <data name="BinaryPathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>ബൈനറി ഫയലിന്റെ പാത</value>
+  </data>
+  <data name="HighEntropyColumnHeaderBtn.Content" xml:space="preserve">
+    <value>ഉയർന്ന എൻട്രോപ്പി</value>
+  </data>
+  <data name="ConfiguredLabel.Text" xml:space="preserve">
+    <value>ക്രമീകരിച്ചവ</value>
+  </data>
+  <data name="EnabledLabel.Text" xml:space="preserve">
+    <value>പ്രവർത്തനക്ഷമമായവ</value>
+  </data>
+  <data name="UnsetLabel.Text" xml:space="preserve">
+    <value>സജ്ജമാക്കിയിട്ടില്ല</value>
+  </data>
+  <data name="DisabledLabel.Text" xml:space="preserve">
+    <value>പ്രവർത്തനരഹിതമായവ</value>
+  </data>
+  <data name="ForcedLabel.Text" xml:space="preserve">
+    <value>നിർബന്ധിതമായി പ്രയോഗിച്ചവ</value>
+  </data>
+  <data name="SystemMitigationDetailsHeading.Text" xml:space="preserve">
+    <value>സിസ്റ്റം പ്രതിരോധ നടപടികളുടെ വിശദാംശങ്ങൾ</value>
+  </data>
+  <data name="DownloadWindowsISOLink.Content" xml:space="preserve">
+    <value>Windows ISO ഫയലുകൾ ഡൗൺലോഡ് ചെയ്യുക</value>
+  </data>
+  <data name="BootPartitionLabel.Text" xml:space="preserve">
+    <value>BOOT പാർട്ടിഷൻ (കുറഞ്ഞത് 2 GB, പരമാവധി 32 GB)</value>
+  </data>
+  <data name="DataPartitionLabel.Text" xml:space="preserve">
+    <value>DATA പാർട്ടിഷൻ (കുറഞ്ഞത് 10 GB)</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Header" xml:space="preserve">
+    <value>വിശദമായ DNS അന്വേഷണങ്ങൾ</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Description" xml:space="preserve">
+    <value>അന്വേഷണ സമയം, തരം, ഡൊമെയ്ൻ, ക്ലയന്റ്, പേര് പരിഹരിക്കാൻ എടുത്ത സമയം, ആകെ എണ്ണം എന്നിവ കാണുക.</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.AutomationProperties.Name" xml:space="preserve">
+    <value>വിശദമായ DNS അന്വേഷണങ്ങൾ</value>
+  </data>
+  <data name="DNSOpenEdgeManagementButton.Content" xml:space="preserve">
+    <value>Edge മാനേജ്മെന്റ് തുറക്കുക</value>
+  </data>
+  <data name="DNSOverHttpsHeading.Text" xml:space="preserve">
+    <value>HTTPS വഴിയുള്ള DNS</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>സർട്ടിഫിക്കറ്റ് ഇല്ലാതാക്കുക</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.AutomationProperties.Name" xml:space="preserve">
+    <value>സർട്ടിഫിക്കറ്റ് ഇല്ലാതാക്കുക</value>
+  </data>
+  <data name="DNSLiveUpdateCheckBox.Content" xml:space="preserve">
+    <value>തത്സമയ പുതുക്കൽ</value>
+  </data>
+  <data name="DNSDomainTotalsButton.Content" xml:space="preserve">
+    <value>ഡൊമെയ്ൻ തിരിച്ചുള്ള ആകെ എണ്ണം</value>
+  </data>
+  <data name="DNSDomainTotalsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഓരോ അന്വേഷണവും ഡൊമെയ്ൻ തിരിച്ചുള്ള ആകെ എണ്ണവും മാറിമാറി കാണുക</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.Header" xml:space="preserve">
+    <value>സൂക്ഷിക്കാവുന്ന പരമാവധി അന്വേഷണങ്ങൾ</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.AutomationProperties.Name" xml:space="preserve">
+    <value>സൂക്ഷിക്കാവുന്ന പരമാവധി അന്വേഷണങ്ങൾ, 1 മുതൽ 500000 വരെ</value>
+  </data>
+  <data name="DNSQueryLimitDescription.Text" xml:space="preserve">
+    <value>ഡിഫോൾട്ട്: 50,000. പരമാവധി: 500,000. പരിധി ഈ JSON ഫയലിൽ സൂക്ഷിക്കുന്നു. പ്രവർത്തിക്കുന്ന സെർവർ മാറ്റങ്ങൾ ഉടൻ പ്രയോഗിക്കും. പരിധി കുറച്ചാൽ ഏറ്റവും പഴയ രേഖകൾ നീക്കം ചെയ്യും.</value>
+  </data>
+  <data name="DNSIndividualQueriesList.AutomationProperties.Name" xml:space="preserve">
+    <value>ഓരോ DNS അന്വേഷണവും</value>
+  </data>
+  <data name="TimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>സമയം</value>
+  </data>
+  <data name="DomainColumnHeaderBtn.Content" xml:space="preserve">
+    <value>ഡൊമെയ്ൻ</value>
+  </data>
+  <data name="ClientColumnHeaderBtn.Content" xml:space="preserve">
+    <value>ക്ലയന്റ്</value>
+  </data>
+  <data name="ResolutionTimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>പേര് പരിഹരിച്ച സമയം</value>
+  </data>
+  <data name="DNSDomainTotalsList.AutomationProperties.Name" xml:space="preserve">
+    <value>ഡൊമെയ്ൻ തിരിച്ചുള്ള ആകെ DNS അന്വേഷണങ്ങൾ</value>
+  </data>
+  <data name="CountColumnHeaderBtn.Content" xml:space="preserve">
+    <value>എണ്ണം</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.Label" xml:space="preserve">
+    <value>മീഡിയ ക്യാപ്‌ചർ</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഒരു വെബ് പേജ് തുറന്ന് അതിൽ പ്ലേ ചെയ്യുന്ന വീഡിയോകൾ ഡൗൺലോഡ് പട്ടികയിൽ ചേർക്കുക</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.AutomationProperties.Name" xml:space="preserve">
+    <value>മീഡിയ ക്യാപ്‌ചർ</value>
+  </data>
+  <data name="DateAddedMenuFlyoutItem.Text" xml:space="preserve">
+    <value>ചേർത്ത തീയതി</value>
+  </data>
+  <data name="SelectAllDownloadsButton.Label" xml:space="preserve">
+    <value>എല്ലാം തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="SelectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>എല്ലാ ഡൗൺലോഡുകളും തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="SelectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>എല്ലാ ഡൗൺലോഡുകളും തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.Label" xml:space="preserve">
+    <value>എല്ലാ തിരഞ്ഞെടുപ്പുകളും ഒഴിവാക്കുക</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>എല്ലാ ഡൗൺലോഡുകളുടെയും തിരഞ്ഞെടുപ്പ് ഒഴിവാക്കുക</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>എല്ലാ ഡൗൺലോഡുകളുടെയും തിരഞ്ഞെടുപ്പ് ഒഴിവാക്കുക</value>
+  </data>
+  <data name="DownloadPreviewHint.Text" xml:space="preserve">
+    <value>പ്രിവ്യൂ കാണാൻ പോയിന്റർ മുകളിൽ വയ്ക്കുക</value>
+  </data>
+  <data name="OpenSavedFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>സംരക്ഷിച്ച ഫോൾഡർ തുറക്കുക</value>
+  </data>
+  <data name="MoreActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>കൂടുതൽ പ്രവർത്തനങ്ങൾ</value>
+  </data>
+  <data name="OpenText.Text" xml:space="preserve">
+    <value>തുറക്കുക</value>
+  </data>
+  <data name="DeleteFileMenuFlyoutItem.Text" xml:space="preserve">
+    <value>ഫയൽ ഇല്ലാതാക്കുക</value>
+  </data>
+  <data name="CopyDownloadLinkMenuFlyoutItem.Text" xml:space="preserve">
+    <value>ഡൗൺലോഡ് ലിങ്ക് പകർത്തുക</value>
+  </data>
+  <data name="GetHashMenuFlyoutSubItem.Text" xml:space="preserve">
+    <value>ഹാഷ് കണക്കാക്കുക</value>
+  </data>
+  <data name="RemoveDownloadMenuFlyoutItem.Text" xml:space="preserve">
+    <value>പട്ടികയിൽ നിന്ന് ഇനം നീക്കം ചെയ്യുക</value>
+  </data>
+  <data name="DuplicateFinderTotalLabel.Text" xml:space="preserve">
+    <value>മൊത്തം:</value>
+  </data>
+  <data name="DuplicatesLabel.Text" xml:space="preserve">
+    <value>തനിപ്പകർപ്പുകൾ:</value>
+  </data>
+  <data name="SimilarityThresholdLabel.Text" xml:space="preserve">
+    <value>സാമ്യത്തിന്റെ പരിധി (%)</value>
+  </data>
+  <data name="KeepOriginalLabel.Text" xml:space="preserve">
+    <value>നിലനിർത്തേണ്ട യഥാർത്ഥ ചിത്രം:</value>
+  </data>
+  <data name="OriginalKeptLabel.Text" xml:space="preserve">
+    <value>യഥാർത്ഥ ചിത്രം (നിലനിർത്തും)</value>
+  </data>
+  <data name="DuplicatesToDeleteLabel.Text" xml:space="preserve">
+    <value>തനിപ്പകർപ്പുകൾ (ഇല്ലാതാക്കും)</value>
+  </data>
+  <data name="NoResultsYetText.Text" xml:space="preserve">
+    <value>ഇതുവരെ ഫലങ്ങളില്ല</value>
+  </data>
+  <data name="StartText.Text" xml:space="preserve">
+    <value>ആരംഭിക്കുക</value>
+  </data>
+  <data name="ImagePreviewHeader.Text" xml:space="preserve">
+    <value>ചിത്രത്തിന്റെ പ്രിവ്യൂ</value>
+  </data>
+  <data name="NoPhotoLoadedText.Text" xml:space="preserve">
+    <value>ഫോട്ടോ ലോഡ് ചെയ്തിട്ടില്ല</value>
+  </data>
+  <data name="PhotoDropHint.Text" xml:space="preserve">
+    <value>ഒരു JPG അല്ലെങ്കിൽ PNG ചിത്രം ഇവിടെ വലിച്ചിടുക (ഉയർന്ന അനുമതികളില്ലാതെ ആപ്പ് പ്രവർത്തിക്കുമ്പോൾ മാത്രം) അല്ലെങ്കിൽ ചിത്രം തിരഞ്ഞെടുക്കാൻ “ബ്രൗസ് ചെയ്യുക” ബട്ടൺ ഉപയോഗിക്കുക.</value>
+  </data>
+  <data name="VaultTokensTab.Text" xml:space="preserve">
+    <value>ടോക്കണുകൾ</value>
+  </data>
+  <data name="VaultSilosTab.Text" xml:space="preserve">
+    <value>സൈലോകൾ</value>
+  </data>
+  <data name="ManagePasskeysMenuFlyoutItem.Text" xml:space="preserve">
+    <value>പാസ്‌കീകൾ നിയന്ത്രിക്കുക</value>
+  </data>
+  <data name="SelectQRImagesText.Text" xml:space="preserve">
+    <value>QR കോഡ് ചിത്രങ്ങൾ തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="CaptureFromScreenMenuFlyoutItem.Text" xml:space="preserve">
+    <value>സ്ക്രീനിൽ നിന്ന് പകർത്തുക</value>
+  </data>
+  <data name="SelectScreenAreaMenuFlyoutItem.Text" xml:space="preserve">
+    <value>സ്ക്രീനിലെ ഭാഗം തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="UnlockVaultWithPasskeyButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>വോൾട്ടിൽ രജിസ്റ്റർ ചെയ്ത പാസ്‌കീകളിലൊന്ന് ഉപയോഗിച്ച് വോൾട്ട് അൺലോക്ക് ചെയ്യുക</value>
+  </data>
+  <data name="UnlockWithPasskeyText.Text" xml:space="preserve">
+    <value>പാസ്‌കീ ഉപയോഗിച്ച് അൺലോക്ക് ചെയ്യുക</value>
+  </data>
+  <data name="CancelText.Text" xml:space="preserve">
+    <value>റദ്ദാക്കുക</value>
+  </data>
+  <data name="NewSiloText.Text" xml:space="preserve">
+    <value>പുതിയ സൈലോ</value>
+  </data>
+  <data name="OpenExistingSiloText.Text" xml:space="preserve">
+    <value>നിലവിലുള്ള സൈലോ തുറക്കുക</value>
+  </data>
+  <data name="LockAllSilosText.Text" xml:space="preserve">
+    <value>എല്ലാ സൈലോകളും ലോക്ക് ചെയ്യുക</value>
+  </data>
+  <data name="SettingsText.Text" xml:space="preserve">
+    <value>സെറ്റിംഗുകൾ</value>
+  </data>
+  <data name="DeleteSiloOriginalsToggle.Header" xml:space="preserve">
+    <value>സൈലോയിൽ ചേർത്ത ശേഷം യഥാർത്ഥ ഫയലുകൾ ഇല്ലാതാക്കുക</value>
+  </data>
+  <data name="DeleteSiloOriginalsDescription.Text" xml:space="preserve">
+    <value>എല്ലാ ഫയലുകളും സൈലോയിൽ വിജയകരമായി എഴുതിയ ശേഷം മാത്രമേ യഥാർത്ഥ ഫയലുകൾ ഇല്ലാതാക്കൂ. ശൂന്യമാകുന്ന ഫോൾഡറുകളും ഇല്ലാതാക്കും. ഇങ്ങനെ ഇല്ലാതാക്കുന്നത് ഡിസ്കിലെ ഡാറ്റ സുരക്ഷിതമായി മായ്‌ക്കില്ല.</value>
+  </data>
+  <data name="RemoveSiloDriveSetupText.Text" xml:space="preserve">
+    <value>സൈലോ ഡ്രൈവ് സജ്ജീകരണം നീക്കം ചെയ്യുക</value>
+  </data>
+  <data name="RemoveSiloDriveSetupDescription.Text" xml:space="preserve">
+    <value>സൈലോ ഡ്രൈവുകൾക്കായുള്ള പ്രാരംഭ സജ്ജീകരണം ഈ കമ്പ്യൂട്ടറിൽ ചേർത്തവ നീക്കം ചെയ്യുന്നു. സൈലോ ഡ്രൈവായി തുറക്കുമ്പോൾ വീണ്ടും സജ്ജമാക്കും.</value>
+  </data>
+  <data name="SiloDriveSelfTestText.Text" xml:space="preserve">
+    <value>സൈലോ ഡ്രൈവ് സ്വയംപരിശോധന നടത്തുക</value>
+  </data>
+  <data name="SiloDriveSelfTestDescription.Text" xml:space="preserve">
+    <value>സൈലോ ഡ്രൈവുകൾ ഫയലുകൾ സൂക്ഷിക്കുന്ന രീതി താൽക്കാലിക സൈലോകളിൽ പരിശോധിക്കുന്നു. തുടർന്ന് അവ ഇല്ലാതാക്കുകയും റിപ്പോർട്ട് ഡെസ്ക്ടോപ്പിലെ SiloDriveSelfTest.txt ഫയലിൽ എഴുതുകയും ചെയ്യുന്നു.</value>
+  </data>
+  <data name="SiloActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>സൈലോ പ്രവർത്തനങ്ങൾ</value>
+  </data>
+  <data name="LockText.Text" xml:space="preserve">
+    <value>ലോക്ക് ചെയ്യുക</value>
+  </data>
+  <data name="OpenAsDriveText.Text" xml:space="preserve">
+    <value>ഡ്രൈവായി തുറക്കുക</value>
+  </data>
+  <data name="OpenDriveInExplorerText.Text" xml:space="preserve">
+    <value>ഫയൽ എക്സ്പ്ലോററിൽ ഡ്രൈവ് തുറക്കുക</value>
+  </data>
+  <data name="CloseDriveText.Text" xml:space="preserve">
+    <value>ഡ്രൈവ് അടയ്ക്കുക</value>
+  </data>
+  <data name="RenameText.Text" xml:space="preserve">
+    <value>പേരുമാറ്റുക</value>
+  </data>
+  <data name="ResizeText.Text" xml:space="preserve">
+    <value>വലുപ്പം മാറ്റുക</value>
+  </data>
+  <data name="ChangePasswordText.Text" xml:space="preserve">
+    <value>പാസ്‌വേഡ് മാറ്റുക</value>
+  </data>
+  <data name="ShowInExplorerText.Text" xml:space="preserve">
+    <value>ഫയൽ എക്സ്പ്ലോററിൽ കാണിക്കുക</value>
+  </data>
+  <data name="RemoveFromListText.Text" xml:space="preserve">
+    <value>പട്ടികയിൽ നിന്ന് നീക്കുക</value>
+  </data>
+  <data name="DeleteSiloText.Text" xml:space="preserve">
+    <value>സൈലോ ഇല്ലാതാക്കുക</value>
+  </data>
+  <data name="NoSilosText.Text" xml:space="preserve">
+    <value>ഇതുവരെ സൈലോകളൊന്നുമില്ല</value>
+  </data>
+  <data name="NewSiloHint.Text" xml:space="preserve">
+    <value>.HSSEncryptedSilo എന്ന വിപുലീകരണമുള്ള എൻക്രിപ്റ്റ് ചെയ്ത കണ്ടെയ്‌നർ ഫയലാണ് സൈലോ. പുതിയ സൈലോ സൃഷ്ടിക്കുക അല്ലെങ്കിൽ നിലവിലുള്ളത് തുറക്കുക.</value>
+  </data>
+  <data name="BackToSilosButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>സൈലോ പട്ടികയിലേക്ക് മടങ്ങുക</value>
+  </data>
+  <data name="SiloParentFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഈ സൈലോയിലെ പാരന്റ് ഫോൾഡറിലേക്ക് പോകുക (Backspace)</value>
+  </data>
+  <data name="AddFilesText.Text" xml:space="preserve">
+    <value>ഫയലുകൾ ചേർക്കുക</value>
+  </data>
+  <data name="AddFoldersText.Text" xml:space="preserve">
+    <value>ഫോൾഡറുകൾ ചേർക്കുക</value>
+  </data>
+  <data name="NewFolderText.Text" xml:space="preserve">
+    <value>പുതിയ ഫോൾഡർ</value>
+  </data>
+  <data name="ExtractSelectedText.Text" xml:space="preserve">
+    <value>തിരഞ്ഞെടുത്തവ എക്‌സ്‌ട്രാക്റ്റ് ചെയ്യുക</value>
+  </data>
+  <data name="ExtractEverythingText.Text" xml:space="preserve">
+    <value>എല്ലാം എക്‌സ്‌ട്രാക്റ്റ് ചെയ്യുക</value>
+  </data>
+  <data name="OpenAsTextLabel.Text" xml:space="preserve">
+    <value>ടെക്‌സ്‌റ്റായി തുറക്കുക</value>
+  </data>
+  <data name="SiloText.Text" xml:space="preserve">
+    <value>സൈലോ</value>
+  </data>
+  <data name="RenameSiloText.Text" xml:space="preserve">
+    <value>സൈലോയുടെ പേര് മാറ്റുക</value>
+  </data>
+  <data name="SortDropDownButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>അടുക്കുക</value>
+  </data>
+  <data name="DateModifiedText.Text" xml:space="preserve">
+    <value>മാറ്റം വരുത്തിയ തീയതി</value>
+  </data>
+  <data name="SortAscendingText.Text" xml:space="preserve">
+    <value>ആരോഹണ ക്രമം</value>
+  </data>
+  <data name="SortDescendingText.Text" xml:space="preserve">
+    <value>അവരോഹണ ക്രമം</value>
+  </data>
+  <data name="ShowAsListButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>പട്ടികയായി കാണിക്കുക</value>
+  </data>
+  <data name="ShowAsGridButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഗ്രിഡായി കാണിക്കുക</value>
+  </data>
+  <data name="MoveUpOneLevelText.Text" xml:space="preserve">
+    <value>ഒരു തലം മുകളിലേക്ക് മാറ്റുക</value>
+  </data>
+  <data name="EmptyFolderText.Text" xml:space="preserve">
+    <value>ഈ ഫോൾഡർ ശൂന്യമാണ്</value>
+  </data>
+  <data name="SiloDropFilesHint.Text" xml:space="preserve">
+    <value>ഫയലുകളും ഫോൾഡറുകളും ഇവിടെ വലിച്ചിടുക (ഉയർന്ന അനുമതികളില്ലാതെ ആപ്പ് പ്രവർത്തിക്കുമ്പോൾ മാത്രം) അല്ലെങ്കിൽ “ഫയലുകൾ ചേർക്കുക” ബട്ടൺ ഉപയോഗിക്കുക.</value>
+  </data>
+  <data name="FileHandleHeading.Text" xml:space="preserve">
+    <value>ഹാൻഡിൽ</value>
+  </data>
+  <data name="SidebarSplitView.AutomationProperties.LocalizedLandmarkType" xml:space="preserve">
+    <value>സൈഡ്ബാർ</value>
+  </data>
+  <data name="PowerModeLabel.Text" xml:space="preserve">
+    <value>പവർ മോഡ്</value>
+  </data>
+  <data name="LiveGraphsWindow.Title" xml:space="preserve">
+    <value>തത്സമയ സിസ്റ്റം വിവരങ്ങൾ</value>
+  </data>
+  <data name="TesseractBackgroundItem.Content" xml:space="preserve">
+    <value>ടെസറാക്റ്റ്</value>
+  </data>
+  <data name="BlackHoleBackgroundItem.Content" xml:space="preserve">
+    <value>തമോഗർത്തം</value>
+  </data>
+  <data name="BackgroundPresetComboBox.Header" xml:space="preserve">
+    <value>ടെസറാക്റ്റ് പ്രീസെറ്റ്</value>
+  </data>
+  <data name="GreenPresetItem.Content" xml:space="preserve">
+    <value>പച്ച</value>
+  </data>
+  <data name="BlueWhitePresetItem.Content" xml:space="preserve">
+    <value>നീല / വെള്ള</value>
+  </data>
+  <data name="ChartAnimationsToggle.Header" xml:space="preserve">
+    <value>ചാർട്ട് ആനിമേഷനുകൾ</value>
+  </data>
+  <data name="PopOutChartButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>പ്രത്യേക വിൻഡോയിൽ തുറക്കാൻ ക്ലിക്ക് ചെയ്യുക അല്ലെങ്കിൽ ടാപ്പ് ചെയ്യുക</value>
+  </data>
+  <data name="AppRamLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>ആപ്പിന്റെ RAM</value>
+  </data>
+  <data name="MemoryUtilizationLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>മെമ്മറി ഉപയോഗം</value>
+  </data>
+  <data name="StorageTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>സ്റ്റോറേജ് താപനില</value>
+  </data>
+  <data name="CpuTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>CPU താപനില</value>
+  </data>
+  <data name="CpuUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>CPU ഉപയോഗം</value>
+  </data>
+  <data name="DiskActivityLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>എഴുത്ത്</value>
+  </data>
+  <data name="DiskActivityLiveGraph.SecondarySeriesName" xml:space="preserve">
+    <value>വായന</value>
+  </data>
+  <data name="NetworkUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>നെറ്റ്‌വർക്ക് ഉപയോഗം</value>
+  </data>
+  <data name="TotalSystemPowerTitle.Text" xml:space="preserve">
+    <value>സിസ്റ്റത്തിന്റെ ആകെ വൈദ്യുതി ഉപഭോഗം</value>
+  </data>
+  <data name="TotalSystemPowerLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>സിസ്റ്റത്തിന്റെ ആകെ വൈദ്യുതി ഉപഭോഗം</value>
+  </data>
+  <data name="BatteryDischargeTitle.Text" xml:space="preserve">
+    <value>ബാറ്ററി ഡിസ്ചാർജ്</value>
+  </data>
+  <data name="BatteryDischargeLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>ബാറ്ററി ഡിസ്ചാർജ്</value>
+  </data>
+  <data name="WifiInterfaceLabel.Text" xml:space="preserve">
+    <value>ഇന്റർഫേസ്</value>
+  </data>
+  <data name="StateLabel.Text" xml:space="preserve">
+    <value>സ്ഥിതി</value>
+  </data>
+  <data name="WifiAuthLabel.Text" xml:space="preserve">
+    <value>പ്രാമാണീകരണം</value>
+  </data>
+  <data name="WifiEncryptionLabel.Text" xml:space="preserve">
+    <value>എൻക്രിപ്ഷൻ</value>
+  </data>
+  <data name="WifiConnectionLabel.Text" xml:space="preserve">
+    <value>കണക്ഷൻ</value>
+  </data>
+  <data name="WifiSharedKeyLabel.Text" xml:space="preserve">
+    <value>പങ്കിട്ട കീ</value>
+  </data>
+  <data name="OrientationPitchLabel.Text" xml:space="preserve">
+    <value>പിച്ച്</value>
+  </data>
+  <data name="OrientationRollLabel.Text" xml:space="preserve">
+    <value>റോൾ</value>
+  </data>
+  <data name="OrientationYawLabel.Text" xml:space="preserve">
+    <value>യോ</value>
+  </data>
+  <data name="OrientationLabel.Text" xml:space="preserve">
+    <value>ദിശാവിന്യാസം</value>
+  </data>
+  <data name="GyroscopeLabel.Text" xml:space="preserve">
+    <value>ഗൈറോസ്കോപ്പ്</value>
+  </data>
+  <data name="CompassHeadingLabel.Text" xml:space="preserve">
+    <value>ദിശാകോണം</value>
+  </data>
+  <data name="MagneticNorthLabel.Text" xml:space="preserve">
+    <value>കാന്തിക വടക്ക്</value>
+  </data>
+  <data name="TrueNorthLabel.Text" xml:space="preserve">
+    <value>യഥാർത്ഥ വടക്ക്</value>
+  </data>
+  <data name="CompassAccuracyLabel.Text" xml:space="preserve">
+    <value>കൃത്യത</value>
+  </data>
+  <data name="NoteLabel.Text" xml:space="preserve">
+    <value>കുറിപ്പ്</value>
+  </data>
+  <data name="LightRatingLabel.Text" xml:space="preserve">
+    <value>റേറ്റിംഗ്</value>
+  </data>
+  <data name="SensorSessionLabel.Text" xml:space="preserve">
+    <value>സെഷൻ</value>
+  </data>
+  <data name="LightMeaningLabel.Text" xml:space="preserve">
+    <value>അർത്ഥം</value>
+  </data>
+  <data name="QuickActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ദ്രുത പ്രവർത്തനങ്ങൾ</value>
+  </data>
+  <data name="DisplayedCountText.Text" xml:space="preserve">
+    <value> | കാണിക്കുന്നത്: </value>
+  </data>
+  <data name="SelectPoliciesCountText.Text" xml:space="preserve">
+    <value>നയങ്ങൾ തിരഞ്ഞെടുക്കുക (</value>
+  </data>
+  <data name="DeleteAllButton.Content" xml:space="preserve">
+    <value>എല്ലാം ഇല്ലാതാക്കുക</value>
+  </data>
+  <data name="UsersHeader.Text" xml:space="preserve">
+    <value>ഉപയോക്താക്കൾ</value>
+  </data>
+  <data name="ManagedDevicesHeader.Text" xml:space="preserve">
+    <value>നിയന്ത്രിത ഉപകരണങ്ങൾ</value>
+  </data>
+  <data name="RemoveAssignmentText.Text" xml:space="preserve">
+    <value>അസൈൻമെന്റ് നീക്കം ചെയ്യുക</value>
+  </data>
+  <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>പിന്നിലേക്ക്</value>
+  </data>
+  <data name="PlatformLabel.Text" xml:space="preserve">
+    <value>പ്ലാറ്റ്‌ഫോം: </value>
+  </data>
+  <data name="TechnologiesLabel.Text" xml:space="preserve">
+    <value>സാങ്കേതികവിദ്യകൾ: </value>
+  </data>
+  <data name="SettingsCountLabel.Text" xml:space="preserve">
+    <value>ക്രമീകരണങ്ങൾ: </value>
+  </data>
+  <data name="PolicyIdLabel.Text" xml:space="preserve">
+    <value>നയത്തിന്റെ ഐഡി: </value>
+  </data>
+  <data name="RemoveAllAssignmentsButton.Content" xml:space="preserve">
+    <value>എല്ലാ അസൈൻമെന്റുകളും നീക്കം ചെയ്യുക</value>
+  </data>
+  <data name="AddAssignmentButton.Content" xml:space="preserve">
+    <value>അസൈൻമെന്റ് ചേർക്കുക</value>
+  </data>
+  <data name="AllUsersText.Text" xml:space="preserve">
+    <value>എല്ലാ ഉപയോക്താക്കളും</value>
+  </data>
+  <data name="AllDevicesText.Text" xml:space="preserve">
+    <value>എല്ലാ ഉപകരണങ്ങളും</value>
+  </data>
+  <data name="AssignmentTargetsLabel.Text" xml:space="preserve">
+    <value>അസൈൻമെന്റ് ലക്ഷ്യങ്ങൾ: </value>
+  </data>
+  <data name="AssignmentTargetHeader.Text" xml:space="preserve">
+    <value>അസൈൻമെന്റ് ലക്ഷ്യം</value>
+  </data>
+  <data name="AssignmentDetailsHeader.Text" xml:space="preserve">
+    <value>അസൈൻമെന്റ് വിശദാംശങ്ങൾ</value>
+  </data>
+  <data name="OpenUrlButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>URL തുറക്കുക</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.Text" xml:space="preserve">
+    <value>സൂക്ഷ്മ ക്രമീകരണം</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
+    <value>മുമ്പ് സൃഷ്ടിച്ച സിസ്റ്റം നിലയുടെ ബാക്കപ്പ് ഫയൽ പരിശോധിച്ച് തിരുത്തുക. മാറ്റങ്ങൾ സിസ്റ്റത്തിൽ പ്രയോഗിക്കാതെ അതേ ഫയലിൽ സംരക്ഷിക്കുക.</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
+    <value>മുമ്പ് സൃഷ്ടിച്ച സിസ്റ്റം നിലയുടെ ബാക്കപ്പ് ഫയൽ പരിശോധിച്ച് തിരുത്തുക. മാറ്റങ്ങൾ സിസ്റ്റത്തിൽ പ്രയോഗിക്കാതെ അതേ ഫയലിൽ സംരക്ഷിക്കുക.</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>റദ്ദാക്കുക</value>
+  </data>
+  <data name="VerificationResultsHeader.Text" xml:space="preserve">
+    <value>പരിശോധനാ ഫലങ്ങൾ</value>
+  </data>
+  <data name="VerificationTotalItemsLabel.Text" xml:space="preserve">
+    <value>ആകെ ഇനങ്ങൾ:</value>
+  </data>
+  <data name="CompliantLabel.Text" xml:space="preserve">
+    <value>മാനദണ്ഡം പാലിക്കുന്നവ:</value>
+  </data>
+  <data name="NonCompliantLabel.Text" xml:space="preserve">
+    <value>മാനദണ്ഡം പാലിക്കാത്തവ:</value>
+  </data>
+  <data name="ComplianceScoreLabel.Text" xml:space="preserve">
+    <value>അനുസരണ സ്കോർ</value>
+  </data>
+  <data name="AwesomeButton.Content" xml:space="preserve">
+    <value>ഗംഭീരം!</value>
+  </data>
+  <data name="StateFieldLabel.Text" xml:space="preserve">
+    <value>സ്ഥിതി:</value>
+  </data>
+  <data name="NotConfiguredItem.Content" xml:space="preserve">
+    <value>ക്രമീകരിച്ചിട്ടില്ല</value>
+  </data>
+  <data name="BlockItem.Content" xml:space="preserve">
+    <value>തടയുക</value>
+  </data>
+  <data name="AuditItem.Content" xml:space="preserve">
+    <value>ഓഡിറ്റ് ചെയ്യുക</value>
+  </data>
+  <data name="WarnItem.Content" xml:space="preserve">
+    <value>മുന്നറിയിപ്പ് നൽകുക</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.Content" xml:space="preserve">
+    <value>അസാധുവായ ശൃംഖലകൾ ഉൾപ്പെടുത്തുക</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>സിസ്റ്റം വിശ്വസിക്കുന്ന പൂർണ്ണവും സാധുവുമായ ശൃംഖല സൃഷ്ടിക്കാൻ Windows-ന് കഴിയാത്തപ്പോഴും സർട്ടിഫിക്കറ്റുകൾ ഉൾപ്പെടുത്തുക.</value>
+  </data>
+  <data name="PKCS7MessageLabel.Text" xml:space="preserve">
+    <value>PKCS7 സന്ദേശം:</value>
+  </data>
+  <data name="CertificateContentTypeLabel.Text" xml:space="preserve">
+    <value>  ഉള്ളടക്ക തരം: '1.3.6.1.4.1.311.10.1' വിശ്വസനീയ സർട്ടിഫിക്കറ്റുകളുടെ പട്ടിക</value>
+  </data>
+  <data name="CertificateTrustListLabel.Text" xml:space="preserve">
+    <value>വിശ്വസനീയ സർട്ടിഫിക്കറ്റുകളുടെ പട്ടിക:</value>
+  </data>
+  <data name="CertificateVersionLabel.Text" xml:space="preserve">
+    <value>പതിപ്പ്:</value>
+  </data>
+  <data name="CertificateUsageEntriesLabel.Text" xml:space="preserve">
+    <value>ഉപയോഗ എൻട്രികൾ:</value>
+  </data>
+  <data name="CertificateUsageLabel.Text" xml:space="preserve">
+    <value>ഉപയോഗം:</value>
+  </data>
+  <data name="CertificateSequenceNumberLabel.Text" xml:space="preserve">
+    <value>ക്രമ നമ്പർ:</value>
+  </data>
+  <data name="CertificateThisUpdateLabel.Text" xml:space="preserve">
+    <value>നിലവിലെ അപ്‌ഡേറ്റ്:</value>
+  </data>
+  <data name="CertificateNextUpdateLabel.Text" xml:space="preserve">
+    <value>അടുത്ത അപ്‌ഡേറ്റ്:</value>
+  </data>
+  <data name="CertificateSubjectAlgorithmLabel.Text" xml:space="preserve">
+    <value>സബ്ജക്റ്റ് അൽഗോരിതം:</value>
+  </data>
+  <data name="CertificateAlgorithmOidLabel.Text" xml:space="preserve">
+    <value>അൽഗോരിതത്തിന്റെ ഒബ്ജക്റ്റ് ഐഡി:</value>
+  </data>
+  <data name="CertificateAlgorithmParametersLabel.Text" xml:space="preserve">
+    <value>അൽഗോരിതം പാരാമീറ്ററുകൾ:</value>
+  </data>
+  <data name="CTLEntriesLabel.Text" xml:space="preserve">
+    <value>CTL എൻട്രികൾ:</value>
+  </data>
+  <data name="IPv4SourceLink.Content" xml:space="preserve">
+    <value>IPv4 ഉറവിടം</value>
+  </data>
+  <data name="IPv6SourceLink.Content" xml:space="preserve">
+    <value>IPv6 ഉറവിടം</value>
+  </data>
+  <data name="EdgeManagementTab.Header" xml:space="preserve">
+    <value>മാനേജ്മെന്റ്</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Header" xml:space="preserve">
+    <value>HTTPS വഴിയുള്ള DNS നയങ്ങൾ നിയന്ത്രിക്കുക</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Description" xml:space="preserve">
+    <value>“പുതുക്കുക” നിലവിലെ കമ്പ്യൂട്ടർ നയങ്ങൾ അനുസരിച്ച് താഴെയുള്ള ഫീൽഡുകൾ പൂരിപ്പിക്കുകയും സംരക്ഷിക്കാത്ത മാറ്റങ്ങൾ മാറ്റിയെഴുതുകയും ചെയ്യുന്നു. “പ്രയോഗിക്കുക” തിരഞ്ഞെടുത്ത മോഡും റിസോൾവർ ടെംപ്ലേറ്റുകളും സംരക്ഷിക്കുന്നു.</value>
+  </data>
+  <data name="EdgeDnsModeCard.Header" xml:space="preserve">
+    <value>HTTPS വഴിയുള്ള DNS മോഡ്</value>
+  </data>
+  <data name="EdgeDnsModeCard.Description" xml:space="preserve">
+    <value>automatic മോഡിൽ സുരക്ഷിതമല്ലാത്ത കണക്ഷനിലേക്ക് മടങ്ങാം. secure മോഡിന് റിസോൾവർ ടെംപ്ലേറ്റ് ആവശ്യമാണ്. DoH പിശകുണ്ടായാൽ ഈ മോഡിൽ DNS നാമപരിഹാരം പരാജയപ്പെടും. off മോഡ് DoH പ്രവർത്തനരഹിതമാക്കുന്നു.</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Header" xml:space="preserve">
+    <value>HTTPS വഴിയുള്ള DNS റിസോൾവർ ടെംപ്ലേറ്റുകൾ</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Description" xml:space="preserve">
+    <value>ഒന്നോ അതിലധികമോ HTTPS URI ടെംപ്ലേറ്റുകൾ സ്‌പെയ്‌സുകളോ പുതിയ വരികളോ ഉപയോഗിച്ച് വേർതിരിച്ച് നൽകുക. dns വേരിയബിൾ ഉണ്ടെങ്കിൽ Edge GET ഉപയോഗിക്കും, അല്ലെങ്കിൽ POST ഉപയോഗിക്കും. ശൂന്യമായി വിട്ടാൽ ടെംപ്ലേറ്റ് നയം നീക്കം ചെയ്യും. secure മോഡിൽ ഇത് അനുവദനീയമല്ല.</value>
+  </data>
+  <data name="EnableText.Text" xml:space="preserve">
+    <value>പ്രവർത്തനക്ഷമമാക്കുക</value>
+  </data>
+  <data name="DisableText.Text" xml:space="preserve">
+    <value>പ്രവർത്തനരഹിതമാക്കുക</value>
+  </data>
+  <data name="DescriptionFieldLabel.Text" xml:space="preserve">
+    <value>വിവരണം:</value>
+  </data>
+  <data name="FilterByStatusText.Text" xml:space="preserve">
+    <value>സ്ഥിതി അനുസരിച്ച് ഫിൽട്ടർ ചെയ്യുക</value>
+  </data>
+  <data name="NotPresentStateText.Text" xml:space="preserve">
+    <value>നിലവിലില്ല</value>
+  </data>
+  <data name="UninstallPendingStateText.Text" xml:space="preserve">
+    <value>അൺഇൻസ്റ്റാൾ തീർപ്പാക്കാനുണ്ട്</value>
+  </data>
+  <data name="StagedStateText.Text" xml:space="preserve">
+    <value>ഇൻസ്റ്റാളിനായി തയ്യാറാക്കി</value>
+  </data>
+  <data name="RemovedStateText.Text" xml:space="preserve">
+    <value>നീക്കം ചെയ്തു</value>
+  </data>
+  <data name="InstallPendingStateText.Text" xml:space="preserve">
+    <value>ഇൻസ്റ്റാൾ തീർപ്പാക്കാനുണ്ട്</value>
+  </data>
+  <data name="SupersededStateText.Text" xml:space="preserve">
+    <value>പകരം മറ്റൊന്ന് വന്നു</value>
+  </data>
+  <data name="PartiallyInstalledStateText.Text" xml:space="preserve">
+    <value>ഭാഗികമായി ഇൻസ്റ്റാൾ ചെയ്തു</value>
+  </data>
+  <data name="NotAvailableOnSystemText.Text" xml:space="preserve">
+    <value>സിസ്റ്റത്തിൽ ലഭ്യമല്ല</value>
+  </data>
+  <data name="SelectionText.Text" xml:space="preserve">
+    <value>തിരഞ്ഞെടുപ്പ്</value>
+  </data>
+  <data name="ClearUpdatesButton.Content" xml:space="preserve">
+    <value>മായ്ക്കുക</value>
+  </data>
+  <data name="UpdateChangedLabel.Text" xml:space="preserve">
+    <value>മാറ്റം വരുത്തിയത്:</value>
+  </data>
+  <data name="UpdateRequiresRebootLabel.Text" xml:space="preserve">
+    <value>പുനരാരംഭിക്കേണ്ടതുണ്ട്:</value>
+  </data>
+  <data name="UpdateOverviewHeading.Text" xml:space="preserve">
+    <value>അവലോകനം</value>
+  </data>
+  <data name="UpdatePriorityLabel.Text" xml:space="preserve">
+    <value>മുൻഗണന</value>
+  </data>
+  <data name="UpdateMinSizeLabel.Text" xml:space="preserve">
+    <value>കുറഞ്ഞ വലുപ്പം</value>
+  </data>
+  <data name="UpdateMaxSizeLabel.Text" xml:space="preserve">
+    <value>പരമാവധി വലുപ്പം</value>
+  </data>
+  <data name="UpdateDeadlineLabel.Text" xml:space="preserve">
+    <value>അവസാന തീയതി</value>
+  </data>
+  <data name="UpdateMandatoryLabel.Text" xml:space="preserve">
+    <value>നിർബന്ധിതം</value>
+  </data>
+  <data name="UpdateBetaLabel.Text" xml:space="preserve">
+    <value>ബീറ്റ പതിപ്പ്</value>
+  </data>
+  <data name="UpdateBrowseOnlyLabel.Text" xml:space="preserve">
+    <value>ബ്രൗസ് ചെയ്യാൻ മാത്രം</value>
+  </data>
+  <data name="UpdateEulaAcceptedLabel.Text" xml:space="preserve">
+    <value>EULA അംഗീകരിച്ചു</value>
+  </data>
+  <data name="UpdateRequiresSourceLabel.Text" xml:space="preserve">
+    <value>ഉറവിടം ആവശ്യമാണ്</value>
+  </data>
+  <data name="UpdateAutoSelectLabel.Text" xml:space="preserve">
+    <value>സ്വയമേവ തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="UpdateSeverityLabel.Text" xml:space="preserve">
+    <value>ഗൗരവം</value>
+  </data>
+  <data name="UpdateRevisionLabel.Text" xml:space="preserve">
+    <value>പരിഷ്കരണം</value>
+  </data>
+  <data name="UpdateUninstallableLabel.Text" xml:space="preserve">
+    <value>അൺഇൻസ്റ്റാൾ ചെയ്യാം</value>
+  </data>
+  <data name="UpdateRecommendedCpuLabel.Text" xml:space="preserve">
+    <value>ശുപാർശ ചെയ്യുന്ന CPU</value>
+  </data>
+  <data name="UpdateRecommendedMemoryLabel.Text" xml:space="preserve">
+    <value>ശുപാർശ ചെയ്യുന്ന മെമ്മറി</value>
+  </data>
+  <data name="UpdateRecommendedDiskLabel.Text" xml:space="preserve">
+    <value>ശുപാർശ ചെയ്യുന്ന ഡിസ്ക് സ്ഥലം</value>
+  </data>
+  <data name="UpdateAutoDownloadLabel.Text" xml:space="preserve">
+    <value>സ്വയമേവ ഡൗൺലോഡ് ചെയ്യൽ</value>
+  </data>
+  <data name="UpdateAutoSelectionLabel.Text" xml:space="preserve">
+    <value>സ്വയമേവയുള്ള തിരഞ്ഞെടുപ്പ്</value>
+  </data>
+  <data name="UpdateIdLabel.Text" xml:space="preserve">
+    <value>അപ്‌ഡേറ്റ് ഐഡി</value>
+  </data>
+  <data name="UpdateSupportUrlLabel.Text" xml:space="preserve">
+    <value>പിന്തുണാ URL</value>
+  </data>
+  <data name="UpdateClassificationHeading.Text" xml:space="preserve">
+    <value>വർഗ്ഗീകരണവും ഉള്ളടക്കവും</value>
+  </data>
+  <data name="UpdateBulletinsLabel.Text" xml:space="preserve">
+    <value>ബുള്ളറ്റിനുകൾ</value>
+  </data>
+  <data name="UpdateLanguagesLabel.Text" xml:space="preserve">
+    <value>ഭാഷകൾ</value>
+  </data>
+  <data name="UpdateSupersededIdsLabel.Text" xml:space="preserve">
+    <value>മാറ്റിസ്ഥാപിച്ച അപ്‌ഡേറ്റുകളുടെ ഐഡികൾ</value>
+  </data>
+  <data name="UpdateMoreInfoUrlsLabel.Text" xml:space="preserve">
+    <value>കൂടുതൽ വിവരങ്ങൾക്കുള്ള URL-കൾ</value>
+  </data>
+  <data name="UpdateCategoriesLabel.Text" xml:space="preserve">
+    <value>വിഭാഗങ്ങൾ</value>
+  </data>
+  <data name="UpdateBundledUpdatesLabel.Text" xml:space="preserve">
+    <value>ബണ്ടിൽ ചെയ്ത അപ്‌ഡേറ്റുകൾ</value>
+  </data>
+  <data name="UpdateDownloadContentsLabel.Text" xml:space="preserve">
+    <value>ഡൗൺലോഡിന്റെ ഉള്ളടക്കം</value>
+  </data>
+  <data name="UpdateHandlerIdLabel.Text" xml:space="preserve">
+    <value>ഹാൻഡ്‌ലർ ഐഡി</value>
+  </data>
+  <data name="UpdateReleaseNotesLabel.Text" xml:space="preserve">
+    <value>റിലീസ് കുറിപ്പുകൾ</value>
+  </data>
+  <data name="UpdateUninstallNotesLabel.Text" xml:space="preserve">
+    <value>അൺഇൻസ്റ്റാൾ കുറിപ്പുകൾ</value>
+  </data>
+  <data name="UpdateUninstallStepsLabel.Text" xml:space="preserve">
+    <value>അൺഇൻസ്റ്റാൾ ചെയ്യാനുള്ള ഘട്ടങ്ങൾ</value>
+  </data>
+  <data name="UpdateEulaTextLabel.Text" xml:space="preserve">
+    <value>EULA ഉള്ളടക്കം</value>
+  </data>
+  <data name="UpdateDriverDetailsLabel.Text" xml:space="preserve">
+    <value>ഡ്രൈവർ വിശദാംശങ്ങൾ</value>
+  </data>
+  <data name="UpdateBehaviorHeading.Text" xml:space="preserve">
+    <value>പ്രവർത്തനരീതിയും വിവരണവും</value>
+  </data>
+  <data name="UpdateInstallBehaviorLabel.Text" xml:space="preserve">
+    <value>ഇൻസ്റ്റാൾ ചെയ്യുമ്പോഴുള്ള പ്രവർത്തനം</value>
+  </data>
+  <data name="UpdateUninstallBehaviorLabel.Text" xml:space="preserve">
+    <value>അൺഇൻസ്റ്റാൾ ചെയ്യുമ്പോഴുള്ള പ്രവർത്തനം</value>
+  </data>
+  <data name="NoUpdatesLoadedText.Text" xml:space="preserve">
+    <value>അപ്‌ഡേറ്റുകളൊന്നും ലോഡ് ചെയ്തിട്ടില്ല</value>
+  </data>
+  <data name="RetrieveUpdatesHint.Text" xml:space="preserve">
+    <value>ലഭ്യമായ Windows അപ്‌ഡേറ്റുകൾ ലഭിക്കാൻ “അപ്ഡേറ്റുകൾ വീണ്ടെടുക്കുക” ക്ലിക്ക് ചെയ്യുക.</value>
+  </data>
+  <data name="ChangeLocationText.Text" xml:space="preserve">
+    <value>സ്ഥാനം മാറ്റുക</value>
+  </data>
+  <data name="RestoreDefaultText.Text" xml:space="preserve">
+    <value>ഡീഫോൾട്ട് പുനഃസ്ഥാപിക്കുക</value>
+  </data>
+  <data name="SandboxRamNumberBox.Header" xml:space="preserve">
+    <value>ഇഷ്‌ടാനുസൃത RAM (MB)</value>
+  </data>
+  <data name="SandboxDisableInternetText.Text" xml:space="preserve">
+    <value>ഇന്റർനെറ്റ് ആക്‌സസ് പ്രവർത്തനരഹിതമാക്കുക</value>
+  </data>
+  <data name="SandboxDisableInternetDescription.Text" xml:space="preserve">
+    <value>ആക്രമണസാധ്യത കുറയ്ക്കാൻ സാൻഡ്‌ബോക്സിലെ നെറ്റ്‌വർക്ക് ബന്ധം പ്രവർത്തനരഹിതമാക്കുന്നു.</value>
+  </data>
+  <data name="SandboxVGpuText.Text" xml:space="preserve">
+    <value>vGPU പ്രവർത്തനക്ഷമമാക്കുക</value>
+  </data>
+  <data name="SandboxVGpuDescription.Text" xml:space="preserve">
+    <value>സാൻഡ്‌ബോക്സിൽ GPU പങ്കിടാൻ അനുവദിക്കുന്നു. ഇത് പ്രവർത്തനരഹിതമാക്കിയാൽ Windows Sandbox പകരം സോഫ്‌റ്റ്‌വെയർ റെൻഡറിംഗ് ഉപയോഗിക്കും.</value>
+  </data>
+  <data name="SandboxClipboardText.Text" xml:space="preserve">
+    <value>ക്ലിപ്പ്ബോർഡ് റീഡയറക്ഷൻ പ്രവർത്തനക്ഷമമാക്കുക</value>
+  </data>
+  <data name="SandboxClipboardDescription.Text" xml:space="preserve">
+    <value>ടെക്‌സ്‌റ്റും ഫയലുകളും ഇരുവശത്തേക്കും ഒട്ടിക്കാൻ ഹോസ്റ്റിന്റെ ക്ലിപ്പ്ബോർഡ് സാൻഡ്‌ബോക്സുമായി പങ്കിടുന്നു.</value>
+  </data>
+  <data name="SandboxAudioInputText.Text" xml:space="preserve">
+    <value>ഓഡിയോ ഇൻപുട്ട് പ്രവർത്തനക്ഷമമാക്കുക</value>
+  </data>
+  <data name="SandboxAudioInputDescription.Text" xml:space="preserve">
+    <value>ശബ്ദം റെക്കോർഡ് ചെയ്യേണ്ട ആപ്പുകൾക്കായി ഹോസ്റ്റിന്റെ മൈക്രോഫോൺ ഇൻപുട്ട് സാൻഡ്‌ബോക്സുമായി പങ്കിടുന്നു.</value>
+  </data>
+  <data name="SandboxVideoInputText.Text" xml:space="preserve">
+    <value>വീഡിയോ ഇൻപുട്ട് പ്രവർത്തനക്ഷമമാക്കുക</value>
+  </data>
+  <data name="SandboxVideoInputDescription.Text" xml:space="preserve">
+    <value>വീഡിയോ ഇൻപുട്ട് ആവശ്യമുള്ള ആപ്പുകൾക്കായി ഹോസ്റ്റിന്റെ വെബ്‌ക്യാം സാൻഡ്‌ബോക്സുമായി പങ്കിടുന്നു.</value>
+  </data>
+  <data name="SandboxPrinterText.Text" xml:space="preserve">
+    <value>പ്രിന്റർ റീഡയറക്ഷൻ പ്രവർത്തനക്ഷമമാക്കുക</value>
+  </data>
+  <data name="SandboxPrinterDescription.Text" xml:space="preserve">
+    <value>സാൻഡ്‌ബോക്സിനുള്ളിലെ ആപ്പുകൾക്ക് കാണാൻ കഴിയുന്ന വിധത്തിൽ ഹോസ്റ്റിലെ പ്രിന്ററുകൾ പങ്കിടുന്നു.</value>
+  </data>
+  <data name="SandboxProtectedClientText.Text" xml:space="preserve">
+    <value>സംരക്ഷിത ക്ലയന്റ് മോഡ് പ്രവർത്തനക്ഷമമാക്കുക</value>
+  </data>
+  <data name="SandboxProtectedClientDescription.Text" xml:space="preserve">
+    <value>AppContainer ഐസൊലേഷൻ ഉപയോഗിച്ച് RDP സെഷന്റെ സുരക്ഷാ ക്രമീകരണങ്ങൾ ശക്തിപ്പെടുത്തി Windows Sandbox പ്രവർത്തിപ്പിക്കുന്നു.</value>
+  </data>
+  <data name="SandboxExecutableComboBox.PlaceholderText" xml:space="preserve">
+    <value>തിരഞ്ഞെടുത്ത ഫോൾഡറിലെ പ്രധാന എക്സിക്യൂട്ടബിൾ ഫയൽ തിരഞ്ഞെടുക്കുക.</value>
+  </data>
+  <data name="SandboxReadOnlyFolderToggle.Header" xml:space="preserve">
+    <value>തിരഞ്ഞെടുത്ത ഹോസ്റ്റ് ഫോൾഡർ വായിക്കാൻ മാത്രമായി മാപ്പ് ചെയ്യുക</value>
+  </data>
+  <data name="SandboxAutoLaunchToggle.Header" xml:space="preserve">
+    <value>സാൻഡ്‌ബോക്സ് ആരംഭിക്കുമ്പോൾ തിരഞ്ഞെടുത്ത പ്രോഗ്രാം സ്വയമേവ പ്രവർത്തിപ്പിക്കുക</value>
+  </data>
+  <data name="SandboxPowerShellHeading.Text" xml:space="preserve">
+    <value>ഇഷ്‌ടാനുസൃത PowerShell സ്റ്റാർട്ടപ്പ് കോഡ്</value>
+  </data>
+  <data name="SandboxPowerShellDescription.Text" xml:space="preserve">
+    <value>സാൻഡ്‌ബോക്സ് ആരംഭിക്കുമ്പോൾ വേണമെങ്കിൽ ഇഷ്‌ടാനുസൃത PowerShell കോഡ് പ്രവർത്തിപ്പിക്കാം. മാപ്പ് ചെയ്ത പ്രോഗ്രാം സ്വയമേവ ആരംഭിക്കാൻ സജ്ജമാക്കിയിട്ടുണ്ടെങ്കിൽ അതിനു മുമ്പോ ശേഷമോ കോഡ് പ്രവർത്തിപ്പിക്കണമെന്ന് തിരഞ്ഞെടുക്കുക.</value>
+  </data>
+  <data name="SandboxPowerShellToggle.Header" xml:space="preserve">
+    <value>സാൻഡ്‌ബോക്സ് ആരംഭിക്കുമ്പോൾ ഇഷ്‌ടാനുസൃത PowerShell കോഡ് പ്രവർത്തിപ്പിക്കുക</value>
+  </data>
+  <data name="SandboxNameLabel.Text" xml:space="preserve">
+    <value>സാൻഡ്ബോക്സ് പേര്</value>
+  </data>
+  <data name="SandboxMappedProgramLabel.Text" xml:space="preserve">
+    <value>മാപ്പ് ചെയ്ത പ്രോഗ്രാം</value>
+  </data>
+  <data name="SandboxPowerShellLabel.Text" xml:space="preserve">
+    <value>ഇഷ്‌ടാനുസൃത PowerShell</value>
+  </data>
+  <data name="DateLabel.Text" xml:space="preserve">
+    <value>തീയതി</value>
+  </data>
+  <data name="SortByLabel.Text" xml:space="preserve">
+    <value>അടുക്കേണ്ടത്:</value>
+  </data>
+  <data name="ServiceStateSortItem.Content" xml:space="preserve">
+    <value>സ്ഥിതി</value>
+  </data>
+  <data name="ServiceStartTypeSortItem.Content" xml:space="preserve">
+    <value>ആരംഭ രീതി</value>
+  </data>
+  <data name="ToggleSortOrderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ആരോഹണ ക്രമത്തിനും അവരോഹണ ക്രമത്തിനും ഇടയിൽ മാറുക</value>
+  </data>
+  <data name="AdvancedFiltersHeader.Text" xml:space="preserve">
+    <value>വിപുലമായ ഫിൽട്ടറുകൾ</value>
+  </data>
+  <data name="AllFiltersButton.Content" xml:space="preserve">
+    <value>എല്ലാം</value>
+  </data>
+  <data name="AllFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>എല്ലാം തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="NoFiltersButton.Content" xml:space="preserve">
+    <value>ഒന്നുമില്ല</value>
+  </data>
+  <data name="NoFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>എല്ലാ തിരഞ്ഞെടുപ്പുകളും ഒഴിവാക്കുക</value>
+  </data>
+  <data name="DynamicFilterCountsToggle.Header" xml:space="preserve">
+    <value>ഫിൽട്ടർ തിരിച്ചുള്ള എണ്ണം തത്സമയം പുതുക്കുക</value>
+  </data>
+  <data name="ServiceStateControlText.Text" xml:space="preserve">
+    <value>സ്ഥിതി നിയന്ത്രണം</value>
+  </data>
+  <data name="StopText.Text" xml:space="preserve">
+    <value>നിർത്തുക</value>
+  </data>
+  <data name="PauseText.Text" xml:space="preserve">
+    <value>താൽക്കാലികമായി നിർത്തുക</value>
+  </data>
+  <data name="ResumeText.Text" xml:space="preserve">
+    <value>തുടരുക</value>
+  </data>
+  <data name="RestartText.Text" xml:space="preserve">
+    <value>പുനരാരംഭിക്കുക</value>
+  </data>
+  <data name="OpenInRegistryText.Text" xml:space="preserve">
+    <value>രജിസ്ട്രിയിൽ തുറക്കുക</value>
+  </data>
+  <data name="BrowseText.Text" xml:space="preserve">
+    <value>ബ്രൗസ് ചെയ്യുക</value>
+  </data>
+  <data name="SearchText.Text" xml:space="preserve">
+    <value>തിരയുക</value>
+  </data>
+  <data name="SecurityText.Text" xml:space="preserve">
+    <value>സുരക്ഷ</value>
+  </data>
+  <data name="DeleteServiceText.Text" xml:space="preserve">
+    <value>സേവനം ഇല്ലാതാക്കുക</value>
+  </data>
+  <data name="ServiceExecutableLabel.Text" xml:space="preserve">
+    <value>എക്സിക്യൂട്ടബിൾ ഫയൽ:</value>
+  </data>
+  <data name="ServiceConfigurationDetailsTab.Text" xml:space="preserve">
+    <value>ക്രമീകരണ വിശദാംശങ്ങൾ</value>
+  </data>
+  <data name="ServicePeMetadataTab.Text" xml:space="preserve">
+    <value>പോർട്ടബിൾ എക്സിക്യൂട്ടബിൾ (PE) മെറ്റാഡാറ്റ</value>
+  </data>
+  <data name="CopyDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>വിവരണം പകർത്തുക</value>
+  </data>
+  <data name="ServiceRawPathLabel.Text" xml:space="preserve">
+    <value>മൂലപാത</value>
+  </data>
+  <data name="CopyRawPathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>മൂലപാത പകർത്തുക</value>
+  </data>
+  <data name="ServiceProcessIdLabel.Text" xml:space="preserve">
+    <value>പ്രോസസ്സ് ഐഡി (PID)</value>
+  </data>
+  <data name="CopyProcessIdButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>പ്രോസസ്സ് ഐഡി പകർത്തുക</value>
+  </data>
+  <data name="ServiceStartTypeLabel.Text" xml:space="preserve">
+    <value>ആരംഭ രീതി</value>
+  </data>
+  <data name="SaveServiceConfigurationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ക്രമീകരണം സംരക്ഷിക്കുക</value>
+  </data>
+  <data name="CopyServiceSelectionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>തിരഞ്ഞെടുത്തത് പകർത്തുക</value>
+  </data>
+  <data name="ServiceTypeLabel.Text" xml:space="preserve">
+    <value>സേവന തരം</value>
+  </data>
+  <data name="ServiceErrorControlLabel.Text" xml:space="preserve">
+    <value>പിശക് നിയന്ത്രണം</value>
+  </data>
+  <data name="ServiceLaunchProtectedLabel.Text" xml:space="preserve">
+    <value>സംരക്ഷിത ആരംഭം</value>
+  </data>
+  <data name="ServiceGroupLabel.Text" xml:space="preserve">
+    <value>സേവന ഗ്രൂപ്പ്</value>
+  </data>
+  <data name="CopyServiceGroupButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>സേവന ഗ്രൂപ്പ് പകർത്തുക</value>
+  </data>
+  <data name="ServiceAccountLabel.Text" xml:space="preserve">
+    <value>പ്രവർത്തിപ്പിക്കുന്ന അക്കൗണ്ട്</value>
+  </data>
+  <data name="CopyServiceAccountButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>പ്രവർത്തിപ്പിക്കുന്ന അക്കൗണ്ട് പകർത്തുക</value>
+  </data>
+  <data name="ServiceExecutablePathLabel.Text" xml:space="preserve">
+    <value>എക്സിക്യൂട്ടബിൾ ഫയലിന്റെ പാത</value>
+  </data>
+  <data name="FileSecurityButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഫയൽ സുരക്ഷ</value>
+  </data>
+  <data name="CopyExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>എക്സിക്യൂട്ടബിൾ ഫയലിന്റെ പാത പകർത്തുക</value>
+  </data>
+  <data name="ServiceFlagsLabel.Text" xml:space="preserve">
+    <value>സേവന ഫ്ലാഗുകൾ</value>
+  </data>
+  <data name="CopyServiceFlagsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>സേവന ഫ്ലാഗുകൾ പകർത്തുക</value>
+  </data>
+  <data name="ServiceControlsAcceptedLabel.Text" xml:space="preserve">
+    <value>സ്വീകരിക്കുന്ന നിയന്ത്രണങ്ങൾ</value>
+  </data>
+  <data name="CopyControlsAcceptedButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>സ്വീകരിക്കുന്ന നിയന്ത്രണങ്ങൾ പകർത്തുക</value>
+  </data>
+  <data name="CopyDependenciesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ആശ്രിതത്വങ്ങൾ പകർത്തുക</value>
+  </data>
+  <data name="ServiceSidTypeLabel.Text" xml:space="preserve">
+    <value>സേവന SID തരം</value>
+  </data>
+  <data name="CopyServiceSidTypeButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>സേവന SID തരം പകർത്തുക</value>
+  </data>
+  <data name="ServicePrivilegesLabel.Text" xml:space="preserve">
+    <value>ആവശ്യമായ പ്രത്യേകാവകാശങ്ങൾ</value>
+  </data>
+  <data name="CopyRequiredPrivilegesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ആവശ്യമായ പ്രത്യേകാവകാശങ്ങൾ പകർത്തുക</value>
+  </data>
+  <data name="ServicePreShutdownTimeoutLabel.Text" xml:space="preserve">
+    <value>ഷട്ട്ഡൗണിന് മുമ്പുള്ള സമയപരിധി</value>
+  </data>
+  <data name="CopyPreShutdownTimeoutButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഷട്ട്ഡൗണിന് മുമ്പുള്ള സമയപരിധി പകർത്തുക</value>
+  </data>
+  <data name="ServiceExitCodesLabel.Text" xml:space="preserve">
+    <value>എക്സിറ്റ് കോഡുകൾ</value>
+  </data>
+  <data name="CopyExitCodesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>എക്സിറ്റ് കോഡുകൾ പകർത്തുക</value>
+  </data>
+  <data name="ServiceTriggersLabel.Text" xml:space="preserve">
+    <value>ട്രിഗറുകൾ</value>
+  </data>
+  <data name="CopyTriggersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ട്രിഗറുകൾ പകർത്തുക</value>
+  </data>
+  <data name="ServiceFailureActionsLabel.Text" xml:space="preserve">
+    <value>പരാജയപ്പെടുമ്പോഴുള്ള നടപടികൾ</value>
+  </data>
+  <data name="CopyFailureActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>പരാജയപ്പെടുമ്പോഴുള്ള നടപടികൾ പകർത്തുക</value>
+  </data>
+  <data name="ServiceFileDescriptionLabel.Text" xml:space="preserve">
+    <value>ഫയൽ വിവരണം</value>
+  </data>
+  <data name="CopyFileDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഫയൽ വിവരണം പകർത്തുക</value>
+  </data>
+  <data name="ServiceCompanyNameLabel.Text" xml:space="preserve">
+    <value>കമ്പനിയുടെ പേര്</value>
+  </data>
+  <data name="CopyCompanyNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>കമ്പനിയുടെ പേര് പകർത്തുക</value>
+  </data>
+  <data name="ServiceProductNameLabel.Text" xml:space="preserve">
+    <value>ഉൽപ്പന്നത്തിന്റെ പേര്</value>
+  </data>
+  <data name="CopyProductNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഉൽപ്പന്നത്തിന്റെ പേര് പകർത്തുക</value>
+  </data>
+  <data name="ServiceFileVersionLabel.Text" xml:space="preserve">
+    <value>ഫയൽ പതിപ്പ്</value>
+  </data>
+  <data name="CopyFileVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഫയൽ പതിപ്പ് പകർത്തുക</value>
+  </data>
+  <data name="ServiceProductVersionLabel.Text" xml:space="preserve">
+    <value>ഉൽപ്പന്നത്തിന്റെ പതിപ്പ്</value>
+  </data>
+  <data name="CopyProductVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഉൽപ്പന്നത്തിന്റെ പതിപ്പ് പകർത്തുക</value>
+  </data>
+  <data name="ServiceOriginalNameLabel.Text" xml:space="preserve">
+    <value>യഥാർത്ഥ പേര്</value>
+  </data>
+  <data name="CopyOriginalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>യഥാർത്ഥ പേര് പകർത്തുക</value>
+  </data>
+  <data name="ServiceInternalNameLabel.Text" xml:space="preserve">
+    <value>ആന്തരിക നാമം</value>
+  </data>
+  <data name="CopyInternalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ആന്തരിക നാമം പകർത്തുക</value>
+  </data>
+  <data name="ServiceCopyrightLabel.Text" xml:space="preserve">
+    <value>പകർപ്പവകാശം</value>
+  </data>
+  <data name="CopyCopyrightButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>പകർപ്പവകാശ വിവരങ്ങൾ പകർത്തുക</value>
+  </data>
+  <data name="ServiceTrademarksLabel.Text" xml:space="preserve">
+    <value>വ്യാപാരമുദ്രകൾ</value>
+  </data>
+  <data name="CopyTrademarksButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>വ്യാപാരമുദ്രകൾ പകർത്തുക</value>
+  </data>
+  <data name="ServiceCommentsLabel.Text" xml:space="preserve">
+    <value>അഭിപ്രായങ്ങൾ</value>
+  </data>
+  <data name="CopyCommentsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>അഭിപ്രായങ്ങൾ പകർത്തുക</value>
+  </data>
+  <data name="ServicePrivateBuildLabel.Text" xml:space="preserve">
+    <value>സ്വകാര്യ ബിൽഡ്</value>
+  </data>
+  <data name="CopyPrivateBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>സ്വകാര്യ ബിൽഡ് പകർത്തുക</value>
+  </data>
+  <data name="ServiceSpecialBuildLabel.Text" xml:space="preserve">
+    <value>പ്രത്യേക ബിൽഡ്</value>
+  </data>
+  <data name="CopySpecialBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>പ്രത്യേക ബിൽഡ് പകർത്തുക</value>
+  </data>
+  <data name="NoServicesLoadedText.Text" xml:space="preserve">
+    <value>സേവനങ്ങളൊന്നും ലോഡ് ചെയ്തിട്ടില്ല</value>
+  </data>
+  <data name="LoadServicesHint.Text" xml:space="preserve">
+    <value>സിസ്റ്റം സേവനങ്ങളുടെ പട്ടിക ലഭിക്കാൻ “സേവനങ്ങൾ ലോഡുചെയ്യുക” ക്ലിക്ക് ചെയ്യുക.</value>
+  </data>
+  <data name="ThinAcrylicBackdropItem.Content" xml:space="preserve">
+    <value>നേർത്ത അക്രിലിക്</value>
+  </data>
+  <data name="CustomMicaBackdropItem.Content" xml:space="preserve">
+    <value>ഇഷ്‌ടാനുസൃത മൈക്ക</value>
+  </data>
+  <data name="CustomBlurBackdropItem.Content" xml:space="preserve">
+    <value>ഇഷ്‌ടാനുസൃത മങ്ങൽ</value>
+  </data>
+  <data name="SystemThemeItem.Content" xml:space="preserve">
+    <value>സിസ്റ്റം ക്രമീകരണം ഉപയോഗിക്കുക</value>
+  </data>
+  <data name="DarkThemeItem.Content" xml:space="preserve">
+    <value>ഇരുണ്ടത്</value>
+  </data>
+  <data name="LightThemeItem.Content" xml:space="preserve">
+    <value>ഇളം നിറം</value>
+  </data>
+  <data name="AnimatedIconsItem.Content" xml:space="preserve">
+    <value>ആനിമേഷനുള്ളവ</value>
+  </data>
+  <data name="AccentIconsItem.Content" xml:space="preserve">
+    <value>Windows ആക്സന്റ് നിറം</value>
+  </data>
+  <data name="MonochromeIconsItem.Content" xml:space="preserve">
+    <value>ഒറ്റനിറം</value>
+  </data>
+  <data name="LeftNavigationItem.Content" xml:space="preserve">
+    <value>ഇടത്</value>
+  </data>
+  <data name="TopNavigationItem.Content" xml:space="preserve">
+    <value>മുകളിൽ</value>
+  </data>
+  <data name="RainbowBorderItem.Content" xml:space="preserve">
+    <value>മഴവില്ല്</value>
+  </data>
+  <data name="CustomColorBorderItem.Content" xml:space="preserve">
+    <value>ഇഷ്‌ടാനുസൃത നിറം</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Header" xml:space="preserve">
+    <value>അധിക ഭാഷാ പാക്ക് 1 ആഡ്-ഓൺ</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Description" xml:space="preserve">
+    <value>യുക്രേനിയൻ, പേർഷ്യൻ, ഇറ്റാലിയൻ, മാൻഡറിൻ ചൈനീസ്, ഇന്തോനേഷ്യൻ, തായ് എന്നീ അധിക ഭാഷകൾക്കുള്ള പിന്തുണ ചേർക്കുന്നു.</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OnContent" xml:space="preserve">
+    <value>ചേർത്തു</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OffContent" xml:space="preserve">
+    <value>ചേർത്തിട്ടില്ല</value>
+  </data>
+  <data name="Icons8WebsiteHyperLinkButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>നിരാകരണം: ഈ ഓപ്പൺ സോഴ്‌സ് ആപ്പിൽ ഉപയോഗിച്ചിരിക്കുന്ന Icons8 ഗ്രാഫിക്‌സിന്റെ ലൈസൻസ് ഈ ആപ്പിന് മാത്രമാണ്. സാധുവായ Icons8 ലൈസൻസ് ഇല്ലാതെ ഈ ഗ്രാഫിക്‌സ് വേർതിരിച്ചെടുക്കുന്നതും പകർത്തുന്നതും വീണ്ടും ഉപയോഗിക്കുന്നതും കർശനമായി നിരോധിച്ചിരിക്കുന്നു. സ്വന്തം പ്രോജക്റ്റുകളിൽ ഇവ ഉൾപ്പെടുത്താൻ Icons8-ൽ നിന്ന് നേരിട്ട് ഉചിതമായ ലൈസൻസ് നേടണം.</value>
+  </data>
+  <data name="TemporaryPathText.Text" xml:space="preserve">
+    <value>താൽക്കാലിക പാത</value>
+  </data>
+  <data name="SharedLocalPathText.Text" xml:space="preserve">
+    <value>പങ്കിട്ട ലോക്കൽ പാത</value>
+  </data>
+  <data name="MachinePathText.Text" xml:space="preserve">
+    <value>കമ്പ്യൂട്ടറിന്റെ പാത</value>
+  </data>
+  <data name="LocalCachePathText.Text" xml:space="preserve">
+    <value>ലോക്കൽ കാഷിന്റെ പാത</value>
+  </data>
+  <data name="LocalPathText.Text" xml:space="preserve">
+    <value>ലോക്കൽ പാത</value>
+  </data>
+  <data name="PackageInstallationExpander.Header" xml:space="preserve">
+    <value>പാക്കേജ് ഇൻസ്റ്റാളേഷൻ</value>
+  </data>
+  <data name="PackageInstallationExpander.Description" xml:space="preserve">
+    <value>നിലവിലെ ഇൻസ്റ്റാളേഷൻ ഓപ്ഷനുകൾ ഉപയോഗിച്ച് തിരഞ്ഞെടുത്ത പാക്കേജ് ഇൻസ്റ്റാൾ ചെയ്യുക.</value>
+  </data>
+  <data name="PackageInstallationExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>പാക്കേജ് ഇൻസ്റ്റാളേഷൻ</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Header" xml:space="preserve">
+    <value>പാക്കേജ് ഒപ്പുകൾ നീക്കം ചെയ്യുക</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Description" xml:space="preserve">
+    <value>ഒപ്പിടാത്ത പകർപ്പ് സൃഷ്ടിക്കുക. വേണമെങ്കിൽ ഉൾച്ചേർത്ത പാക്കേജുകളുടെ ഒപ്പുകളും നീക്കം ചെയ്യാം.</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>പാക്കേജ് ഒപ്പുകൾ നീക്കം ചെയ്യുക</value>
+  </data>
+  <data name="SaveUnsignedCopyButton.Content" xml:space="preserve">
+    <value>ഒപ്പിടാത്ത പകർപ്പ് സംരക്ഷിക്കുക</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Header" xml:space="preserve">
+    <value>ഉള്ളിലെ പാക്കേജുകളുടെ ഒപ്പുകൾ നീക്കം ചെയ്യുക</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Description" xml:space="preserve">
+    <value>ഓഫ് ആണെങ്കിൽ ബണ്ടിലിന്റെ ഒപ്പ് മാത്രം നീക്കം ചെയ്യും. ഓൺ ആണെങ്കിൽ ഉൾച്ചേർത്ത പേലോഡ് പാക്കേജുകളുടെ ഒപ്പുകളും നീക്കം ചെയ്യും. MSIXBundle ഫയലുകൾക്ക് മാത്രം ബാധകം.</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OnContent" xml:space="preserve">
+    <value>ഓൺ</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OffContent" xml:space="preserve">
+    <value>ഓഫ്</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.AutomationProperties.Name" xml:space="preserve">
+    <value>ബണ്ടിലിനുള്ളിലെ പാക്കേജുകളിൽ നിന്ന് ഒപ്പുകൾ നീക്കം ചെയ്യുക</value>
+  </data>
+  <data name="PackageExplorerExpander.Header" xml:space="preserve">
+    <value>പാക്കേജ് എക്സ്പ്ലോറർ</value>
+  </data>
+  <data name="PackageExplorerExpander.Description" xml:space="preserve">
+    <value>ഉൾച്ചേർത്ത പാക്കേജുകളിലെ ഫയലുകൾ ഉൾപ്പെടെ പാക്കേജിന്റെ ഉള്ളടക്കം വായനയ്ക്ക് മാത്രമായി ബ്രൗസ് ചെയ്യുക.</value>
+  </data>
+  <data name="PackageExplorerExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>പാക്കേജ് എക്സ്പ്ലോറർ</value>
+  </data>
+  <data name="SelectPackageToExploreText.Text" xml:space="preserve">
+    <value>പരിശോധിക്കാൻ ഒരു പാക്കേജ് തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="PackageExplorerHint.Text" xml:space="preserve">
+    <value>ഫയലുകളും ഫോൾഡറുകളും ഉൾച്ചേർത്ത പാക്കേജുകളും കാണാൻ ഒരു MSIX അല്ലെങ്കിൽ MSIXBundle തിരഞ്ഞെടുക്കുക.</value>
+  </data>
+  <data name="PackageContentsTree.AutomationProperties.Name" xml:space="preserve">
+    <value>പാക്കേജിന്റെ ഉള്ളടക്കം</value>
+  </data>
+  <data name="PackageVersionsExpander.Header" xml:space="preserve">
+    <value>പാക്കേജ് പതിപ്പുകൾ</value>
+  </data>
+  <data name="PackageVersionsExpander.Description" xml:space="preserve">
+    <value>തിരഞ്ഞെടുത്ത ഫയലിൽ ഒരേസമയം ഒരു പതിപ്പ് മാത്രം തിരുത്തുക. “സംരക്ഷിക്കുക” അമർത്തുമ്പോൾ പുനർനിർമ്മാണത്തിനും പരിശോധനയ്ക്കും ശേഷം മാത്രമേ ഫയൽ എഴുതൂ. മറ്റ് ആന്തരിക പാക്കേജുകളോ സംരക്ഷിക്കാത്ത പതിപ്പുകളോ മാറില്ല. മാറ്റം വരുത്തിയ പാക്കേജിൽ ഒപ്പുണ്ടാകില്ല.</value>
+  </data>
+  <data name="PackageVersionsExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>പാക്കേജ് പതിപ്പുകൾ</value>
+  </data>
+  <data name="SelectPackageToEditText.Text" xml:space="preserve">
+    <value>പതിപ്പുകൾ തിരുത്താൻ ഒരു പാക്കേജ് തിരഞ്ഞെടുക്കുക</value>
+  </data>
+  <data name="PackageVersionsHint.Text" xml:space="preserve">
+    <value>പതിപ്പുകൾ ലോഡ് ചെയ്യാൻ ഒരു MSIX അല്ലെങ്കിൽ MSIXBundle തിരഞ്ഞെടുക്കുക.</value>
+  </data>
+  <data name="SavePackageVersionButton.Content" xml:space="preserve">
+    <value>സംരക്ഷിക്കുക</value>
+  </data>
+  <data name="SavePackageVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>പരിശോധനയ്ക്ക് ശേഷം ഈ പതിപ്പ് മാത്രം തിരഞ്ഞെടുത്ത ഫയലിൽ സംരക്ഷിക്കുക.</value>
+  </data>
+  <data name="UnsignedPackageExpander.Header" xml:space="preserve">
+    <value>ഒപ്പിടാത്ത MSIX പാക്കേജ് സൃഷ്ടിക്കുക</value>
+  </data>
+  <data name="UnsignedPackageExpander.Description" xml:space="preserve">
+    <value>വികസന വേളയിൽ ആപ്പുകൾ വേഗത്തിൽ പരിശോധിക്കാൻ ഈ സൗകര്യം സഹായിക്കുന്നു. യഥാർത്ഥ പാക്കേജ് മാറ്റിസ്ഥാപിക്കാതെ അതേ ഫോൾഡറിൽ പുതിയ ആപ്പ് പാക്കേജ് സംരക്ഷിക്കും.</value>
+  </data>
+  <data name="UnsignedPackageExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>ഇൻസ്റ്റാൾ ചെയ്യാവുന്ന ഒപ്പിടാത്ത പകർപ്പ് സൃഷ്ടിക്കുക</value>
+  </data>
+  <data name="CreatePackageCopyButton.Content" xml:space="preserve">
+    <value>പകർപ്പ് സൃഷ്ടിക്കുക</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Header" xml:space="preserve">
+    <value>Microsoft Learn മാർഗ്ഗനിർദ്ദേശം</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Description" xml:space="preserve">
+    <value>സാങ്കേതിക വിശദാംശങ്ങൾക്ക് ഒപ്പിടാത്ത MSIX പാക്കേജുകൾ സൃഷ്ടിക്കുന്നതിനുള്ള മാർഗ്ഗനിർദ്ദേശം ബ്രൗസറിൽ തുറക്കുക.</value>
+  </data>
+  <data name="ExportsCountText.Text" xml:space="preserve">
+    <value>എക്‌സ്‌പോർട്ടുകൾ: </value>
+  </data>
+  <data name="NoExportedFunctionsText.Text" xml:space="preserve">
+    <value>നിലവിൽ തിരഞ്ഞെടുത്ത DLL ഫയലുകൾക്കോ തിരയലിനോ അനുയോജ്യമായ എക്‌സ്‌പോർട്ട് ചെയ്ത ഫങ്ഷനുകളില്ല.</value>
+  </data>
+  <data name="PopulateExportsHint.Text" xml:space="preserve">
+    <value>എക്‌സ്‌പോർട്ട് പട്ടിക പൂരിപ്പിക്കാൻ ഒന്നോ അതിലധികമോ DLL ഫയലുകളോ ഡയറക്ടറികളോ തിരഞ്ഞെടുക്കുക.</value>
+  </data>
+  <data name="ExportColumnHeaderBtn.Content" xml:space="preserve">
+    <value>എക്‌സ്‌പോർട്ട്</value>
+  </data>
+  <data name="OrdinalColumnHeaderBtn.Content" xml:space="preserve">
+    <value>ക്രമസംഖ്യ</value>
+  </data>
+  <data name="ForwarderColumnHeaderBtn.Content" xml:space="preserve">
+    <value>ഫോർവേഡർ</value>
+  </data>
+  <data name="ItemsCountText.Text" xml:space="preserve">
+    <value>ഇനങ്ങൾ: </value>
+  </data>
+  <data name="ItemsOfText.Text" xml:space="preserve">
+    <value> / </value>
+  </data>
 </root>

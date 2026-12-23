@@ -21,15 +21,14 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <StackPanel Orientation="Horizontal" Spacing="12">
-                        <CheckBox Content="Live update"
+                        <CheckBox x:Uid="DNSLiveUpdateCheckBox"
                                   IsChecked="{x:Bind LiveUpdates, Mode=TwoWay}"/>
                         <Button x:Uid="RefreshButton"
                                 Click="{x:Bind Refresh_Click}"/>
-                        <ToggleButton Content="Domain totals"
+                        <ToggleButton x:Uid="DNSDomainTotalsButton"
                                       IsThreeState="False"
                                       IsChecked="{x:Bind ShowTotals, Mode=OneWay}"
-                                      Click="{x:Bind ToggleTotals_Click}"
-                                      ToolTipService.ToolTip="Switch between individual queries and cumulative domain counts"/>
+                                      Click="{x:Bind ToggleTotals_Click}"/>
                     </StackPanel>
                     <TextBox Grid.Row="1"
                              Header="{x:Bind FilterHeader, Mode=OneWay}"
@@ -41,9 +40,8 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <NumberBox Header="Maximum retained queries"
+                        <NumberBox x:Uid="DNSQueryLimitNumberBox"
                                    VerticalAlignment="Center"
-                                   AutomationProperties.Name="Maximum retained queries, 1 to 500000"
                                    Minimum="1"
                                    Maximum="500000"
                                    Value="{x:Bind QueryLimit, Mode=OneWay}"
@@ -55,10 +53,10 @@
                                    ValueChanged="{x:Bind QueryLimit_ValueChanged}"/>
                         <TextBlock Grid.Column="1"
                                    VerticalAlignment="Center"
-                                   Text="Default: 50,000. Maximum: 500,000. The limit is stored in this JSON file. A running server applies changes immediately; lowering the limit removes the oldest records."
+                                   x:Uid="DNSQueryLimitDescription"
                                    TextWrapping="Wrap"/>
                     </Grid>
-                    <ListView AutomationProperties.Name="Individual DNS queries"
+                    <ListView x:Uid="DNSIndividualQueriesList"
                               Grid.Row="3"
                               ItemsSource="{x:Bind QueryRows, Mode=OneWay}"
                               Visibility="{x:Bind QueryVisibility, Mode=OneWay}"
@@ -77,23 +75,23 @@
                                     <ColumnDefinition Width="140"/>
                                 </Grid.ColumnDefinitions>
                                 <Button Grid.Column="0"
-                                        Content="Time"
+                                        x:Uid="TimeColumnHeaderBtn"
                                         Tag="0"
                                         Click="{x:Bind Sort_Click}"/>
                                 <Button Grid.Column="1"
-                                        Content="Type"
+                                        x:Uid="CA_TypeColumnHeaderBtn"
                                         Tag="1"
                                         Click="{x:Bind Sort_Click}"/>
                                 <Button Grid.Column="2"
-                                        Content="Domain"
+                                        x:Uid="DomainColumnHeaderBtn"
                                         Tag="2"
                                         Click="{x:Bind Sort_Click}"/>
                                 <Button Grid.Column="3"
-                                        Content="Client"
+                                        x:Uid="ClientColumnHeaderBtn"
                                         Tag="3"
                                         Click="{x:Bind Sort_Click}"/>
                                 <Button Grid.Column="4"
-                                        Content="Resolution time"
+                                        x:Uid="ResolutionTimeColumnHeaderBtn"
                                         Tag="4"
                                         Click="{x:Bind Sort_Click}"/>
                             </Grid>
@@ -139,7 +137,7 @@
                         </ListView.ItemTemplate>
                     </ListView>
                     <ListView Grid.Row="3"
-                              AutomationProperties.Name="Cumulative DNS domain counts"
+                              x:Uid="DNSDomainTotalsList"
                               Visibility="{x:Bind TotalsVisibility, Mode=OneWay}"
                               ItemsSource="{x:Bind DomainRows, Mode=OneWay}"
                               Loaded="{x:Bind DomainViewport.Attach}"
@@ -151,12 +149,12 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="130"/>
                                 </Grid.ColumnDefinitions>
-                                <Button Content="Domain"
+                                <Button x:Uid="DomainColumnHeaderBtn"
                                         Tag="2"
                                         HorizontalAlignment="Left"
                                         Click="{x:Bind Sort_Click}"/>
                                 <Button Grid.Column="1"
-                                        Content="Count"
+                                        x:Uid="CountColumnHeaderBtn"
                                         Tag="5"
                                         HorizontalAlignment="Right"
                                         Click="{x:Bind Sort_Click}"/>

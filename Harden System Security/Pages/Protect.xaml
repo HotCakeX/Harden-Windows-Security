@@ -592,9 +592,7 @@
                                     </MenuFlyoutItem>
                                     <MenuFlyoutSeparator/>
                                     <!-- Opens a System State backup file for modification only, without applying it -->
-                                    <MenuFlyoutItem Text="Fine Tune"
-                                                    ToolTipService.ToolTip="Review and modify a previously created System State backup file and save the changes back to it without applying them to the system."
-                                                    AutomationProperties.HelpText="Review and modify a previously created System State backup file and save the changes back to it without applying them to the system."
+                                    <MenuFlyoutItem x:Uid="FineTuneSystemStateMenuFlyoutItem"
                                                     IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}"
                                                     Click="{x:Bind ViewModel.FineTuneSystemState}">
                                         <MenuFlyoutItem.Icon>
@@ -629,7 +627,7 @@
                         </Button>
 
                         <!-- Cancels the running system state backup or restore operation -->
-                        <Button Content="Cancel"
+                        <Button x:Uid="CancelButton"
                                 Visibility="{x:Bind ViewModel.IsSystemStateOperationRunning, Mode=OneWay}"
                                 Click="{x:Bind ViewModel.CancelSystemStateOperation}"
                                 VerticalAlignment="Center" />
@@ -696,7 +694,7 @@
                     <!-- Header -->
                     <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
                         <FontIcon Glyph="&#xE73E;" Foreground="#4A4A4A" FontSize="24"/>
-                        <TextBlock Text="Verification Results" FontSize="20" FontWeight="SemiBold" Foreground="#4A4A4A" VerticalAlignment="Center"/>
+                        <TextBlock x:Uid="VerificationResultsHeader" FontSize="20" FontWeight="SemiBold" Foreground="#4A4A4A" VerticalAlignment="Center"/>
                     </StackPanel>
 
                     <!-- Stats Grid -->
@@ -711,24 +709,24 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Total Items:" Foreground="#696969" FontWeight="Medium" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="0" Grid.Column="0" x:Uid="VerificationTotalItemsLabel" Foreground="#696969" FontWeight="Medium" VerticalAlignment="Center"/>
                         <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Bind ViewModel.VerificationTotal, Mode=OneWay}" FontSize="18" Foreground="#4A4A4A" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Compliant:" Foreground="#2E8B57" FontWeight="Medium" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" x:Uid="CompliantLabel" Foreground="#2E8B57" FontWeight="Medium" VerticalAlignment="Center"/>
                         <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.VerificationCompliant, Mode=OneWay}" FontSize="18" Foreground="#2E8B57" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Non-Compliant:" Foreground="#CD5C5C" FontWeight="Medium" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" x:Uid="NonCompliantLabel" Foreground="#CD5C5C" FontWeight="Medium" VerticalAlignment="Center"/>
                         <TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Bind ViewModel.VerificationNonCompliant, Mode=OneWay}" FontSize="18" Foreground="#CD5C5C" FontWeight="Bold" HorizontalAlignment="Right" VerticalAlignment="Center"/>
                     </Grid>
 
                     <!-- Percentage -->
                     <StackPanel Orientation="Vertical" Spacing="0" HorizontalAlignment="Center">
-                        <TextBlock Text="Compliance Score" FontSize="14" Foreground="#696969" HorizontalAlignment="Center"/>
+                        <TextBlock x:Uid="ComplianceScoreLabel" FontSize="14" Foreground="#696969" HorizontalAlignment="Center"/>
                         <TextBlock Text="{x:Bind ViewModel.VerificationPercentageString, Mode=OneWay}" FontSize="36" FontWeight="Black" Foreground="#9370DB" HorizontalAlignment="Center"/>
                     </StackPanel>
 
                     <!-- Close Button -->
-                    <Button Content="Awesome!"
+                    <Button x:Uid="AwesomeButton"
                             Click="{x:Bind ViewModel.CloseVerificationPopup}"
                             HorizontalAlignment="Center"
                             CornerRadius="16"

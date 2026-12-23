@@ -8402,4 +8402,1402 @@ Odcisk Palca: {3}</value>
   <data name="DNSLogsToggleButton.AutomationProperties.HelpText" xml:space="preserve">
     <value>Pokaż lub ukryj dzienniki</value>
   </data>
+  <data name="AuditNoAuditingItem.Content" xml:space="preserve">
+    <value>Brak audytu</value>
+  </data>
+  <data name="AuditSuccessItem.Content" xml:space="preserve">
+    <value>Sukces</value>
+  </data>
+  <data name="AuditFailureItem.Content" xml:space="preserve">
+    <value>Niepowodzenie</value>
+  </data>
+  <data name="AuditSuccessFailureItem.Content" xml:space="preserve">
+    <value>Sukces i niepowodzenie</value>
+  </data>
+  <data name="ApplyChangesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Zastosuj zmiany</value>
+  </data>
+  <data name="MitigationsRegistryTab.Text" xml:space="preserve">
+    <value>Rejestr</value>
+  </data>
+  <data name="MitigationsRunningProcessesTab.Text" xml:space="preserve">
+    <value>Uruchomione procesy</value>
+  </data>
+  <data name="MitigationsRecommendedTab.Text" xml:space="preserve">
+    <value>Zalecany</value>
+  </data>
+  <data name="MitigationsBinaryScanTab.Text" xml:space="preserve">
+    <value>Skanowanie plików binarnych</value>
+  </data>
+  <data name="ProcessColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Proces</value>
+  </data>
+  <data name="ConfiguredColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Skonfigurowane</value>
+  </data>
+  <data name="EnabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Włączone</value>
+  </data>
+  <data name="DisabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Wyłączone</value>
+  </data>
+  <data name="ForcedColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Wymuszone</value>
+  </data>
+  <data name="SummaryColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Podsumowanie</value>
+  </data>
+  <data name="SecondsNumberBox.Header" xml:space="preserve">
+    <value>Sekundy</value>
+  </data>
+  <data name="PathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Ścieżka</value>
+  </data>
+  <data name="ExploitMitigationsHeading.Text" xml:space="preserve">
+    <value>Zabezpieczenia przed exploitami</value>
+  </data>
+  <data name="ApplyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Zastosuj wszystkie zabezpieczenia dla tego programu</value>
+  </data>
+  <data name="VerifyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sprawdź wszystkie zabezpieczenia tego programu</value>
+  </data>
+  <data name="RemoveProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Usuń z tego programu tylko te zabezpieczenia</value>
+  </data>
+  <data name="CurrentMitigationLabel.Text" xml:space="preserve">
+    <value>Bieżący stan:</value>
+  </data>
+  <data name="ApplyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Zastosuj to zabezpieczenie</value>
+  </data>
+  <data name="VerifyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sprawdź to zabezpieczenie</value>
+  </data>
+  <data name="RemoveMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Usuń to zabezpieczenie</value>
+  </data>
+  <data name="BinaryPathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Ścieżka pliku binarnego</value>
+  </data>
+  <data name="HighEntropyColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Wysoka entropia</value>
+  </data>
+  <data name="ConfiguredLabel.Text" xml:space="preserve">
+    <value>Skonfigurowane</value>
+  </data>
+  <data name="EnabledLabel.Text" xml:space="preserve">
+    <value>Włączone</value>
+  </data>
+  <data name="UnsetLabel.Text" xml:space="preserve">
+    <value>Nie ustawiono</value>
+  </data>
+  <data name="DisabledLabel.Text" xml:space="preserve">
+    <value>Wyłączone</value>
+  </data>
+  <data name="ForcedLabel.Text" xml:space="preserve">
+    <value>Wymuszone</value>
+  </data>
+  <data name="SystemMitigationDetailsHeading.Text" xml:space="preserve">
+    <value>Szczegóły zabezpieczeń systemu</value>
+  </data>
+  <data name="DownloadWindowsISOLink.Content" xml:space="preserve">
+    <value>Pobierz pliki ISO systemu Windows</value>
+  </data>
+  <data name="BootPartitionLabel.Text" xml:space="preserve">
+    <value>Partycja BOOT (min. 2 GB, maks. 32 GB)</value>
+  </data>
+  <data name="DataPartitionLabel.Text" xml:space="preserve">
+    <value>Partycja DATA (min. 10 GB)</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Header" xml:space="preserve">
+    <value>Szczegółowe zapytania DNS</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Description" xml:space="preserve">
+    <value>Wyświetl godzinę i typ zapytania, domenę, klienta, czas rozpoznawania nazwy i łączną liczbę zapytań.</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.AutomationProperties.Name" xml:space="preserve">
+    <value>Szczegółowe zapytania DNS</value>
+  </data>
+  <data name="DNSOpenEdgeManagementButton.Content" xml:space="preserve">
+    <value>Otwórz zarządzanie przeglądarką Edge</value>
+  </data>
+  <data name="DNSOverHttpsHeading.Text" xml:space="preserve">
+    <value>DNS przez HTTPS</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Usuń Certyfikat</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Usuń Certyfikat</value>
+  </data>
+  <data name="DNSLiveUpdateCheckBox.Content" xml:space="preserve">
+    <value>Aktualizuj na bieżąco</value>
+  </data>
+  <data name="DNSDomainTotalsButton.Content" xml:space="preserve">
+    <value>Sumy według domen</value>
+  </data>
+  <data name="DNSDomainTotalsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Przełącz między pojedynczymi zapytaniami a łączną liczbą zapytań dla każdej domeny</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.Header" xml:space="preserve">
+    <value>Maksymalna liczba przechowywanych zapytań</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Maksymalna liczba przechowywanych zapytań, od 1 do 500000</value>
+  </data>
+  <data name="DNSQueryLimitDescription.Text" xml:space="preserve">
+    <value>Domyślnie: 50 000. Maksymalnie: 500 000. Limit jest zapisywany w tym pliku JSON. Uruchomiony serwer stosuje zmiany natychmiast. Obniżenie limitu powoduje usunięcie najstarszych rekordów.</value>
+  </data>
+  <data name="DNSIndividualQueriesList.AutomationProperties.Name" xml:space="preserve">
+    <value>Pojedyncze zapytania DNS</value>
+  </data>
+  <data name="TimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Godzina</value>
+  </data>
+  <data name="DomainColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Domena</value>
+  </data>
+  <data name="ClientColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Klient</value>
+  </data>
+  <data name="ResolutionTimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Czas rozpoznawania</value>
+  </data>
+  <data name="DNSDomainTotalsList.AutomationProperties.Name" xml:space="preserve">
+    <value>Łączna liczba zapytań DNS według domen</value>
+  </data>
+  <data name="CountColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Liczba</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.Label" xml:space="preserve">
+    <value>Przechwytywanie multimediów</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Otwórz stronę internetową i dodaj odtwarzane na niej filmy do listy pobierania</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Przechwytywanie multimediów</value>
+  </data>
+  <data name="DateAddedMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Data dodania</value>
+  </data>
+  <data name="SelectAllDownloadsButton.Label" xml:space="preserve">
+    <value>Zaznacz wszystko</value>
+  </data>
+  <data name="SelectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Zaznacz wszystkie pobrania</value>
+  </data>
+  <data name="SelectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Zaznacz wszystkie pobrania</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.Label" xml:space="preserve">
+    <value>Odznacz wszystko</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Odznacz wszystkie pobrania</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Odznacz wszystkie pobrania</value>
+  </data>
+  <data name="DownloadPreviewHint.Text" xml:space="preserve">
+    <value>Najedź kursorem, aby wyświetlić podgląd</value>
+  </data>
+  <data name="OpenSavedFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Otwórz folder zapisu</value>
+  </data>
+  <data name="MoreActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Więcej działań</value>
+  </data>
+  <data name="OpenText.Text" xml:space="preserve">
+    <value>Otwórz</value>
+  </data>
+  <data name="DeleteFileMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Usuń plik</value>
+  </data>
+  <data name="CopyDownloadLinkMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Kopiuj link do pobrania</value>
+  </data>
+  <data name="GetHashMenuFlyoutSubItem.Text" xml:space="preserve">
+    <value>Oblicz skrót</value>
+  </data>
+  <data name="RemoveDownloadMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Usuń element z listy</value>
+  </data>
+  <data name="DuplicateFinderTotalLabel.Text" xml:space="preserve">
+    <value>Razem:</value>
+  </data>
+  <data name="DuplicatesLabel.Text" xml:space="preserve">
+    <value>Duplikaty:</value>
+  </data>
+  <data name="SimilarityThresholdLabel.Text" xml:space="preserve">
+    <value>Próg podobieństwa (%)</value>
+  </data>
+  <data name="KeepOriginalLabel.Text" xml:space="preserve">
+    <value>Zachowaj oryginał:</value>
+  </data>
+  <data name="OriginalKeptLabel.Text" xml:space="preserve">
+    <value>ORYGINAŁ (zostanie zachowany)</value>
+  </data>
+  <data name="DuplicatesToDeleteLabel.Text" xml:space="preserve">
+    <value>DUPLIKATY (do usunięcia)</value>
+  </data>
+  <data name="NoResultsYetText.Text" xml:space="preserve">
+    <value>Nie ma jeszcze wyników</value>
+  </data>
+  <data name="StartText.Text" xml:space="preserve">
+    <value>Uruchom</value>
+  </data>
+  <data name="ImagePreviewHeader.Text" xml:space="preserve">
+    <value>Podgląd obrazu</value>
+  </data>
+  <data name="NoPhotoLoadedText.Text" xml:space="preserve">
+    <value>Nie wczytano zdjęcia</value>
+  </data>
+  <data name="PhotoDropHint.Text" xml:space="preserve">
+    <value>Przeciągnij i upuść tutaj obraz JPG lub PNG (tylko gdy aplikacja działa bez podwyższonych uprawnień) albo wybierz obraz przyciskiem „Przeglądaj”.</value>
+  </data>
+  <data name="VaultTokensTab.Text" xml:space="preserve">
+    <value>Tokeny</value>
+  </data>
+  <data name="VaultSilosTab.Text" xml:space="preserve">
+    <value>Kontenery</value>
+  </data>
+  <data name="ManagePasskeysMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Zarządzaj kluczami dostępu</value>
+  </data>
+  <data name="SelectQRImagesText.Text" xml:space="preserve">
+    <value>Wybierz obrazy z kodami QR</value>
+  </data>
+  <data name="CaptureFromScreenMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Przechwyć z ekranu</value>
+  </data>
+  <data name="SelectScreenAreaMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Wybierz obszar ekranu</value>
+  </data>
+  <data name="UnlockVaultWithPasskeyButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Odblokuj sejf jednym z zarejestrowanych dla niego kluczy dostępu</value>
+  </data>
+  <data name="UnlockWithPasskeyText.Text" xml:space="preserve">
+    <value>Odblokuj kluczem dostępu</value>
+  </data>
+  <data name="CancelText.Text" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="NewSiloText.Text" xml:space="preserve">
+    <value>Nowy kontener</value>
+  </data>
+  <data name="OpenExistingSiloText.Text" xml:space="preserve">
+    <value>Otwórz istniejący kontener</value>
+  </data>
+  <data name="LockAllSilosText.Text" xml:space="preserve">
+    <value>Zablokuj wszystkie kontenery</value>
+  </data>
+  <data name="SettingsText.Text" xml:space="preserve">
+    <value>Ustawienia</value>
+  </data>
+  <data name="DeleteSiloOriginalsToggle.Header" xml:space="preserve">
+    <value>Usuń oryginalne pliki po dodaniu ich do kontenera</value>
+  </data>
+  <data name="DeleteSiloOriginalsDescription.Text" xml:space="preserve">
+    <value>Oryginały są usuwane dopiero po pomyślnym zapisaniu wszystkich plików w kontenerze. Usuwane są także foldery, które stały się puste. Usunięcie plików nie powoduje bezpiecznego wymazania danych z dysku.</value>
+  </data>
+  <data name="RemoveSiloDriveSetupText.Text" xml:space="preserve">
+    <value>Usuń konfigurację dysków kontenerów</value>
+  </data>
+  <data name="RemoveSiloDriveSetupDescription.Text" xml:space="preserve">
+    <value>Usuwa elementy dodane do tego komputera podczas jednorazowej konfiguracji dysków kontenerów. Otwarcie kontenera jako dysku ponownie je skonfiguruje.</value>
+  </data>
+  <data name="SiloDriveSelfTestText.Text" xml:space="preserve">
+    <value>Uruchom autotest dysków kontenerów</value>
+  </data>
+  <data name="SiloDriveSelfTestDescription.Text" xml:space="preserve">
+    <value>Sprawdza sposób przechowywania plików na dyskach kontenerów za pomocą tymczasowych kontenerów, które są następnie usuwane. Zapisuje raport w pliku SiloDriveSelfTest.txt na pulpicie.</value>
+  </data>
+  <data name="SiloActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Akcje kontenera</value>
+  </data>
+  <data name="LockText.Text" xml:space="preserve">
+    <value>Zablokuj</value>
+  </data>
+  <data name="OpenAsDriveText.Text" xml:space="preserve">
+    <value>Otwórz jako dysk</value>
+  </data>
+  <data name="OpenDriveInExplorerText.Text" xml:space="preserve">
+    <value>Otwórz dysk w Eksploratorze plików</value>
+  </data>
+  <data name="CloseDriveText.Text" xml:space="preserve">
+    <value>Zamknij dysk</value>
+  </data>
+  <data name="RenameText.Text" xml:space="preserve">
+    <value>Zmień nazwę</value>
+  </data>
+  <data name="ResizeText.Text" xml:space="preserve">
+    <value>Zmień rozmiar</value>
+  </data>
+  <data name="ChangePasswordText.Text" xml:space="preserve">
+    <value>Zmień hasło</value>
+  </data>
+  <data name="ShowInExplorerText.Text" xml:space="preserve">
+    <value>Pokaż w Eksploratorze plików</value>
+  </data>
+  <data name="RemoveFromListText.Text" xml:space="preserve">
+    <value>Usuń z listy</value>
+  </data>
+  <data name="DeleteSiloText.Text" xml:space="preserve">
+    <value>Usuń kontener</value>
+  </data>
+  <data name="NoSilosText.Text" xml:space="preserve">
+    <value>Nie ma jeszcze kontenerów</value>
+  </data>
+  <data name="NewSiloHint.Text" xml:space="preserve">
+    <value>Kontener to zaszyfrowany plik z rozszerzeniem .HSSEncryptedSilo. Utwórz nowy kontener lub otwórz istniejący.</value>
+  </data>
+  <data name="BackToSilosButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Wróć do listy kontenerów</value>
+  </data>
+  <data name="SiloParentFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Przejdź do folderu nadrzędnego w tym kontenerze (Backspace)</value>
+  </data>
+  <data name="AddFilesText.Text" xml:space="preserve">
+    <value>Dodaj pliki</value>
+  </data>
+  <data name="AddFoldersText.Text" xml:space="preserve">
+    <value>Dodaj foldery</value>
+  </data>
+  <data name="NewFolderText.Text" xml:space="preserve">
+    <value>Nowy folder</value>
+  </data>
+  <data name="ExtractSelectedText.Text" xml:space="preserve">
+    <value>Wyodrębnij zaznaczone</value>
+  </data>
+  <data name="ExtractEverythingText.Text" xml:space="preserve">
+    <value>Wyodrębnij wszystko</value>
+  </data>
+  <data name="OpenAsTextLabel.Text" xml:space="preserve">
+    <value>Otwórz jako tekst</value>
+  </data>
+  <data name="SiloText.Text" xml:space="preserve">
+    <value>Kontener</value>
+  </data>
+  <data name="RenameSiloText.Text" xml:space="preserve">
+    <value>Zmień nazwę kontenera</value>
+  </data>
+  <data name="SortDropDownButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Sortuj</value>
+  </data>
+  <data name="DateModifiedText.Text" xml:space="preserve">
+    <value>Data modyfikacji</value>
+  </data>
+  <data name="SortAscendingText.Text" xml:space="preserve">
+    <value>Rosnąco</value>
+  </data>
+  <data name="SortDescendingText.Text" xml:space="preserve">
+    <value>Malejąco</value>
+  </data>
+  <data name="ShowAsListButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Pokaż jako listę</value>
+  </data>
+  <data name="ShowAsGridButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Pokaż jako siatkę</value>
+  </data>
+  <data name="MoveUpOneLevelText.Text" xml:space="preserve">
+    <value>Przenieś o poziom wyżej</value>
+  </data>
+  <data name="EmptyFolderText.Text" xml:space="preserve">
+    <value>Ten folder jest pusty</value>
+  </data>
+  <data name="SiloDropFilesHint.Text" xml:space="preserve">
+    <value>Przeciągnij i upuść tutaj pliki i foldery (tylko gdy aplikacja działa bez podwyższonych uprawnień) albo użyj przycisku „Dodaj pliki”.</value>
+  </data>
+  <data name="FileHandleHeading.Text" xml:space="preserve">
+    <value>Uchwyt</value>
+  </data>
+  <data name="SidebarSplitView.AutomationProperties.LocalizedLandmarkType" xml:space="preserve">
+    <value>Pasek boczny</value>
+  </data>
+  <data name="PowerModeLabel.Text" xml:space="preserve">
+    <value>Tryb zasilania</value>
+  </data>
+  <data name="LiveGraphsWindow.Title" xml:space="preserve">
+    <value>Informacje o systemie w czasie rzeczywistym</value>
+  </data>
+  <data name="TesseractBackgroundItem.Content" xml:space="preserve">
+    <value>Tesserakt</value>
+  </data>
+  <data name="BlackHoleBackgroundItem.Content" xml:space="preserve">
+    <value>Czarna dziura</value>
+  </data>
+  <data name="BackgroundPresetComboBox.Header" xml:space="preserve">
+    <value>Ustawienie tesseraktu</value>
+  </data>
+  <data name="GreenPresetItem.Content" xml:space="preserve">
+    <value>Zielony</value>
+  </data>
+  <data name="BlueWhitePresetItem.Content" xml:space="preserve">
+    <value>Niebieski / biały</value>
+  </data>
+  <data name="ChartAnimationsToggle.Header" xml:space="preserve">
+    <value>Animacje wykresów</value>
+  </data>
+  <data name="PopOutChartButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kliknij lub naciśnij, aby otworzyć w osobnym oknie</value>
+  </data>
+  <data name="AppRamLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Pamięć RAM aplikacji</value>
+  </data>
+  <data name="MemoryUtilizationLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Wykorzystanie pamięci</value>
+  </data>
+  <data name="StorageTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Temperatura magazynu</value>
+  </data>
+  <data name="CpuTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Temperatura procesora</value>
+  </data>
+  <data name="CpuUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Użycie procesora</value>
+  </data>
+  <data name="DiskActivityLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Zapis</value>
+  </data>
+  <data name="DiskActivityLiveGraph.SecondarySeriesName" xml:space="preserve">
+    <value>Odczyt</value>
+  </data>
+  <data name="NetworkUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Użycie sieci</value>
+  </data>
+  <data name="TotalSystemPowerTitle.Text" xml:space="preserve">
+    <value>Całkowity pobór mocy systemu</value>
+  </data>
+  <data name="TotalSystemPowerLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Całkowity pobór mocy systemu</value>
+  </data>
+  <data name="BatteryDischargeTitle.Text" xml:space="preserve">
+    <value>Rozładowywanie baterii</value>
+  </data>
+  <data name="BatteryDischargeLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Rozładowywanie baterii</value>
+  </data>
+  <data name="WifiInterfaceLabel.Text" xml:space="preserve">
+    <value>Interfejs</value>
+  </data>
+  <data name="StateLabel.Text" xml:space="preserve">
+    <value>Stan</value>
+  </data>
+  <data name="WifiAuthLabel.Text" xml:space="preserve">
+    <value>Uwierzytelnianie</value>
+  </data>
+  <data name="WifiEncryptionLabel.Text" xml:space="preserve">
+    <value>Szyfrowanie</value>
+  </data>
+  <data name="WifiConnectionLabel.Text" xml:space="preserve">
+    <value>Połączenie</value>
+  </data>
+  <data name="WifiSharedKeyLabel.Text" xml:space="preserve">
+    <value>Klucz współdzielony</value>
+  </data>
+  <data name="OrientationPitchLabel.Text" xml:space="preserve">
+    <value>Pochylenie</value>
+  </data>
+  <data name="OrientationRollLabel.Text" xml:space="preserve">
+    <value>Przechylenie</value>
+  </data>
+  <data name="OrientationYawLabel.Text" xml:space="preserve">
+    <value>Odchylenie</value>
+  </data>
+  <data name="OrientationLabel.Text" xml:space="preserve">
+    <value>Orientacja</value>
+  </data>
+  <data name="GyroscopeLabel.Text" xml:space="preserve">
+    <value>Żyroskop</value>
+  </data>
+  <data name="CompassHeadingLabel.Text" xml:space="preserve">
+    <value>Kurs</value>
+  </data>
+  <data name="MagneticNorthLabel.Text" xml:space="preserve">
+    <value>Północ magnetyczna</value>
+  </data>
+  <data name="TrueNorthLabel.Text" xml:space="preserve">
+    <value>Północ geograficzna</value>
+  </data>
+  <data name="CompassAccuracyLabel.Text" xml:space="preserve">
+    <value>Dokładność</value>
+  </data>
+  <data name="NoteLabel.Text" xml:space="preserve">
+    <value>Uwaga</value>
+  </data>
+  <data name="LightRatingLabel.Text" xml:space="preserve">
+    <value>Ocena</value>
+  </data>
+  <data name="SensorSessionLabel.Text" xml:space="preserve">
+    <value>Sesja</value>
+  </data>
+  <data name="LightMeaningLabel.Text" xml:space="preserve">
+    <value>Znaczenie</value>
+  </data>
+  <data name="QuickActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Szybkie akcje</value>
+  </data>
+  <data name="DisplayedCountText.Text" xml:space="preserve">
+    <value> | Wyświetlone: </value>
+  </data>
+  <data name="SelectPoliciesCountText.Text" xml:space="preserve">
+    <value>Wybierz zasady (</value>
+  </data>
+  <data name="DeleteAllButton.Content" xml:space="preserve">
+    <value>Usuń wszystkie</value>
+  </data>
+  <data name="UsersHeader.Text" xml:space="preserve">
+    <value>Użytkownicy</value>
+  </data>
+  <data name="ManagedDevicesHeader.Text" xml:space="preserve">
+    <value>Zarządzane urządzenia</value>
+  </data>
+  <data name="RemoveAssignmentText.Text" xml:space="preserve">
+    <value>Usuń przypisanie</value>
+  </data>
+  <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Wstecz</value>
+  </data>
+  <data name="PlatformLabel.Text" xml:space="preserve">
+    <value>Platforma: </value>
+  </data>
+  <data name="TechnologiesLabel.Text" xml:space="preserve">
+    <value>Technologie: </value>
+  </data>
+  <data name="SettingsCountLabel.Text" xml:space="preserve">
+    <value>Ustawienia: </value>
+  </data>
+  <data name="PolicyIdLabel.Text" xml:space="preserve">
+    <value>Identyfikator zasad: </value>
+  </data>
+  <data name="RemoveAllAssignmentsButton.Content" xml:space="preserve">
+    <value>Usuń wszystkie przypisania</value>
+  </data>
+  <data name="AddAssignmentButton.Content" xml:space="preserve">
+    <value>Dodaj przypisanie</value>
+  </data>
+  <data name="AllUsersText.Text" xml:space="preserve">
+    <value>Wszyscy użytkownicy</value>
+  </data>
+  <data name="AllDevicesText.Text" xml:space="preserve">
+    <value>Wszystkie urządzenia</value>
+  </data>
+  <data name="AssignmentTargetsLabel.Text" xml:space="preserve">
+    <value>Cele przypisania: </value>
+  </data>
+  <data name="AssignmentTargetHeader.Text" xml:space="preserve">
+    <value>Cel przypisania</value>
+  </data>
+  <data name="AssignmentDetailsHeader.Text" xml:space="preserve">
+    <value>Szczegóły przypisania</value>
+  </data>
+  <data name="OpenUrlButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Otwórz adres URL</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Dostosuj szczegóły</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Przejrzyj i zmodyfikuj wcześniej utworzony plik kopii zapasowej stanu systemu, a następnie zapisz w nim zmiany bez stosowania ich w systemie.</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Przejrzyj i zmodyfikuj wcześniej utworzony plik kopii zapasowej stanu systemu, a następnie zapisz w nim zmiany bez stosowania ich w systemie.</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="VerificationResultsHeader.Text" xml:space="preserve">
+    <value>Wyniki weryfikacji</value>
+  </data>
+  <data name="VerificationTotalItemsLabel.Text" xml:space="preserve">
+    <value>Łączna liczba elementów:</value>
+  </data>
+  <data name="CompliantLabel.Text" xml:space="preserve">
+    <value>Zgodne:</value>
+  </data>
+  <data name="NonCompliantLabel.Text" xml:space="preserve">
+    <value>Niezgodne:</value>
+  </data>
+  <data name="ComplianceScoreLabel.Text" xml:space="preserve">
+    <value>Wynik zgodności</value>
+  </data>
+  <data name="AwesomeButton.Content" xml:space="preserve">
+    <value>Świetnie!</value>
+  </data>
+  <data name="StateFieldLabel.Text" xml:space="preserve">
+    <value>Stan:</value>
+  </data>
+  <data name="NotConfiguredItem.Content" xml:space="preserve">
+    <value>Nie skonfigurowano</value>
+  </data>
+  <data name="BlockItem.Content" xml:space="preserve">
+    <value>Blokuj</value>
+  </data>
+  <data name="AuditItem.Content" xml:space="preserve">
+    <value>Inspekcja</value>
+  </data>
+  <data name="WarnItem.Content" xml:space="preserve">
+    <value>Ostrzegaj</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.Content" xml:space="preserve">
+    <value>Uwzględnij nieprawidłowe łańcuchy</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Uwzględnij certyfikaty, gdy system Windows nie może utworzyć pełnego, prawidłowego łańcucha zaufanego przez system.</value>
+  </data>
+  <data name="PKCS7MessageLabel.Text" xml:space="preserve">
+    <value>Komunikat PKCS7:</value>
+  </data>
+  <data name="CertificateContentTypeLabel.Text" xml:space="preserve">
+    <value>  Typ zawartości: '1.3.6.1.4.1.311.10.1' Lista zaufanych certyfikatów</value>
+  </data>
+  <data name="CertificateTrustListLabel.Text" xml:space="preserve">
+    <value>Lista zaufanych certyfikatów:</value>
+  </data>
+  <data name="CertificateVersionLabel.Text" xml:space="preserve">
+    <value>Wersja:</value>
+  </data>
+  <data name="CertificateUsageEntriesLabel.Text" xml:space="preserve">
+    <value>Wpisy użycia:</value>
+  </data>
+  <data name="CertificateUsageLabel.Text" xml:space="preserve">
+    <value>Użycie:</value>
+  </data>
+  <data name="CertificateSequenceNumberLabel.Text" xml:space="preserve">
+    <value>Numer sekwencyjny:</value>
+  </data>
+  <data name="CertificateThisUpdateLabel.Text" xml:space="preserve">
+    <value>Bieżąca aktualizacja:</value>
+  </data>
+  <data name="CertificateNextUpdateLabel.Text" xml:space="preserve">
+    <value>Następna aktualizacja:</value>
+  </data>
+  <data name="CertificateSubjectAlgorithmLabel.Text" xml:space="preserve">
+    <value>Algorytm podmiotu:</value>
+  </data>
+  <data name="CertificateAlgorithmOidLabel.Text" xml:space="preserve">
+    <value>Identyfikator obiektu algorytmu:</value>
+  </data>
+  <data name="CertificateAlgorithmParametersLabel.Text" xml:space="preserve">
+    <value>Parametry algorytmu:</value>
+  </data>
+  <data name="CTLEntriesLabel.Text" xml:space="preserve">
+    <value>Wpisy CTL:</value>
+  </data>
+  <data name="IPv4SourceLink.Content" xml:space="preserve">
+    <value>Źródło IPv4</value>
+  </data>
+  <data name="IPv6SourceLink.Content" xml:space="preserve">
+    <value>Źródło IPv6</value>
+  </data>
+  <data name="EdgeManagementTab.Header" xml:space="preserve">
+    <value>Zarządzanie</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Header" xml:space="preserve">
+    <value>Zarządzaj zasadami DNS przez HTTPS</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Description" xml:space="preserve">
+    <value>Opcja „Odśwież” wypełnia poniższe pola na podstawie bieżących zasad komputera i zastępuje niezapisane zmiany. Opcja „Zastosuj” zapisuje wybrany tryb i szablony mechanizmu rozpoznawania nazw.</value>
+  </data>
+  <data name="EdgeDnsModeCard.Header" xml:space="preserve">
+    <value>Tryb DNS przez HTTPS</value>
+  </data>
+  <data name="EdgeDnsModeCard.Description" xml:space="preserve">
+    <value>Tryb „automatic” pozwala wrócić do niezabezpieczonego połączenia. Tryb „secure” wymaga szablonu i przerywa rozpoznawanie nazw DNS w razie błędów DoH. Tryb „off” wyłącza DoH.</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Header" xml:space="preserve">
+    <value>Szablony mechanizmu rozpoznawania nazw DNS przez HTTPS</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Description" xml:space="preserve">
+    <value>Wprowadź co najmniej jeden szablon identyfikatora URI HTTPS. Oddziel szablony spacjami lub podziałami wierszy. Jeśli występuje zmienna dns, przeglądarka Edge używa metody GET, a w przeciwnym razie POST. Pozostawienie pustego pola usuwa zasady szablonów i jest niedozwolone w trybie „secure”.</value>
+  </data>
+  <data name="EnableText.Text" xml:space="preserve">
+    <value>Włącz</value>
+  </data>
+  <data name="DisableText.Text" xml:space="preserve">
+    <value>Wyłącz</value>
+  </data>
+  <data name="DescriptionFieldLabel.Text" xml:space="preserve">
+    <value>Opis:</value>
+  </data>
+  <data name="FilterByStatusText.Text" xml:space="preserve">
+    <value>Filtruj według stanu</value>
+  </data>
+  <data name="NotPresentStateText.Text" xml:space="preserve">
+    <value>Nieobecny</value>
+  </data>
+  <data name="UninstallPendingStateText.Text" xml:space="preserve">
+    <value>Oczekuje na odinstalowanie</value>
+  </data>
+  <data name="StagedStateText.Text" xml:space="preserve">
+    <value>Przygotowany</value>
+  </data>
+  <data name="RemovedStateText.Text" xml:space="preserve">
+    <value>Usunięty</value>
+  </data>
+  <data name="InstallPendingStateText.Text" xml:space="preserve">
+    <value>Oczekuje na instalację</value>
+  </data>
+  <data name="SupersededStateText.Text" xml:space="preserve">
+    <value>Zastąpiony</value>
+  </data>
+  <data name="PartiallyInstalledStateText.Text" xml:space="preserve">
+    <value>Częściowo zainstalowany</value>
+  </data>
+  <data name="NotAvailableOnSystemText.Text" xml:space="preserve">
+    <value>Niedostępny w systemie</value>
+  </data>
+  <data name="SelectionText.Text" xml:space="preserve">
+    <value>Zaznaczenie</value>
+  </data>
+  <data name="ClearUpdatesButton.Content" xml:space="preserve">
+    <value>Wyczyść</value>
+  </data>
+  <data name="UpdateChangedLabel.Text" xml:space="preserve">
+    <value>Zmieniono:</value>
+  </data>
+  <data name="UpdateRequiresRebootLabel.Text" xml:space="preserve">
+    <value>Wymaga ponownego uruchomienia:</value>
+  </data>
+  <data name="UpdateOverviewHeading.Text" xml:space="preserve">
+    <value>Przegląd</value>
+  </data>
+  <data name="UpdatePriorityLabel.Text" xml:space="preserve">
+    <value>Priorytet</value>
+  </data>
+  <data name="UpdateMinSizeLabel.Text" xml:space="preserve">
+    <value>Minimalny rozmiar</value>
+  </data>
+  <data name="UpdateMaxSizeLabel.Text" xml:space="preserve">
+    <value>Maksymalny rozmiar</value>
+  </data>
+  <data name="UpdateDeadlineLabel.Text" xml:space="preserve">
+    <value>Termin</value>
+  </data>
+  <data name="UpdateMandatoryLabel.Text" xml:space="preserve">
+    <value>Obowiązkowa</value>
+  </data>
+  <data name="UpdateBetaLabel.Text" xml:space="preserve">
+    <value>Wersja beta</value>
+  </data>
+  <data name="UpdateBrowseOnlyLabel.Text" xml:space="preserve">
+    <value>Tylko przeglądanie</value>
+  </data>
+  <data name="UpdateEulaAcceptedLabel.Text" xml:space="preserve">
+    <value>Zaakceptowano umowę licencyjną</value>
+  </data>
+  <data name="UpdateRequiresSourceLabel.Text" xml:space="preserve">
+    <value>Wymaga źródła</value>
+  </data>
+  <data name="UpdateAutoSelectLabel.Text" xml:space="preserve">
+    <value>Wybierz automatycznie</value>
+  </data>
+  <data name="UpdateSeverityLabel.Text" xml:space="preserve">
+    <value>Ważność</value>
+  </data>
+  <data name="UpdateRevisionLabel.Text" xml:space="preserve">
+    <value>Poprawka</value>
+  </data>
+  <data name="UpdateUninstallableLabel.Text" xml:space="preserve">
+    <value>Można odinstalować</value>
+  </data>
+  <data name="UpdateRecommendedCpuLabel.Text" xml:space="preserve">
+    <value>Zalecany procesor</value>
+  </data>
+  <data name="UpdateRecommendedMemoryLabel.Text" xml:space="preserve">
+    <value>Zalecana pamięć</value>
+  </data>
+  <data name="UpdateRecommendedDiskLabel.Text" xml:space="preserve">
+    <value>Zalecane miejsce na dysku</value>
+  </data>
+  <data name="UpdateAutoDownloadLabel.Text" xml:space="preserve">
+    <value>Automatyczne pobieranie</value>
+  </data>
+  <data name="UpdateAutoSelectionLabel.Text" xml:space="preserve">
+    <value>Automatyczny wybór</value>
+  </data>
+  <data name="UpdateIdLabel.Text" xml:space="preserve">
+    <value>Identyfikator aktualizacji</value>
+  </data>
+  <data name="UpdateSupportUrlLabel.Text" xml:space="preserve">
+    <value>Adres URL pomocy technicznej</value>
+  </data>
+  <data name="UpdateClassificationHeading.Text" xml:space="preserve">
+    <value>Klasyfikacja i zawartość</value>
+  </data>
+  <data name="UpdateBulletinsLabel.Text" xml:space="preserve">
+    <value>Biuletyny</value>
+  </data>
+  <data name="UpdateLanguagesLabel.Text" xml:space="preserve">
+    <value>Języki</value>
+  </data>
+  <data name="UpdateSupersededIdsLabel.Text" xml:space="preserve">
+    <value>Identyfikatory zastąpionych aktualizacji</value>
+  </data>
+  <data name="UpdateMoreInfoUrlsLabel.Text" xml:space="preserve">
+    <value>Adresy URL z dodatkowymi informacjami</value>
+  </data>
+  <data name="UpdateCategoriesLabel.Text" xml:space="preserve">
+    <value>Kategorie</value>
+  </data>
+  <data name="UpdateBundledUpdatesLabel.Text" xml:space="preserve">
+    <value>Aktualizacje w pakiecie</value>
+  </data>
+  <data name="UpdateDownloadContentsLabel.Text" xml:space="preserve">
+    <value>Zawartość do pobrania</value>
+  </data>
+  <data name="UpdateHandlerIdLabel.Text" xml:space="preserve">
+    <value>Identyfikator procedury obsługi</value>
+  </data>
+  <data name="UpdateReleaseNotesLabel.Text" xml:space="preserve">
+    <value>Uwagi do wydania</value>
+  </data>
+  <data name="UpdateUninstallNotesLabel.Text" xml:space="preserve">
+    <value>Uwagi dotyczące odinstalowywania</value>
+  </data>
+  <data name="UpdateUninstallStepsLabel.Text" xml:space="preserve">
+    <value>Kroki odinstalowywania</value>
+  </data>
+  <data name="UpdateEulaTextLabel.Text" xml:space="preserve">
+    <value>Treść umowy licencyjnej</value>
+  </data>
+  <data name="UpdateDriverDetailsLabel.Text" xml:space="preserve">
+    <value>Szczegóły sterownika</value>
+  </data>
+  <data name="UpdateBehaviorHeading.Text" xml:space="preserve">
+    <value>Zachowanie i opis</value>
+  </data>
+  <data name="UpdateInstallBehaviorLabel.Text" xml:space="preserve">
+    <value>Zachowanie podczas instalacji</value>
+  </data>
+  <data name="UpdateUninstallBehaviorLabel.Text" xml:space="preserve">
+    <value>Zachowanie podczas odinstalowywania</value>
+  </data>
+  <data name="NoUpdatesLoadedText.Text" xml:space="preserve">
+    <value>Nie wczytano aktualizacji</value>
+  </data>
+  <data name="RetrieveUpdatesHint.Text" xml:space="preserve">
+    <value>Kliknij „Pobierz aktualizacje”, aby pobrać dostępne aktualizacje systemu Windows.</value>
+  </data>
+  <data name="ChangeLocationText.Text" xml:space="preserve">
+    <value>Zmień lokalizację</value>
+  </data>
+  <data name="RestoreDefaultText.Text" xml:space="preserve">
+    <value>Przywróć domyślne</value>
+  </data>
+  <data name="SandboxRamNumberBox.Header" xml:space="preserve">
+    <value>Niestandardowa pamięć RAM (MB)</value>
+  </data>
+  <data name="SandboxDisableInternetText.Text" xml:space="preserve">
+    <value>Wyłącz dostęp do Internetu</value>
+  </data>
+  <data name="SandboxDisableInternetDescription.Text" xml:space="preserve">
+    <value>Wyłącza sieć w piaskownicy, aby ograniczyć jej powierzchnię ataku.</value>
+  </data>
+  <data name="SandboxVGpuText.Text" xml:space="preserve">
+    <value>Włącz vGPU</value>
+  </data>
+  <data name="SandboxVGpuDescription.Text" xml:space="preserve">
+    <value>Umożliwia udostępnianie procesora graficznego piaskownicy. Po wyłączeniu tej opcji Piaskownica systemu Windows korzysta z renderowania programowego.</value>
+  </data>
+  <data name="SandboxClipboardText.Text" xml:space="preserve">
+    <value>Włącz przekierowanie schowka</value>
+  </data>
+  <data name="SandboxClipboardDescription.Text" xml:space="preserve">
+    <value>Udostępnia piaskownicy schowek hosta, umożliwiając wklejanie tekstu i plików w obu kierunkach.</value>
+  </data>
+  <data name="SandboxAudioInputText.Text" xml:space="preserve">
+    <value>Włącz wejście audio</value>
+  </data>
+  <data name="SandboxAudioInputDescription.Text" xml:space="preserve">
+    <value>Udostępnia piaskownicy wejście mikrofonu hosta na potrzeby aplikacji wymagających przechwytywania dźwięku.</value>
+  </data>
+  <data name="SandboxVideoInputText.Text" xml:space="preserve">
+    <value>Włącz wejście wideo</value>
+  </data>
+  <data name="SandboxVideoInputDescription.Text" xml:space="preserve">
+    <value>Udostępnia piaskownicy kamerę internetową hosta na potrzeby aplikacji wymagających wejścia wideo.</value>
+  </data>
+  <data name="SandboxPrinterText.Text" xml:space="preserve">
+    <value>Włącz przekierowanie drukarek</value>
+  </data>
+  <data name="SandboxPrinterDescription.Text" xml:space="preserve">
+    <value>Udostępnia drukarki hosta piaskownicy, aby były widoczne dla uruchomionych w niej aplikacji.</value>
+  </data>
+  <data name="SandboxProtectedClientText.Text" xml:space="preserve">
+    <value>Włącz tryb chronionego klienta</value>
+  </data>
+  <data name="SandboxProtectedClientDescription.Text" xml:space="preserve">
+    <value>Uruchamia Piaskownicę systemu Windows z podwyższonym poziomem zabezpieczeń sesji RDP dzięki izolacji AppContainer.</value>
+  </data>
+  <data name="SandboxExecutableComboBox.PlaceholderText" xml:space="preserve">
+    <value>Wybierz główny plik wykonywalny z wybranego folderu.</value>
+  </data>
+  <data name="SandboxReadOnlyFolderToggle.Header" xml:space="preserve">
+    <value>Zamapuj wybrany folder hosta tylko do odczytu</value>
+  </data>
+  <data name="SandboxAutoLaunchToggle.Header" xml:space="preserve">
+    <value>Automatycznie uruchamiaj wybrany program przy starcie piaskownicy</value>
+  </data>
+  <data name="SandboxPowerShellHeading.Text" xml:space="preserve">
+    <value>Niestandardowy kod programu PowerShell uruchamiany przy starcie</value>
+  </data>
+  <data name="SandboxPowerShellDescription.Text" xml:space="preserve">
+    <value>Przy starcie piaskownicy można uruchomić własny kod programu PowerShell. Jeśli zamapowany program uruchamia się automatycznie, wybierz, czy kod ma zostać wykonany przed jego uruchomieniem, czy po nim.</value>
+  </data>
+  <data name="SandboxPowerShellToggle.Header" xml:space="preserve">
+    <value>Uruchom własny kod programu PowerShell przy starcie piaskownicy</value>
+  </data>
+  <data name="SandboxNameLabel.Text" xml:space="preserve">
+    <value>Nazwa piaskownicy</value>
+  </data>
+  <data name="SandboxMappedProgramLabel.Text" xml:space="preserve">
+    <value>Zamapowany program</value>
+  </data>
+  <data name="SandboxPowerShellLabel.Text" xml:space="preserve">
+    <value>Własny kod PowerShell</value>
+  </data>
+  <data name="DateLabel.Text" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="SortByLabel.Text" xml:space="preserve">
+    <value>Sortuj według:</value>
+  </data>
+  <data name="ServiceStateSortItem.Content" xml:space="preserve">
+    <value>Stan</value>
+  </data>
+  <data name="ServiceStartTypeSortItem.Content" xml:space="preserve">
+    <value>Typ uruchomienia</value>
+  </data>
+  <data name="ToggleSortOrderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Przełącz między kolejnością rosnącą i malejącą</value>
+  </data>
+  <data name="AdvancedFiltersHeader.Text" xml:space="preserve">
+    <value>Filtry zaawansowane</value>
+  </data>
+  <data name="AllFiltersButton.Content" xml:space="preserve">
+    <value>Wszystkie</value>
+  </data>
+  <data name="AllFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Zaznacz wszystko</value>
+  </data>
+  <data name="NoFiltersButton.Content" xml:space="preserve">
+    <value>Żadne</value>
+  </data>
+  <data name="NoFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Odznacz wszystko</value>
+  </data>
+  <data name="DynamicFilterCountsToggle.Header" xml:space="preserve">
+    <value>Dynamiczne liczniki filtrów</value>
+  </data>
+  <data name="ServiceStateControlText.Text" xml:space="preserve">
+    <value>Sterowanie stanem</value>
+  </data>
+  <data name="StopText.Text" xml:space="preserve">
+    <value>Zatrzymaj</value>
+  </data>
+  <data name="PauseText.Text" xml:space="preserve">
+    <value>Wstrzymaj</value>
+  </data>
+  <data name="ResumeText.Text" xml:space="preserve">
+    <value>Wznów</value>
+  </data>
+  <data name="RestartText.Text" xml:space="preserve">
+    <value>Uruchom ponownie</value>
+  </data>
+  <data name="OpenInRegistryText.Text" xml:space="preserve">
+    <value>Otwórz w rejestrze</value>
+  </data>
+  <data name="BrowseText.Text" xml:space="preserve">
+    <value>Przeglądaj</value>
+  </data>
+  <data name="SearchText.Text" xml:space="preserve">
+    <value>Wyszukaj</value>
+  </data>
+  <data name="SecurityText.Text" xml:space="preserve">
+    <value>Zabezpieczenia</value>
+  </data>
+  <data name="DeleteServiceText.Text" xml:space="preserve">
+    <value>Usuń usługę</value>
+  </data>
+  <data name="ServiceExecutableLabel.Text" xml:space="preserve">
+    <value>Plik wykonywalny:</value>
+  </data>
+  <data name="ServiceConfigurationDetailsTab.Text" xml:space="preserve">
+    <value>Szczegóły konfiguracji</value>
+  </data>
+  <data name="ServicePeMetadataTab.Text" xml:space="preserve">
+    <value>Metadane pliku wykonywalnego PE</value>
+  </data>
+  <data name="CopyDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj opis</value>
+  </data>
+  <data name="ServiceRawPathLabel.Text" xml:space="preserve">
+    <value>Nieprzetworzona ścieżka</value>
+  </data>
+  <data name="CopyRawPathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj nieprzetworzoną ścieżkę</value>
+  </data>
+  <data name="ServiceProcessIdLabel.Text" xml:space="preserve">
+    <value>Identyfikator procesu (PID)</value>
+  </data>
+  <data name="CopyProcessIdButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj identyfikator procesu</value>
+  </data>
+  <data name="ServiceStartTypeLabel.Text" xml:space="preserve">
+    <value>Typ uruchomienia</value>
+  </data>
+  <data name="SaveServiceConfigurationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Zapisz konfigurację</value>
+  </data>
+  <data name="CopyServiceSelectionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj zaznaczenie</value>
+  </data>
+  <data name="ServiceTypeLabel.Text" xml:space="preserve">
+    <value>Typ usługi</value>
+  </data>
+  <data name="ServiceErrorControlLabel.Text" xml:space="preserve">
+    <value>Kontrola błędów</value>
+  </data>
+  <data name="ServiceLaunchProtectedLabel.Text" xml:space="preserve">
+    <value>Uruchamianie chronione</value>
+  </data>
+  <data name="ServiceGroupLabel.Text" xml:space="preserve">
+    <value>Grupa usług</value>
+  </data>
+  <data name="CopyServiceGroupButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj grupę usług</value>
+  </data>
+  <data name="ServiceAccountLabel.Text" xml:space="preserve">
+    <value>Konto uruchomieniowe</value>
+  </data>
+  <data name="CopyServiceAccountButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj konto uruchomieniowe</value>
+  </data>
+  <data name="ServiceExecutablePathLabel.Text" xml:space="preserve">
+    <value>Ścieżka pliku wykonywalnego</value>
+  </data>
+  <data name="FileSecurityButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Zabezpieczenia pliku</value>
+  </data>
+  <data name="CopyExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj ścieżkę pliku wykonywalnego</value>
+  </data>
+  <data name="ServiceFlagsLabel.Text" xml:space="preserve">
+    <value>Flagi usługi</value>
+  </data>
+  <data name="CopyServiceFlagsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj flagi usługi</value>
+  </data>
+  <data name="ServiceControlsAcceptedLabel.Text" xml:space="preserve">
+    <value>Akceptowane polecenia sterujące</value>
+  </data>
+  <data name="CopyControlsAcceptedButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj akceptowane polecenia sterujące</value>
+  </data>
+  <data name="CopyDependenciesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj zależności</value>
+  </data>
+  <data name="ServiceSidTypeLabel.Text" xml:space="preserve">
+    <value>Typ identyfikatora SID usługi</value>
+  </data>
+  <data name="CopyServiceSidTypeButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj typ identyfikatora SID usługi</value>
+  </data>
+  <data name="ServicePrivilegesLabel.Text" xml:space="preserve">
+    <value>Wymagane uprawnienia</value>
+  </data>
+  <data name="CopyRequiredPrivilegesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj wymagane uprawnienia</value>
+  </data>
+  <data name="ServicePreShutdownTimeoutLabel.Text" xml:space="preserve">
+    <value>Limit czasu przed zamknięciem systemu</value>
+  </data>
+  <data name="CopyPreShutdownTimeoutButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj limit czasu przed zamknięciem systemu</value>
+  </data>
+  <data name="ServiceExitCodesLabel.Text" xml:space="preserve">
+    <value>Kody zakończenia</value>
+  </data>
+  <data name="CopyExitCodesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj kody zakończenia</value>
+  </data>
+  <data name="ServiceTriggersLabel.Text" xml:space="preserve">
+    <value>Wyzwalacze</value>
+  </data>
+  <data name="CopyTriggersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj wyzwalacze</value>
+  </data>
+  <data name="ServiceFailureActionsLabel.Text" xml:space="preserve">
+    <value>Akcje w przypadku awarii</value>
+  </data>
+  <data name="CopyFailureActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj akcje w przypadku awarii</value>
+  </data>
+  <data name="ServiceFileDescriptionLabel.Text" xml:space="preserve">
+    <value>Opis pliku</value>
+  </data>
+  <data name="CopyFileDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj opis pliku</value>
+  </data>
+  <data name="ServiceCompanyNameLabel.Text" xml:space="preserve">
+    <value>Nazwa firmy</value>
+  </data>
+  <data name="CopyCompanyNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj nazwę firmy</value>
+  </data>
+  <data name="ServiceProductNameLabel.Text" xml:space="preserve">
+    <value>Nazwa produktu</value>
+  </data>
+  <data name="CopyProductNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj nazwę produktu</value>
+  </data>
+  <data name="ServiceFileVersionLabel.Text" xml:space="preserve">
+    <value>Wersja pliku</value>
+  </data>
+  <data name="CopyFileVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj wersję pliku</value>
+  </data>
+  <data name="ServiceProductVersionLabel.Text" xml:space="preserve">
+    <value>Wersja produktu</value>
+  </data>
+  <data name="CopyProductVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj wersję produktu</value>
+  </data>
+  <data name="ServiceOriginalNameLabel.Text" xml:space="preserve">
+    <value>Oryginalna nazwa</value>
+  </data>
+  <data name="CopyOriginalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj oryginalną nazwę</value>
+  </data>
+  <data name="ServiceInternalNameLabel.Text" xml:space="preserve">
+    <value>Nazwa wewnętrzna</value>
+  </data>
+  <data name="CopyInternalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj nazwę wewnętrzną</value>
+  </data>
+  <data name="ServiceCopyrightLabel.Text" xml:space="preserve">
+    <value>Prawa autorskie</value>
+  </data>
+  <data name="CopyCopyrightButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj informacje o prawach autorskich</value>
+  </data>
+  <data name="ServiceTrademarksLabel.Text" xml:space="preserve">
+    <value>Znaki towarowe</value>
+  </data>
+  <data name="CopyTrademarksButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj znaki towarowe</value>
+  </data>
+  <data name="ServiceCommentsLabel.Text" xml:space="preserve">
+    <value>Komentarze</value>
+  </data>
+  <data name="CopyCommentsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj komentarze</value>
+  </data>
+  <data name="ServicePrivateBuildLabel.Text" xml:space="preserve">
+    <value>Kompilacja prywatna</value>
+  </data>
+  <data name="CopyPrivateBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj informacje o kompilacji prywatnej</value>
+  </data>
+  <data name="ServiceSpecialBuildLabel.Text" xml:space="preserve">
+    <value>Kompilacja specjalna</value>
+  </data>
+  <data name="CopySpecialBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Kopiuj informacje o kompilacji specjalnej</value>
+  </data>
+  <data name="NoServicesLoadedText.Text" xml:space="preserve">
+    <value>Nie wczytano usług</value>
+  </data>
+  <data name="LoadServicesHint.Text" xml:space="preserve">
+    <value>Kliknij „Załaduj usługi”, aby pobrać listę usług systemowych.</value>
+  </data>
+  <data name="ThinAcrylicBackdropItem.Content" xml:space="preserve">
+    <value>Cienki akryl</value>
+  </data>
+  <data name="CustomMicaBackdropItem.Content" xml:space="preserve">
+    <value>Niestandardowa mika</value>
+  </data>
+  <data name="CustomBlurBackdropItem.Content" xml:space="preserve">
+    <value>Niestandardowe rozmycie</value>
+  </data>
+  <data name="SystemThemeItem.Content" xml:space="preserve">
+    <value>Użyj ustawienia systemowego</value>
+  </data>
+  <data name="DarkThemeItem.Content" xml:space="preserve">
+    <value>Ciemny</value>
+  </data>
+  <data name="LightThemeItem.Content" xml:space="preserve">
+    <value>Jasny</value>
+  </data>
+  <data name="AnimatedIconsItem.Content" xml:space="preserve">
+    <value>Animowane</value>
+  </data>
+  <data name="AccentIconsItem.Content" xml:space="preserve">
+    <value>Kolor wiodący systemu Windows</value>
+  </data>
+  <data name="MonochromeIconsItem.Content" xml:space="preserve">
+    <value>Monochromatyczne</value>
+  </data>
+  <data name="LeftNavigationItem.Content" xml:space="preserve">
+    <value>Po lewej</value>
+  </data>
+  <data name="TopNavigationItem.Content" xml:space="preserve">
+    <value>U góry</value>
+  </data>
+  <data name="RainbowBorderItem.Content" xml:space="preserve">
+    <value>Tęcza</value>
+  </data>
+  <data name="CustomColorBorderItem.Content" xml:space="preserve">
+    <value>Kolor niestandardowy</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Header" xml:space="preserve">
+    <value>Dodatek: pakiet dodatkowych języków 1</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Description" xml:space="preserve">
+    <value>Dodaje obsługę kolejnych języków: ukraińskiego, perskiego, włoskiego, chińskiego mandaryńskiego, indonezyjskiego i tajskiego.</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OnContent" xml:space="preserve">
+    <value>Dodano</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OffContent" xml:space="preserve">
+    <value>Nie dodano</value>
+  </data>
+  <data name="Icons8WebsiteHyperLinkButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Informacja prawna: Licencja na grafiki Icons8 użyte w tej aplikacji o otwartym kodzie źródłowym obejmuje tylko tę aplikację. Wyodrębnianie, kopiowanie i ponowne wykorzystywanie tych grafik bez ważnej licencji Icons8 jest surowo zabronione. Aby uwzględnić grafiki we własnych projektach, należy uzyskać odpowiednią licencję bezpośrednio od Icons8.</value>
+  </data>
+  <data name="TemporaryPathText.Text" xml:space="preserve">
+    <value>Ścieżka tymczasowa</value>
+  </data>
+  <data name="SharedLocalPathText.Text" xml:space="preserve">
+    <value>Udostępniona ścieżka lokalna</value>
+  </data>
+  <data name="MachinePathText.Text" xml:space="preserve">
+    <value>Ścieżka komputera</value>
+  </data>
+  <data name="LocalCachePathText.Text" xml:space="preserve">
+    <value>Ścieżka lokalnej pamięci podręcznej</value>
+  </data>
+  <data name="LocalPathText.Text" xml:space="preserve">
+    <value>Ścieżka lokalna</value>
+  </data>
+  <data name="PackageInstallationExpander.Header" xml:space="preserve">
+    <value>Instalacja pakietu</value>
+  </data>
+  <data name="PackageInstallationExpander.Description" xml:space="preserve">
+    <value>Zainstaluj wybrany pakiet przy użyciu istniejących opcji instalacji.</value>
+  </data>
+  <data name="PackageInstallationExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Instalacja pakietu</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Header" xml:space="preserve">
+    <value>Usuń podpisy pakietów</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Description" xml:space="preserve">
+    <value>Utwórz niepodpisaną kopię z możliwością usunięcia podpisów osadzonych pakietów.</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Usuń podpisy pakietów</value>
+  </data>
+  <data name="SaveUnsignedCopyButton.Content" xml:space="preserve">
+    <value>Zapisz niepodpisaną kopię</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Header" xml:space="preserve">
+    <value>Usuń podpisy pakietów wewnętrznych</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Description" xml:space="preserve">
+    <value>„Wyłączone” usuwa tylko podpis pakietu zbiorczego. „Włączone” usuwa również podpisy osadzonych pakietów zawartości. Dotyczy tylko plików MSIXBundle.</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OnContent" xml:space="preserve">
+    <value>Włączone</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OffContent" xml:space="preserve">
+    <value>Wyłączone</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.AutomationProperties.Name" xml:space="preserve">
+    <value>Usuń podpisy pakietów zawartych w pakiecie zbiorczym</value>
+  </data>
+  <data name="PackageExplorerExpander.Header" xml:space="preserve">
+    <value>Eksplorator pakietów</value>
+  </data>
+  <data name="PackageExplorerExpander.Description" xml:space="preserve">
+    <value>Przeglądaj zawartość pakietu w trybie tylko do odczytu, w tym pliki wewnątrz osadzonych pakietów.</value>
+  </data>
+  <data name="PackageExplorerExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Eksplorator pakietów</value>
+  </data>
+  <data name="SelectPackageToExploreText.Text" xml:space="preserve">
+    <value>Wybierz pakiet do przeglądania</value>
+  </data>
+  <data name="PackageExplorerHint.Text" xml:space="preserve">
+    <value>Wybierz plik MSIX lub MSIXBundle, aby przeglądać jego pliki, foldery i osadzone pakiety.</value>
+  </data>
+  <data name="PackageContentsTree.AutomationProperties.Name" xml:space="preserve">
+    <value>Zawartość pakietu</value>
+  </data>
+  <data name="PackageVersionsExpander.Header" xml:space="preserve">
+    <value>Wersje pakietu</value>
+  </data>
+  <data name="PackageVersionsExpander.Description" xml:space="preserve">
+    <value>Edytuj po jednej wersji w wybranym pliku. Każde kliknięcie „Zapisz” powoduje zapisanie pliku dopiero po jego ponownym zbudowaniu i sprawdzeniu. Inne pakiety wewnętrzne i niezapisane wersje nie są zmieniane. Zmodyfikowany pakiet jest niepodpisany.</value>
+  </data>
+  <data name="PackageVersionsExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Wersje pakietu</value>
+  </data>
+  <data name="SelectPackageToEditText.Text" xml:space="preserve">
+    <value>Wybierz pakiet, aby edytować wersje</value>
+  </data>
+  <data name="PackageVersionsHint.Text" xml:space="preserve">
+    <value>Wybierz plik MSIX lub MSIXBundle, aby wczytać jego wersje.</value>
+  </data>
+  <data name="SavePackageVersionButton.Content" xml:space="preserve">
+    <value>Zapisz</value>
+  </data>
+  <data name="SavePackageVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Po sprawdzeniu zapisz tylko tę wersję w wybranym pliku.</value>
+  </data>
+  <data name="UnsignedPackageExpander.Header" xml:space="preserve">
+    <value>Utwórz niepodpisany pakiet MSIX</value>
+  </data>
+  <data name="UnsignedPackageExpander.Description" xml:space="preserve">
+    <value>Ta funkcja ułatwia szybkie testowanie aplikacji w trakcie ich tworzenia. Nowy pakiet aplikacji zostanie zapisany obok oryginału, nie zastępując go.</value>
+  </data>
+  <data name="UnsignedPackageExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Utwórz niepodpisaną kopię do zainstalowania</value>
+  </data>
+  <data name="CreatePackageCopyButton.Content" xml:space="preserve">
+    <value>Utwórz kopię</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Header" xml:space="preserve">
+    <value>Przewodnik Microsoft Learn</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Description" xml:space="preserve">
+    <value>Otwórz w przeglądarce przewodnik tworzenia niepodpisanych pakietów MSIX, aby poznać szczegóły techniczne.</value>
+  </data>
+  <data name="ExportsCountText.Text" xml:space="preserve">
+    <value>Eksporty: </value>
+  </data>
+  <data name="NoExportedFunctionsText.Text" xml:space="preserve">
+    <value>Brak wyeksportowanych funkcji dla wybranych bibliotek DLL lub bieżącego wyszukiwania.</value>
+  </data>
+  <data name="PopulateExportsHint.Text" xml:space="preserve">
+    <value>Wybierz co najmniej jeden plik DLL lub katalog, aby wypełnić listę eksportów.</value>
+  </data>
+  <data name="ExportColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Eksport</value>
+  </data>
+  <data name="OrdinalColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Numer porządkowy</value>
+  </data>
+  <data name="ForwarderColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Cel przekierowania</value>
+  </data>
+  <data name="ItemsCountText.Text" xml:space="preserve">
+    <value>Elementy: </value>
+  </data>
+  <data name="ItemsOfText.Text" xml:space="preserve">
+    <value> z </value>
+  </data>
 </root>

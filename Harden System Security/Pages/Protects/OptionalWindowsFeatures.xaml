@@ -75,7 +75,7 @@
                             <StackPanel Orientation="Horizontal"
                                         VerticalAlignment="Center"
                                         HorizontalAlignment="Center" >
-                                <TextBlock Text="State:"
+                                <TextBlock x:Uid="StateFieldLabel"
                                            HorizontalAlignment="Center"
                                            Margin="0,0,10,0"
                                            Style="{ThemeResource BodyTextBlockStyle}"/>
@@ -102,7 +102,7 @@
                                     <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}"
                                               Glyph="&#xE73E;"
                                               FontSize="14"/>
-                                    <TextBlock Text="Enable"
+                                    <TextBlock x:Uid="EnableText"
                                                FontSize="12"
                                                FontWeight="SemiBold"
                                                VerticalAlignment="Center"/>
@@ -117,7 +117,7 @@
                                     <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}"
                                               Glyph="&#xE74D;"
                                               FontSize="14"/>
-                                    <TextBlock Text="Disable"
+                                    <TextBlock x:Uid="DisableText"
                                                FontSize="12"
                                                FontWeight="SemiBold"
                                                VerticalAlignment="Center"/>
@@ -132,7 +132,7 @@
                                     <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}"
                                               Glyph="&#xE711;"
                                               FontSize="14"/>
-                                    <TextBlock Text="Cancel"
+                                    <TextBlock x:Uid="CancelText"
                                                FontSize="12"
                                                FontWeight="SemiBold"
                                                VerticalAlignment="Center"/>
@@ -149,7 +149,7 @@
                             </Grid.ColumnDefinitions>
 
                             <TextBlock Grid.Column="0"
-                                       Text="Description:"
+                                       x:Uid="DescriptionFieldLabel"
                                        Style="{ThemeResource BodyTextBlockStyle}"
                                        VerticalAlignment="Top"
                                        Margin="0,0,10,0"/>
@@ -220,7 +220,7 @@
                                    FontWeight="SemiBold">
                         <Run x:Uid="TotalText"/>
                         <Run Text="{x:Bind ViewModel.TotalItemsCount, Mode=OneWay}"/>
-                        <Run Text=" | Displayed: "/>
+                        <Run x:Uid="DisplayedCountText"/>
                         <Run Text="{x:Bind ViewModel.FilteredItemsCount, Mode=OneWay}"/>
                         </TextBlock>
                     </Border>
@@ -347,19 +347,19 @@
 
                                 <MenuFlyoutSeparator/>
 
-                                <MenuFlyoutSubItem Text="Filter by status" IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}">
+                                <MenuFlyoutSubItem x:Uid="FilterByStatusText" IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}">
                                     <MenuFlyoutSubItem.Icon>
                                         <FontIcon Glyph="&#xE71C;"/>
                                     </MenuFlyoutSubItem.Icon>
-                                    <ToggleMenuFlyoutItem Text="Not Present" IsChecked="{x:Bind ViewModel.ShowNotPresentState, Mode=TwoWay}"/>
-                                    <ToggleMenuFlyoutItem Text="Uninstall Pending" IsChecked="{x:Bind ViewModel.ShowUninstallPendingState, Mode=TwoWay}"/>
-                                    <ToggleMenuFlyoutItem Text="Staged" IsChecked="{x:Bind ViewModel.ShowStagedState, Mode=TwoWay}"/>
-                                    <ToggleMenuFlyoutItem Text="Removed" IsChecked="{x:Bind ViewModel.ShowRemovedState, Mode=TwoWay}"/>
-                                    <ToggleMenuFlyoutItem Text="Installed" IsChecked="{x:Bind ViewModel.ShowInstalledState, Mode=TwoWay}"/>
-                                    <ToggleMenuFlyoutItem Text="Install Pending" IsChecked="{x:Bind ViewModel.ShowInstallPendingState, Mode=TwoWay}"/>
-                                    <ToggleMenuFlyoutItem Text="Superseded" IsChecked="{x:Bind ViewModel.ShowSupersededState, Mode=TwoWay}"/>
-                                    <ToggleMenuFlyoutItem Text="Partially Installed" IsChecked="{x:Bind ViewModel.ShowPartiallyInstalledState, Mode=TwoWay}"/>
-                                    <ToggleMenuFlyoutItem Text="Not Available On System" IsChecked="{x:Bind ViewModel.ShowNotAvailableOnSystemState, Mode=TwoWay}"/>
+                                    <ToggleMenuFlyoutItem x:Uid="NotPresentStateText" IsChecked="{x:Bind ViewModel.ShowNotPresentState, Mode=TwoWay}"/>
+                                    <ToggleMenuFlyoutItem x:Uid="UninstallPendingStateText" IsChecked="{x:Bind ViewModel.ShowUninstallPendingState, Mode=TwoWay}"/>
+                                    <ToggleMenuFlyoutItem x:Uid="StagedStateText" IsChecked="{x:Bind ViewModel.ShowStagedState, Mode=TwoWay}"/>
+                                    <ToggleMenuFlyoutItem x:Uid="RemovedStateText" IsChecked="{x:Bind ViewModel.ShowRemovedState, Mode=TwoWay}"/>
+                                    <ToggleMenuFlyoutItem x:Uid="WinGetPackageInstalledLabel" IsChecked="{x:Bind ViewModel.ShowInstalledState, Mode=TwoWay}"/>
+                                    <ToggleMenuFlyoutItem x:Uid="InstallPendingStateText" IsChecked="{x:Bind ViewModel.ShowInstallPendingState, Mode=TwoWay}"/>
+                                    <ToggleMenuFlyoutItem x:Uid="SupersededStateText" IsChecked="{x:Bind ViewModel.ShowSupersededState, Mode=TwoWay}"/>
+                                    <ToggleMenuFlyoutItem x:Uid="PartiallyInstalledStateText" IsChecked="{x:Bind ViewModel.ShowPartiallyInstalledState, Mode=TwoWay}"/>
+                                    <ToggleMenuFlyoutItem x:Uid="NotAvailableOnSystemText" IsChecked="{x:Bind ViewModel.ShowNotAvailableOnSystemState, Mode=TwoWay}"/>
                                 </MenuFlyoutSubItem>
 
                                 <MenuFlyoutSeparator/>
@@ -412,7 +412,7 @@
                                FontWeight="SemiBold"
                                Foreground="WhiteSmoke"
                                VerticalAlignment="Center">
-                        <Run Text="Selected: "/>
+                        <Run x:Uid="SelectedItemText"/>
                         <Run Text="{x:Bind ViewModel.SelectedItemsCount, Mode=OneWay}"/>
                         </TextBlock>
                     </Border>

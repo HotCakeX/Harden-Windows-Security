@@ -8402,4 +8402,1402 @@
   <data name="DNSLogsToggleButton.AutomationProperties.HelpText" xml:space="preserve">
     <value>הצגה או הסתרה של היומנים</value>
   </data>
+  <data name="AuditNoAuditingItem.Content" xml:space="preserve">
+    <value>ללא ביקורת</value>
+  </data>
+  <data name="AuditSuccessItem.Content" xml:space="preserve">
+    <value>הצלחה</value>
+  </data>
+  <data name="AuditFailureItem.Content" xml:space="preserve">
+    <value>כשל</value>
+  </data>
+  <data name="AuditSuccessFailureItem.Content" xml:space="preserve">
+    <value>הצלחה וכשל</value>
+  </data>
+  <data name="ApplyChangesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>החל שינויים</value>
+  </data>
+  <data name="MitigationsRegistryTab.Text" xml:space="preserve">
+    <value>רישום</value>
+  </data>
+  <data name="MitigationsRunningProcessesTab.Text" xml:space="preserve">
+    <value>תהליכים פעילים</value>
+  </data>
+  <data name="MitigationsRecommendedTab.Text" xml:space="preserve">
+    <value>מומלץ</value>
+  </data>
+  <data name="MitigationsBinaryScanTab.Text" xml:space="preserve">
+    <value>סריקת קבצים בינאריים</value>
+  </data>
+  <data name="ProcessColumnHeaderBtn.Content" xml:space="preserve">
+    <value>תהליך</value>
+  </data>
+  <data name="ConfiguredColumnHeaderBtn.Content" xml:space="preserve">
+    <value>מוגדרות</value>
+  </data>
+  <data name="EnabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>מופעלות</value>
+  </data>
+  <data name="DisabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>מושבתות</value>
+  </data>
+  <data name="ForcedColumnHeaderBtn.Content" xml:space="preserve">
+    <value>נאכפות</value>
+  </data>
+  <data name="SummaryColumnHeaderBtn.Content" xml:space="preserve">
+    <value>סיכום</value>
+  </data>
+  <data name="SecondsNumberBox.Header" xml:space="preserve">
+    <value>שניות</value>
+  </data>
+  <data name="PathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>נתיב</value>
+  </data>
+  <data name="ExploitMitigationsHeading.Text" xml:space="preserve">
+    <value>הגנות מפני ניצול חולשות</value>
+  </data>
+  <data name="ApplyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>החל את כל ההגנות על תוכנית זו</value>
+  </data>
+  <data name="VerifyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>בדוק את כל ההגנות של תוכנית זו</value>
+  </data>
+  <data name="RemoveProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>הסר מתוכנית זו את ההגנות האלה בלבד</value>
+  </data>
+  <data name="CurrentMitigationLabel.Text" xml:space="preserve">
+    <value>מצב נוכחי:</value>
+  </data>
+  <data name="ApplyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>החל הגנה זו</value>
+  </data>
+  <data name="VerifyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>בדוק הגנה זו</value>
+  </data>
+  <data name="RemoveMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>הסר הגנה זו</value>
+  </data>
+  <data name="BinaryPathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>נתיב הקובץ הבינארי</value>
+  </data>
+  <data name="HighEntropyColumnHeaderBtn.Content" xml:space="preserve">
+    <value>אנטרופיה גבוהה</value>
+  </data>
+  <data name="ConfiguredLabel.Text" xml:space="preserve">
+    <value>מוגדרות</value>
+  </data>
+  <data name="EnabledLabel.Text" xml:space="preserve">
+    <value>מופעלות</value>
+  </data>
+  <data name="UnsetLabel.Text" xml:space="preserve">
+    <value>לא הוגדר</value>
+  </data>
+  <data name="DisabledLabel.Text" xml:space="preserve">
+    <value>מושבתות</value>
+  </data>
+  <data name="ForcedLabel.Text" xml:space="preserve">
+    <value>נאכפות</value>
+  </data>
+  <data name="SystemMitigationDetailsHeading.Text" xml:space="preserve">
+    <value>פרטי הגנות המערכת</value>
+  </data>
+  <data name="DownloadWindowsISOLink.Content" xml:space="preserve">
+    <value>הורד קובצי ISO של Windows</value>
+  </data>
+  <data name="BootPartitionLabel.Text" xml:space="preserve">
+    <value>מחיצת BOOT (מינימום 2 GB, מקסימום 32 GB)</value>
+  </data>
+  <data name="DataPartitionLabel.Text" xml:space="preserve">
+    <value>מחיצת DATA (מינימום 10 GB)</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Header" xml:space="preserve">
+    <value>שאילתות DNS מפורטות</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Description" xml:space="preserve">
+    <value>הצגת זמן השאילתה, הסוג, התחום, הלקוח, משך זיהוי השם והספירה המצטברת.</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.AutomationProperties.Name" xml:space="preserve">
+    <value>שאילתות DNS מפורטות</value>
+  </data>
+  <data name="DNSOpenEdgeManagementButton.Content" xml:space="preserve">
+    <value>פתח את ניהול Edge</value>
+  </data>
+  <data name="DNSOverHttpsHeading.Text" xml:space="preserve">
+    <value>DNS באמצעות HTTPS</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>מחק תעודה</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.AutomationProperties.Name" xml:space="preserve">
+    <value>מחק תעודה</value>
+  </data>
+  <data name="DNSLiveUpdateCheckBox.Content" xml:space="preserve">
+    <value>עדכון בזמן אמת</value>
+  </data>
+  <data name="DNSDomainTotalsButton.Content" xml:space="preserve">
+    <value>סיכומים לפי תחום</value>
+  </data>
+  <data name="DNSDomainTotalsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>מעבר בין שאילתות בודדות לספירה מצטברת לפי תחום</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.Header" xml:space="preserve">
+    <value>מספר השאילתות המרבי לשמירה</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.AutomationProperties.Name" xml:space="preserve">
+    <value>מספר השאילתות המרבי לשמירה, מ־1 עד 500000</value>
+  </data>
+  <data name="DNSQueryLimitDescription.Text" xml:space="preserve">
+    <value>ברירת מחדל: 50,000. מקסימום: 500,000. המגבלה נשמרת בקובץ JSON זה. שרת פעיל מחיל את השינויים מיד. הקטנת המגבלה מסירה את הרשומות הישנות ביותר.</value>
+  </data>
+  <data name="DNSIndividualQueriesList.AutomationProperties.Name" xml:space="preserve">
+    <value>שאילתות DNS בודדות</value>
+  </data>
+  <data name="TimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>שעה</value>
+  </data>
+  <data name="DomainColumnHeaderBtn.Content" xml:space="preserve">
+    <value>תחום</value>
+  </data>
+  <data name="ClientColumnHeaderBtn.Content" xml:space="preserve">
+    <value>לקוח</value>
+  </data>
+  <data name="ResolutionTimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>משך זיהוי השם</value>
+  </data>
+  <data name="DNSDomainTotalsList.AutomationProperties.Name" xml:space="preserve">
+    <value>ספירת שאילתות DNS מצטברת לפי תחום</value>
+  </data>
+  <data name="CountColumnHeaderBtn.Content" xml:space="preserve">
+    <value>מספר</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.Label" xml:space="preserve">
+    <value>לכידת מדיה</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>פתח דף אינטרנט והוסף את הסרטונים שהוא מנגן לרשימת ההורדות</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.AutomationProperties.Name" xml:space="preserve">
+    <value>לכידת מדיה</value>
+  </data>
+  <data name="DateAddedMenuFlyoutItem.Text" xml:space="preserve">
+    <value>תאריך הוספה</value>
+  </data>
+  <data name="SelectAllDownloadsButton.Label" xml:space="preserve">
+    <value>בחר הכול</value>
+  </data>
+  <data name="SelectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>בחר את כל ההורדות</value>
+  </data>
+  <data name="SelectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>בחר את כל ההורדות</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.Label" xml:space="preserve">
+    <value>בטל בחירת הכול</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>בטל את הבחירה בכל ההורדות</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>בטל את הבחירה בכל ההורדות</value>
+  </data>
+  <data name="DownloadPreviewHint.Text" xml:space="preserve">
+    <value>רחף לתצוגה מקדימה</value>
+  </data>
+  <data name="OpenSavedFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>פתח את תיקיית השמירה</value>
+  </data>
+  <data name="MoreActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>פעולות נוספות</value>
+  </data>
+  <data name="OpenText.Text" xml:space="preserve">
+    <value>פתח</value>
+  </data>
+  <data name="DeleteFileMenuFlyoutItem.Text" xml:space="preserve">
+    <value>מחק קובץ</value>
+  </data>
+  <data name="CopyDownloadLinkMenuFlyoutItem.Text" xml:space="preserve">
+    <value>העתק קישור להורדה</value>
+  </data>
+  <data name="GetHashMenuFlyoutSubItem.Text" xml:space="preserve">
+    <value>חשב ערך גיבוב</value>
+  </data>
+  <data name="RemoveDownloadMenuFlyoutItem.Text" xml:space="preserve">
+    <value>הסר פריט מהרשימה</value>
+  </data>
+  <data name="DuplicateFinderTotalLabel.Text" xml:space="preserve">
+    <value>סה״כ:</value>
+  </data>
+  <data name="DuplicatesLabel.Text" xml:space="preserve">
+    <value>כפילויות:</value>
+  </data>
+  <data name="SimilarityThresholdLabel.Text" xml:space="preserve">
+    <value>סף דמיון (%)</value>
+  </data>
+  <data name="KeepOriginalLabel.Text" xml:space="preserve">
+    <value>מקור לשמירה:</value>
+  </data>
+  <data name="OriginalKeptLabel.Text" xml:space="preserve">
+    <value>מקור (יישמר)</value>
+  </data>
+  <data name="DuplicatesToDeleteLabel.Text" xml:space="preserve">
+    <value>כפילויות (יימחקו)</value>
+  </data>
+  <data name="NoResultsYetText.Text" xml:space="preserve">
+    <value>עדיין אין תוצאות</value>
+  </data>
+  <data name="StartText.Text" xml:space="preserve">
+    <value>הפעלה</value>
+  </data>
+  <data name="ImagePreviewHeader.Text" xml:space="preserve">
+    <value>תצוגה מקדימה של תמונה</value>
+  </data>
+  <data name="NoPhotoLoadedText.Text" xml:space="preserve">
+    <value>לא נטענה תמונה</value>
+  </data>
+  <data name="PhotoDropHint.Text" xml:space="preserve">
+    <value>גרור ושחרר כאן תמונת JPG או PNG (אפשרי רק כשהיישום פועל ללא הרשאות מוגברות), או בחר תמונה באמצעות הלחצן „עיון”.</value>
+  </data>
+  <data name="VaultTokensTab.Text" xml:space="preserve">
+    <value>אסימונים</value>
+  </data>
+  <data name="VaultSilosTab.Text" xml:space="preserve">
+    <value>מכלים</value>
+  </data>
+  <data name="ManagePasskeysMenuFlyoutItem.Text" xml:space="preserve">
+    <value>נהל מפתחות גישה</value>
+  </data>
+  <data name="SelectQRImagesText.Text" xml:space="preserve">
+    <value>בחר תמונות של קודי QR</value>
+  </data>
+  <data name="CaptureFromScreenMenuFlyoutItem.Text" xml:space="preserve">
+    <value>לכידה מהמסך</value>
+  </data>
+  <data name="SelectScreenAreaMenuFlyoutItem.Text" xml:space="preserve">
+    <value>בחר אזור במסך</value>
+  </data>
+  <data name="UnlockVaultWithPasskeyButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>פתח את הכספת באמצעות אחד ממפתחות הגישה הרשומים שלה</value>
+  </data>
+  <data name="UnlockWithPasskeyText.Text" xml:space="preserve">
+    <value>פתח באמצעות מפתח גישה</value>
+  </data>
+  <data name="CancelText.Text" xml:space="preserve">
+    <value>ביטול</value>
+  </data>
+  <data name="NewSiloText.Text" xml:space="preserve">
+    <value>מכל חדש</value>
+  </data>
+  <data name="OpenExistingSiloText.Text" xml:space="preserve">
+    <value>פתח מכל קיים</value>
+  </data>
+  <data name="LockAllSilosText.Text" xml:space="preserve">
+    <value>נעל את כל המכלים</value>
+  </data>
+  <data name="SettingsText.Text" xml:space="preserve">
+    <value>הגדרות</value>
+  </data>
+  <data name="DeleteSiloOriginalsToggle.Header" xml:space="preserve">
+    <value>מחק את הקבצים המקוריים לאחר הוספתם למכל</value>
+  </data>
+  <data name="DeleteSiloOriginalsDescription.Text" xml:space="preserve">
+    <value>קובצי המקור יימחקו רק לאחר שכל הקבצים נכתבו בהצלחה למכל. גם תיקיות שיתרוקנו יימחקו. המחיקה אינה מוחקת את הנתונים מהדיסק באופן מאובטח.</value>
+  </data>
+  <data name="RemoveSiloDriveSetupText.Text" xml:space="preserve">
+    <value>הסר את הגדרת כונני המכלים</value>
+  </data>
+  <data name="RemoveSiloDriveSetupDescription.Text" xml:space="preserve">
+    <value>מסיר מהמחשב את מה שנוסף בהגדרה הראשונית של כונני המכלים. פתיחת מכל ככונן תבצע שוב את ההגדרה.</value>
+  </data>
+  <data name="SiloDriveSelfTestText.Text" xml:space="preserve">
+    <value>הפעל בדיקה עצמית של כונני מכלים</value>
+  </data>
+  <data name="SiloDriveSelfTestDescription.Text" xml:space="preserve">
+    <value>בודק כיצד כונני מכלים מאחסנים קבצים באמצעות מכלים זמניים שנמחקים לאחר מכן, וכותב את הדוח לקובץ SiloDriveSelfTest.txt בשולחן העבודה.</value>
+  </data>
+  <data name="SiloActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>פעולות במכל</value>
+  </data>
+  <data name="LockText.Text" xml:space="preserve">
+    <value>נעל</value>
+  </data>
+  <data name="OpenAsDriveText.Text" xml:space="preserve">
+    <value>פתח ככונן</value>
+  </data>
+  <data name="OpenDriveInExplorerText.Text" xml:space="preserve">
+    <value>פתח כונן בסייר הקבצים</value>
+  </data>
+  <data name="CloseDriveText.Text" xml:space="preserve">
+    <value>סגור כונן</value>
+  </data>
+  <data name="RenameText.Text" xml:space="preserve">
+    <value>שנה שם</value>
+  </data>
+  <data name="ResizeText.Text" xml:space="preserve">
+    <value>שנה גודל</value>
+  </data>
+  <data name="ChangePasswordText.Text" xml:space="preserve">
+    <value>שנה סיסמה</value>
+  </data>
+  <data name="ShowInExplorerText.Text" xml:space="preserve">
+    <value>הצג בסייר הקבצים</value>
+  </data>
+  <data name="RemoveFromListText.Text" xml:space="preserve">
+    <value>הסר מהרשימה</value>
+  </data>
+  <data name="DeleteSiloText.Text" xml:space="preserve">
+    <value>מחק מכל</value>
+  </data>
+  <data name="NoSilosText.Text" xml:space="preserve">
+    <value>עדיין אין מכלים</value>
+  </data>
+  <data name="NewSiloHint.Text" xml:space="preserve">
+    <value>מכל הוא קובץ מוצפן עם הסיומת ‎.HSSEncryptedSilo. צור מכל חדש או פתח מכל קיים.</value>
+  </data>
+  <data name="BackToSilosButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>חזרה לרשימת המכלים</value>
+  </data>
+  <data name="SiloParentFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>עלה לתיקיית האב בתוך מכל זה (Backspace)</value>
+  </data>
+  <data name="AddFilesText.Text" xml:space="preserve">
+    <value>הוסף קבצים</value>
+  </data>
+  <data name="AddFoldersText.Text" xml:space="preserve">
+    <value>הוסף תיקיות</value>
+  </data>
+  <data name="NewFolderText.Text" xml:space="preserve">
+    <value>תיקייה חדשה</value>
+  </data>
+  <data name="ExtractSelectedText.Text" xml:space="preserve">
+    <value>חלץ את הפריטים שנבחרו</value>
+  </data>
+  <data name="ExtractEverythingText.Text" xml:space="preserve">
+    <value>חלץ הכול</value>
+  </data>
+  <data name="OpenAsTextLabel.Text" xml:space="preserve">
+    <value>פתח כטקסט</value>
+  </data>
+  <data name="SiloText.Text" xml:space="preserve">
+    <value>מכל</value>
+  </data>
+  <data name="RenameSiloText.Text" xml:space="preserve">
+    <value>שנה את שם המכל</value>
+  </data>
+  <data name="SortDropDownButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>מיון</value>
+  </data>
+  <data name="DateModifiedText.Text" xml:space="preserve">
+    <value>תאריך שינוי</value>
+  </data>
+  <data name="SortAscendingText.Text" xml:space="preserve">
+    <value>סדר עולה</value>
+  </data>
+  <data name="SortDescendingText.Text" xml:space="preserve">
+    <value>סדר יורד</value>
+  </data>
+  <data name="ShowAsListButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>הצג כרשימה</value>
+  </data>
+  <data name="ShowAsGridButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>הצג כרשת</value>
+  </data>
+  <data name="MoveUpOneLevelText.Text" xml:space="preserve">
+    <value>העבר רמה אחת למעלה</value>
+  </data>
+  <data name="EmptyFolderText.Text" xml:space="preserve">
+    <value>תיקייה זו ריקה</value>
+  </data>
+  <data name="SiloDropFilesHint.Text" xml:space="preserve">
+    <value>גרור ושחרר כאן קבצים ותיקיות (אפשרי רק כשהיישום פועל ללא הרשאות מוגברות), או השתמש בלחצן „הוסף קבצים”.</value>
+  </data>
+  <data name="FileHandleHeading.Text" xml:space="preserve">
+    <value>מזהה ייחודי</value>
+  </data>
+  <data name="SidebarSplitView.AutomationProperties.LocalizedLandmarkType" xml:space="preserve">
+    <value>סרגל צד</value>
+  </data>
+  <data name="PowerModeLabel.Text" xml:space="preserve">
+    <value>מצב צריכת חשמל</value>
+  </data>
+  <data name="LiveGraphsWindow.Title" xml:space="preserve">
+    <value>מידע על המערכת בזמן אמת</value>
+  </data>
+  <data name="TesseractBackgroundItem.Content" xml:space="preserve">
+    <value>טסרקט</value>
+  </data>
+  <data name="BlackHoleBackgroundItem.Content" xml:space="preserve">
+    <value>חור שחור</value>
+  </data>
+  <data name="BackgroundPresetComboBox.Header" xml:space="preserve">
+    <value>הגדרה קבועה מראש לטסרקט</value>
+  </data>
+  <data name="GreenPresetItem.Content" xml:space="preserve">
+    <value>ירוק</value>
+  </data>
+  <data name="BlueWhitePresetItem.Content" xml:space="preserve">
+    <value>כחול / לבן</value>
+  </data>
+  <data name="ChartAnimationsToggle.Header" xml:space="preserve">
+    <value>הנפשות תרשימים</value>
+  </data>
+  <data name="PopOutChartButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>לחץ או הקש כדי לפתוח בחלון נפרד</value>
+  </data>
+  <data name="AppRamLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>זיכרון RAM של היישום</value>
+  </data>
+  <data name="MemoryUtilizationLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>ניצול זיכרון</value>
+  </data>
+  <data name="StorageTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>טמפרטורת אחסון</value>
+  </data>
+  <data name="CpuTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>טמפרטורת המעבד</value>
+  </data>
+  <data name="CpuUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>שימוש במעבד</value>
+  </data>
+  <data name="DiskActivityLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>כתיבה</value>
+  </data>
+  <data name="DiskActivityLiveGraph.SecondarySeriesName" xml:space="preserve">
+    <value>קריאה</value>
+  </data>
+  <data name="NetworkUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>שימוש ברשת</value>
+  </data>
+  <data name="TotalSystemPowerTitle.Text" xml:space="preserve">
+    <value>הספק כולל של המערכת</value>
+  </data>
+  <data name="TotalSystemPowerLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>הספק כולל של המערכת</value>
+  </data>
+  <data name="BatteryDischargeTitle.Text" xml:space="preserve">
+    <value>פריקת סוללה</value>
+  </data>
+  <data name="BatteryDischargeLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>פריקת סוללה</value>
+  </data>
+  <data name="WifiInterfaceLabel.Text" xml:space="preserve">
+    <value>ממשק</value>
+  </data>
+  <data name="StateLabel.Text" xml:space="preserve">
+    <value>מצב</value>
+  </data>
+  <data name="WifiAuthLabel.Text" xml:space="preserve">
+    <value>אימות</value>
+  </data>
+  <data name="WifiEncryptionLabel.Text" xml:space="preserve">
+    <value>הצפנה</value>
+  </data>
+  <data name="WifiConnectionLabel.Text" xml:space="preserve">
+    <value>חיבור</value>
+  </data>
+  <data name="WifiSharedKeyLabel.Text" xml:space="preserve">
+    <value>מפתח משותף</value>
+  </data>
+  <data name="OrientationPitchLabel.Text" xml:space="preserve">
+    <value>עלרוד</value>
+  </data>
+  <data name="OrientationRollLabel.Text" xml:space="preserve">
+    <value>גלגול</value>
+  </data>
+  <data name="OrientationYawLabel.Text" xml:space="preserve">
+    <value>סבסוב</value>
+  </data>
+  <data name="OrientationLabel.Text" xml:space="preserve">
+    <value>כיוון</value>
+  </data>
+  <data name="GyroscopeLabel.Text" xml:space="preserve">
+    <value>גירוסקופ</value>
+  </data>
+  <data name="CompassHeadingLabel.Text" xml:space="preserve">
+    <value>אזימוט</value>
+  </data>
+  <data name="MagneticNorthLabel.Text" xml:space="preserve">
+    <value>צפון מגנטי</value>
+  </data>
+  <data name="TrueNorthLabel.Text" xml:space="preserve">
+    <value>צפון אמיתי</value>
+  </data>
+  <data name="CompassAccuracyLabel.Text" xml:space="preserve">
+    <value>דיוק</value>
+  </data>
+  <data name="NoteLabel.Text" xml:space="preserve">
+    <value>הערה</value>
+  </data>
+  <data name="LightRatingLabel.Text" xml:space="preserve">
+    <value>דירוג</value>
+  </data>
+  <data name="SensorSessionLabel.Text" xml:space="preserve">
+    <value>הפעלה</value>
+  </data>
+  <data name="LightMeaningLabel.Text" xml:space="preserve">
+    <value>משמעות</value>
+  </data>
+  <data name="QuickActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>פעולות מהירות</value>
+  </data>
+  <data name="DisplayedCountText.Text" xml:space="preserve">
+    <value> | מוצגים: </value>
+  </data>
+  <data name="SelectPoliciesCountText.Text" xml:space="preserve">
+    <value>בחר פריטי מדיניות (</value>
+  </data>
+  <data name="DeleteAllButton.Content" xml:space="preserve">
+    <value>מחק הכול</value>
+  </data>
+  <data name="UsersHeader.Text" xml:space="preserve">
+    <value>משתמשים</value>
+  </data>
+  <data name="ManagedDevicesHeader.Text" xml:space="preserve">
+    <value>מכשירים מנוהלים</value>
+  </data>
+  <data name="RemoveAssignmentText.Text" xml:space="preserve">
+    <value>הסר הקצאה</value>
+  </data>
+  <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>חזרה</value>
+  </data>
+  <data name="PlatformLabel.Text" xml:space="preserve">
+    <value>פלטפורמה: </value>
+  </data>
+  <data name="TechnologiesLabel.Text" xml:space="preserve">
+    <value>טכנולוגיות: </value>
+  </data>
+  <data name="SettingsCountLabel.Text" xml:space="preserve">
+    <value>הגדרות: </value>
+  </data>
+  <data name="PolicyIdLabel.Text" xml:space="preserve">
+    <value>מזהה מדיניות: </value>
+  </data>
+  <data name="RemoveAllAssignmentsButton.Content" xml:space="preserve">
+    <value>הסר את כל ההקצאות</value>
+  </data>
+  <data name="AddAssignmentButton.Content" xml:space="preserve">
+    <value>הוסף הקצאה</value>
+  </data>
+  <data name="AllUsersText.Text" xml:space="preserve">
+    <value>כל המשתמשים</value>
+  </data>
+  <data name="AllDevicesText.Text" xml:space="preserve">
+    <value>כל המכשירים</value>
+  </data>
+  <data name="AssignmentTargetsLabel.Text" xml:space="preserve">
+    <value>יעדי הקצאה: </value>
+  </data>
+  <data name="AssignmentTargetHeader.Text" xml:space="preserve">
+    <value>יעד הקצאה</value>
+  </data>
+  <data name="AssignmentDetailsHeader.Text" xml:space="preserve">
+    <value>פרטי הקצאה</value>
+  </data>
+  <data name="OpenUrlButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>פתח כתובת URL</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.Text" xml:space="preserve">
+    <value>התאמה מדויקת</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
+    <value>סקור וערוך קובץ גיבוי של מצב המערכת שנוצר בעבר ושמור בו את השינויים בלי להחיל אותם על המערכת.</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
+    <value>סקור וערוך קובץ גיבוי של מצב המערכת שנוצר בעבר ושמור בו את השינויים בלי להחיל אותם על המערכת.</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>ביטול</value>
+  </data>
+  <data name="VerificationResultsHeader.Text" xml:space="preserve">
+    <value>תוצאות האימות</value>
+  </data>
+  <data name="VerificationTotalItemsLabel.Text" xml:space="preserve">
+    <value>סך כל הפריטים:</value>
+  </data>
+  <data name="CompliantLabel.Text" xml:space="preserve">
+    <value>תואמים:</value>
+  </data>
+  <data name="NonCompliantLabel.Text" xml:space="preserve">
+    <value>לא תואמים:</value>
+  </data>
+  <data name="ComplianceScoreLabel.Text" xml:space="preserve">
+    <value>ציון תאימות</value>
+  </data>
+  <data name="AwesomeButton.Content" xml:space="preserve">
+    <value>מעולה!</value>
+  </data>
+  <data name="StateFieldLabel.Text" xml:space="preserve">
+    <value>מצב:</value>
+  </data>
+  <data name="NotConfiguredItem.Content" xml:space="preserve">
+    <value>לא הוגדר</value>
+  </data>
+  <data name="BlockItem.Content" xml:space="preserve">
+    <value>חסום</value>
+  </data>
+  <data name="AuditItem.Content" xml:space="preserve">
+    <value>ביקורת</value>
+  </data>
+  <data name="WarnItem.Content" xml:space="preserve">
+    <value>הזהר</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.Content" xml:space="preserve">
+    <value>כלול שרשראות לא חוקיות</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>כלול אישורים כאשר ל־Windows אין אפשרות לבנות שרשרת מלאה ותקפה שהמערכת נותנת בה אמון.</value>
+  </data>
+  <data name="PKCS7MessageLabel.Text" xml:space="preserve">
+    <value>הודעת PKCS7:</value>
+  </data>
+  <data name="CertificateContentTypeLabel.Text" xml:space="preserve">
+    <value>  סוג תוכן: '1.3.6.1.4.1.311.10.1' רשימת אישורים מהימנים</value>
+  </data>
+  <data name="CertificateTrustListLabel.Text" xml:space="preserve">
+    <value>רשימת אישורים מהימנים:</value>
+  </data>
+  <data name="CertificateVersionLabel.Text" xml:space="preserve">
+    <value>גרסה:</value>
+  </data>
+  <data name="CertificateUsageEntriesLabel.Text" xml:space="preserve">
+    <value>ערכי שימוש:</value>
+  </data>
+  <data name="CertificateUsageLabel.Text" xml:space="preserve">
+    <value>שימוש:</value>
+  </data>
+  <data name="CertificateSequenceNumberLabel.Text" xml:space="preserve">
+    <value>מספר רצף:</value>
+  </data>
+  <data name="CertificateThisUpdateLabel.Text" xml:space="preserve">
+    <value>עדכון נוכחי:</value>
+  </data>
+  <data name="CertificateNextUpdateLabel.Text" xml:space="preserve">
+    <value>העדכון הבא:</value>
+  </data>
+  <data name="CertificateSubjectAlgorithmLabel.Text" xml:space="preserve">
+    <value>אלגוריתם הנושא:</value>
+  </data>
+  <data name="CertificateAlgorithmOidLabel.Text" xml:space="preserve">
+    <value>מזהה אובייקט האלגוריתם:</value>
+  </data>
+  <data name="CertificateAlgorithmParametersLabel.Text" xml:space="preserve">
+    <value>פרמטרים של האלגוריתם:</value>
+  </data>
+  <data name="CTLEntriesLabel.Text" xml:space="preserve">
+    <value>ערכי CTL:</value>
+  </data>
+  <data name="IPv4SourceLink.Content" xml:space="preserve">
+    <value>מקור IPv4</value>
+  </data>
+  <data name="IPv6SourceLink.Content" xml:space="preserve">
+    <value>מקור IPv6</value>
+  </data>
+  <data name="EdgeManagementTab.Header" xml:space="preserve">
+    <value>ניהול</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Header" xml:space="preserve">
+    <value>ניהול מדיניות DNS באמצעות HTTPS</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Description" xml:space="preserve">
+    <value>„רענן” ממלא את הפקדים שלהלן לפי המדיניות הנוכחית של המחשב ודורס שינויים שלא נשמרו. „החל” שומר את המצב שנבחר ואת תבניות פותר השמות.</value>
+  </data>
+  <data name="EdgeDnsModeCard.Header" xml:space="preserve">
+    <value>מצב DNS באמצעות HTTPS</value>
+  </data>
+  <data name="EdgeDnsModeCard.Description" xml:space="preserve">
+    <value>המצב automatic מאפשר חזרה לחיבור לא מאובטח. המצב secure דורש תבנית לפותר השמות וזיהוי שמות DNS ייכשל אם תתרחש שגיאת DoH. המצב off משבית את DoH.</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Header" xml:space="preserve">
+    <value>תבניות לפותר שמות DNS באמצעות HTTPS</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Description" xml:space="preserve">
+    <value>הזן תבנית URI אחת או יותר של HTTPS והפרד ביניהן ברווחים או במעברי שורה. אם יש משתנה dns, נעשה שימוש ב־GET, אחרת Edge משתמש ב־POST. השארת השדה ריק מסירה את מדיניות התבניות ואינה מותרת במצב secure.</value>
+  </data>
+  <data name="EnableText.Text" xml:space="preserve">
+    <value>הפעל</value>
+  </data>
+  <data name="DisableText.Text" xml:space="preserve">
+    <value>השבת</value>
+  </data>
+  <data name="DescriptionFieldLabel.Text" xml:space="preserve">
+    <value>תיאור:</value>
+  </data>
+  <data name="FilterByStatusText.Text" xml:space="preserve">
+    <value>סנן לפי מצב</value>
+  </data>
+  <data name="NotPresentStateText.Text" xml:space="preserve">
+    <value>לא קיים</value>
+  </data>
+  <data name="UninstallPendingStateText.Text" xml:space="preserve">
+    <value>ממתין להסרה</value>
+  </data>
+  <data name="StagedStateText.Text" xml:space="preserve">
+    <value>מוכן להתקנה</value>
+  </data>
+  <data name="RemovedStateText.Text" xml:space="preserve">
+    <value>הוסר</value>
+  </data>
+  <data name="InstallPendingStateText.Text" xml:space="preserve">
+    <value>ממתין להתקנה</value>
+  </data>
+  <data name="SupersededStateText.Text" xml:space="preserve">
+    <value>הוחלף</value>
+  </data>
+  <data name="PartiallyInstalledStateText.Text" xml:space="preserve">
+    <value>מותקן חלקית</value>
+  </data>
+  <data name="NotAvailableOnSystemText.Text" xml:space="preserve">
+    <value>לא זמין במערכת</value>
+  </data>
+  <data name="SelectionText.Text" xml:space="preserve">
+    <value>בחירה</value>
+  </data>
+  <data name="ClearUpdatesButton.Content" xml:space="preserve">
+    <value>נקה</value>
+  </data>
+  <data name="UpdateChangedLabel.Text" xml:space="preserve">
+    <value>מועד שינוי:</value>
+  </data>
+  <data name="UpdateRequiresRebootLabel.Text" xml:space="preserve">
+    <value>נדרשת הפעלה מחדש:</value>
+  </data>
+  <data name="UpdateOverviewHeading.Text" xml:space="preserve">
+    <value>סקירה כללית</value>
+  </data>
+  <data name="UpdatePriorityLabel.Text" xml:space="preserve">
+    <value>עדיפות</value>
+  </data>
+  <data name="UpdateMinSizeLabel.Text" xml:space="preserve">
+    <value>גודל מזערי</value>
+  </data>
+  <data name="UpdateMaxSizeLabel.Text" xml:space="preserve">
+    <value>גודל מרבי</value>
+  </data>
+  <data name="UpdateDeadlineLabel.Text" xml:space="preserve">
+    <value>מועד אחרון</value>
+  </data>
+  <data name="UpdateMandatoryLabel.Text" xml:space="preserve">
+    <value>חובה</value>
+  </data>
+  <data name="UpdateBetaLabel.Text" xml:space="preserve">
+    <value>גרסת בטא</value>
+  </data>
+  <data name="UpdateBrowseOnlyLabel.Text" xml:space="preserve">
+    <value>עיון בלבד</value>
+  </data>
+  <data name="UpdateEulaAcceptedLabel.Text" xml:space="preserve">
+    <value>הסכם הרישיון למשתמש קצה אושר</value>
+  </data>
+  <data name="UpdateRequiresSourceLabel.Text" xml:space="preserve">
+    <value>נדרש מקור</value>
+  </data>
+  <data name="UpdateAutoSelectLabel.Text" xml:space="preserve">
+    <value>בחר אוטומטית</value>
+  </data>
+  <data name="UpdateSeverityLabel.Text" xml:space="preserve">
+    <value>חומרה</value>
+  </data>
+  <data name="UpdateRevisionLabel.Text" xml:space="preserve">
+    <value>מהדורה</value>
+  </data>
+  <data name="UpdateUninstallableLabel.Text" xml:space="preserve">
+    <value>ניתן להסרה</value>
+  </data>
+  <data name="UpdateRecommendedCpuLabel.Text" xml:space="preserve">
+    <value>מעבד מומלץ</value>
+  </data>
+  <data name="UpdateRecommendedMemoryLabel.Text" xml:space="preserve">
+    <value>זיכרון מומלץ</value>
+  </data>
+  <data name="UpdateRecommendedDiskLabel.Text" xml:space="preserve">
+    <value>שטח דיסק מומלץ</value>
+  </data>
+  <data name="UpdateAutoDownloadLabel.Text" xml:space="preserve">
+    <value>הורדה אוטומטית</value>
+  </data>
+  <data name="UpdateAutoSelectionLabel.Text" xml:space="preserve">
+    <value>בחירה אוטומטית</value>
+  </data>
+  <data name="UpdateIdLabel.Text" xml:space="preserve">
+    <value>מזהה עדכון</value>
+  </data>
+  <data name="UpdateSupportUrlLabel.Text" xml:space="preserve">
+    <value>כתובת URL לתמיכה</value>
+  </data>
+  <data name="UpdateClassificationHeading.Text" xml:space="preserve">
+    <value>סיווג ותוכן</value>
+  </data>
+  <data name="UpdateBulletinsLabel.Text" xml:space="preserve">
+    <value>עלוני מידע</value>
+  </data>
+  <data name="UpdateLanguagesLabel.Text" xml:space="preserve">
+    <value>שפות</value>
+  </data>
+  <data name="UpdateSupersededIdsLabel.Text" xml:space="preserve">
+    <value>מזהי עדכונים שהוחלפו</value>
+  </data>
+  <data name="UpdateMoreInfoUrlsLabel.Text" xml:space="preserve">
+    <value>כתובות URL למידע נוסף</value>
+  </data>
+  <data name="UpdateCategoriesLabel.Text" xml:space="preserve">
+    <value>קטגוריות</value>
+  </data>
+  <data name="UpdateBundledUpdatesLabel.Text" xml:space="preserve">
+    <value>עדכונים בחבילה</value>
+  </data>
+  <data name="UpdateDownloadContentsLabel.Text" xml:space="preserve">
+    <value>תוכן ההורדה</value>
+  </data>
+  <data name="UpdateHandlerIdLabel.Text" xml:space="preserve">
+    <value>מזהה המטפל</value>
+  </data>
+  <data name="UpdateReleaseNotesLabel.Text" xml:space="preserve">
+    <value>הערות מוצר</value>
+  </data>
+  <data name="UpdateUninstallNotesLabel.Text" xml:space="preserve">
+    <value>הערות להסרה</value>
+  </data>
+  <data name="UpdateUninstallStepsLabel.Text" xml:space="preserve">
+    <value>שלבי ההסרה</value>
+  </data>
+  <data name="UpdateEulaTextLabel.Text" xml:space="preserve">
+    <value>נוסח הסכם הרישיון למשתמש קצה</value>
+  </data>
+  <data name="UpdateDriverDetailsLabel.Text" xml:space="preserve">
+    <value>פרטי מנהל התקן</value>
+  </data>
+  <data name="UpdateBehaviorHeading.Text" xml:space="preserve">
+    <value>התנהגות ותיאור</value>
+  </data>
+  <data name="UpdateInstallBehaviorLabel.Text" xml:space="preserve">
+    <value>התנהגות בהתקנה</value>
+  </data>
+  <data name="UpdateUninstallBehaviorLabel.Text" xml:space="preserve">
+    <value>התנהגות בהסרה</value>
+  </data>
+  <data name="NoUpdatesLoadedText.Text" xml:space="preserve">
+    <value>לא נטענו עדכונים</value>
+  </data>
+  <data name="RetrieveUpdatesHint.Text" xml:space="preserve">
+    <value>לחץ על „אחזר עדכונים” כדי לקבל את עדכוני Windows הזמינים.</value>
+  </data>
+  <data name="ChangeLocationText.Text" xml:space="preserve">
+    <value>שנה מיקום</value>
+  </data>
+  <data name="RestoreDefaultText.Text" xml:space="preserve">
+    <value>שחזר ברירת מחדל</value>
+  </data>
+  <data name="SandboxRamNumberBox.Header" xml:space="preserve">
+    <value>זיכרון RAM מותאם אישית (MB)</value>
+  </data>
+  <data name="SandboxDisableInternetText.Text" xml:space="preserve">
+    <value>השבת גישה לאינטרנט</value>
+  </data>
+  <data name="SandboxDisableInternetDescription.Text" xml:space="preserve">
+    <value>משבית את חיבור הרשת בארגז החול כדי לצמצם את שטח התקיפה שלו.</value>
+  </data>
+  <data name="SandboxVGpuText.Text" xml:space="preserve">
+    <value>הפעל vGPU</value>
+  </data>
+  <data name="SandboxVGpuDescription.Text" xml:space="preserve">
+    <value>מאפשר לשתף את המעבד הגרפי עם ארגז החול. כשהאפשרות מושבתת, Windows Sandbox משתמש בעיבוד גרפי באמצעות תוכנה.</value>
+  </data>
+  <data name="SandboxClipboardText.Text" xml:space="preserve">
+    <value>הפעל ניתוב מחדש של הלוח</value>
+  </data>
+  <data name="SandboxClipboardDescription.Text" xml:space="preserve">
+    <value>משתף את הלוח של המחשב המארח עם ארגז החול כדי שיהיה אפשר להדביק טקסט וקבצים בשני הכיוונים.</value>
+  </data>
+  <data name="SandboxAudioInputText.Text" xml:space="preserve">
+    <value>הפעל קלט שמע</value>
+  </data>
+  <data name="SandboxAudioInputDescription.Text" xml:space="preserve">
+    <value>משתף את קלט המיקרופון של המחשב המארח עם ארגז החול עבור יישומים הזקוקים להקלטת שמע.</value>
+  </data>
+  <data name="SandboxVideoInputText.Text" xml:space="preserve">
+    <value>הפעל קלט וידאו</value>
+  </data>
+  <data name="SandboxVideoInputDescription.Text" xml:space="preserve">
+    <value>משתף את מצלמת האינטרנט של המחשב המארח עם ארגז החול עבור יישומים הזקוקים לקלט וידאו.</value>
+  </data>
+  <data name="SandboxPrinterText.Text" xml:space="preserve">
+    <value>הפעל ניתוב מחדש של מדפסות</value>
+  </data>
+  <data name="SandboxPrinterDescription.Text" xml:space="preserve">
+    <value>משתף את מדפסות המחשב המארח עם ארגז החול כדי שהיישומים הפועלים בו יוכלו לראות אותן.</value>
+  </data>
+  <data name="SandboxProtectedClientText.Text" xml:space="preserve">
+    <value>הפעל מצב לקוח מוגן</value>
+  </data>
+  <data name="SandboxProtectedClientDescription.Text" xml:space="preserve">
+    <value>מפעיל את Windows Sandbox עם הגדרות אבטחה מוגברות בהפעלת RDP באמצעות בידוד AppContainer.</value>
+  </data>
+  <data name="SandboxExecutableComboBox.PlaceholderText" xml:space="preserve">
+    <value>בחר את קובץ ההפעלה הראשי בתיקייה שנבחרה.</value>
+  </data>
+  <data name="SandboxReadOnlyFolderToggle.Header" xml:space="preserve">
+    <value>מפה את התיקייה שנבחרה במחשב המארח לקריאה בלבד</value>
+  </data>
+  <data name="SandboxAutoLaunchToggle.Header" xml:space="preserve">
+    <value>הפעל אוטומטית את התוכנית שנבחרה עם הפעלת ארגז החול</value>
+  </data>
+  <data name="SandboxPowerShellHeading.Text" xml:space="preserve">
+    <value>קוד PowerShell מותאם אישית להפעלה</value>
+  </data>
+  <data name="SandboxPowerShellDescription.Text" xml:space="preserve">
+    <value>אפשר להפעיל קוד PowerShell מותאם אישית עם הפעלת ארגז החול. אם תוכנית ממופה מוגדרת להפעלה אוטומטית, בחר אם להפעיל את הקוד לפניה או אחריה.</value>
+  </data>
+  <data name="SandboxPowerShellToggle.Header" xml:space="preserve">
+    <value>הפעל קוד PowerShell מותאם אישית עם הפעלת ארגז החול</value>
+  </data>
+  <data name="SandboxNameLabel.Text" xml:space="preserve">
+    <value>שם ארגז החול</value>
+  </data>
+  <data name="SandboxMappedProgramLabel.Text" xml:space="preserve">
+    <value>תוכנית ממופה</value>
+  </data>
+  <data name="SandboxPowerShellLabel.Text" xml:space="preserve">
+    <value>PowerShell מותאם אישית</value>
+  </data>
+  <data name="DateLabel.Text" xml:space="preserve">
+    <value>תאריך</value>
+  </data>
+  <data name="SortByLabel.Text" xml:space="preserve">
+    <value>מיין לפי:</value>
+  </data>
+  <data name="ServiceStateSortItem.Content" xml:space="preserve">
+    <value>מצב</value>
+  </data>
+  <data name="ServiceStartTypeSortItem.Content" xml:space="preserve">
+    <value>סוג הפעלה</value>
+  </data>
+  <data name="ToggleSortOrderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>החלף בין סדר עולה לסדר יורד</value>
+  </data>
+  <data name="AdvancedFiltersHeader.Text" xml:space="preserve">
+    <value>מסננים מתקדמים</value>
+  </data>
+  <data name="AllFiltersButton.Content" xml:space="preserve">
+    <value>הכול</value>
+  </data>
+  <data name="AllFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>בחר הכול</value>
+  </data>
+  <data name="NoFiltersButton.Content" xml:space="preserve">
+    <value>ללא</value>
+  </data>
+  <data name="NoFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>בטל בחירת הכול</value>
+  </data>
+  <data name="DynamicFilterCountsToggle.Header" xml:space="preserve">
+    <value>ספירה דינמית לפי מסנן</value>
+  </data>
+  <data name="ServiceStateControlText.Text" xml:space="preserve">
+    <value>בקרת מצב</value>
+  </data>
+  <data name="StopText.Text" xml:space="preserve">
+    <value>עצירה</value>
+  </data>
+  <data name="PauseText.Text" xml:space="preserve">
+    <value>השהה</value>
+  </data>
+  <data name="ResumeText.Text" xml:space="preserve">
+    <value>המשך</value>
+  </data>
+  <data name="RestartText.Text" xml:space="preserve">
+    <value>הפעל מחדש</value>
+  </data>
+  <data name="OpenInRegistryText.Text" xml:space="preserve">
+    <value>פתח ברישום</value>
+  </data>
+  <data name="BrowseText.Text" xml:space="preserve">
+    <value>עיון</value>
+  </data>
+  <data name="SearchText.Text" xml:space="preserve">
+    <value>חיפוש</value>
+  </data>
+  <data name="SecurityText.Text" xml:space="preserve">
+    <value>אבטחה</value>
+  </data>
+  <data name="DeleteServiceText.Text" xml:space="preserve">
+    <value>מחק שירות</value>
+  </data>
+  <data name="ServiceExecutableLabel.Text" xml:space="preserve">
+    <value>קובץ הפעלה:</value>
+  </data>
+  <data name="ServiceConfigurationDetailsTab.Text" xml:space="preserve">
+    <value>פרטי תצורה</value>
+  </data>
+  <data name="ServicePeMetadataTab.Text" xml:space="preserve">
+    <value>מטה־נתונים של קובץ הפעלה נייד (PE)</value>
+  </data>
+  <data name="CopyDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק תיאור</value>
+  </data>
+  <data name="ServiceRawPathLabel.Text" xml:space="preserve">
+    <value>נתיב גולמי</value>
+  </data>
+  <data name="CopyRawPathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק נתיב גולמי</value>
+  </data>
+  <data name="ServiceProcessIdLabel.Text" xml:space="preserve">
+    <value>מזהה תהליך (PID)</value>
+  </data>
+  <data name="CopyProcessIdButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק מזהה תהליך</value>
+  </data>
+  <data name="ServiceStartTypeLabel.Text" xml:space="preserve">
+    <value>סוג הפעלה</value>
+  </data>
+  <data name="SaveServiceConfigurationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>שמור תצורה</value>
+  </data>
+  <data name="CopyServiceSelectionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק בחירה</value>
+  </data>
+  <data name="ServiceTypeLabel.Text" xml:space="preserve">
+    <value>סוג שירות</value>
+  </data>
+  <data name="ServiceErrorControlLabel.Text" xml:space="preserve">
+    <value>בקרת שגיאות</value>
+  </data>
+  <data name="ServiceLaunchProtectedLabel.Text" xml:space="preserve">
+    <value>הפעלה מוגנת</value>
+  </data>
+  <data name="ServiceGroupLabel.Text" xml:space="preserve">
+    <value>קבוצת שירותים</value>
+  </data>
+  <data name="CopyServiceGroupButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק קבוצת שירותים</value>
+  </data>
+  <data name="ServiceAccountLabel.Text" xml:space="preserve">
+    <value>חשבון להפעלה</value>
+  </data>
+  <data name="CopyServiceAccountButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק חשבון להפעלה</value>
+  </data>
+  <data name="ServiceExecutablePathLabel.Text" xml:space="preserve">
+    <value>נתיב קובץ ההפעלה</value>
+  </data>
+  <data name="FileSecurityButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>אבטחת קובץ</value>
+  </data>
+  <data name="CopyExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק את נתיב קובץ ההפעלה</value>
+  </data>
+  <data name="ServiceFlagsLabel.Text" xml:space="preserve">
+    <value>דגלי שירות</value>
+  </data>
+  <data name="CopyServiceFlagsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק דגלי שירות</value>
+  </data>
+  <data name="ServiceControlsAcceptedLabel.Text" xml:space="preserve">
+    <value>פקודות בקרה נתמכות</value>
+  </data>
+  <data name="CopyControlsAcceptedButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק פקודות בקרה נתמכות</value>
+  </data>
+  <data name="CopyDependenciesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק יחסי תלות</value>
+  </data>
+  <data name="ServiceSidTypeLabel.Text" xml:space="preserve">
+    <value>סוג SID של השירות</value>
+  </data>
+  <data name="CopyServiceSidTypeButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק סוג SID של השירות</value>
+  </data>
+  <data name="ServicePrivilegesLabel.Text" xml:space="preserve">
+    <value>הרשאות נדרשות</value>
+  </data>
+  <data name="CopyRequiredPrivilegesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק הרשאות נדרשות</value>
+  </data>
+  <data name="ServicePreShutdownTimeoutLabel.Text" xml:space="preserve">
+    <value>זמן קצוב לפני כיבוי</value>
+  </data>
+  <data name="CopyPreShutdownTimeoutButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק זמן קצוב לפני כיבוי</value>
+  </data>
+  <data name="ServiceExitCodesLabel.Text" xml:space="preserve">
+    <value>קודי יציאה</value>
+  </data>
+  <data name="CopyExitCodesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק קודי יציאה</value>
+  </data>
+  <data name="ServiceTriggersLabel.Text" xml:space="preserve">
+    <value>גורמים מפעילים</value>
+  </data>
+  <data name="CopyTriggersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק גורמים מפעילים</value>
+  </data>
+  <data name="ServiceFailureActionsLabel.Text" xml:space="preserve">
+    <value>פעולות במקרה של כשל</value>
+  </data>
+  <data name="CopyFailureActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק פעולות במקרה של כשל</value>
+  </data>
+  <data name="ServiceFileDescriptionLabel.Text" xml:space="preserve">
+    <value>תיאור קובץ</value>
+  </data>
+  <data name="CopyFileDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק תיאור קובץ</value>
+  </data>
+  <data name="ServiceCompanyNameLabel.Text" xml:space="preserve">
+    <value>שם חברה</value>
+  </data>
+  <data name="CopyCompanyNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק שם חברה</value>
+  </data>
+  <data name="ServiceProductNameLabel.Text" xml:space="preserve">
+    <value>שם מוצר</value>
+  </data>
+  <data name="CopyProductNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק שם מוצר</value>
+  </data>
+  <data name="ServiceFileVersionLabel.Text" xml:space="preserve">
+    <value>גרסת קובץ</value>
+  </data>
+  <data name="CopyFileVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק גרסת קובץ</value>
+  </data>
+  <data name="ServiceProductVersionLabel.Text" xml:space="preserve">
+    <value>גרסת מוצר</value>
+  </data>
+  <data name="CopyProductVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק גרסת מוצר</value>
+  </data>
+  <data name="ServiceOriginalNameLabel.Text" xml:space="preserve">
+    <value>שם מקורי</value>
+  </data>
+  <data name="CopyOriginalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק שם מקורי</value>
+  </data>
+  <data name="ServiceInternalNameLabel.Text" xml:space="preserve">
+    <value>שם פנימי</value>
+  </data>
+  <data name="CopyInternalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק שם פנימי</value>
+  </data>
+  <data name="ServiceCopyrightLabel.Text" xml:space="preserve">
+    <value>זכויות יוצרים</value>
+  </data>
+  <data name="CopyCopyrightButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק זכויות יוצרים</value>
+  </data>
+  <data name="ServiceTrademarksLabel.Text" xml:space="preserve">
+    <value>סימנים מסחריים</value>
+  </data>
+  <data name="CopyTrademarksButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק סימנים מסחריים</value>
+  </data>
+  <data name="ServiceCommentsLabel.Text" xml:space="preserve">
+    <value>הערות</value>
+  </data>
+  <data name="CopyCommentsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק הערות</value>
+  </data>
+  <data name="ServicePrivateBuildLabel.Text" xml:space="preserve">
+    <value>גירסת Build פרטית</value>
+  </data>
+  <data name="CopyPrivateBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק גירסת Build פרטית</value>
+  </data>
+  <data name="ServiceSpecialBuildLabel.Text" xml:space="preserve">
+    <value>גירסת Build מיוחדת</value>
+  </data>
+  <data name="CopySpecialBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק גירסת Build מיוחדת</value>
+  </data>
+  <data name="NoServicesLoadedText.Text" xml:space="preserve">
+    <value>לא נטענו שירותים</value>
+  </data>
+  <data name="LoadServicesHint.Text" xml:space="preserve">
+    <value>לחץ על „טען שירותים” כדי לקבל את רשימת שירותי המערכת.</value>
+  </data>
+  <data name="ThinAcrylicBackdropItem.Content" xml:space="preserve">
+    <value>אקריליק דק</value>
+  </data>
+  <data name="CustomMicaBackdropItem.Content" xml:space="preserve">
+    <value>Mica מותאם אישית</value>
+  </data>
+  <data name="CustomBlurBackdropItem.Content" xml:space="preserve">
+    <value>טשטוש מותאם אישית</value>
+  </data>
+  <data name="SystemThemeItem.Content" xml:space="preserve">
+    <value>השתמש בהגדרת המערכת</value>
+  </data>
+  <data name="DarkThemeItem.Content" xml:space="preserve">
+    <value>כהה</value>
+  </data>
+  <data name="LightThemeItem.Content" xml:space="preserve">
+    <value>בהיר</value>
+  </data>
+  <data name="AnimatedIconsItem.Content" xml:space="preserve">
+    <value>מונפשים</value>
+  </data>
+  <data name="AccentIconsItem.Content" xml:space="preserve">
+    <value>צבע ההדגשה של Windows</value>
+  </data>
+  <data name="MonochromeIconsItem.Content" xml:space="preserve">
+    <value>חד־גוניים</value>
+  </data>
+  <data name="LeftNavigationItem.Content" xml:space="preserve">
+    <value>שמאל</value>
+  </data>
+  <data name="TopNavigationItem.Content" xml:space="preserve">
+    <value>למעלה</value>
+  </data>
+  <data name="RainbowBorderItem.Content" xml:space="preserve">
+    <value>קשת בענן</value>
+  </data>
+  <data name="CustomColorBorderItem.Content" xml:space="preserve">
+    <value>צבע מותאם אישית</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Header" xml:space="preserve">
+    <value>הרחבה לחבילת שפות נוספות 1</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Description" xml:space="preserve">
+    <value>מוסיפה תמיכה בשפות נוספות: אוקראינית, פרסית, איטלקית, סינית מנדרינית, אינדונזית ותאית.</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OnContent" xml:space="preserve">
+    <value>נוספה</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OffContent" xml:space="preserve">
+    <value>לא נוספה</value>
+  </data>
+  <data name="Icons8WebsiteHyperLinkButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>הבהרה: הרישיון לגרפיקה של Icons8 המשמשת ביישום קוד פתוח זה חל רק על יישום זה. חל איסור מוחלט לחלץ, להעתיק או לעשות שימוש חוזר בנכסים גרפיים אלה ללא רישיון תקף של Icons8. כדי לכלול את הגרפיקה בפרויקטים משלך, יש לקבל את הרישיון המתאים ישירות מ־Icons8.</value>
+  </data>
+  <data name="TemporaryPathText.Text" xml:space="preserve">
+    <value>נתיב זמני</value>
+  </data>
+  <data name="SharedLocalPathText.Text" xml:space="preserve">
+    <value>נתיב מקומי משותף</value>
+  </data>
+  <data name="MachinePathText.Text" xml:space="preserve">
+    <value>נתיב המחשב</value>
+  </data>
+  <data name="LocalCachePathText.Text" xml:space="preserve">
+    <value>נתיב המטמון המקומי</value>
+  </data>
+  <data name="LocalPathText.Text" xml:space="preserve">
+    <value>נתיב מקומי</value>
+  </data>
+  <data name="PackageInstallationExpander.Header" xml:space="preserve">
+    <value>התקנת חבילה</value>
+  </data>
+  <data name="PackageInstallationExpander.Description" xml:space="preserve">
+    <value>התקן חבילה שנבחרה באמצעות אפשרויות ההתקנה הקיימות.</value>
+  </data>
+  <data name="PackageInstallationExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>התקנת חבילה</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Header" xml:space="preserve">
+    <value>הסר חתימות חבילה</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Description" xml:space="preserve">
+    <value>צור עותק לא חתום עם אפשרות להסיר את החתימות של חבילות מוטבעות.</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>הסר חתימות חבילה</value>
+  </data>
+  <data name="SaveUnsignedCopyButton.Content" xml:space="preserve">
+    <value>שמור עותק לא חתום</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Header" xml:space="preserve">
+    <value>הסר חתימות של חבילות פנימיות</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Description" xml:space="preserve">
+    <value>במצב „מכובה” מוסרת רק חתימת המאגד. במצב „מופעל” מוסרות גם החתימות של חבילות התוכן המוטבעות. חל על קובצי MSIXBundle בלבד.</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OnContent" xml:space="preserve">
+    <value>מופעל</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OffContent" xml:space="preserve">
+    <value>מכובה</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.AutomationProperties.Name" xml:space="preserve">
+    <value>הסר חתימות מהחבילות שבתוך המאגד</value>
+  </data>
+  <data name="PackageExplorerExpander.Header" xml:space="preserve">
+    <value>סייר החבילות</value>
+  </data>
+  <data name="PackageExplorerExpander.Description" xml:space="preserve">
+    <value>עיון בתוכן החבילה לקריאה בלבד, כולל קבצים שבתוך חבילות מוטבעות.</value>
+  </data>
+  <data name="PackageExplorerExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>סייר החבילות</value>
+  </data>
+  <data name="SelectPackageToExploreText.Text" xml:space="preserve">
+    <value>בחר חבילה לעיון</value>
+  </data>
+  <data name="PackageExplorerHint.Text" xml:space="preserve">
+    <value>בחר קובץ MSIX או MSIXBundle כדי לעיין בקבצים, בתיקיות ובחבילות המוטבעות שבו.</value>
+  </data>
+  <data name="PackageContentsTree.AutomationProperties.Name" xml:space="preserve">
+    <value>תוכן החבילה</value>
+  </data>
+  <data name="PackageVersionsExpander.Header" xml:space="preserve">
+    <value>גרסאות החבילה</value>
+  </data>
+  <data name="PackageVersionsExpander.Description" xml:space="preserve">
+    <value>ערוך גרסה אחת בכל פעם בקובץ שנבחר. כל לחיצה על „שמור” כותבת את הקובץ שנבחר רק לאחר בנייה מחדש ואימות. חבילות פנימיות אחרות וגרסאות שלא נשמרו אינן משתנות. החבילה ששונתה אינה חתומה.</value>
+  </data>
+  <data name="PackageVersionsExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>גרסאות החבילה</value>
+  </data>
+  <data name="SelectPackageToEditText.Text" xml:space="preserve">
+    <value>בחר חבילה לעריכת גרסאות</value>
+  </data>
+  <data name="PackageVersionsHint.Text" xml:space="preserve">
+    <value>בחר קובץ MSIX או MSIXBundle כדי לטעון את הגרסאות שלו.</value>
+  </data>
+  <data name="SavePackageVersionButton.Content" xml:space="preserve">
+    <value>שמור</value>
+  </data>
+  <data name="SavePackageVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>שמור רק גרסה זו בקובץ שנבחר לאחר האימות.</value>
+  </data>
+  <data name="UnsignedPackageExpander.Header" xml:space="preserve">
+    <value>צור חבילת MSIX לא חתומה</value>
+  </data>
+  <data name="UnsignedPackageExpander.Description" xml:space="preserve">
+    <value>תכונה זו מקלה על בדיקה מהירה של יישומים במהלך הפיתוח. חבילת היישום החדשה תישמר לצד החבילה המקורית בלי להחליף אותה.</value>
+  </data>
+  <data name="UnsignedPackageExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>צור עותק לא חתום שניתן להתקין</value>
+  </data>
+  <data name="CreatePackageCopyButton.Content" xml:space="preserve">
+    <value>צור עותק</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Header" xml:space="preserve">
+    <value>מדריך Microsoft Learn</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Description" xml:space="preserve">
+    <value>פתח בדפדפן את המדריך ליצירת חבילות MSIX לא חתומות לקבלת פרטים טכניים.</value>
+  </data>
+  <data name="ExportsCountText.Text" xml:space="preserve">
+    <value>פונקציות מיוצאות: </value>
+  </data>
+  <data name="NoExportedFunctionsText.Text" xml:space="preserve">
+    <value>אין פונקציות מיוצאות עבור קובצי ה־DLL שנבחרו או החיפוש הנוכחי.</value>
+  </data>
+  <data name="PopulateExportsHint.Text" xml:space="preserve">
+    <value>בחר קובצי DLL או תיקיות כדי למלא את רשימת הפונקציות המיוצאות.</value>
+  </data>
+  <data name="ExportColumnHeaderBtn.Content" xml:space="preserve">
+    <value>פונקציה מיוצאת</value>
+  </data>
+  <data name="OrdinalColumnHeaderBtn.Content" xml:space="preserve">
+    <value>מספר סידורי</value>
+  </data>
+  <data name="ForwarderColumnHeaderBtn.Content" xml:space="preserve">
+    <value>יעד העברה</value>
+  </data>
+  <data name="ItemsCountText.Text" xml:space="preserve">
+    <value>פריטים: </value>
+  </data>
+  <data name="ItemsOfText.Text" xml:space="preserve">
+    <value> מתוך </value>
+  </data>
 </root>

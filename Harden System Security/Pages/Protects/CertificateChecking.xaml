@@ -56,10 +56,9 @@
                 </ToggleButton>
 
                 <ToggleButton IsChecked="{x:Bind ViewModel.IncludeCertificatesWithInvalidChains, Mode=TwoWay}"
-                              Content="Include Invalid Chains"
+                              x:Uid="IncludeInvalidChainsButton"
                               VerticalAlignment="Center"
-                              IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}"
-                              ToolTipService.ToolTip="Include certificates when Windows cannot build a complete, valid system-trusted chain.">
+                              IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}">
                     <ToggleButton.ContentTemplate>
                         <DataTemplate x:DataType="x:String">
                             <StackPanel Orientation="Horizontal" Spacing="8">
@@ -156,10 +155,10 @@
                                             CornerRadius="4"
                                             Padding="8">
                                         <StackPanel Spacing="6">
-                                            <TextBlock Text="PKCS7 Message:" FontWeight="SemiBold" Style="{StaticResource BodyTextBlockStyle}"/>
+                                            <TextBlock x:Uid="PKCS7MessageLabel" FontWeight="SemiBold" Style="{StaticResource BodyTextBlockStyle}"/>
                                             <TextBlock Text="  CMSG_SIGNED(2)" FontFamily="Consolas" Style="{StaticResource CaptionTextBlockStyle}"/>
                                             <TextBlock Text="  CMSG_SIGNED_DATA_PKCS_1_5_VERSION(1)" FontFamily="Consolas" Style="{StaticResource CaptionTextBlockStyle}"/>
-                                            <TextBlock Text="  Content Type: '1.3.6.1.4.1.311.10.1' Certificate Trust List" FontFamily="Consolas" Style="{StaticResource CaptionTextBlockStyle}"/>
+                                            <TextBlock x:Uid="CertificateContentTypeLabel" FontFamily="Consolas" Style="{StaticResource CaptionTextBlockStyle}"/>
                                         </StackPanel>
                                     </Border>
 
@@ -170,14 +169,14 @@
                                             CornerRadius="4"
                                             Padding="8">
                                         <StackPanel Spacing="8">
-                                            <TextBlock Text="Certificate Trust List:" FontWeight="SemiBold" Style="{StaticResource BodyTextBlockStyle}"/>
+                                            <TextBlock x:Uid="CertificateTrustListLabel" FontWeight="SemiBold" Style="{StaticResource BodyTextBlockStyle}"/>
 
                                             <Grid>
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="140"/>
                                                     <ColumnDefinition Width="*"/>
                                                 </Grid.ColumnDefinitions>
-                                                <TextBlock Grid.Column="0" Text="Version:" FontWeight="Medium"/>
+                                                <TextBlock Grid.Column="0" x:Uid="CertificateVersionLabel" FontWeight="Medium"/>
                                                 <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.CtlVersion, Mode=OneWay}" FontFamily="Consolas"/>
                                             </Grid>
 
@@ -186,12 +185,12 @@
                                                     <ColumnDefinition Width="140"/>
                                                     <ColumnDefinition Width="*"/>
                                                 </Grid.ColumnDefinitions>
-                                                <TextBlock Grid.Column="0" Text="Usage Entries:" FontWeight="Medium"/>
+                                                <TextBlock Grid.Column="0" x:Uid="CertificateUsageEntriesLabel" FontWeight="Medium"/>
                                                 <TextBlock Grid.Column="1" Text="1" FontFamily="Consolas"/>
                                             </Grid>
 
                                             <StackPanel>
-                                                <TextBlock Text="Usage:" FontWeight="Medium" Margin="0,0,0,4"/>
+                                                <TextBlock x:Uid="CertificateUsageLabel" FontWeight="Medium" Margin="0,0,0,4"/>
                                                 <TextBlock FontFamily="Consolas" Style="{StaticResource CaptionTextBlockStyle}">
                                                      <Run Text="  [0] "/>
                                                      <Run Text="{x:Bind ViewModel.CtlUsageOid, Mode=OneWay}"/>
@@ -205,7 +204,7 @@
                                                     <ColumnDefinition Width="140"/>
                                                     <ColumnDefinition Width="*"/>
                                                 </Grid.ColumnDefinitions>
-                                                <TextBlock Grid.Column="0" Text="Sequence Number:" FontWeight="Medium"/>
+                                                <TextBlock Grid.Column="0" x:Uid="CertificateSequenceNumberLabel" FontWeight="Medium"/>
                                                 <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.CtlSequenceNumber, Mode=OneWay}" FontFamily="Consolas"/>
                                             </Grid>
 
@@ -214,7 +213,7 @@
                                                     <ColumnDefinition Width="140"/>
                                                     <ColumnDefinition Width="*"/>
                                                 </Grid.ColumnDefinitions>
-                                                <TextBlock Grid.Column="0" Text="ThisUpdate:" FontWeight="Medium"/>
+                                                <TextBlock Grid.Column="0" x:Uid="CertificateThisUpdateLabel" FontWeight="Medium"/>
                                                 <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.CtlThisUpdate, Mode=OneWay}" FontFamily="Consolas"/>
                                             </Grid>
 
@@ -223,7 +222,7 @@
                                                     <ColumnDefinition Width="140"/>
                                                     <ColumnDefinition Width="*"/>
                                                 </Grid.ColumnDefinitions>
-                                                <TextBlock Grid.Column="0" Text="NextUpdate:" FontWeight="Medium"/>
+                                                <TextBlock Grid.Column="0" x:Uid="CertificateNextUpdateLabel" FontWeight="Medium"/>
                                                 <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.CtlNextUpdate, Mode=OneWay}" FontFamily="Consolas"/>
                                             </Grid>
                                         </StackPanel>
@@ -236,10 +235,10 @@
                                             CornerRadius="4"
                                             Padding="8">
                                         <StackPanel Spacing="8">
-                                            <TextBlock Text="Subject Algorithm:" FontWeight="SemiBold" Style="{StaticResource BodyTextBlockStyle}"/>
+                                            <TextBlock x:Uid="CertificateSubjectAlgorithmLabel" FontWeight="SemiBold" Style="{StaticResource BodyTextBlockStyle}"/>
 
                                             <StackPanel>
-                                                <TextBlock Text="Algorithm ObjectId:" FontWeight="Medium" Margin="0,0,0,2"/>
+                                                <TextBlock x:Uid="CertificateAlgorithmOidLabel" FontWeight="Medium" Margin="0,0,0,2"/>
                                                 <TextBlock FontFamily="Consolas" Style="{StaticResource CaptionTextBlockStyle}">
                                                         <Run Text="{x:Bind ViewModel.CtlAlgorithmOid, Mode=OneWay}"/>
                                                         <Run Text=" "/>
@@ -248,7 +247,7 @@
                                             </StackPanel>
 
                                             <StackPanel>
-                                                <TextBlock Text="Algorithm Parameters:" FontWeight="Medium" Margin="0,0,0,2"/>
+                                                <TextBlock x:Uid="CertificateAlgorithmParametersLabel" FontWeight="Medium" Margin="0,0,0,2"/>
                                                 <TextBlock Text="{x:Bind ViewModel.CtlAlgorithmParameters, Mode=OneWay}"
                                        FontFamily="Consolas"
                                        Style="{StaticResource CaptionTextBlockStyle}"
@@ -268,7 +267,7 @@
                                                 <ColumnDefinition Width="140"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="CTL Entries:" FontWeight="SemiBold"/>
+                                            <TextBlock Grid.Column="0" x:Uid="CTLEntriesLabel" FontWeight="SemiBold"/>
                                             <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.CtlEntryCount, Mode=OneWay}" FontFamily="Consolas" FontWeight="SemiBold"/>
                                         </Grid>
                                     </Border>

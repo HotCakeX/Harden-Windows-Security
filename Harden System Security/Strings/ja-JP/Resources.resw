@@ -8402,4 +8402,1402 @@
   <data name="DNSLogsToggleButton.AutomationProperties.HelpText" xml:space="preserve">
     <value>ログの表示と非表示を切り替え</value>
   </data>
+  <data name="AuditNoAuditingItem.Content" xml:space="preserve">
+    <value>監査なし</value>
+  </data>
+  <data name="AuditSuccessItem.Content" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="AuditFailureItem.Content" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="AuditSuccessFailureItem.Content" xml:space="preserve">
+    <value>成功と失敗</value>
+  </data>
+  <data name="ApplyChangesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>変更を適用</value>
+  </data>
+  <data name="MitigationsRegistryTab.Text" xml:space="preserve">
+    <value>レジストリ</value>
+  </data>
+  <data name="MitigationsRunningProcessesTab.Text" xml:space="preserve">
+    <value>実行中のプロセス</value>
+  </data>
+  <data name="MitigationsRecommendedTab.Text" xml:space="preserve">
+    <value>推奨</value>
+  </data>
+  <data name="MitigationsBinaryScanTab.Text" xml:space="preserve">
+    <value>バイナリ スキャン</value>
+  </data>
+  <data name="ProcessColumnHeaderBtn.Content" xml:space="preserve">
+    <value>プロセス</value>
+  </data>
+  <data name="ConfiguredColumnHeaderBtn.Content" xml:space="preserve">
+    <value>構成済み</value>
+  </data>
+  <data name="EnabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="DisabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>無効</value>
+  </data>
+  <data name="ForcedColumnHeaderBtn.Content" xml:space="preserve">
+    <value>強制適用</value>
+  </data>
+  <data name="SummaryColumnHeaderBtn.Content" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="SecondsNumberBox.Header" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="PathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>パス</value>
+  </data>
+  <data name="ExploitMitigationsHeading.Text" xml:space="preserve">
+    <value>エクスプロイト緩和策</value>
+  </data>
+  <data name="ApplyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>このプログラムにすべての緩和策を適用</value>
+  </data>
+  <data name="VerifyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>このプログラムのすべての緩和策を検証</value>
+  </data>
+  <data name="RemoveProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>このプログラムからこれらの緩和策のみを削除</value>
+  </data>
+  <data name="CurrentMitigationLabel.Text" xml:space="preserve">
+    <value>現在の状態:</value>
+  </data>
+  <data name="ApplyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>この緩和策を適用</value>
+  </data>
+  <data name="VerifyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>この緩和策を検証</value>
+  </data>
+  <data name="RemoveMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>この緩和策を削除</value>
+  </data>
+  <data name="BinaryPathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>バイナリ パス</value>
+  </data>
+  <data name="HighEntropyColumnHeaderBtn.Content" xml:space="preserve">
+    <value>高エントロピー</value>
+  </data>
+  <data name="ConfiguredLabel.Text" xml:space="preserve">
+    <value>構成済み</value>
+  </data>
+  <data name="EnabledLabel.Text" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="UnsetLabel.Text" xml:space="preserve">
+    <value>未設定</value>
+  </data>
+  <data name="DisabledLabel.Text" xml:space="preserve">
+    <value>無効</value>
+  </data>
+  <data name="ForcedLabel.Text" xml:space="preserve">
+    <value>強制適用</value>
+  </data>
+  <data name="SystemMitigationDetailsHeading.Text" xml:space="preserve">
+    <value>システム緩和策の詳細</value>
+  </data>
+  <data name="DownloadWindowsISOLink.Content" xml:space="preserve">
+    <value>Windows ISO ファイルをダウンロード</value>
+  </data>
+  <data name="BootPartitionLabel.Text" xml:space="preserve">
+    <value>BOOT パーティション (最小 2 GB、最大 32 GB)</value>
+  </data>
+  <data name="DataPartitionLabel.Text" xml:space="preserve">
+    <value>DATA パーティション (最小 10 GB)</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Header" xml:space="preserve">
+    <value>DNS クエリの詳細</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Description" xml:space="preserve">
+    <value>クエリの時刻、種類、ドメイン、クライアント、名前解決にかかった時間、累積件数を表示します。</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.AutomationProperties.Name" xml:space="preserve">
+    <value>DNS クエリの詳細</value>
+  </data>
+  <data name="DNSOpenEdgeManagementButton.Content" xml:space="preserve">
+    <value>Edge の管理を開く</value>
+  </data>
+  <data name="DNSOverHttpsHeading.Text" xml:space="preserve">
+    <value>HTTPS 経由の DNS</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>証明書を削除</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.AutomationProperties.Name" xml:space="preserve">
+    <value>証明書を削除</value>
+  </data>
+  <data name="DNSLiveUpdateCheckBox.Content" xml:space="preserve">
+    <value>リアルタイム更新</value>
+  </data>
+  <data name="DNSDomainTotalsButton.Content" xml:space="preserve">
+    <value>ドメイン別合計</value>
+  </data>
+  <data name="DNSDomainTotalsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>個々のクエリとドメイン別の累積件数を切り替えます</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.Header" xml:space="preserve">
+    <value>クエリの最大保持件数</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.AutomationProperties.Name" xml:space="preserve">
+    <value>クエリの最大保持件数、1 ～ 500000 件</value>
+  </data>
+  <data name="DNSQueryLimitDescription.Text" xml:space="preserve">
+    <value>既定値: 50,000 件。上限: 500,000 件。この制限はこの JSON ファイルに保存されます。実行中のサーバーには変更が直ちに適用されます。上限を下げると古い記録から削除されます。</value>
+  </data>
+  <data name="DNSIndividualQueriesList.AutomationProperties.Name" xml:space="preserve">
+    <value>個々の DNS クエリ</value>
+  </data>
+  <data name="TimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>時刻</value>
+  </data>
+  <data name="DomainColumnHeaderBtn.Content" xml:space="preserve">
+    <value>ドメイン</value>
+  </data>
+  <data name="ClientColumnHeaderBtn.Content" xml:space="preserve">
+    <value>クライアント</value>
+  </data>
+  <data name="ResolutionTimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>名前解決時間</value>
+  </data>
+  <data name="DNSDomainTotalsList.AutomationProperties.Name" xml:space="preserve">
+    <value>ドメイン別の DNS クエリ累積件数</value>
+  </data>
+  <data name="CountColumnHeaderBtn.Content" xml:space="preserve">
+    <value>件数</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.Label" xml:space="preserve">
+    <value>メディアのキャプチャ</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Web ページを開き、そこで再生される動画をダウンロード リストに追加します</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.AutomationProperties.Name" xml:space="preserve">
+    <value>メディアのキャプチャ</value>
+  </data>
+  <data name="DateAddedMenuFlyoutItem.Text" xml:space="preserve">
+    <value>追加日</value>
+  </data>
+  <data name="SelectAllDownloadsButton.Label" xml:space="preserve">
+    <value>すべて選択</value>
+  </data>
+  <data name="SelectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>すべてのダウンロードを選択</value>
+  </data>
+  <data name="SelectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>すべてのダウンロードを選択</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.Label" xml:space="preserve">
+    <value>すべての選択を解除</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>すべてのダウンロードの選択を解除</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>すべてのダウンロードの選択を解除</value>
+  </data>
+  <data name="DownloadPreviewHint.Text" xml:space="preserve">
+    <value>ポインターを合わせてプレビュー</value>
+  </data>
+  <data name="OpenSavedFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>保存先フォルダーを開く</value>
+  </data>
+  <data name="MoreActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>その他の操作</value>
+  </data>
+  <data name="OpenText.Text" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="DeleteFileMenuFlyoutItem.Text" xml:space="preserve">
+    <value>ファイルを削除</value>
+  </data>
+  <data name="CopyDownloadLinkMenuFlyoutItem.Text" xml:space="preserve">
+    <value>ダウンロード リンクをコピー</value>
+  </data>
+  <data name="GetHashMenuFlyoutSubItem.Text" xml:space="preserve">
+    <value>ハッシュを取得</value>
+  </data>
+  <data name="RemoveDownloadMenuFlyoutItem.Text" xml:space="preserve">
+    <value>リストから項目を削除</value>
+  </data>
+  <data name="DuplicateFinderTotalLabel.Text" xml:space="preserve">
+    <value>合計:</value>
+  </data>
+  <data name="DuplicatesLabel.Text" xml:space="preserve">
+    <value>重複:</value>
+  </data>
+  <data name="SimilarityThresholdLabel.Text" xml:space="preserve">
+    <value>類似度のしきい値 (%)</value>
+  </data>
+  <data name="KeepOriginalLabel.Text" xml:space="preserve">
+    <value>残す元画像:</value>
+  </data>
+  <data name="OriginalKeptLabel.Text" xml:space="preserve">
+    <value>元画像 (保持)</value>
+  </data>
+  <data name="DuplicatesToDeleteLabel.Text" xml:space="preserve">
+    <value>重複画像 (削除対象)</value>
+  </data>
+  <data name="NoResultsYetText.Text" xml:space="preserve">
+    <value>まだ結果がありません</value>
+  </data>
+  <data name="StartText.Text" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="ImagePreviewHeader.Text" xml:space="preserve">
+    <value>画像プレビュー</value>
+  </data>
+  <data name="NoPhotoLoadedText.Text" xml:space="preserve">
+    <value>写真が読み込まれていません</value>
+  </data>
+  <data name="PhotoDropHint.Text" xml:space="preserve">
+    <value>JPG または PNG 画像をここにドラッグ アンド ドロップするか (管理者権限で実行している場合は使用できません)、[参照] ボタンで画像を選択してください。</value>
+  </data>
+  <data name="VaultTokensTab.Text" xml:space="preserve">
+    <value>トークン</value>
+  </data>
+  <data name="VaultSilosTab.Text" xml:space="preserve">
+    <value>サイロ</value>
+  </data>
+  <data name="ManagePasskeysMenuFlyoutItem.Text" xml:space="preserve">
+    <value>パスキーの管理</value>
+  </data>
+  <data name="SelectQRImagesText.Text" xml:space="preserve">
+    <value>QR コード画像を選択</value>
+  </data>
+  <data name="CaptureFromScreenMenuFlyoutItem.Text" xml:space="preserve">
+    <value>画面から取り込む</value>
+  </data>
+  <data name="SelectScreenAreaMenuFlyoutItem.Text" xml:space="preserve">
+    <value>画面の領域を選択</value>
+  </data>
+  <data name="UnlockVaultWithPasskeyButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ボールトに登録されているパスキーのいずれかでロックを解除します</value>
+  </data>
+  <data name="UnlockWithPasskeyText.Text" xml:space="preserve">
+    <value>パスキーでロック解除</value>
+  </data>
+  <data name="CancelText.Text" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="NewSiloText.Text" xml:space="preserve">
+    <value>新しいサイロ</value>
+  </data>
+  <data name="OpenExistingSiloText.Text" xml:space="preserve">
+    <value>既存のサイロを開く</value>
+  </data>
+  <data name="LockAllSilosText.Text" xml:space="preserve">
+    <value>すべてのサイロをロック</value>
+  </data>
+  <data name="SettingsText.Text" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="DeleteSiloOriginalsToggle.Header" xml:space="preserve">
+    <value>サイロに追加した後に元のファイルを削除する</value>
+  </data>
+  <data name="DeleteSiloOriginalsDescription.Text" xml:space="preserve">
+    <value>すべてのファイルがサイロに正常に書き込まれた場合にのみ、元のファイルを削除します。空になったフォルダーも削除します。この削除では、ディスク上のデータは安全に消去されません。</value>
+  </data>
+  <data name="RemoveSiloDriveSetupText.Text" xml:space="preserve">
+    <value>サイロ ドライブの設定を削除</value>
+  </data>
+  <data name="RemoveSiloDriveSetupDescription.Text" xml:space="preserve">
+    <value>サイロ ドライブの初回セットアップでこのコンピューターに追加されたものを削除します。サイロをドライブとして開くと、再度セットアップされます。</value>
+  </data>
+  <data name="SiloDriveSelfTestText.Text" xml:space="preserve">
+    <value>サイロ ドライブの自己テストを実行</value>
+  </data>
+  <data name="SiloDriveSelfTestDescription.Text" xml:space="preserve">
+    <value>一時的なサイロを使ってサイロ ドライブのファイル保存方法をテストし、デスクトップの SiloDriveSelfTest.txt にレポートを書き込みます。一時的なサイロはテスト後に削除されます。</value>
+  </data>
+  <data name="SiloActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>サイロの操作</value>
+  </data>
+  <data name="LockText.Text" xml:space="preserve">
+    <value>ロック</value>
+  </data>
+  <data name="OpenAsDriveText.Text" xml:space="preserve">
+    <value>ドライブとして開く</value>
+  </data>
+  <data name="OpenDriveInExplorerText.Text" xml:space="preserve">
+    <value>エクスプローラーでドライブを開く</value>
+  </data>
+  <data name="CloseDriveText.Text" xml:space="preserve">
+    <value>ドライブを閉じる</value>
+  </data>
+  <data name="RenameText.Text" xml:space="preserve">
+    <value>名前の変更</value>
+  </data>
+  <data name="ResizeText.Text" xml:space="preserve">
+    <value>サイズ変更</value>
+  </data>
+  <data name="ChangePasswordText.Text" xml:space="preserve">
+    <value>パスワードの変更</value>
+  </data>
+  <data name="ShowInExplorerText.Text" xml:space="preserve">
+    <value>エクスプローラーで表示</value>
+  </data>
+  <data name="RemoveFromListText.Text" xml:space="preserve">
+    <value>リストから削除</value>
+  </data>
+  <data name="DeleteSiloText.Text" xml:space="preserve">
+    <value>サイロを削除</value>
+  </data>
+  <data name="NoSilosText.Text" xml:space="preserve">
+    <value>サイロはまだありません</value>
+  </data>
+  <data name="NewSiloHint.Text" xml:space="preserve">
+    <value>サイロとは、拡張子が .HSSEncryptedSilo の暗号化されたコンテナー ファイルです。新しいサイロを作成するか、既存のサイロを開いてください。</value>
+  </data>
+  <data name="BackToSilosButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>サイロの一覧に戻る</value>
+  </data>
+  <data name="SiloParentFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>このサイロ内の親フォルダーに移動 (Backspace)</value>
+  </data>
+  <data name="AddFilesText.Text" xml:space="preserve">
+    <value>ファイルを追加</value>
+  </data>
+  <data name="AddFoldersText.Text" xml:space="preserve">
+    <value>フォルダーを追加</value>
+  </data>
+  <data name="NewFolderText.Text" xml:space="preserve">
+    <value>新しいフォルダー</value>
+  </data>
+  <data name="ExtractSelectedText.Text" xml:space="preserve">
+    <value>選択項目を展開</value>
+  </data>
+  <data name="ExtractEverythingText.Text" xml:space="preserve">
+    <value>すべて展開</value>
+  </data>
+  <data name="OpenAsTextLabel.Text" xml:space="preserve">
+    <value>テキストとして開く</value>
+  </data>
+  <data name="SiloText.Text" xml:space="preserve">
+    <value>サイロ</value>
+  </data>
+  <data name="RenameSiloText.Text" xml:space="preserve">
+    <value>サイロの名前を変更</value>
+  </data>
+  <data name="SortDropDownButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>並べ替え</value>
+  </data>
+  <data name="DateModifiedText.Text" xml:space="preserve">
+    <value>更新日時</value>
+  </data>
+  <data name="SortAscendingText.Text" xml:space="preserve">
+    <value>昇順</value>
+  </data>
+  <data name="SortDescendingText.Text" xml:space="preserve">
+    <value>降順</value>
+  </data>
+  <data name="ShowAsListButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>一覧表示</value>
+  </data>
+  <data name="ShowAsGridButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>グリッド表示</value>
+  </data>
+  <data name="MoveUpOneLevelText.Text" xml:space="preserve">
+    <value>1 つ上の階層に移動</value>
+  </data>
+  <data name="EmptyFolderText.Text" xml:space="preserve">
+    <value>このフォルダーは空です</value>
+  </data>
+  <data name="SiloDropFilesHint.Text" xml:space="preserve">
+    <value>ファイルやフォルダーをここにドラッグ アンド ドロップするか (管理者権限で実行している場合は使用できません)、[ファイルを追加] ボタンを使用してください。</value>
+  </data>
+  <data name="FileHandleHeading.Text" xml:space="preserve">
+    <value>ハンドル</value>
+  </data>
+  <data name="SidebarSplitView.AutomationProperties.LocalizedLandmarkType" xml:space="preserve">
+    <value>サイドバー</value>
+  </data>
+  <data name="PowerModeLabel.Text" xml:space="preserve">
+    <value>電源モード</value>
+  </data>
+  <data name="LiveGraphsWindow.Title" xml:space="preserve">
+    <value>リアルタイム システム情報</value>
+  </data>
+  <data name="TesseractBackgroundItem.Content" xml:space="preserve">
+    <value>正八胞体</value>
+  </data>
+  <data name="BlackHoleBackgroundItem.Content" xml:space="preserve">
+    <value>ブラック ホール</value>
+  </data>
+  <data name="BackgroundPresetComboBox.Header" xml:space="preserve">
+    <value>正八胞体のプリセット</value>
+  </data>
+  <data name="GreenPresetItem.Content" xml:space="preserve">
+    <value>緑</value>
+  </data>
+  <data name="BlueWhitePresetItem.Content" xml:space="preserve">
+    <value>青 / 白</value>
+  </data>
+  <data name="ChartAnimationsToggle.Header" xml:space="preserve">
+    <value>グラフのアニメーション</value>
+  </data>
+  <data name="PopOutChartButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>クリックまたはタップして別のウィンドウで開く</value>
+  </data>
+  <data name="AppRamLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>アプリの RAM</value>
+  </data>
+  <data name="MemoryUtilizationLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>メモリ使用率</value>
+  </data>
+  <data name="StorageTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>ストレージの温度</value>
+  </data>
+  <data name="CpuTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>CPU 温度</value>
+  </data>
+  <data name="CpuUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>CPU 使用率</value>
+  </data>
+  <data name="DiskActivityLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>書き込み</value>
+  </data>
+  <data name="DiskActivityLiveGraph.SecondarySeriesName" xml:space="preserve">
+    <value>読み取り</value>
+  </data>
+  <data name="NetworkUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>ネットワーク使用率</value>
+  </data>
+  <data name="TotalSystemPowerTitle.Text" xml:space="preserve">
+    <value>システムの合計消費電力</value>
+  </data>
+  <data name="TotalSystemPowerLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>システムの合計消費電力</value>
+  </data>
+  <data name="BatteryDischargeTitle.Text" xml:space="preserve">
+    <value>バッテリーの放電</value>
+  </data>
+  <data name="BatteryDischargeLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>バッテリーの放電</value>
+  </data>
+  <data name="WifiInterfaceLabel.Text" xml:space="preserve">
+    <value>インターフェイス</value>
+  </data>
+  <data name="StateLabel.Text" xml:space="preserve">
+    <value>状態</value>
+  </data>
+  <data name="WifiAuthLabel.Text" xml:space="preserve">
+    <value>認証</value>
+  </data>
+  <data name="WifiEncryptionLabel.Text" xml:space="preserve">
+    <value>暗号化</value>
+  </data>
+  <data name="WifiConnectionLabel.Text" xml:space="preserve">
+    <value>接続</value>
+  </data>
+  <data name="WifiSharedKeyLabel.Text" xml:space="preserve">
+    <value>共有キー</value>
+  </data>
+  <data name="OrientationPitchLabel.Text" xml:space="preserve">
+    <value>ピッチ</value>
+  </data>
+  <data name="OrientationRollLabel.Text" xml:space="preserve">
+    <value>ロール</value>
+  </data>
+  <data name="OrientationYawLabel.Text" xml:space="preserve">
+    <value>ヨー</value>
+  </data>
+  <data name="OrientationLabel.Text" xml:space="preserve">
+    <value>向き</value>
+  </data>
+  <data name="GyroscopeLabel.Text" xml:space="preserve">
+    <value>ジャイロ</value>
+  </data>
+  <data name="CompassHeadingLabel.Text" xml:space="preserve">
+    <value>方位角</value>
+  </data>
+  <data name="MagneticNorthLabel.Text" xml:space="preserve">
+    <value>磁北</value>
+  </data>
+  <data name="TrueNorthLabel.Text" xml:space="preserve">
+    <value>真北</value>
+  </data>
+  <data name="CompassAccuracyLabel.Text" xml:space="preserve">
+    <value>精度</value>
+  </data>
+  <data name="NoteLabel.Text" xml:space="preserve">
+    <value>注記</value>
+  </data>
+  <data name="LightRatingLabel.Text" xml:space="preserve">
+    <value>評価</value>
+  </data>
+  <data name="SensorSessionLabel.Text" xml:space="preserve">
+    <value>セッション</value>
+  </data>
+  <data name="LightMeaningLabel.Text" xml:space="preserve">
+    <value>意味</value>
+  </data>
+  <data name="QuickActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>クイック アクション</value>
+  </data>
+  <data name="DisplayedCountText.Text" xml:space="preserve">
+    <value> | 表示件数: </value>
+  </data>
+  <data name="SelectPoliciesCountText.Text" xml:space="preserve">
+    <value>ポリシーを選択 (</value>
+  </data>
+  <data name="DeleteAllButton.Content" xml:space="preserve">
+    <value>すべて削除</value>
+  </data>
+  <data name="UsersHeader.Text" xml:space="preserve">
+    <value>ユーザー</value>
+  </data>
+  <data name="ManagedDevicesHeader.Text" xml:space="preserve">
+    <value>管理対象デバイス</value>
+  </data>
+  <data name="RemoveAssignmentText.Text" xml:space="preserve">
+    <value>割り当てを削除</value>
+  </data>
+  <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="PlatformLabel.Text" xml:space="preserve">
+    <value>プラットフォーム: </value>
+  </data>
+  <data name="TechnologiesLabel.Text" xml:space="preserve">
+    <value>テクノロジ: </value>
+  </data>
+  <data name="SettingsCountLabel.Text" xml:space="preserve">
+    <value>設定: </value>
+  </data>
+  <data name="PolicyIdLabel.Text" xml:space="preserve">
+    <value>ポリシー ID: </value>
+  </data>
+  <data name="RemoveAllAssignmentsButton.Content" xml:space="preserve">
+    <value>すべての割り当てを削除</value>
+  </data>
+  <data name="AddAssignmentButton.Content" xml:space="preserve">
+    <value>割り当てを追加</value>
+  </data>
+  <data name="AllUsersText.Text" xml:space="preserve">
+    <value>すべてのユーザー</value>
+  </data>
+  <data name="AllDevicesText.Text" xml:space="preserve">
+    <value>すべてのデバイス</value>
+  </data>
+  <data name="AssignmentTargetsLabel.Text" xml:space="preserve">
+    <value>割り当て先: </value>
+  </data>
+  <data name="AssignmentTargetHeader.Text" xml:space="preserve">
+    <value>割り当て先</value>
+  </data>
+  <data name="AssignmentDetailsHeader.Text" xml:space="preserve">
+    <value>割り当ての詳細</value>
+  </data>
+  <data name="OpenUrlButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>URL を開く</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.Text" xml:space="preserve">
+    <value>微調整</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
+    <value>以前に作成したシステム状態のバックアップ ファイルを確認、編集し、変更をシステムに適用せずに元のファイルに保存します。</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
+    <value>以前に作成したシステム状態のバックアップ ファイルを確認、編集し、変更をシステムに適用せずに元のファイルに保存します。</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="VerificationResultsHeader.Text" xml:space="preserve">
+    <value>検証結果</value>
+  </data>
+  <data name="VerificationTotalItemsLabel.Text" xml:space="preserve">
+    <value>項目の総数:</value>
+  </data>
+  <data name="CompliantLabel.Text" xml:space="preserve">
+    <value>準拠:</value>
+  </data>
+  <data name="NonCompliantLabel.Text" xml:space="preserve">
+    <value>非準拠:</value>
+  </data>
+  <data name="ComplianceScoreLabel.Text" xml:space="preserve">
+    <value>コンプライアンス スコア</value>
+  </data>
+  <data name="AwesomeButton.Content" xml:space="preserve">
+    <value>すばらしい！</value>
+  </data>
+  <data name="StateFieldLabel.Text" xml:space="preserve">
+    <value>状態:</value>
+  </data>
+  <data name="NotConfiguredItem.Content" xml:space="preserve">
+    <value>未構成</value>
+  </data>
+  <data name="BlockItem.Content" xml:space="preserve">
+    <value>ブロック</value>
+  </data>
+  <data name="AuditItem.Content" xml:space="preserve">
+    <value>監査</value>
+  </data>
+  <data name="WarnItem.Content" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.Content" xml:space="preserve">
+    <value>無効なチェーンを含める</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Windows が完全かつ有効でシステムから信頼されたチェーンを構築できない場合も証明書を含めます。</value>
+  </data>
+  <data name="PKCS7MessageLabel.Text" xml:space="preserve">
+    <value>PKCS7 メッセージ:</value>
+  </data>
+  <data name="CertificateContentTypeLabel.Text" xml:space="preserve">
+    <value>  コンテンツの種類: '1.3.6.1.4.1.311.10.1' 証明書信頼リスト</value>
+  </data>
+  <data name="CertificateTrustListLabel.Text" xml:space="preserve">
+    <value>証明書信頼リスト:</value>
+  </data>
+  <data name="CertificateVersionLabel.Text" xml:space="preserve">
+    <value>バージョン:</value>
+  </data>
+  <data name="CertificateUsageEntriesLabel.Text" xml:space="preserve">
+    <value>使用目的のエントリ数:</value>
+  </data>
+  <data name="CertificateUsageLabel.Text" xml:space="preserve">
+    <value>使用目的:</value>
+  </data>
+  <data name="CertificateSequenceNumberLabel.Text" xml:space="preserve">
+    <value>シーケンス番号:</value>
+  </data>
+  <data name="CertificateThisUpdateLabel.Text" xml:space="preserve">
+    <value>今回の更新:</value>
+  </data>
+  <data name="CertificateNextUpdateLabel.Text" xml:space="preserve">
+    <value>次回の更新:</value>
+  </data>
+  <data name="CertificateSubjectAlgorithmLabel.Text" xml:space="preserve">
+    <value>サブジェクト アルゴリズム:</value>
+  </data>
+  <data name="CertificateAlgorithmOidLabel.Text" xml:space="preserve">
+    <value>アルゴリズムのオブジェクト ID:</value>
+  </data>
+  <data name="CertificateAlgorithmParametersLabel.Text" xml:space="preserve">
+    <value>アルゴリズムのパラメーター:</value>
+  </data>
+  <data name="CTLEntriesLabel.Text" xml:space="preserve">
+    <value>CTL エントリ数:</value>
+  </data>
+  <data name="IPv4SourceLink.Content" xml:space="preserve">
+    <value>IPv4 の取得元</value>
+  </data>
+  <data name="IPv6SourceLink.Content" xml:space="preserve">
+    <value>IPv6 の取得元</value>
+  </data>
+  <data name="EdgeManagementTab.Header" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Header" xml:space="preserve">
+    <value>DNS over HTTPS のポリシーを管理</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Description" xml:space="preserve">
+    <value>[更新] を選ぶと、現在のコンピューター ポリシーが下の各項目に反映され、未保存の変更は上書きされます。[適用] を選ぶと、選択したモードとリゾルバー テンプレートが保存されます。</value>
+  </data>
+  <data name="EdgeDnsModeCard.Header" xml:space="preserve">
+    <value>DNS over HTTPS のモード</value>
+  </data>
+  <data name="EdgeDnsModeCard.Description" xml:space="preserve">
+    <value>automatic では安全でない接続へのフォールバックを許可します。secure ではリゾルバー テンプレートが必須で、DoH エラー時は DNS 名前解決が失敗します。off では DoH を無効にします。</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Header" xml:space="preserve">
+    <value>DNS over HTTPS リゾルバー テンプレート</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Description" xml:space="preserve">
+    <value>HTTPS URI テンプレートを 1 つ以上、スペースまたは改行で区切って入力します。dns 変数がある場合、Edge は GET を、それ以外の場合は POST を使用します。空欄にするとテンプレート ポリシーが削除されます。secure モードでは空欄にできません。</value>
+  </data>
+  <data name="EnableText.Text" xml:space="preserve">
+    <value>有効化</value>
+  </data>
+  <data name="DisableText.Text" xml:space="preserve">
+    <value>無効化</value>
+  </data>
+  <data name="DescriptionFieldLabel.Text" xml:space="preserve">
+    <value>説明:</value>
+  </data>
+  <data name="FilterByStatusText.Text" xml:space="preserve">
+    <value>状態でフィルター</value>
+  </data>
+  <data name="NotPresentStateText.Text" xml:space="preserve">
+    <value>存在しない</value>
+  </data>
+  <data name="UninstallPendingStateText.Text" xml:space="preserve">
+    <value>アンインストール保留中</value>
+  </data>
+  <data name="StagedStateText.Text" xml:space="preserve">
+    <value>ステージング済み</value>
+  </data>
+  <data name="RemovedStateText.Text" xml:space="preserve">
+    <value>削除済み</value>
+  </data>
+  <data name="InstallPendingStateText.Text" xml:space="preserve">
+    <value>インストール保留中</value>
+  </data>
+  <data name="SupersededStateText.Text" xml:space="preserve">
+    <value>置き換え済み</value>
+  </data>
+  <data name="PartiallyInstalledStateText.Text" xml:space="preserve">
+    <value>部分的にインストール済み</value>
+  </data>
+  <data name="NotAvailableOnSystemText.Text" xml:space="preserve">
+    <value>システムで利用不可</value>
+  </data>
+  <data name="SelectionText.Text" xml:space="preserve">
+    <value>選択</value>
+  </data>
+  <data name="ClearUpdatesButton.Content" xml:space="preserve">
+    <value>クリア</value>
+  </data>
+  <data name="UpdateChangedLabel.Text" xml:space="preserve">
+    <value>変更日時:</value>
+  </data>
+  <data name="UpdateRequiresRebootLabel.Text" xml:space="preserve">
+    <value>再起動が必要:</value>
+  </data>
+  <data name="UpdateOverviewHeading.Text" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="UpdatePriorityLabel.Text" xml:space="preserve">
+    <value>優先度</value>
+  </data>
+  <data name="UpdateMinSizeLabel.Text" xml:space="preserve">
+    <value>最小サイズ</value>
+  </data>
+  <data name="UpdateMaxSizeLabel.Text" xml:space="preserve">
+    <value>最大サイズ</value>
+  </data>
+  <data name="UpdateDeadlineLabel.Text" xml:space="preserve">
+    <value>期限</value>
+  </data>
+  <data name="UpdateMandatoryLabel.Text" xml:space="preserve">
+    <value>必須</value>
+  </data>
+  <data name="UpdateBetaLabel.Text" xml:space="preserve">
+    <value>ベータ版</value>
+  </data>
+  <data name="UpdateBrowseOnlyLabel.Text" xml:space="preserve">
+    <value>閲覧のみ</value>
+  </data>
+  <data name="UpdateEulaAcceptedLabel.Text" xml:space="preserve">
+    <value>使用許諾契約書に同意済み</value>
+  </data>
+  <data name="UpdateRequiresSourceLabel.Text" xml:space="preserve">
+    <value>ソースが必要</value>
+  </data>
+  <data name="UpdateAutoSelectLabel.Text" xml:space="preserve">
+    <value>自動選択の対象</value>
+  </data>
+  <data name="UpdateSeverityLabel.Text" xml:space="preserve">
+    <value>重要度</value>
+  </data>
+  <data name="UpdateRevisionLabel.Text" xml:space="preserve">
+    <value>リビジョン</value>
+  </data>
+  <data name="UpdateUninstallableLabel.Text" xml:space="preserve">
+    <value>アンインストール可能</value>
+  </data>
+  <data name="UpdateRecommendedCpuLabel.Text" xml:space="preserve">
+    <value>推奨 CPU</value>
+  </data>
+  <data name="UpdateRecommendedMemoryLabel.Text" xml:space="preserve">
+    <value>推奨メモリ</value>
+  </data>
+  <data name="UpdateRecommendedDiskLabel.Text" xml:space="preserve">
+    <value>推奨ディスク容量</value>
+  </data>
+  <data name="UpdateAutoDownloadLabel.Text" xml:space="preserve">
+    <value>自動ダウンロード</value>
+  </data>
+  <data name="UpdateAutoSelectionLabel.Text" xml:space="preserve">
+    <value>自動選択</value>
+  </data>
+  <data name="UpdateIdLabel.Text" xml:space="preserve">
+    <value>更新プログラム ID</value>
+  </data>
+  <data name="UpdateSupportUrlLabel.Text" xml:space="preserve">
+    <value>サポート URL</value>
+  </data>
+  <data name="UpdateClassificationHeading.Text" xml:space="preserve">
+    <value>分類と内容</value>
+  </data>
+  <data name="UpdateBulletinsLabel.Text" xml:space="preserve">
+    <value>セキュリティ情報</value>
+  </data>
+  <data name="UpdateLanguagesLabel.Text" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="UpdateSupersededIdsLabel.Text" xml:space="preserve">
+    <value>置き換えられた更新プログラムの ID</value>
+  </data>
+  <data name="UpdateMoreInfoUrlsLabel.Text" xml:space="preserve">
+    <value>詳細情報の URL</value>
+  </data>
+  <data name="UpdateCategoriesLabel.Text" xml:space="preserve">
+    <value>カテゴリ</value>
+  </data>
+  <data name="UpdateBundledUpdatesLabel.Text" xml:space="preserve">
+    <value>バンドルされた更新プログラム</value>
+  </data>
+  <data name="UpdateDownloadContentsLabel.Text" xml:space="preserve">
+    <value>ダウンロードの内容</value>
+  </data>
+  <data name="UpdateHandlerIdLabel.Text" xml:space="preserve">
+    <value>ハンドラー ID</value>
+  </data>
+  <data name="UpdateReleaseNotesLabel.Text" xml:space="preserve">
+    <value>リリース ノート</value>
+  </data>
+  <data name="UpdateUninstallNotesLabel.Text" xml:space="preserve">
+    <value>アンインストール時の注意事項</value>
+  </data>
+  <data name="UpdateUninstallStepsLabel.Text" xml:space="preserve">
+    <value>アンインストール手順</value>
+  </data>
+  <data name="UpdateEulaTextLabel.Text" xml:space="preserve">
+    <value>使用許諾契約書の本文</value>
+  </data>
+  <data name="UpdateDriverDetailsLabel.Text" xml:space="preserve">
+    <value>ドライバーの詳細</value>
+  </data>
+  <data name="UpdateBehaviorHeading.Text" xml:space="preserve">
+    <value>動作と説明</value>
+  </data>
+  <data name="UpdateInstallBehaviorLabel.Text" xml:space="preserve">
+    <value>インストール時の動作</value>
+  </data>
+  <data name="UpdateUninstallBehaviorLabel.Text" xml:space="preserve">
+    <value>アンインストール時の動作</value>
+  </data>
+  <data name="NoUpdatesLoadedText.Text" xml:space="preserve">
+    <value>更新プログラムが読み込まれていません</value>
+  </data>
+  <data name="RetrieveUpdatesHint.Text" xml:space="preserve">
+    <value>[更新プログラムを取得] をクリックして、利用可能な Windows 更新プログラムを取得してください。</value>
+  </data>
+  <data name="ChangeLocationText.Text" xml:space="preserve">
+    <value>場所を変更</value>
+  </data>
+  <data name="RestoreDefaultText.Text" xml:space="preserve">
+    <value>既定値を復元</value>
+  </data>
+  <data name="SandboxRamNumberBox.Header" xml:space="preserve">
+    <value>カスタム RAM (MB)</value>
+  </data>
+  <data name="SandboxDisableInternetText.Text" xml:space="preserve">
+    <value>インターネット アクセスを無効にする</value>
+  </data>
+  <data name="SandboxDisableInternetDescription.Text" xml:space="preserve">
+    <value>サンドボックス内のネットワークを無効にし、攻撃対象領域を減らします。</value>
+  </data>
+  <data name="SandboxVGpuText.Text" xml:space="preserve">
+    <value>vGPU を有効にする</value>
+  </data>
+  <data name="SandboxVGpuDescription.Text" xml:space="preserve">
+    <value>サンドボックスで GPU を共有できるようにします。無効にすると、Windows サンドボックスは代わりにソフトウェア レンダリングを使用します。</value>
+  </data>
+  <data name="SandboxClipboardText.Text" xml:space="preserve">
+    <value>クリップボードのリダイレクトを有効にする</value>
+  </data>
+  <data name="SandboxClipboardDescription.Text" xml:space="preserve">
+    <value>ホストのクリップボードをサンドボックスと共有し、テキストやファイルを双方向に貼り付けられるようにします。</value>
+  </data>
+  <data name="SandboxAudioInputText.Text" xml:space="preserve">
+    <value>オーディオ入力を有効にする</value>
+  </data>
+  <data name="SandboxAudioInputDescription.Text" xml:space="preserve">
+    <value>音声の取り込みが必要なアプリのために、ホストのマイク入力をサンドボックスと共有します。</value>
+  </data>
+  <data name="SandboxVideoInputText.Text" xml:space="preserve">
+    <value>ビデオ入力を有効にする</value>
+  </data>
+  <data name="SandboxVideoInputDescription.Text" xml:space="preserve">
+    <value>ビデオ入力が必要なアプリのために、ホストの Web カメラをサンドボックスと共有します。</value>
+  </data>
+  <data name="SandboxPrinterText.Text" xml:space="preserve">
+    <value>プリンターのリダイレクトを有効にする</value>
+  </data>
+  <data name="SandboxPrinterDescription.Text" xml:space="preserve">
+    <value>ホストのプリンターをサンドボックスと共有し、サンドボックス内のアプリから見えるようにします。</value>
+  </data>
+  <data name="SandboxProtectedClientText.Text" xml:space="preserve">
+    <value>保護されたクライアント モードを有効にする</value>
+  </data>
+  <data name="SandboxProtectedClientDescription.Text" xml:space="preserve">
+    <value>AppContainer の分離機能を使用して RDP セッションのセキュリティ設定を強化し、Windows サンドボックスを実行します。</value>
+  </data>
+  <data name="SandboxExecutableComboBox.PlaceholderText" xml:space="preserve">
+    <value>選択したフォルダー内のメインの実行可能ファイルを選択してください。</value>
+  </data>
+  <data name="SandboxReadOnlyFolderToggle.Header" xml:space="preserve">
+    <value>選択したホスト フォルダーを読み取り専用でマップする</value>
+  </data>
+  <data name="SandboxAutoLaunchToggle.Header" xml:space="preserve">
+    <value>サンドボックスの起動時に選択したプログラムを自動的に実行する</value>
+  </data>
+  <data name="SandboxPowerShellHeading.Text" xml:space="preserve">
+    <value>起動時のカスタム PowerShell コード</value>
+  </data>
+  <data name="SandboxPowerShellDescription.Text" xml:space="preserve">
+    <value>サンドボックスの起動時にカスタム PowerShell コードを実行できます。マップしたプログラムが自動起動するように構成されている場合は、その起動前と起動後のどちらにコードを実行するかを選択します。</value>
+  </data>
+  <data name="SandboxPowerShellToggle.Header" xml:space="preserve">
+    <value>サンドボックスの起動時にカスタム PowerShell コードを実行する</value>
+  </data>
+  <data name="SandboxNameLabel.Text" xml:space="preserve">
+    <value>サンドボックス名</value>
+  </data>
+  <data name="SandboxMappedProgramLabel.Text" xml:space="preserve">
+    <value>マップしたプログラム</value>
+  </data>
+  <data name="SandboxPowerShellLabel.Text" xml:space="preserve">
+    <value>カスタム PowerShell</value>
+  </data>
+  <data name="DateLabel.Text" xml:space="preserve">
+    <value>日付</value>
+  </data>
+  <data name="SortByLabel.Text" xml:space="preserve">
+    <value>並べ替えの基準:</value>
+  </data>
+  <data name="ServiceStateSortItem.Content" xml:space="preserve">
+    <value>状態</value>
+  </data>
+  <data name="ServiceStartTypeSortItem.Content" xml:space="preserve">
+    <value>スタートアップの種類</value>
+  </data>
+  <data name="ToggleSortOrderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>昇順と降順を切り替え</value>
+  </data>
+  <data name="AdvancedFiltersHeader.Text" xml:space="preserve">
+    <value>詳細フィルター</value>
+  </data>
+  <data name="AllFiltersButton.Content" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="AllFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>すべて選択</value>
+  </data>
+  <data name="NoFiltersButton.Content" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="NoFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>すべての選択を解除</value>
+  </data>
+  <data name="DynamicFilterCountsToggle.Header" xml:space="preserve">
+    <value>フィルター別の件数を動的に更新</value>
+  </data>
+  <data name="ServiceStateControlText.Text" xml:space="preserve">
+    <value>状態の制御</value>
+  </data>
+  <data name="StopText.Text" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="PauseText.Text" xml:space="preserve">
+    <value>一時停止</value>
+  </data>
+  <data name="ResumeText.Text" xml:space="preserve">
+    <value>再開</value>
+  </data>
+  <data name="RestartText.Text" xml:space="preserve">
+    <value>再起動</value>
+  </data>
+  <data name="OpenInRegistryText.Text" xml:space="preserve">
+    <value>レジストリで開く</value>
+  </data>
+  <data name="BrowseText.Text" xml:space="preserve">
+    <value>参照</value>
+  </data>
+  <data name="SearchText.Text" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="SecurityText.Text" xml:space="preserve">
+    <value>セキュリティ</value>
+  </data>
+  <data name="DeleteServiceText.Text" xml:space="preserve">
+    <value>サービスを削除</value>
+  </data>
+  <data name="ServiceExecutableLabel.Text" xml:space="preserve">
+    <value>実行可能ファイル:</value>
+  </data>
+  <data name="ServiceConfigurationDetailsTab.Text" xml:space="preserve">
+    <value>構成の詳細</value>
+  </data>
+  <data name="ServicePeMetadataTab.Text" xml:space="preserve">
+    <value>ポータブル実行可能ファイル (PE) のメタデータ</value>
+  </data>
+  <data name="CopyDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>説明をコピー</value>
+  </data>
+  <data name="ServiceRawPathLabel.Text" xml:space="preserve">
+    <value>未処理のパス</value>
+  </data>
+  <data name="CopyRawPathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>未処理のパスをコピー</value>
+  </data>
+  <data name="ServiceProcessIdLabel.Text" xml:space="preserve">
+    <value>プロセス ID (PID)</value>
+  </data>
+  <data name="CopyProcessIdButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>プロセス ID をコピー</value>
+  </data>
+  <data name="ServiceStartTypeLabel.Text" xml:space="preserve">
+    <value>スタートアップの種類</value>
+  </data>
+  <data name="SaveServiceConfigurationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>構成を保存</value>
+  </data>
+  <data name="CopyServiceSelectionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>選択内容をコピー</value>
+  </data>
+  <data name="ServiceTypeLabel.Text" xml:space="preserve">
+    <value>サービスの種類</value>
+  </data>
+  <data name="ServiceErrorControlLabel.Text" xml:space="preserve">
+    <value>エラー制御</value>
+  </data>
+  <data name="ServiceLaunchProtectedLabel.Text" xml:space="preserve">
+    <value>保護された起動</value>
+  </data>
+  <data name="ServiceGroupLabel.Text" xml:space="preserve">
+    <value>サービス グループ</value>
+  </data>
+  <data name="CopyServiceGroupButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>サービス グループをコピー</value>
+  </data>
+  <data name="ServiceAccountLabel.Text" xml:space="preserve">
+    <value>実行アカウント</value>
+  </data>
+  <data name="CopyServiceAccountButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>実行アカウントをコピー</value>
+  </data>
+  <data name="ServiceExecutablePathLabel.Text" xml:space="preserve">
+    <value>実行可能ファイルのパス</value>
+  </data>
+  <data name="FileSecurityButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ファイルのセキュリティ</value>
+  </data>
+  <data name="CopyExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>実行可能ファイルのパスをコピー</value>
+  </data>
+  <data name="ServiceFlagsLabel.Text" xml:space="preserve">
+    <value>サービス フラグ</value>
+  </data>
+  <data name="CopyServiceFlagsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>サービス フラグをコピー</value>
+  </data>
+  <data name="ServiceControlsAcceptedLabel.Text" xml:space="preserve">
+    <value>受け付ける制御コード</value>
+  </data>
+  <data name="CopyControlsAcceptedButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>受け付ける制御コードをコピー</value>
+  </data>
+  <data name="CopyDependenciesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>依存関係をコピー</value>
+  </data>
+  <data name="ServiceSidTypeLabel.Text" xml:space="preserve">
+    <value>サービス SID の種類</value>
+  </data>
+  <data name="CopyServiceSidTypeButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>サービス SID の種類をコピー</value>
+  </data>
+  <data name="ServicePrivilegesLabel.Text" xml:space="preserve">
+    <value>必要な特権</value>
+  </data>
+  <data name="CopyRequiredPrivilegesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>必要な特権をコピー</value>
+  </data>
+  <data name="ServicePreShutdownTimeoutLabel.Text" xml:space="preserve">
+    <value>シャットダウン前のタイムアウト</value>
+  </data>
+  <data name="CopyPreShutdownTimeoutButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>シャットダウン前のタイムアウトをコピー</value>
+  </data>
+  <data name="ServiceExitCodesLabel.Text" xml:space="preserve">
+    <value>終了コード</value>
+  </data>
+  <data name="CopyExitCodesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>終了コードをコピー</value>
+  </data>
+  <data name="ServiceTriggersLabel.Text" xml:space="preserve">
+    <value>トリガー</value>
+  </data>
+  <data name="CopyTriggersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>トリガーをコピー</value>
+  </data>
+  <data name="ServiceFailureActionsLabel.Text" xml:space="preserve">
+    <value>障害発生時の操作</value>
+  </data>
+  <data name="CopyFailureActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>障害発生時の操作をコピー</value>
+  </data>
+  <data name="ServiceFileDescriptionLabel.Text" xml:space="preserve">
+    <value>ファイルの説明</value>
+  </data>
+  <data name="CopyFileDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ファイルの説明をコピー</value>
+  </data>
+  <data name="ServiceCompanyNameLabel.Text" xml:space="preserve">
+    <value>会社名</value>
+  </data>
+  <data name="CopyCompanyNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>会社名をコピー</value>
+  </data>
+  <data name="ServiceProductNameLabel.Text" xml:space="preserve">
+    <value>製品名</value>
+  </data>
+  <data name="CopyProductNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>製品名をコピー</value>
+  </data>
+  <data name="ServiceFileVersionLabel.Text" xml:space="preserve">
+    <value>ファイル バージョン</value>
+  </data>
+  <data name="CopyFileVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ファイル バージョンをコピー</value>
+  </data>
+  <data name="ServiceProductVersionLabel.Text" xml:space="preserve">
+    <value>製品バージョン</value>
+  </data>
+  <data name="CopyProductVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>製品バージョンをコピー</value>
+  </data>
+  <data name="ServiceOriginalNameLabel.Text" xml:space="preserve">
+    <value>元の名前</value>
+  </data>
+  <data name="CopyOriginalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>元の名前をコピー</value>
+  </data>
+  <data name="ServiceInternalNameLabel.Text" xml:space="preserve">
+    <value>内部名</value>
+  </data>
+  <data name="CopyInternalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>内部名をコピー</value>
+  </data>
+  <data name="ServiceCopyrightLabel.Text" xml:space="preserve">
+    <value>著作権</value>
+  </data>
+  <data name="CopyCopyrightButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>著作権情報をコピー</value>
+  </data>
+  <data name="ServiceTrademarksLabel.Text" xml:space="preserve">
+    <value>商標</value>
+  </data>
+  <data name="CopyTrademarksButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>商標をコピー</value>
+  </data>
+  <data name="ServiceCommentsLabel.Text" xml:space="preserve">
+    <value>コメント</value>
+  </data>
+  <data name="CopyCommentsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>コメントをコピー</value>
+  </data>
+  <data name="ServicePrivateBuildLabel.Text" xml:space="preserve">
+    <value>プライベート ビルド</value>
+  </data>
+  <data name="CopyPrivateBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>プライベート ビルドをコピー</value>
+  </data>
+  <data name="ServiceSpecialBuildLabel.Text" xml:space="preserve">
+    <value>特殊ビルド</value>
+  </data>
+  <data name="CopySpecialBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>特殊ビルドをコピー</value>
+  </data>
+  <data name="NoServicesLoadedText.Text" xml:space="preserve">
+    <value>サービスが読み込まれていません</value>
+  </data>
+  <data name="LoadServicesHint.Text" xml:space="preserve">
+    <value>[サービスを読み込む] をクリックして、システム サービスの一覧を取得してください。</value>
+  </data>
+  <data name="ThinAcrylicBackdropItem.Content" xml:space="preserve">
+    <value>薄いアクリル</value>
+  </data>
+  <data name="CustomMicaBackdropItem.Content" xml:space="preserve">
+    <value>カスタム マイカ</value>
+  </data>
+  <data name="CustomBlurBackdropItem.Content" xml:space="preserve">
+    <value>カスタムぼかし</value>
+  </data>
+  <data name="SystemThemeItem.Content" xml:space="preserve">
+    <value>システム設定を使用</value>
+  </data>
+  <data name="DarkThemeItem.Content" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="LightThemeItem.Content" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="AnimatedIconsItem.Content" xml:space="preserve">
+    <value>アニメーション</value>
+  </data>
+  <data name="AccentIconsItem.Content" xml:space="preserve">
+    <value>Windows のアクセント カラー</value>
+  </data>
+  <data name="MonochromeIconsItem.Content" xml:space="preserve">
+    <value>モノクロ</value>
+  </data>
+  <data name="LeftNavigationItem.Content" xml:space="preserve">
+    <value>左</value>
+  </data>
+  <data name="TopNavigationItem.Content" xml:space="preserve">
+    <value>上</value>
+  </data>
+  <data name="RainbowBorderItem.Content" xml:space="preserve">
+    <value>虹色</value>
+  </data>
+  <data name="CustomColorBorderItem.Content" xml:space="preserve">
+    <value>カスタム カラー</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Header" xml:space="preserve">
+    <value>追加言語パック 1 アドオン</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Description" xml:space="preserve">
+    <value>ウクライナ語、ペルシア語、イタリア語、中国語 (標準中国語)、インドネシア語、タイ語のサポートを追加します。</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OnContent" xml:space="preserve">
+    <value>追加済み</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OffContent" xml:space="preserve">
+    <value>未追加</value>
+  </data>
+  <data name="Icons8WebsiteHyperLinkButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>免責事項: このオープンソース アプリで使用している Icons8 のグラフィックは、このアプリにのみ使用が許諾されています。有効な Icons8 ライセンスなしにこれらのグラフィック素材を抽出、コピー、再利用することは固く禁じられています。ご自身のプロジェクトに含めるには、Icons8 から直接、適切なライセンスを取得する必要があります。</value>
+  </data>
+  <data name="TemporaryPathText.Text" xml:space="preserve">
+    <value>一時パス</value>
+  </data>
+  <data name="SharedLocalPathText.Text" xml:space="preserve">
+    <value>共有ローカル パス</value>
+  </data>
+  <data name="MachinePathText.Text" xml:space="preserve">
+    <value>コンピューターのパス</value>
+  </data>
+  <data name="LocalCachePathText.Text" xml:space="preserve">
+    <value>ローカル キャッシュのパス</value>
+  </data>
+  <data name="LocalPathText.Text" xml:space="preserve">
+    <value>ローカル パス</value>
+  </data>
+  <data name="PackageInstallationExpander.Header" xml:space="preserve">
+    <value>パッケージのインストール</value>
+  </data>
+  <data name="PackageInstallationExpander.Description" xml:space="preserve">
+    <value>既存のインストール オプションを使用して、選択したパッケージをインストールします。</value>
+  </data>
+  <data name="PackageInstallationExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>パッケージのインストール</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Header" xml:space="preserve">
+    <value>パッケージの署名を削除</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Description" xml:space="preserve">
+    <value>署名のないコピーを作成します。必要に応じて、埋め込みパッケージの署名も削除できます。</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>パッケージの署名を削除</value>
+  </data>
+  <data name="SaveUnsignedCopyButton.Content" xml:space="preserve">
+    <value>署名のないコピーを保存</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Header" xml:space="preserve">
+    <value>内部パッケージの署名を削除</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Description" xml:space="preserve">
+    <value>オフの場合はバンドルの署名のみを削除します。オンの場合は埋め込まれたペイロード パッケージの署名も削除します。MSIXBundle ファイルにのみ適用されます。</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OnContent" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OffContent" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.AutomationProperties.Name" xml:space="preserve">
+    <value>バンドル内のパッケージから署名を削除</value>
+  </data>
+  <data name="PackageExplorerExpander.Header" xml:space="preserve">
+    <value>パッケージ エクスプローラー</value>
+  </data>
+  <data name="PackageExplorerExpander.Description" xml:space="preserve">
+    <value>埋め込みパッケージ内のファイルを含め、パッケージの内容を読み取り専用で参照します。</value>
+  </data>
+  <data name="PackageExplorerExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>パッケージ エクスプローラー</value>
+  </data>
+  <data name="SelectPackageToExploreText.Text" xml:space="preserve">
+    <value>参照するパッケージを選択</value>
+  </data>
+  <data name="PackageExplorerHint.Text" xml:space="preserve">
+    <value>MSIX または MSIXBundle を選択して、ファイル、フォルダー、埋め込みパッケージを参照します。</value>
+  </data>
+  <data name="PackageContentsTree.AutomationProperties.Name" xml:space="preserve">
+    <value>パッケージの内容</value>
+  </data>
+  <data name="PackageVersionsExpander.Header" xml:space="preserve">
+    <value>パッケージのバージョン</value>
+  </data>
+  <data name="PackageVersionsExpander.Description" xml:space="preserve">
+    <value>選択したファイルのバージョンを 1 つずつ編集します。[保存] を押すたびに、再構築と検証が完了してから選択したファイルに書き込みます。他の内部パッケージや未保存のバージョンは変更されません。変更後のパッケージは未署名になります。</value>
+  </data>
+  <data name="PackageVersionsExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>パッケージのバージョン</value>
+  </data>
+  <data name="SelectPackageToEditText.Text" xml:space="preserve">
+    <value>バージョンを編集するパッケージを選択</value>
+  </data>
+  <data name="PackageVersionsHint.Text" xml:space="preserve">
+    <value>MSIX または MSIXBundle を選択してバージョンを読み込みます。</value>
+  </data>
+  <data name="SavePackageVersionButton.Content" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="SavePackageVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>検証後、選択したファイルにこのバージョンのみを保存します。</value>
+  </data>
+  <data name="UnsignedPackageExpander.Header" xml:space="preserve">
+    <value>署名のない MSIX パッケージを作成</value>
+  </data>
+  <data name="UnsignedPackageExpander.Description" xml:space="preserve">
+    <value>開発中のアプリを手軽にすばやくテストするための機能です。新しいアプリ パッケージは、元のパッケージを置き換えずに同じフォルダーに保存されます。</value>
+  </data>
+  <data name="UnsignedPackageExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>インストール可能な署名のないコピーを作成</value>
+  </data>
+  <data name="CreatePackageCopyButton.Content" xml:space="preserve">
+    <value>コピーを作成</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Header" xml:space="preserve">
+    <value>Microsoft Learn ガイド</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Description" xml:space="preserve">
+    <value>署名のない MSIX パッケージの作成ガイドをブラウザーで開き、技術的な詳細を確認します。</value>
+  </data>
+  <data name="ExportsCountText.Text" xml:space="preserve">
+    <value>エクスポート数: </value>
+  </data>
+  <data name="NoExportedFunctionsText.Text" xml:space="preserve">
+    <value>現在選択されている DLL または検索条件に該当するエクスポート関数はありません。</value>
+  </data>
+  <data name="PopulateExportsHint.Text" xml:space="preserve">
+    <value>エクスポート一覧を表示するには、1 つ以上の DLL ファイルまたはディレクトリを選択してください。</value>
+  </data>
+  <data name="ExportColumnHeaderBtn.Content" xml:space="preserve">
+    <value>エクスポート</value>
+  </data>
+  <data name="OrdinalColumnHeaderBtn.Content" xml:space="preserve">
+    <value>序数</value>
+  </data>
+  <data name="ForwarderColumnHeaderBtn.Content" xml:space="preserve">
+    <value>転送先</value>
+  </data>
+  <data name="ItemsCountText.Text" xml:space="preserve">
+    <value>項目数: </value>
+  </data>
+  <data name="ItemsOfText.Text" xml:space="preserve">
+    <value> / </value>
+  </data>
 </root>

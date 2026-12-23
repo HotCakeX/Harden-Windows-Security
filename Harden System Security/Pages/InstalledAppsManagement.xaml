@@ -116,7 +116,7 @@
                                 CornerRadius="4"
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Top"
-                                ToolTipService.ToolTip="Quick Actions">
+                                x:Uid="QuickActionsButton">
                             <FontIcon Glyph="&#xE712;" FontSize="16"/>
                             <Button.Flyout>
                                 <MenuFlyout>
@@ -679,7 +679,7 @@
                                FontWeight="SemiBold">
                         <Run x:Uid="TotalText"/>
                         <Run Text="{x:Bind ViewModel.TotalItemsCount, Mode=OneWay}"/>
-                        <Run Text=" | Displayed: "/>
+                        <Run x:Uid="DisplayedCountText"/>
                         <Run Text="{x:Bind ViewModel.FilteredItemsCount, Mode=OneWay}"/>
                         </TextBlock>
                     </Border>
@@ -752,7 +752,7 @@
                                FontWeight="SemiBold"
                                Foreground="WhiteSmoke"
                                VerticalAlignment="Center">
-                        <Run Text="Selected: "/>
+                        <Run x:Uid="SelectedItemText"/>
                         <Run Text="{x:Bind ViewModel.SelectedItemsCount, Mode=OneWay}"/>
                         </TextBlock>
                     </Border>

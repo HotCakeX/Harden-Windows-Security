@@ -196,7 +196,7 @@
                         Click="{x:Bind ViewModel.StartBulkRemoval_Click}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xE768;" FontSize="16"/>
-                        <TextBlock Text="Start"/>
+                        <TextBlock x:Uid="StartText"/>
                     </StackPanel>
                 </Button>
 
@@ -250,7 +250,7 @@
                                             Foreground="{ThemeResource SystemFillColorCriticalBrush}">
                                         <StackPanel Orientation="Horizontal" Spacing="6">
                                             <FontIcon Glyph="&#xE74D;" FontSize="14" />
-                                            <TextBlock Text="Remove" />
+                                            <TextBlock x:Uid="RemoveText" />
                                         </StackPanel>
                                     </Button>
                                 </Grid>
@@ -305,7 +305,7 @@
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                     Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
                 <StackPanel Spacing="16">
-                    <TextBlock Text="Image Preview"
+                    <TextBlock x:Uid="ImagePreviewHeader"
                                Style="{StaticResource BodyStrongTextBlockStyle}"
                                HorizontalAlignment="Center"/>
                     <Image Stretch="Uniform"
@@ -337,12 +337,12 @@
                               Foreground="{ThemeResource TextFillColorTertiaryBrush}"/>
 
                     <!-- Primary message -->
-                    <TextBlock Text="No photo loaded"
+                    <TextBlock x:Uid="NoPhotoLoadedText"
                                Style="{StaticResource SubtitleTextBlockStyle}"
                                HorizontalAlignment="Center"/>
 
                     <!-- Instruction -->
-                    <TextBlock Text="Drag and drop a JPG or PNG image here (works only when running unelevated), or use the Browse button to select one."
+                    <TextBlock x:Uid="PhotoDropHint"
                                Style="{StaticResource BodyTextBlockStyle}"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                HorizontalAlignment="Center"

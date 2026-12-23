@@ -8402,4 +8402,1402 @@
   <data name="DNSLogsToggleButton.AutomationProperties.HelpText" xml:space="preserve">
     <value>แสดงหรือซ่อนบันทึก</value>
   </data>
+  <data name="AuditNoAuditingItem.Content" xml:space="preserve">
+    <value>ไม่มีการตรวจสอบ</value>
+  </data>
+  <data name="AuditSuccessItem.Content" xml:space="preserve">
+    <value>สำเร็จ</value>
+  </data>
+  <data name="AuditFailureItem.Content" xml:space="preserve">
+    <value>ล้มเหลว</value>
+  </data>
+  <data name="AuditSuccessFailureItem.Content" xml:space="preserve">
+    <value>สำเร็จและล้มเหลว</value>
+  </data>
+  <data name="ApplyChangesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>นำการเปลี่ยนแปลงไปใช้</value>
+  </data>
+  <data name="MitigationsRegistryTab.Text" xml:space="preserve">
+    <value>รีจิสทรี</value>
+  </data>
+  <data name="MitigationsRunningProcessesTab.Text" xml:space="preserve">
+    <value>กระบวนการที่กำลังทำงาน</value>
+  </data>
+  <data name="MitigationsRecommendedTab.Text" xml:space="preserve">
+    <value>แนะนํา</value>
+  </data>
+  <data name="MitigationsBinaryScanTab.Text" xml:space="preserve">
+    <value>สแกนไฟล์ไบนารี</value>
+  </data>
+  <data name="ProcessColumnHeaderBtn.Content" xml:space="preserve">
+    <value>โพรเซส</value>
+  </data>
+  <data name="ConfiguredColumnHeaderBtn.Content" xml:space="preserve">
+    <value>กำหนดค่าแล้ว</value>
+  </data>
+  <data name="EnabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>เปิดใช้งาน</value>
+  </data>
+  <data name="DisabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>ปิดใช้งาน</value>
+  </data>
+  <data name="ForcedColumnHeaderBtn.Content" xml:space="preserve">
+    <value>บังคับใช้</value>
+  </data>
+  <data name="SummaryColumnHeaderBtn.Content" xml:space="preserve">
+    <value>สรุป</value>
+  </data>
+  <data name="SecondsNumberBox.Header" xml:space="preserve">
+    <value>วินาที</value>
+  </data>
+  <data name="PathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>เส้นทาง</value>
+  </data>
+  <data name="ExploitMitigationsHeading.Text" xml:space="preserve">
+    <value>มาตรการป้องกันการใช้ประโยชน์จากช่องโหว่</value>
+  </data>
+  <data name="ApplyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ใช้มาตรการป้องกันทั้งหมดกับโปรแกรมนี้</value>
+  </data>
+  <data name="VerifyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ตรวจสอบมาตรการป้องกันทั้งหมดของโปรแกรมนี้</value>
+  </data>
+  <data name="RemoveProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>นำเฉพาะมาตรการป้องกันเหล่านี้ออกจากโปรแกรมนี้</value>
+  </data>
+  <data name="CurrentMitigationLabel.Text" xml:space="preserve">
+    <value>สถานะปัจจุบัน:</value>
+  </data>
+  <data name="ApplyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ใช้มาตรการป้องกันนี้</value>
+  </data>
+  <data name="VerifyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ตรวจสอบมาตรการป้องกันนี้</value>
+  </data>
+  <data name="RemoveMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>นำมาตรการป้องกันนี้ออก</value>
+  </data>
+  <data name="BinaryPathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>เส้นทางไฟล์ไบนารี</value>
+  </data>
+  <data name="HighEntropyColumnHeaderBtn.Content" xml:space="preserve">
+    <value>เอนโทรปีสูง</value>
+  </data>
+  <data name="ConfiguredLabel.Text" xml:space="preserve">
+    <value>กำหนดค่าแล้ว</value>
+  </data>
+  <data name="EnabledLabel.Text" xml:space="preserve">
+    <value>เปิดใช้งาน</value>
+  </data>
+  <data name="UnsetLabel.Text" xml:space="preserve">
+    <value>ไม่ได้ตั้งค่า</value>
+  </data>
+  <data name="DisabledLabel.Text" xml:space="preserve">
+    <value>ปิดใช้งาน</value>
+  </data>
+  <data name="ForcedLabel.Text" xml:space="preserve">
+    <value>บังคับใช้</value>
+  </data>
+  <data name="SystemMitigationDetailsHeading.Text" xml:space="preserve">
+    <value>รายละเอียดมาตรการป้องกันของระบบ</value>
+  </data>
+  <data name="DownloadWindowsISOLink.Content" xml:space="preserve">
+    <value>ดาวน์โหลดไฟล์ ISO ของ Windows</value>
+  </data>
+  <data name="BootPartitionLabel.Text" xml:space="preserve">
+    <value>พาร์ติชัน BOOT (ต่ำสุด 2 GB สูงสุด 32 GB)</value>
+  </data>
+  <data name="DataPartitionLabel.Text" xml:space="preserve">
+    <value>พาร์ติชัน DATA (ต่ำสุด 10 GB)</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Header" xml:space="preserve">
+    <value>รายละเอียดคำขอ DNS</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Description" xml:space="preserve">
+    <value>ดูเวลาและประเภทคำขอ โดเมน ไคลเอนต์ ระยะเวลาที่ใช้ในการแปลงชื่อ และจำนวนสะสม</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.AutomationProperties.Name" xml:space="preserve">
+    <value>รายละเอียดคำขอ DNS</value>
+  </data>
+  <data name="DNSOpenEdgeManagementButton.Content" xml:space="preserve">
+    <value>เปิดการจัดการ Edge</value>
+  </data>
+  <data name="DNSOverHttpsHeading.Text" xml:space="preserve">
+    <value>DNS ผ่าน HTTPS</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ลบใบรับรอง</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.AutomationProperties.Name" xml:space="preserve">
+    <value>ลบใบรับรอง</value>
+  </data>
+  <data name="DNSLiveUpdateCheckBox.Content" xml:space="preserve">
+    <value>อัปเดตแบบเรียลไทม์</value>
+  </data>
+  <data name="DNSDomainTotalsButton.Content" xml:space="preserve">
+    <value>ยอดรวมตามโดเมน</value>
+  </data>
+  <data name="DNSDomainTotalsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>สลับระหว่างคำขอแต่ละรายการกับจำนวนสะสมของแต่ละโดเมน</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.Header" xml:space="preserve">
+    <value>จำนวนคำขอสูงสุดที่เก็บไว้</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.AutomationProperties.Name" xml:space="preserve">
+    <value>จำนวนคำขอสูงสุดที่เก็บไว้ ตั้งแต่ 1 ถึง 500000</value>
+  </data>
+  <data name="DNSQueryLimitDescription.Text" xml:space="preserve">
+    <value>ค่าเริ่มต้น: 50,000 สูงสุด: 500,000 ขีดจำกัดนี้จัดเก็บไว้ในไฟล์ JSON นี้ เซิร์ฟเวอร์ที่กำลังทำงานจะใช้การเปลี่ยนแปลงทันที เมื่อลดขีดจำกัด ระบบจะลบระเบียนที่เก่าที่สุดออก</value>
+  </data>
+  <data name="DNSIndividualQueriesList.AutomationProperties.Name" xml:space="preserve">
+    <value>คำขอ DNS แต่ละรายการ</value>
+  </data>
+  <data name="TimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>เวลา</value>
+  </data>
+  <data name="DomainColumnHeaderBtn.Content" xml:space="preserve">
+    <value>โดเมน</value>
+  </data>
+  <data name="ClientColumnHeaderBtn.Content" xml:space="preserve">
+    <value>ไคลเอนต์</value>
+  </data>
+  <data name="ResolutionTimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>เวลาในการแปลงชื่อ</value>
+  </data>
+  <data name="DNSDomainTotalsList.AutomationProperties.Name" xml:space="preserve">
+    <value>จำนวนคำขอ DNS สะสมตามโดเมน</value>
+  </data>
+  <data name="CountColumnHeaderBtn.Content" xml:space="preserve">
+    <value>จำนวน</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.Label" xml:space="preserve">
+    <value>จับภาพสื่อ</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>เปิดเว็บเพจและเพิ่มวิดีโอที่เล่นในหน้านั้นลงในรายการดาวน์โหลด</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.AutomationProperties.Name" xml:space="preserve">
+    <value>จับภาพสื่อ</value>
+  </data>
+  <data name="DateAddedMenuFlyoutItem.Text" xml:space="preserve">
+    <value>วันที่เพิ่ม</value>
+  </data>
+  <data name="SelectAllDownloadsButton.Label" xml:space="preserve">
+    <value>เลือกทั้งหมด</value>
+  </data>
+  <data name="SelectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>เลือกการดาวน์โหลดทั้งหมด</value>
+  </data>
+  <data name="SelectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>เลือกการดาวน์โหลดทั้งหมด</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.Label" xml:space="preserve">
+    <value>ยกเลิกการเลือกทั้งหมด</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ยกเลิกการเลือกการดาวน์โหลดทั้งหมด</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>ยกเลิกการเลือกการดาวน์โหลดทั้งหมด</value>
+  </data>
+  <data name="DownloadPreviewHint.Text" xml:space="preserve">
+    <value>วางตัวชี้เพื่อดูตัวอย่าง</value>
+  </data>
+  <data name="OpenSavedFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>เปิดโฟลเดอร์ที่บันทึกไฟล์ไว้</value>
+  </data>
+  <data name="MoreActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>การกระทําเพิ่มเติม</value>
+  </data>
+  <data name="OpenText.Text" xml:space="preserve">
+    <value>เปิด</value>
+  </data>
+  <data name="DeleteFileMenuFlyoutItem.Text" xml:space="preserve">
+    <value>ลบไฟล์</value>
+  </data>
+  <data name="CopyDownloadLinkMenuFlyoutItem.Text" xml:space="preserve">
+    <value>คัดลอกลิงก์ดาวน์โหลด</value>
+  </data>
+  <data name="GetHashMenuFlyoutSubItem.Text" xml:space="preserve">
+    <value>คำนวณค่าแฮช</value>
+  </data>
+  <data name="RemoveDownloadMenuFlyoutItem.Text" xml:space="preserve">
+    <value>นำรายการออกจากรายการดาวน์โหลด</value>
+  </data>
+  <data name="DuplicateFinderTotalLabel.Text" xml:space="preserve">
+    <value>รวม:</value>
+  </data>
+  <data name="DuplicatesLabel.Text" xml:space="preserve">
+    <value>รายการซ้ำ:</value>
+  </data>
+  <data name="SimilarityThresholdLabel.Text" xml:space="preserve">
+    <value>เกณฑ์ความคล้ายกัน (%)</value>
+  </data>
+  <data name="KeepOriginalLabel.Text" xml:space="preserve">
+    <value>ต้นฉบับที่ต้องการเก็บไว้:</value>
+  </data>
+  <data name="OriginalKeptLabel.Text" xml:space="preserve">
+    <value>ต้นฉบับ (เก็บไว้)</value>
+  </data>
+  <data name="DuplicatesToDeleteLabel.Text" xml:space="preserve">
+    <value>รายการซ้ำ (จะถูกลบ)</value>
+  </data>
+  <data name="NoResultsYetText.Text" xml:space="preserve">
+    <value>ยังไม่มีผลลัพธ์</value>
+  </data>
+  <data name="StartText.Text" xml:space="preserve">
+    <value>เริ่ม</value>
+  </data>
+  <data name="ImagePreviewHeader.Text" xml:space="preserve">
+    <value>ตัวอย่างรูปภาพ</value>
+  </data>
+  <data name="NoPhotoLoadedText.Text" xml:space="preserve">
+    <value>ยังไม่ได้โหลดรูปภาพ</value>
+  </data>
+  <data name="PhotoDropHint.Text" xml:space="preserve">
+    <value>ลากแล้ววางรูปภาพ JPG หรือ PNG ที่นี่ (ใช้ได้เฉพาะเมื่อเรียกใช้แอปโดยไม่ได้ยกระดับสิทธิ์) หรือใช้ปุ่ม “เรียกดู” เพื่อเลือกรูปภาพ</value>
+  </data>
+  <data name="VaultTokensTab.Text" xml:space="preserve">
+    <value>โทเค็น</value>
+  </data>
+  <data name="VaultSilosTab.Text" xml:space="preserve">
+    <value>คอนเทนเนอร์</value>
+  </data>
+  <data name="ManagePasskeysMenuFlyoutItem.Text" xml:space="preserve">
+    <value>จัดการพาสคีย์</value>
+  </data>
+  <data name="SelectQRImagesText.Text" xml:space="preserve">
+    <value>เลือกรูปภาพคิวอาร์โค้ด</value>
+  </data>
+  <data name="CaptureFromScreenMenuFlyoutItem.Text" xml:space="preserve">
+    <value>จับภาพจากหน้าจอ</value>
+  </data>
+  <data name="SelectScreenAreaMenuFlyoutItem.Text" xml:space="preserve">
+    <value>เลือกพื้นที่บนหน้าจอ</value>
+  </data>
+  <data name="UnlockVaultWithPasskeyButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ปลดล็อกตู้นิรภัยด้วยพาสคีย์ที่ลงทะเบียนไว้สำหรับตู้นี้</value>
+  </data>
+  <data name="UnlockWithPasskeyText.Text" xml:space="preserve">
+    <value>ปลดล็อกด้วยพาสคีย์</value>
+  </data>
+  <data name="CancelText.Text" xml:space="preserve">
+    <value>ยกเลิก</value>
+  </data>
+  <data name="NewSiloText.Text" xml:space="preserve">
+    <value>คอนเทนเนอร์ใหม่</value>
+  </data>
+  <data name="OpenExistingSiloText.Text" xml:space="preserve">
+    <value>เปิดคอนเทนเนอร์ที่มีอยู่</value>
+  </data>
+  <data name="LockAllSilosText.Text" xml:space="preserve">
+    <value>ล็อกคอนเทนเนอร์ทั้งหมด</value>
+  </data>
+  <data name="SettingsText.Text" xml:space="preserve">
+    <value>ตั้งค่า</value>
+  </data>
+  <data name="DeleteSiloOriginalsToggle.Header" xml:space="preserve">
+    <value>ลบไฟล์ต้นฉบับหลังจากเพิ่มลงในคอนเทนเนอร์แล้ว</value>
+  </data>
+  <data name="DeleteSiloOriginalsDescription.Text" xml:space="preserve">
+    <value>ระบบจะลบไฟล์ต้นฉบับต่อเมื่อเขียนไฟล์ทั้งหมดลงในคอนเทนเนอร์สำเร็จแล้วเท่านั้น และจะลบโฟลเดอร์ที่กลายเป็นโฟลเดอร์ว่างด้วย การลบนี้ไม่ใช่การล้างข้อมูลออกจากดิสก์อย่างปลอดภัย</value>
+  </data>
+  <data name="RemoveSiloDriveSetupText.Text" xml:space="preserve">
+    <value>นำการตั้งค่าไดรฟ์คอนเทนเนอร์ออก</value>
+  </data>
+  <data name="RemoveSiloDriveSetupDescription.Text" xml:space="preserve">
+    <value>นำสิ่งที่เพิ่มลงในคอมพิวเตอร์เครื่องนี้เมื่อตั้งค่าไดรฟ์คอนเทนเนอร์ครั้งแรกออก เมื่อเปิดคอนเทนเนอร์เป็นไดรฟ์ ระบบจะตั้งค่าใหม่อีกครั้ง</value>
+  </data>
+  <data name="SiloDriveSelfTestText.Text" xml:space="preserve">
+    <value>เรียกใช้การทดสอบตัวเองของไดรฟ์คอนเทนเนอร์</value>
+  </data>
+  <data name="SiloDriveSelfTestDescription.Text" xml:space="preserve">
+    <value>ทดสอบวิธีที่ไดรฟ์คอนเทนเนอร์จัดเก็บไฟล์โดยใช้คอนเทนเนอร์ชั่วคราวที่จะถูกลบหลังการทดสอบ และเขียนรายงานลงในไฟล์ SiloDriveSelfTest.txt บนเดสก์ท็อป</value>
+  </data>
+  <data name="SiloActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>การดำเนินการกับคอนเทนเนอร์</value>
+  </data>
+  <data name="LockText.Text" xml:space="preserve">
+    <value>ล็อก</value>
+  </data>
+  <data name="OpenAsDriveText.Text" xml:space="preserve">
+    <value>เปิดเป็นไดรฟ์</value>
+  </data>
+  <data name="OpenDriveInExplorerText.Text" xml:space="preserve">
+    <value>เปิดไดรฟ์ใน File Explorer</value>
+  </data>
+  <data name="CloseDriveText.Text" xml:space="preserve">
+    <value>ปิดไดรฟ์</value>
+  </data>
+  <data name="RenameText.Text" xml:space="preserve">
+    <value>เปลี่ยนชื่อ</value>
+  </data>
+  <data name="ResizeText.Text" xml:space="preserve">
+    <value>ปรับขนาด</value>
+  </data>
+  <data name="ChangePasswordText.Text" xml:space="preserve">
+    <value>เปลี่ยนรหัสผ่าน</value>
+  </data>
+  <data name="ShowInExplorerText.Text" xml:space="preserve">
+    <value>แสดงใน File Explorer</value>
+  </data>
+  <data name="RemoveFromListText.Text" xml:space="preserve">
+    <value>ลบออกจากรายการ</value>
+  </data>
+  <data name="DeleteSiloText.Text" xml:space="preserve">
+    <value>ลบคอนเทนเนอร์</value>
+  </data>
+  <data name="NoSilosText.Text" xml:space="preserve">
+    <value>ยังไม่มีคอนเทนเนอร์</value>
+  </data>
+  <data name="NewSiloHint.Text" xml:space="preserve">
+    <value>คอนเทนเนอร์คือไฟล์ที่เข้ารหัสและมีนามสกุล .HSSEncryptedSilo สร้างคอนเทนเนอร์ใหม่หรือเปิดคอนเทนเนอร์ที่มีอยู่</value>
+  </data>
+  <data name="BackToSilosButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>กลับไปยังรายการคอนเทนเนอร์</value>
+  </data>
+  <data name="SiloParentFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ขึ้นไปยังโฟลเดอร์หลักภายในคอนเทนเนอร์นี้ (Backspace)</value>
+  </data>
+  <data name="AddFilesText.Text" xml:space="preserve">
+    <value>เพิ่มไฟล์</value>
+  </data>
+  <data name="AddFoldersText.Text" xml:space="preserve">
+    <value>เพิ่มโฟลเดอร์</value>
+  </data>
+  <data name="NewFolderText.Text" xml:space="preserve">
+    <value>โฟลเดอร์ใหม่</value>
+  </data>
+  <data name="ExtractSelectedText.Text" xml:space="preserve">
+    <value>แยกรายการที่เลือก</value>
+  </data>
+  <data name="ExtractEverythingText.Text" xml:space="preserve">
+    <value>แยกทั้งหมด</value>
+  </data>
+  <data name="OpenAsTextLabel.Text" xml:space="preserve">
+    <value>เปิดเป็นข้อความ</value>
+  </data>
+  <data name="SiloText.Text" xml:space="preserve">
+    <value>คอนเทนเนอร์</value>
+  </data>
+  <data name="RenameSiloText.Text" xml:space="preserve">
+    <value>เปลี่ยนชื่อคอนเทนเนอร์</value>
+  </data>
+  <data name="SortDropDownButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>เรียงลำดับ</value>
+  </data>
+  <data name="DateModifiedText.Text" xml:space="preserve">
+    <value>วันที่แก้ไข</value>
+  </data>
+  <data name="SortAscendingText.Text" xml:space="preserve">
+    <value>จากน้อยไปมาก</value>
+  </data>
+  <data name="SortDescendingText.Text" xml:space="preserve">
+    <value>จากมากไปน้อย</value>
+  </data>
+  <data name="ShowAsListButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>แสดงเป็นรายการ</value>
+  </data>
+  <data name="ShowAsGridButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>แสดงเป็นตาราง</value>
+  </data>
+  <data name="MoveUpOneLevelText.Text" xml:space="preserve">
+    <value>ย้ายขึ้นหนึ่งระดับ</value>
+  </data>
+  <data name="EmptyFolderText.Text" xml:space="preserve">
+    <value>โฟลเดอร์นี้ว่างเปล่า</value>
+  </data>
+  <data name="SiloDropFilesHint.Text" xml:space="preserve">
+    <value>ลากแล้ววางไฟล์และโฟลเดอร์ที่นี่ (ใช้ได้เฉพาะเมื่อเรียกใช้แอปโดยไม่ได้ยกระดับสิทธิ์) หรือใช้ปุ่ม “เพิ่มไฟล์”</value>
+  </data>
+  <data name="FileHandleHeading.Text" xml:space="preserve">
+    <value>แฮนเดิล</value>
+  </data>
+  <data name="SidebarSplitView.AutomationProperties.LocalizedLandmarkType" xml:space="preserve">
+    <value>แถบข้าง</value>
+  </data>
+  <data name="PowerModeLabel.Text" xml:space="preserve">
+    <value>โหมดพลังงาน</value>
+  </data>
+  <data name="LiveGraphsWindow.Title" xml:space="preserve">
+    <value>ข้อมูลระบบแบบเรียลไทม์</value>
+  </data>
+  <data name="TesseractBackgroundItem.Content" xml:space="preserve">
+    <value>เทสเซอแร็กต์</value>
+  </data>
+  <data name="BlackHoleBackgroundItem.Content" xml:space="preserve">
+    <value>หลุมดำ</value>
+  </data>
+  <data name="BackgroundPresetComboBox.Header" xml:space="preserve">
+    <value>ค่าที่ตั้งไว้ของเทสเซอแร็กต์</value>
+  </data>
+  <data name="GreenPresetItem.Content" xml:space="preserve">
+    <value>เขียว</value>
+  </data>
+  <data name="BlueWhitePresetItem.Content" xml:space="preserve">
+    <value>น้ำเงิน / ขาว</value>
+  </data>
+  <data name="ChartAnimationsToggle.Header" xml:space="preserve">
+    <value>ภาพเคลื่อนไหวของแผนภูมิ</value>
+  </data>
+  <data name="PopOutChartButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คลิกหรือแตะเพื่อเปิดในหน้าต่างแยก</value>
+  </data>
+  <data name="AppRamLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>RAM ของแอป</value>
+  </data>
+  <data name="MemoryUtilizationLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>การใช้หน่วยความจำ</value>
+  </data>
+  <data name="StorageTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>อุณหภูมิอุปกรณ์จัดเก็บข้อมูล</value>
+  </data>
+  <data name="CpuTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>อุณหภูมิของหน่วยประมวลผล</value>
+  </data>
+  <data name="CpuUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>การใช้หน่วยประมวลผล</value>
+  </data>
+  <data name="DiskActivityLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>เขียน</value>
+  </data>
+  <data name="DiskActivityLiveGraph.SecondarySeriesName" xml:space="preserve">
+    <value>อ่าน</value>
+  </data>
+  <data name="NetworkUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>การใช้เครือข่าย</value>
+  </data>
+  <data name="TotalSystemPowerTitle.Text" xml:space="preserve">
+    <value>กำลังไฟฟ้ารวมของระบบ</value>
+  </data>
+  <data name="TotalSystemPowerLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>กำลังไฟฟ้ารวมของระบบ</value>
+  </data>
+  <data name="BatteryDischargeTitle.Text" xml:space="preserve">
+    <value>การคายประจุแบตเตอรี่</value>
+  </data>
+  <data name="BatteryDischargeLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>การคายประจุแบตเตอรี่</value>
+  </data>
+  <data name="WifiInterfaceLabel.Text" xml:space="preserve">
+    <value>อินเทอร์เฟซ</value>
+  </data>
+  <data name="StateLabel.Text" xml:space="preserve">
+    <value>สถานะ</value>
+  </data>
+  <data name="WifiAuthLabel.Text" xml:space="preserve">
+    <value>การรับรองความถูกต้อง</value>
+  </data>
+  <data name="WifiEncryptionLabel.Text" xml:space="preserve">
+    <value>การเข้ารหัส</value>
+  </data>
+  <data name="WifiConnectionLabel.Text" xml:space="preserve">
+    <value>การเชื่อมต่อ</value>
+  </data>
+  <data name="WifiSharedKeyLabel.Text" xml:space="preserve">
+    <value>คีย์ที่ใช้ร่วมกัน</value>
+  </data>
+  <data name="OrientationPitchLabel.Text" xml:space="preserve">
+    <value>มุมก้มเงย</value>
+  </data>
+  <data name="OrientationRollLabel.Text" xml:space="preserve">
+    <value>มุมเอียง</value>
+  </data>
+  <data name="OrientationYawLabel.Text" xml:space="preserve">
+    <value>มุมหันเห</value>
+  </data>
+  <data name="OrientationLabel.Text" xml:space="preserve">
+    <value>การวางแนว</value>
+  </data>
+  <data name="GyroscopeLabel.Text" xml:space="preserve">
+    <value>ไจโรสโคป</value>
+  </data>
+  <data name="CompassHeadingLabel.Text" xml:space="preserve">
+    <value>มุมทิศ</value>
+  </data>
+  <data name="MagneticNorthLabel.Text" xml:space="preserve">
+    <value>ทิศเหนือแม่เหล็ก</value>
+  </data>
+  <data name="TrueNorthLabel.Text" xml:space="preserve">
+    <value>ทิศเหนือจริง</value>
+  </data>
+  <data name="CompassAccuracyLabel.Text" xml:space="preserve">
+    <value>ความแม่นยำ</value>
+  </data>
+  <data name="NoteLabel.Text" xml:space="preserve">
+    <value>หมายเหตุ</value>
+  </data>
+  <data name="LightRatingLabel.Text" xml:space="preserve">
+    <value>ระดับ</value>
+  </data>
+  <data name="SensorSessionLabel.Text" xml:space="preserve">
+    <value>เซสชัน</value>
+  </data>
+  <data name="LightMeaningLabel.Text" xml:space="preserve">
+    <value>ความหมาย</value>
+  </data>
+  <data name="QuickActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>การดำเนินการด่วน</value>
+  </data>
+  <data name="DisplayedCountText.Text" xml:space="preserve">
+    <value> | แสดงอยู่: </value>
+  </data>
+  <data name="SelectPoliciesCountText.Text" xml:space="preserve">
+    <value>เลือกนโยบาย (</value>
+  </data>
+  <data name="DeleteAllButton.Content" xml:space="preserve">
+    <value>ลบทั้งหมด</value>
+  </data>
+  <data name="UsersHeader.Text" xml:space="preserve">
+    <value>ผู้ใช้</value>
+  </data>
+  <data name="ManagedDevicesHeader.Text" xml:space="preserve">
+    <value>อุปกรณ์ที่มีการจัดการ</value>
+  </data>
+  <data name="RemoveAssignmentText.Text" xml:space="preserve">
+    <value>ลบการกำหนด</value>
+  </data>
+  <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>กลับ</value>
+  </data>
+  <data name="PlatformLabel.Text" xml:space="preserve">
+    <value>แพลตฟอร์ม: </value>
+  </data>
+  <data name="TechnologiesLabel.Text" xml:space="preserve">
+    <value>เทคโนโลยี: </value>
+  </data>
+  <data name="SettingsCountLabel.Text" xml:space="preserve">
+    <value>การตั้งค่า: </value>
+  </data>
+  <data name="PolicyIdLabel.Text" xml:space="preserve">
+    <value>รหัสนโยบาย: </value>
+  </data>
+  <data name="RemoveAllAssignmentsButton.Content" xml:space="preserve">
+    <value>ลบการกำหนดทั้งหมด</value>
+  </data>
+  <data name="AddAssignmentButton.Content" xml:space="preserve">
+    <value>เพิ่มการกำหนด</value>
+  </data>
+  <data name="AllUsersText.Text" xml:space="preserve">
+    <value>ผู้ใช้ทั้งหมด</value>
+  </data>
+  <data name="AllDevicesText.Text" xml:space="preserve">
+    <value>อุปกรณ์ทั้งหมด</value>
+  </data>
+  <data name="AssignmentTargetsLabel.Text" xml:space="preserve">
+    <value>เป้าหมายการกำหนด: </value>
+  </data>
+  <data name="AssignmentTargetHeader.Text" xml:space="preserve">
+    <value>เป้าหมายการกำหนด</value>
+  </data>
+  <data name="AssignmentDetailsHeader.Text" xml:space="preserve">
+    <value>รายละเอียดการกำหนด</value>
+  </data>
+  <data name="OpenUrlButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>เปิด URL</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.Text" xml:space="preserve">
+    <value>ปรับแต่งโดยละเอียด</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ตรวจสอบและแก้ไขไฟล์สำรองข้อมูลสถานะระบบที่สร้างไว้ก่อนหน้านี้ แล้วบันทึกการเปลี่ยนแปลงลงในไฟล์เดิมโดยไม่นำไปใช้กับระบบ</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
+    <value>ตรวจสอบและแก้ไขไฟล์สำรองข้อมูลสถานะระบบที่สร้างไว้ก่อนหน้านี้ แล้วบันทึกการเปลี่ยนแปลงลงในไฟล์เดิมโดยไม่นำไปใช้กับระบบ</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>ยกเลิก</value>
+  </data>
+  <data name="VerificationResultsHeader.Text" xml:space="preserve">
+    <value>ผลการตรวจสอบ</value>
+  </data>
+  <data name="VerificationTotalItemsLabel.Text" xml:space="preserve">
+    <value>รายการทั้งหมด:</value>
+  </data>
+  <data name="CompliantLabel.Text" xml:space="preserve">
+    <value>เป็นไปตามข้อกำหนด:</value>
+  </data>
+  <data name="NonCompliantLabel.Text" xml:space="preserve">
+    <value>ไม่เป็นไปตามข้อกำหนด:</value>
+  </data>
+  <data name="ComplianceScoreLabel.Text" xml:space="preserve">
+    <value>คะแนนการปฏิบัติตามข้อกำหนด</value>
+  </data>
+  <data name="AwesomeButton.Content" xml:space="preserve">
+    <value>ยอดเยี่ยม!</value>
+  </data>
+  <data name="StateFieldLabel.Text" xml:space="preserve">
+    <value>สถานะ:</value>
+  </data>
+  <data name="NotConfiguredItem.Content" xml:space="preserve">
+    <value>ไม่ได้กำหนดค่า</value>
+  </data>
+  <data name="BlockItem.Content" xml:space="preserve">
+    <value>บล็อก</value>
+  </data>
+  <data name="AuditItem.Content" xml:space="preserve">
+    <value>ตรวจสอบ</value>
+  </data>
+  <data name="WarnItem.Content" xml:space="preserve">
+    <value>เตือน</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.Content" xml:space="preserve">
+    <value>รวมสายใบรับรองที่ไม่ถูกต้อง</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>รวมใบรับรองเมื่อ Windows ไม่สามารถสร้างสายใบรับรองที่สมบูรณ์ ถูกต้อง และเชื่อถือได้โดยระบบ</value>
+  </data>
+  <data name="PKCS7MessageLabel.Text" xml:space="preserve">
+    <value>ข้อความ PKCS7:</value>
+  </data>
+  <data name="CertificateContentTypeLabel.Text" xml:space="preserve">
+    <value>  ชนิดเนื้อหา: '1.3.6.1.4.1.311.10.1' รายการใบรับรองที่เชื่อถือได้</value>
+  </data>
+  <data name="CertificateTrustListLabel.Text" xml:space="preserve">
+    <value>รายการใบรับรองที่เชื่อถือได้:</value>
+  </data>
+  <data name="CertificateVersionLabel.Text" xml:space="preserve">
+    <value>เวอร์ชัน:</value>
+  </data>
+  <data name="CertificateUsageEntriesLabel.Text" xml:space="preserve">
+    <value>รายการการใช้งาน:</value>
+  </data>
+  <data name="CertificateUsageLabel.Text" xml:space="preserve">
+    <value>การใช้งาน:</value>
+  </data>
+  <data name="CertificateSequenceNumberLabel.Text" xml:space="preserve">
+    <value>หมายเลขลำดับ:</value>
+  </data>
+  <data name="CertificateThisUpdateLabel.Text" xml:space="preserve">
+    <value>การอัปเดตครั้งนี้:</value>
+  </data>
+  <data name="CertificateNextUpdateLabel.Text" xml:space="preserve">
+    <value>การอัปเดตครั้งถัดไป:</value>
+  </data>
+  <data name="CertificateSubjectAlgorithmLabel.Text" xml:space="preserve">
+    <value>อัลกอริทึมของเจ้าของใบรับรอง:</value>
+  </data>
+  <data name="CertificateAlgorithmOidLabel.Text" xml:space="preserve">
+    <value>รหัสวัตถุของอัลกอริทึม:</value>
+  </data>
+  <data name="CertificateAlgorithmParametersLabel.Text" xml:space="preserve">
+    <value>พารามิเตอร์ของอัลกอริทึม:</value>
+  </data>
+  <data name="CTLEntriesLabel.Text" xml:space="preserve">
+    <value>รายการ CTL:</value>
+  </data>
+  <data name="IPv4SourceLink.Content" xml:space="preserve">
+    <value>แหล่งที่มาของ IPv4</value>
+  </data>
+  <data name="IPv6SourceLink.Content" xml:space="preserve">
+    <value>แหล่งที่มาของ IPv6</value>
+  </data>
+  <data name="EdgeManagementTab.Header" xml:space="preserve">
+    <value>การจัดการ</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Header" xml:space="preserve">
+    <value>จัดการนโยบาย DNS ผ่าน HTTPS</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Description" xml:space="preserve">
+    <value>“ปรับปรุงใหม่” จะเติมค่าจากนโยบายปัจจุบันของคอมพิวเตอร์ลงในตัวควบคุมด้านล่างและเขียนทับการแก้ไขที่ยังไม่ได้บันทึก ส่วน “ปรับใช้” จะบันทึกโหมดที่เลือกและเทมเพลตตัวแก้ไขชื่อ</value>
+  </data>
+  <data name="EdgeDnsModeCard.Header" xml:space="preserve">
+    <value>โหมด DNS ผ่าน HTTPS</value>
+  </data>
+  <data name="EdgeDnsModeCard.Description" xml:space="preserve">
+    <value>โหมด automatic อนุญาตให้กลับไปใช้การเชื่อมต่อที่ไม่ปลอดภัย โหมด secure ต้องมีเทมเพลตตัวแก้ไขชื่อและจะทำให้การแปลงชื่อ DNS ล้มเหลวเมื่อเกิดข้อผิดพลาด DoH ส่วนโหมด off จะปิด DoH</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Header" xml:space="preserve">
+    <value>เทมเพลตตัวแก้ไขชื่อ DNS ผ่าน HTTPS</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Description" xml:space="preserve">
+    <value>ป้อนเทมเพลต URI ของ HTTPS อย่างน้อยหนึ่งรายการ คั่นด้วยช่องว่างหรือขึ้นบรรทัดใหม่ หากมีตัวแปร dns เบราว์เซอร์ Edge จะใช้ GET หากไม่มีจะใช้ POST การเว้นว่างจะนำนโยบายเทมเพลตออกและไม่สามารถทำได้ในโหมด secure</value>
+  </data>
+  <data name="EnableText.Text" xml:space="preserve">
+    <value>เปิดใช้งาน</value>
+  </data>
+  <data name="DisableText.Text" xml:space="preserve">
+    <value>ปิดใช้งาน</value>
+  </data>
+  <data name="DescriptionFieldLabel.Text" xml:space="preserve">
+    <value>คำอธิบาย:</value>
+  </data>
+  <data name="FilterByStatusText.Text" xml:space="preserve">
+    <value>กรองตามสถานะ</value>
+  </data>
+  <data name="NotPresentStateText.Text" xml:space="preserve">
+    <value>ไม่มีอยู่</value>
+  </data>
+  <data name="UninstallPendingStateText.Text" xml:space="preserve">
+    <value>รอการถอนการติดตั้ง</value>
+  </data>
+  <data name="StagedStateText.Text" xml:space="preserve">
+    <value>จัดเตรียมแล้ว</value>
+  </data>
+  <data name="RemovedStateText.Text" xml:space="preserve">
+    <value>นำออกแล้ว</value>
+  </data>
+  <data name="InstallPendingStateText.Text" xml:space="preserve">
+    <value>รอการติดตั้ง</value>
+  </data>
+  <data name="SupersededStateText.Text" xml:space="preserve">
+    <value>ถูกแทนที่แล้ว</value>
+  </data>
+  <data name="PartiallyInstalledStateText.Text" xml:space="preserve">
+    <value>ติดตั้งบางส่วน</value>
+  </data>
+  <data name="NotAvailableOnSystemText.Text" xml:space="preserve">
+    <value>ไม่มีในระบบ</value>
+  </data>
+  <data name="SelectionText.Text" xml:space="preserve">
+    <value>การเลือก</value>
+  </data>
+  <data name="ClearUpdatesButton.Content" xml:space="preserve">
+    <value>ล้าง</value>
+  </data>
+  <data name="UpdateChangedLabel.Text" xml:space="preserve">
+    <value>เปลี่ยนแปลงเมื่อ:</value>
+  </data>
+  <data name="UpdateRequiresRebootLabel.Text" xml:space="preserve">
+    <value>ต้องเริ่มระบบใหม่:</value>
+  </data>
+  <data name="UpdateOverviewHeading.Text" xml:space="preserve">
+    <value>ภาพรวม</value>
+  </data>
+  <data name="UpdatePriorityLabel.Text" xml:space="preserve">
+    <value>ลำดับความสำคัญ</value>
+  </data>
+  <data name="UpdateMinSizeLabel.Text" xml:space="preserve">
+    <value>ขนาดต่ำสุด</value>
+  </data>
+  <data name="UpdateMaxSizeLabel.Text" xml:space="preserve">
+    <value>ขนาดสูงสุด</value>
+  </data>
+  <data name="UpdateDeadlineLabel.Text" xml:space="preserve">
+    <value>กำหนดเวลา</value>
+  </data>
+  <data name="UpdateMandatoryLabel.Text" xml:space="preserve">
+    <value>บังคับ</value>
+  </data>
+  <data name="UpdateBetaLabel.Text" xml:space="preserve">
+    <value>รุ่นเบต้า</value>
+  </data>
+  <data name="UpdateBrowseOnlyLabel.Text" xml:space="preserve">
+    <value>เรียกดูเท่านั้น</value>
+  </data>
+  <data name="UpdateEulaAcceptedLabel.Text" xml:space="preserve">
+    <value>ยอมรับข้อตกลงสิทธิการใช้งานแล้ว</value>
+  </data>
+  <data name="UpdateRequiresSourceLabel.Text" xml:space="preserve">
+    <value>ต้องใช้แหล่งข้อมูล</value>
+  </data>
+  <data name="UpdateAutoSelectLabel.Text" xml:space="preserve">
+    <value>เลือกโดยอัตโนมัติ</value>
+  </data>
+  <data name="UpdateSeverityLabel.Text" xml:space="preserve">
+    <value>ระดับความรุนแรง</value>
+  </data>
+  <data name="UpdateRevisionLabel.Text" xml:space="preserve">
+    <value>ฉบับแก้ไข</value>
+  </data>
+  <data name="UpdateUninstallableLabel.Text" xml:space="preserve">
+    <value>ถอนได้</value>
+  </data>
+  <data name="UpdateRecommendedCpuLabel.Text" xml:space="preserve">
+    <value>CPU ที่แนะนำ</value>
+  </data>
+  <data name="UpdateRecommendedMemoryLabel.Text" xml:space="preserve">
+    <value>หน่วยความจำที่แนะนำ</value>
+  </data>
+  <data name="UpdateRecommendedDiskLabel.Text" xml:space="preserve">
+    <value>พื้นที่ดิสก์ที่แนะนำ</value>
+  </data>
+  <data name="UpdateAutoDownloadLabel.Text" xml:space="preserve">
+    <value>ดาวน์โหลดอัตโนมัติ</value>
+  </data>
+  <data name="UpdateAutoSelectionLabel.Text" xml:space="preserve">
+    <value>การเลือกอัตโนมัติ</value>
+  </data>
+  <data name="UpdateIdLabel.Text" xml:space="preserve">
+    <value>รหัสการอัปเดต</value>
+  </data>
+  <data name="UpdateSupportUrlLabel.Text" xml:space="preserve">
+    <value>URL ฝ่ายสนับสนุน</value>
+  </data>
+  <data name="UpdateClassificationHeading.Text" xml:space="preserve">
+    <value>การจัดประเภทและเนื้อหา</value>
+  </data>
+  <data name="UpdateBulletinsLabel.Text" xml:space="preserve">
+    <value>ประกาศ</value>
+  </data>
+  <data name="UpdateLanguagesLabel.Text" xml:space="preserve">
+    <value>ภาษา</value>
+  </data>
+  <data name="UpdateSupersededIdsLabel.Text" xml:space="preserve">
+    <value>รหัสการอัปเดตที่ถูกแทนที่</value>
+  </data>
+  <data name="UpdateMoreInfoUrlsLabel.Text" xml:space="preserve">
+    <value>URL สำหรับข้อมูลเพิ่มเติม</value>
+  </data>
+  <data name="UpdateCategoriesLabel.Text" xml:space="preserve">
+    <value>หมวดหมู่</value>
+  </data>
+  <data name="UpdateBundledUpdatesLabel.Text" xml:space="preserve">
+    <value>การอัปเดตที่รวมอยู่ในชุด</value>
+  </data>
+  <data name="UpdateDownloadContentsLabel.Text" xml:space="preserve">
+    <value>เนื้อหาที่ดาวน์โหลด</value>
+  </data>
+  <data name="UpdateHandlerIdLabel.Text" xml:space="preserve">
+    <value>รหัสตัวจัดการ</value>
+  </data>
+  <data name="UpdateReleaseNotesLabel.Text" xml:space="preserve">
+    <value>บันทึกประจำรุ่น</value>
+  </data>
+  <data name="UpdateUninstallNotesLabel.Text" xml:space="preserve">
+    <value>หมายเหตุการถอนการติดตั้ง</value>
+  </data>
+  <data name="UpdateUninstallStepsLabel.Text" xml:space="preserve">
+    <value>ขั้นตอนการถอนการติดตั้ง</value>
+  </data>
+  <data name="UpdateEulaTextLabel.Text" xml:space="preserve">
+    <value>ข้อความข้อตกลงสิทธิการใช้งาน</value>
+  </data>
+  <data name="UpdateDriverDetailsLabel.Text" xml:space="preserve">
+    <value>รายละเอียดไดรเวอร์</value>
+  </data>
+  <data name="UpdateBehaviorHeading.Text" xml:space="preserve">
+    <value>ลักษณะการทำงานและคำอธิบาย</value>
+  </data>
+  <data name="UpdateInstallBehaviorLabel.Text" xml:space="preserve">
+    <value>ลักษณะการทำงานขณะติดตั้ง</value>
+  </data>
+  <data name="UpdateUninstallBehaviorLabel.Text" xml:space="preserve">
+    <value>ลักษณะการทำงานขณะถอนการติดตั้ง</value>
+  </data>
+  <data name="NoUpdatesLoadedText.Text" xml:space="preserve">
+    <value>ยังไม่ได้โหลดการอัปเดต</value>
+  </data>
+  <data name="RetrieveUpdatesHint.Text" xml:space="preserve">
+    <value>คลิก “เรียกข้อมูลปรับปรุง” เพื่อดึงข้อมูลการอัปเดต Windows ที่พร้อมใช้งาน</value>
+  </data>
+  <data name="ChangeLocationText.Text" xml:space="preserve">
+    <value>เปลี่ยนตำแหน่ง</value>
+  </data>
+  <data name="RestoreDefaultText.Text" xml:space="preserve">
+    <value>เรียกคืนค่าปริยาย</value>
+  </data>
+  <data name="SandboxRamNumberBox.Header" xml:space="preserve">
+    <value>RAM แบบกำหนดเอง (MB)</value>
+  </data>
+  <data name="SandboxDisableInternetText.Text" xml:space="preserve">
+    <value>ปิดใช้งานการเข้าถึงอินเทอร์เน็ต</value>
+  </data>
+  <data name="SandboxDisableInternetDescription.Text" xml:space="preserve">
+    <value>ปิดใช้งานเครือข่ายในแซนด์บ็อกซ์เพื่อลดช่องทางที่อาจถูกโจมตี</value>
+  </data>
+  <data name="SandboxVGpuText.Text" xml:space="preserve">
+    <value>เปิดใช้งาน vGPU</value>
+  </data>
+  <data name="SandboxVGpuDescription.Text" xml:space="preserve">
+    <value>เปิดใช้งานการแชร์ GPU กับแซนด์บ็อกซ์ หากปิดใช้งาน Windows Sandbox จะใช้การเรนเดอร์ด้วยซอฟต์แวร์แทน</value>
+  </data>
+  <data name="SandboxClipboardText.Text" xml:space="preserve">
+    <value>เปิดใช้งานการเปลี่ยนเส้นทางคลิปบอร์ด</value>
+  </data>
+  <data name="SandboxClipboardDescription.Text" xml:space="preserve">
+    <value>แชร์คลิปบอร์ดของโฮสต์กับแซนด์บ็อกซ์เพื่อให้วางข้อความและไฟล์ได้ทั้งสองทิศทาง</value>
+  </data>
+  <data name="SandboxAudioInputText.Text" xml:space="preserve">
+    <value>เปิดใช้งานอินพุตเสียง</value>
+  </data>
+  <data name="SandboxAudioInputDescription.Text" xml:space="preserve">
+    <value>แชร์อินพุตไมโครโฟนของโฮสต์กับแซนด์บ็อกซ์สำหรับแอปที่ต้องบันทึกเสียง</value>
+  </data>
+  <data name="SandboxVideoInputText.Text" xml:space="preserve">
+    <value>เปิดใช้งานอินพุตวิดีโอ</value>
+  </data>
+  <data name="SandboxVideoInputDescription.Text" xml:space="preserve">
+    <value>แชร์เว็บแคมของโฮสต์กับแซนด์บ็อกซ์สำหรับแอปที่ต้องใช้อินพุตวิดีโอ</value>
+  </data>
+  <data name="SandboxPrinterText.Text" xml:space="preserve">
+    <value>เปิดใช้งานการเปลี่ยนเส้นทางเครื่องพิมพ์</value>
+  </data>
+  <data name="SandboxPrinterDescription.Text" xml:space="preserve">
+    <value>แชร์เครื่องพิมพ์ของโฮสต์กับแซนด์บ็อกซ์เพื่อให้แอปภายในมองเห็นเครื่องพิมพ์เหล่านั้น</value>
+  </data>
+  <data name="SandboxProtectedClientText.Text" xml:space="preserve">
+    <value>เปิดใช้งานโหมดไคลเอนต์ที่ได้รับการป้องกัน</value>
+  </data>
+  <data name="SandboxProtectedClientDescription.Text" xml:space="preserve">
+    <value>เรียกใช้ Windows Sandbox พร้อมการตั้งค่าความปลอดภัยที่สูงขึ้นสำหรับเซสชัน RDP โดยใช้การแยกของ AppContainer</value>
+  </data>
+  <data name="SandboxExecutableComboBox.PlaceholderText" xml:space="preserve">
+    <value>เลือกไฟล์ปฏิบัติการหลักในโฟลเดอร์ที่เลือก</value>
+  </data>
+  <data name="SandboxReadOnlyFolderToggle.Header" xml:space="preserve">
+    <value>แมปโฟลเดอร์ของโฮสต์ที่เลือกเป็นแบบอ่านอย่างเดียว</value>
+  </data>
+  <data name="SandboxAutoLaunchToggle.Header" xml:space="preserve">
+    <value>เรียกใช้โปรแกรมที่เลือกโดยอัตโนมัติเมื่อเริ่มแซนด์บ็อกซ์</value>
+  </data>
+  <data name="SandboxPowerShellHeading.Text" xml:space="preserve">
+    <value>โค้ด PowerShell แบบกำหนดเองเมื่อเริ่มต้น</value>
+  </data>
+  <data name="SandboxPowerShellDescription.Text" xml:space="preserve">
+    <value>คุณสามารถเรียกใช้โค้ด PowerShell แบบกำหนดเองเมื่อเริ่มแซนด์บ็อกซ์ได้ หากกำหนดให้โปรแกรมที่แมปไว้เริ่มโดยอัตโนมัติ ให้เลือกว่าจะเรียกใช้โค้ดก่อนหรือหลังเริ่มโปรแกรมนั้น</value>
+  </data>
+  <data name="SandboxPowerShellToggle.Header" xml:space="preserve">
+    <value>เรียกใช้โค้ด PowerShell แบบกำหนดเองเมื่อเริ่มแซนด์บ็อกซ์</value>
+  </data>
+  <data name="SandboxNameLabel.Text" xml:space="preserve">
+    <value>ชื่อแซนด์บ็อกซ์</value>
+  </data>
+  <data name="SandboxMappedProgramLabel.Text" xml:space="preserve">
+    <value>โปรแกรมที่แมปไว้</value>
+  </data>
+  <data name="SandboxPowerShellLabel.Text" xml:space="preserve">
+    <value>PowerShell แบบกำหนดเอง</value>
+  </data>
+  <data name="DateLabel.Text" xml:space="preserve">
+    <value>วันที่</value>
+  </data>
+  <data name="SortByLabel.Text" xml:space="preserve">
+    <value>เรียงตาม:</value>
+  </data>
+  <data name="ServiceStateSortItem.Content" xml:space="preserve">
+    <value>สถานะ</value>
+  </data>
+  <data name="ServiceStartTypeSortItem.Content" xml:space="preserve">
+    <value>ชนิดการเริ่มต้น</value>
+  </data>
+  <data name="ToggleSortOrderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>สลับลำดับจากน้อยไปมากและจากมากไปน้อย</value>
+  </data>
+  <data name="AdvancedFiltersHeader.Text" xml:space="preserve">
+    <value>ตัวกรองขั้นสูง</value>
+  </data>
+  <data name="AllFiltersButton.Content" xml:space="preserve">
+    <value>ทั้งหมด</value>
+  </data>
+  <data name="AllFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>เลือกทั้งหมด</value>
+  </data>
+  <data name="NoFiltersButton.Content" xml:space="preserve">
+    <value>ไม่เลือกเลย</value>
+  </data>
+  <data name="NoFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ยกเลิกการเลือกทั้งหมด</value>
+  </data>
+  <data name="DynamicFilterCountsToggle.Header" xml:space="preserve">
+    <value>ปรับจำนวนผลลัพธ์ของแต่ละตัวกรองแบบไดนามิก</value>
+  </data>
+  <data name="ServiceStateControlText.Text" xml:space="preserve">
+    <value>ควบคุมสถานะ</value>
+  </data>
+  <data name="StopText.Text" xml:space="preserve">
+    <value>หยุด</value>
+  </data>
+  <data name="PauseText.Text" xml:space="preserve">
+    <value>หยุดชั่วคราว</value>
+  </data>
+  <data name="ResumeText.Text" xml:space="preserve">
+    <value>ดำเนินการต่อ</value>
+  </data>
+  <data name="RestartText.Text" xml:space="preserve">
+    <value>เริ่มใหม่</value>
+  </data>
+  <data name="OpenInRegistryText.Text" xml:space="preserve">
+    <value>เปิดในรีจิสทรี</value>
+  </data>
+  <data name="BrowseText.Text" xml:space="preserve">
+    <value>เรียกดู</value>
+  </data>
+  <data name="SearchText.Text" xml:space="preserve">
+    <value>ค้นหา</value>
+  </data>
+  <data name="SecurityText.Text" xml:space="preserve">
+    <value>ความปลอดภัย</value>
+  </data>
+  <data name="DeleteServiceText.Text" xml:space="preserve">
+    <value>ลบบริการ</value>
+  </data>
+  <data name="ServiceExecutableLabel.Text" xml:space="preserve">
+    <value>ไฟล์ปฏิบัติการ:</value>
+  </data>
+  <data name="ServiceConfigurationDetailsTab.Text" xml:space="preserve">
+    <value>รายละเอียดการกำหนดค่า</value>
+  </data>
+  <data name="ServicePeMetadataTab.Text" xml:space="preserve">
+    <value>เมทาดาทาของไฟล์ปฏิบัติการแบบพกพา (PE)</value>
+  </data>
+  <data name="CopyDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกคำอธิบาย</value>
+  </data>
+  <data name="ServiceRawPathLabel.Text" xml:space="preserve">
+    <value>เส้นทางดิบ</value>
+  </data>
+  <data name="CopyRawPathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกเส้นทางดิบ</value>
+  </data>
+  <data name="ServiceProcessIdLabel.Text" xml:space="preserve">
+    <value>รหัสกระบวนการ (PID)</value>
+  </data>
+  <data name="CopyProcessIdButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกรหัสกระบวนการ</value>
+  </data>
+  <data name="ServiceStartTypeLabel.Text" xml:space="preserve">
+    <value>ชนิดการเริ่มต้น</value>
+  </data>
+  <data name="SaveServiceConfigurationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>บันทึกการกำหนดค่า</value>
+  </data>
+  <data name="CopyServiceSelectionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกส่วนที่เลือก</value>
+  </data>
+  <data name="ServiceTypeLabel.Text" xml:space="preserve">
+    <value>ชนิดบริการ</value>
+  </data>
+  <data name="ServiceErrorControlLabel.Text" xml:space="preserve">
+    <value>การควบคุมข้อผิดพลาด</value>
+  </data>
+  <data name="ServiceLaunchProtectedLabel.Text" xml:space="preserve">
+    <value>การเปิดใช้แบบมีการป้องกัน</value>
+  </data>
+  <data name="ServiceGroupLabel.Text" xml:space="preserve">
+    <value>กลุ่มบริการ</value>
+  </data>
+  <data name="CopyServiceGroupButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกกลุ่มบริการ</value>
+  </data>
+  <data name="ServiceAccountLabel.Text" xml:space="preserve">
+    <value>บัญชีที่ใช้เรียกใช้บริการ</value>
+  </data>
+  <data name="CopyServiceAccountButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกบัญชีที่ใช้เรียกใช้บริการ</value>
+  </data>
+  <data name="ServiceExecutablePathLabel.Text" xml:space="preserve">
+    <value>เส้นทางไฟล์ปฏิบัติการ</value>
+  </data>
+  <data name="FileSecurityButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ความปลอดภัยของไฟล์</value>
+  </data>
+  <data name="CopyExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกเส้นทางไฟล์ปฏิบัติการ</value>
+  </data>
+  <data name="ServiceFlagsLabel.Text" xml:space="preserve">
+    <value>แฟล็กบริการ</value>
+  </data>
+  <data name="CopyServiceFlagsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกแฟล็กบริการ</value>
+  </data>
+  <data name="ServiceControlsAcceptedLabel.Text" xml:space="preserve">
+    <value>คำสั่งควบคุมที่ยอมรับ</value>
+  </data>
+  <data name="CopyControlsAcceptedButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกคำสั่งควบคุมที่ยอมรับ</value>
+  </data>
+  <data name="CopyDependenciesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกการขึ้นต่อกัน</value>
+  </data>
+  <data name="ServiceSidTypeLabel.Text" xml:space="preserve">
+    <value>ชนิด SID ของบริการ</value>
+  </data>
+  <data name="CopyServiceSidTypeButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกชนิด SID ของบริการ</value>
+  </data>
+  <data name="ServicePrivilegesLabel.Text" xml:space="preserve">
+    <value>สิทธิพิเศษที่จำเป็น</value>
+  </data>
+  <data name="CopyRequiredPrivilegesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกสิทธิพิเศษที่จำเป็น</value>
+  </data>
+  <data name="ServicePreShutdownTimeoutLabel.Text" xml:space="preserve">
+    <value>ระยะหมดเวลาก่อนปิดระบบ</value>
+  </data>
+  <data name="CopyPreShutdownTimeoutButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกระยะหมดเวลาก่อนปิดระบบ</value>
+  </data>
+  <data name="ServiceExitCodesLabel.Text" xml:space="preserve">
+    <value>รหัสออก</value>
+  </data>
+  <data name="CopyExitCodesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกรหัสออก</value>
+  </data>
+  <data name="ServiceTriggersLabel.Text" xml:space="preserve">
+    <value>ทริกเกอร์</value>
+  </data>
+  <data name="CopyTriggersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกทริกเกอร์</value>
+  </data>
+  <data name="ServiceFailureActionsLabel.Text" xml:space="preserve">
+    <value>การดำเนินการเมื่อล้มเหลว</value>
+  </data>
+  <data name="CopyFailureActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกการดำเนินการเมื่อล้มเหลว</value>
+  </data>
+  <data name="ServiceFileDescriptionLabel.Text" xml:space="preserve">
+    <value>คำอธิบายไฟล์</value>
+  </data>
+  <data name="CopyFileDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกคำอธิบายไฟล์</value>
+  </data>
+  <data name="ServiceCompanyNameLabel.Text" xml:space="preserve">
+    <value>ชื่อบริษัท</value>
+  </data>
+  <data name="CopyCompanyNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกชื่อบริษัท</value>
+  </data>
+  <data name="ServiceProductNameLabel.Text" xml:space="preserve">
+    <value>ชื่อผลิตภัณฑ์</value>
+  </data>
+  <data name="CopyProductNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกชื่อผลิตภัณฑ์</value>
+  </data>
+  <data name="ServiceFileVersionLabel.Text" xml:space="preserve">
+    <value>เวอร์ชันไฟล์</value>
+  </data>
+  <data name="CopyFileVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกเวอร์ชันไฟล์</value>
+  </data>
+  <data name="ServiceProductVersionLabel.Text" xml:space="preserve">
+    <value>เวอร์ชันผลิตภัณฑ์</value>
+  </data>
+  <data name="CopyProductVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกเวอร์ชันผลิตภัณฑ์</value>
+  </data>
+  <data name="ServiceOriginalNameLabel.Text" xml:space="preserve">
+    <value>ชื่อเดิม</value>
+  </data>
+  <data name="CopyOriginalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกชื่อเดิม</value>
+  </data>
+  <data name="ServiceInternalNameLabel.Text" xml:space="preserve">
+    <value>ชื่อภายใน</value>
+  </data>
+  <data name="CopyInternalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกชื่อภายใน</value>
+  </data>
+  <data name="ServiceCopyrightLabel.Text" xml:space="preserve">
+    <value>ลิขสิทธิ์</value>
+  </data>
+  <data name="CopyCopyrightButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกข้อมูลลิขสิทธิ์</value>
+  </data>
+  <data name="ServiceTrademarksLabel.Text" xml:space="preserve">
+    <value>เครื่องหมายการค้า</value>
+  </data>
+  <data name="CopyTrademarksButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกเครื่องหมายการค้า</value>
+  </data>
+  <data name="ServiceCommentsLabel.Text" xml:space="preserve">
+    <value>ข้อคิดเห็น</value>
+  </data>
+  <data name="CopyCommentsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกข้อคิดเห็น</value>
+  </data>
+  <data name="ServicePrivateBuildLabel.Text" xml:space="preserve">
+    <value>รุ่นส่วนตัว</value>
+  </data>
+  <data name="CopyPrivateBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกข้อมูลรุ่นส่วนตัว</value>
+  </data>
+  <data name="ServiceSpecialBuildLabel.Text" xml:space="preserve">
+    <value>รุ่นพิเศษ</value>
+  </data>
+  <data name="CopySpecialBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกข้อมูลรุ่นพิเศษ</value>
+  </data>
+  <data name="NoServicesLoadedText.Text" xml:space="preserve">
+    <value>ยังไม่ได้โหลดบริการ</value>
+  </data>
+  <data name="LoadServicesHint.Text" xml:space="preserve">
+    <value>คลิก “เรียกบริการ” เพื่อดึงรายการบริการของระบบ</value>
+  </data>
+  <data name="ThinAcrylicBackdropItem.Content" xml:space="preserve">
+    <value>อะคริลิกแบบบาง</value>
+  </data>
+  <data name="CustomMicaBackdropItem.Content" xml:space="preserve">
+    <value>ไมกาแบบกำหนดเอง</value>
+  </data>
+  <data name="CustomBlurBackdropItem.Content" xml:space="preserve">
+    <value>การเบลอแบบกำหนดเอง</value>
+  </data>
+  <data name="SystemThemeItem.Content" xml:space="preserve">
+    <value>ใช้การตั้งค่าระบบ</value>
+  </data>
+  <data name="DarkThemeItem.Content" xml:space="preserve">
+    <value>มืด</value>
+  </data>
+  <data name="LightThemeItem.Content" xml:space="preserve">
+    <value>สว่าง</value>
+  </data>
+  <data name="AnimatedIconsItem.Content" xml:space="preserve">
+    <value>แบบเคลื่อนไหว</value>
+  </data>
+  <data name="AccentIconsItem.Content" xml:space="preserve">
+    <value>สีเน้นของ Windows</value>
+  </data>
+  <data name="MonochromeIconsItem.Content" xml:space="preserve">
+    <value>สีเดียว</value>
+  </data>
+  <data name="LeftNavigationItem.Content" xml:space="preserve">
+    <value>ซ้าย</value>
+  </data>
+  <data name="TopNavigationItem.Content" xml:space="preserve">
+    <value>ด้านบน</value>
+  </data>
+  <data name="RainbowBorderItem.Content" xml:space="preserve">
+    <value>สีรุ้ง</value>
+  </data>
+  <data name="CustomColorBorderItem.Content" xml:space="preserve">
+    <value>สีแบบกำหนดเอง</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Header" xml:space="preserve">
+    <value>ส่วนเสริมชุดภาษาเพิ่มเติม 1</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Description" xml:space="preserve">
+    <value>เพิ่มการรองรับภาษาอื่น ได้แก่ ภาษายูเครน เปอร์เซีย อิตาลี จีนกลาง อินโดนีเซีย และไทย</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OnContent" xml:space="preserve">
+    <value>เพิ่มแล้ว</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OffContent" xml:space="preserve">
+    <value>ยังไม่ได้เพิ่ม</value>
+  </data>
+  <data name="Icons8WebsiteHyperLinkButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ข้อสงวนสิทธิ์: กราฟิกของ Icons8 ที่ใช้ในแอปโอเพนซอร์สนี้ได้รับอนุญาตให้ใช้ในแอปนี้เท่านั้น ห้ามแยก คัดลอก หรือนำกราฟิกเหล่านี้กลับมาใช้ซ้ำโดยเด็ดขาดหากไม่มีสิทธิการใช้งาน Icons8 ที่ถูกต้อง หากต้องการนำกราฟิกไปใช้ในโครงการของคุณเอง คุณต้องขอสิทธิการใช้งานที่เหมาะสมจาก Icons8 โดยตรง</value>
+  </data>
+  <data name="TemporaryPathText.Text" xml:space="preserve">
+    <value>เส้นทางชั่วคราว</value>
+  </data>
+  <data name="SharedLocalPathText.Text" xml:space="preserve">
+    <value>เส้นทางภายในเครื่องที่ใช้ร่วมกัน</value>
+  </data>
+  <data name="MachinePathText.Text" xml:space="preserve">
+    <value>เส้นทางของคอมพิวเตอร์</value>
+  </data>
+  <data name="LocalCachePathText.Text" xml:space="preserve">
+    <value>เส้นทางแคชภายในเครื่อง</value>
+  </data>
+  <data name="LocalPathText.Text" xml:space="preserve">
+    <value>เส้นทางภายในเครื่อง</value>
+  </data>
+  <data name="PackageInstallationExpander.Header" xml:space="preserve">
+    <value>การติดตั้งแพ็กเกจ</value>
+  </data>
+  <data name="PackageInstallationExpander.Description" xml:space="preserve">
+    <value>ติดตั้งแพ็กเกจที่เลือกโดยใช้ตัวเลือกการติดตั้งที่มีอยู่</value>
+  </data>
+  <data name="PackageInstallationExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>การติดตั้งแพ็กเกจ</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Header" xml:space="preserve">
+    <value>นำลายเซ็นแพ็กเกจออก</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Description" xml:space="preserve">
+    <value>สร้างสำเนาที่ไม่มีลายเซ็น โดยเลือกนำลายเซ็นของแพ็กเกจที่ฝังอยู่ออกได้ด้วย</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>นำลายเซ็นแพ็กเกจออก</value>
+  </data>
+  <data name="SaveUnsignedCopyButton.Content" xml:space="preserve">
+    <value>บันทึกสำเนาที่ไม่มีลายเซ็น</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Header" xml:space="preserve">
+    <value>นำลายเซ็นของแพ็กเกจภายในออก</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Description" xml:space="preserve">
+    <value>เมื่อ “ปิด” จะนำออกเฉพาะลายเซ็นของชุดแพ็กเกจ เมื่อ “เปิด” จะนำลายเซ็นของแพ็กเกจเนื้อหาที่ฝังอยู่ออกด้วย ใช้กับไฟล์ MSIXBundle เท่านั้น</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OnContent" xml:space="preserve">
+    <value>เปิด</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OffContent" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.AutomationProperties.Name" xml:space="preserve">
+    <value>นำลายเซ็นออกจากแพ็กเกจภายในชุดแพ็กเกจ</value>
+  </data>
+  <data name="PackageExplorerExpander.Header" xml:space="preserve">
+    <value>ตัวสำรวจแพ็กเกจ</value>
+  </data>
+  <data name="PackageExplorerExpander.Description" xml:space="preserve">
+    <value>เรียกดูเนื้อหาแพ็กเกจแบบอ่านอย่างเดียว รวมถึงไฟล์ในแพ็กเกจที่ฝังอยู่</value>
+  </data>
+  <data name="PackageExplorerExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>ตัวสำรวจแพ็กเกจ</value>
+  </data>
+  <data name="SelectPackageToExploreText.Text" xml:space="preserve">
+    <value>เลือกแพ็กเกจที่ต้องการสำรวจ</value>
+  </data>
+  <data name="PackageExplorerHint.Text" xml:space="preserve">
+    <value>เลือก MSIX หรือ MSIXBundle เพื่อเรียกดูไฟล์ โฟลเดอร์ และแพ็กเกจที่ฝังอยู่</value>
+  </data>
+  <data name="PackageContentsTree.AutomationProperties.Name" xml:space="preserve">
+    <value>เนื้อหาแพ็กเกจ</value>
+  </data>
+  <data name="PackageVersionsExpander.Header" xml:space="preserve">
+    <value>เวอร์ชันแพ็กเกจ</value>
+  </data>
+  <data name="PackageVersionsExpander.Description" xml:space="preserve">
+    <value>แก้ไขทีละเวอร์ชันในไฟล์ที่เลือก ทุกครั้งที่เลือก “บันทึก” ระบบจะเขียนไฟล์นี้หลังจากสร้างใหม่และตรวจสอบความถูกต้องแล้วเท่านั้น แพ็กเกจภายในอื่น ๆ และเวอร์ชันที่ยังไม่ได้บันทึกจะไม่เปลี่ยนแปลง แพ็กเกจที่แก้ไขจะไม่มีลายเซ็น</value>
+  </data>
+  <data name="PackageVersionsExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>เวอร์ชันแพ็กเกจ</value>
+  </data>
+  <data name="SelectPackageToEditText.Text" xml:space="preserve">
+    <value>เลือกแพ็กเกจเพื่อแก้ไขเวอร์ชัน</value>
+  </data>
+  <data name="PackageVersionsHint.Text" xml:space="preserve">
+    <value>เลือก MSIX หรือ MSIXBundle เพื่อโหลดเวอร์ชันของแพ็กเกจ</value>
+  </data>
+  <data name="SavePackageVersionButton.Content" xml:space="preserve">
+    <value>บันทึก</value>
+  </data>
+  <data name="SavePackageVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>บันทึกเฉพาะเวอร์ชันนี้ในไฟล์ที่เลือกหลังจากตรวจสอบความถูกต้อง</value>
+  </data>
+  <data name="UnsignedPackageExpander.Header" xml:space="preserve">
+    <value>สร้างแพ็กเกจ MSIX ที่ไม่มีลายเซ็น</value>
+  </data>
+  <data name="UnsignedPackageExpander.Description" xml:space="preserve">
+    <value>ฟีเจอร์นี้ช่วยให้คุณทดสอบแอปได้อย่างรวดเร็วและง่ายขึ้นระหว่างการพัฒนา แพ็กเกจแอปใหม่จะบันทึกไว้ในโฟลเดอร์เดียวกับต้นฉบับโดยไม่เขียนทับต้นฉบับ</value>
+  </data>
+  <data name="UnsignedPackageExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>สร้างสำเนาที่ติดตั้งได้โดยไม่มีลายเซ็น</value>
+  </data>
+  <data name="CreatePackageCopyButton.Content" xml:space="preserve">
+    <value>สร้างสำเนา</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Header" xml:space="preserve">
+    <value>คู่มือ Microsoft Learn</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Description" xml:space="preserve">
+    <value>เปิดคู่มือการสร้างแพ็กเกจ MSIX ที่ไม่มีลายเซ็นในเบราว์เซอร์เพื่อดูรายละเอียดทางเทคนิค</value>
+  </data>
+  <data name="ExportsCountText.Text" xml:space="preserve">
+    <value>รายการส่งออก: </value>
+  </data>
+  <data name="NoExportedFunctionsText.Text" xml:space="preserve">
+    <value>ไม่มีฟังก์ชันที่ส่งออกสำหรับ DLL ที่เลือกหรือการค้นหาปัจจุบัน</value>
+  </data>
+  <data name="PopulateExportsHint.Text" xml:space="preserve">
+    <value>เลือกไฟล์ DLL หรือไดเรกทอรีอย่างน้อยหนึ่งรายการเพื่อแสดงรายการส่งออก</value>
+  </data>
+  <data name="ExportColumnHeaderBtn.Content" xml:space="preserve">
+    <value>รายการส่งออก</value>
+  </data>
+  <data name="OrdinalColumnHeaderBtn.Content" xml:space="preserve">
+    <value>เลขลำดับ</value>
+  </data>
+  <data name="ForwarderColumnHeaderBtn.Content" xml:space="preserve">
+    <value>ปลายทางการส่งต่อ</value>
+  </data>
+  <data name="ItemsCountText.Text" xml:space="preserve">
+    <value>รายการ: </value>
+  </data>
+  <data name="ItemsOfText.Text" xml:space="preserve">
+    <value> จาก </value>
+  </data>
 </root>

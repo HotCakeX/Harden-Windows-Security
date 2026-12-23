@@ -8402,4 +8402,1402 @@
   <data name="DNSLogsToggleButton.AutomationProperties.HelpText" xml:space="preserve">
     <value>Εμφάνιση ή απόκρυψη των αρχείων καταγραφής</value>
   </data>
+  <data name="AuditNoAuditingItem.Content" xml:space="preserve">
+    <value>Χωρίς έλεγχο</value>
+  </data>
+  <data name="AuditSuccessItem.Content" xml:space="preserve">
+    <value>Επιτυχία</value>
+  </data>
+  <data name="AuditFailureItem.Content" xml:space="preserve">
+    <value>Αποτυχία</value>
+  </data>
+  <data name="AuditSuccessFailureItem.Content" xml:space="preserve">
+    <value>Επιτυχία και αποτυχία</value>
+  </data>
+  <data name="ApplyChangesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Εφαρμογή αλλαγών</value>
+  </data>
+  <data name="MitigationsRegistryTab.Text" xml:space="preserve">
+    <value>Μητρώο</value>
+  </data>
+  <data name="MitigationsRunningProcessesTab.Text" xml:space="preserve">
+    <value>Διεργασίες σε εκτέλεση</value>
+  </data>
+  <data name="MitigationsRecommendedTab.Text" xml:space="preserve">
+    <value>Συνιστώμενο</value>
+  </data>
+  <data name="MitigationsBinaryScanTab.Text" xml:space="preserve">
+    <value>Σάρωση δυαδικών αρχείων</value>
+  </data>
+  <data name="ProcessColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Διεργασία</value>
+  </data>
+  <data name="ConfiguredColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Ρυθμισμένα</value>
+  </data>
+  <data name="EnabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Ενεργοποιημένα</value>
+  </data>
+  <data name="DisabledColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Απενεργοποιημένα</value>
+  </data>
+  <data name="ForcedColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Σε υποχρεωτική εφαρμογή</value>
+  </data>
+  <data name="SummaryColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Σύνοψη</value>
+  </data>
+  <data name="SecondsNumberBox.Header" xml:space="preserve">
+    <value>Δευτερόλεπτα</value>
+  </data>
+  <data name="PathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Διαδρομή</value>
+  </data>
+  <data name="ExploitMitigationsHeading.Text" xml:space="preserve">
+    <value>Μέτρα προστασίας από εκμετάλλευση ευπαθειών</value>
+  </data>
+  <data name="ApplyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Εφαρμογή όλων των μέτρων προστασίας σε αυτό το πρόγραμμα</value>
+  </data>
+  <data name="VerifyProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Επαλήθευση όλων των μέτρων προστασίας για αυτό το πρόγραμμα</value>
+  </data>
+  <data name="RemoveProgramMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Κατάργηση μόνο αυτών των μέτρων προστασίας από αυτό το πρόγραμμα</value>
+  </data>
+  <data name="CurrentMitigationLabel.Text" xml:space="preserve">
+    <value>Τρέχουσα κατάσταση:</value>
+  </data>
+  <data name="ApplyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Εφαρμογή αυτού του μέτρου προστασίας</value>
+  </data>
+  <data name="VerifyMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Επαλήθευση αυτού του μέτρου προστασίας</value>
+  </data>
+  <data name="RemoveMitigationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Κατάργηση αυτού του μέτρου προστασίας</value>
+  </data>
+  <data name="BinaryPathColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Διαδρομή δυαδικού αρχείου</value>
+  </data>
+  <data name="HighEntropyColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Υψηλή εντροπία</value>
+  </data>
+  <data name="ConfiguredLabel.Text" xml:space="preserve">
+    <value>Ρυθμισμένα</value>
+  </data>
+  <data name="EnabledLabel.Text" xml:space="preserve">
+    <value>Ενεργοποιημένα</value>
+  </data>
+  <data name="UnsetLabel.Text" xml:space="preserve">
+    <value>Δεν έχει οριστεί</value>
+  </data>
+  <data name="DisabledLabel.Text" xml:space="preserve">
+    <value>Απενεργοποιημένα</value>
+  </data>
+  <data name="ForcedLabel.Text" xml:space="preserve">
+    <value>Σε υποχρεωτική εφαρμογή</value>
+  </data>
+  <data name="SystemMitigationDetailsHeading.Text" xml:space="preserve">
+    <value>Λεπτομέρειες μέτρων προστασίας συστήματος</value>
+  </data>
+  <data name="DownloadWindowsISOLink.Content" xml:space="preserve">
+    <value>Λήψη αρχείων ISO των Windows</value>
+  </data>
+  <data name="BootPartitionLabel.Text" xml:space="preserve">
+    <value>Διαμέρισμα BOOT (ελάχ. 2 GB, μέγ. 32 GB)</value>
+  </data>
+  <data name="DataPartitionLabel.Text" xml:space="preserve">
+    <value>Διαμέρισμα DATA (ελάχ. 10 GB)</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Header" xml:space="preserve">
+    <value>Αναλυτικά ερωτήματα DNS</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.Description" xml:space="preserve">
+    <value>Προβολή ώρας και τύπου ερωτήματος, τομέα, πελάτη, διάρκειας επίλυσης και αθροιστικού πλήθους.</value>
+  </data>
+  <data name="DNSDetailedQueriesSettingsCard.AutomationProperties.Name" xml:space="preserve">
+    <value>Αναλυτικά ερωτήματα DNS</value>
+  </data>
+  <data name="DNSOpenEdgeManagementButton.Content" xml:space="preserve">
+    <value>Άνοιγμα διαχείρισης του Edge</value>
+  </data>
+  <data name="DNSOverHttpsHeading.Text" xml:space="preserve">
+    <value>DNS μέσω HTTPS</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Διαγραφή Πιστοποιητικού</value>
+  </data>
+  <data name="DNSDeleteCertificateButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Διαγραφή Πιστοποιητικού</value>
+  </data>
+  <data name="DNSLiveUpdateCheckBox.Content" xml:space="preserve">
+    <value>Ενημέρωση σε πραγματικό χρόνο</value>
+  </data>
+  <data name="DNSDomainTotalsButton.Content" xml:space="preserve">
+    <value>Σύνολα ανά τομέα</value>
+  </data>
+  <data name="DNSDomainTotalsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Εναλλαγή μεταξύ μεμονωμένων ερωτημάτων και αθροιστικών συνόλων ανά τομέα</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.Header" xml:space="preserve">
+    <value>Μέγιστος αριθμός διατηρούμενων ερωτημάτων</value>
+  </data>
+  <data name="DNSQueryLimitNumberBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Μέγιστος αριθμός διατηρούμενων ερωτημάτων, από 1 έως 500000</value>
+  </data>
+  <data name="DNSQueryLimitDescription.Text" xml:space="preserve">
+    <value>Προεπιλογή: 50.000. Μέγιστο: 500.000. Το όριο αποθηκεύεται σε αυτό το αρχείο JSON. Ο διακομιστής εφαρμόζει αμέσως τις αλλαγές αν εκτελείται. Η μείωση του ορίου καταργεί τις παλαιότερες εγγραφές.</value>
+  </data>
+  <data name="DNSIndividualQueriesList.AutomationProperties.Name" xml:space="preserve">
+    <value>Μεμονωμένα ερωτήματα DNS</value>
+  </data>
+  <data name="TimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Ώρα</value>
+  </data>
+  <data name="DomainColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Τομέας</value>
+  </data>
+  <data name="ClientColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Πελάτης</value>
+  </data>
+  <data name="ResolutionTimeColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Χρόνος επίλυσης</value>
+  </data>
+  <data name="DNSDomainTotalsList.AutomationProperties.Name" xml:space="preserve">
+    <value>Αθροιστικό πλήθος ερωτημάτων DNS ανά τομέα</value>
+  </data>
+  <data name="CountColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Πλήθος</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.Label" xml:space="preserve">
+    <value>Καταγραφή πολυμέσων</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Άνοιγμα ιστοσελίδας και προσθήκη των βίντεο που αναπαράγει στη λίστα λήψεων</value>
+  </data>
+  <data name="MediaCaptureAppBarButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Καταγραφή πολυμέσων</value>
+  </data>
+  <data name="DateAddedMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Ημερομηνία προσθήκης</value>
+  </data>
+  <data name="SelectAllDownloadsButton.Label" xml:space="preserve">
+    <value>Επιλογή όλων</value>
+  </data>
+  <data name="SelectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Επιλογή όλων των λήψεων</value>
+  </data>
+  <data name="SelectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Επιλογή όλων των λήψεων</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.Label" xml:space="preserve">
+    <value>Αποεπιλογή όλων</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αποεπιλογή όλων των λήψεων</value>
+  </data>
+  <data name="DeselectAllDownloadsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Αποεπιλογή όλων των λήψεων</value>
+  </data>
+  <data name="DownloadPreviewHint.Text" xml:space="preserve">
+    <value>Τοποθετήστε τον δείκτη για προεπισκόπηση</value>
+  </data>
+  <data name="OpenSavedFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Άνοιγμα φακέλου αποθήκευσης</value>
+  </data>
+  <data name="MoreActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Περισσότερες ενέργειες</value>
+  </data>
+  <data name="OpenText.Text" xml:space="preserve">
+    <value>Άνοιγμα</value>
+  </data>
+  <data name="DeleteFileMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Διαγραφή αρχείου</value>
+  </data>
+  <data name="CopyDownloadLinkMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Αντιγραφή συνδέσμου λήψης</value>
+  </data>
+  <data name="GetHashMenuFlyoutSubItem.Text" xml:space="preserve">
+    <value>Υπολογισμός τιμής κατακερματισμού</value>
+  </data>
+  <data name="RemoveDownloadMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Κατάργηση στοιχείου από τη λίστα</value>
+  </data>
+  <data name="DuplicateFinderTotalLabel.Text" xml:space="preserve">
+    <value>Σύνολο:</value>
+  </data>
+  <data name="DuplicatesLabel.Text" xml:space="preserve">
+    <value>Διπλότυπα:</value>
+  </data>
+  <data name="SimilarityThresholdLabel.Text" xml:space="preserve">
+    <value>Όριο ομοιότητας (%)</value>
+  </data>
+  <data name="KeepOriginalLabel.Text" xml:space="preserve">
+    <value>Διατήρηση πρωτοτύπου:</value>
+  </data>
+  <data name="OriginalKeptLabel.Text" xml:space="preserve">
+    <value>ΠΡΩΤΟΤΥΠΟ (διατηρείται)</value>
+  </data>
+  <data name="DuplicatesToDeleteLabel.Text" xml:space="preserve">
+    <value>ΔΙΠΛΟΤΥΠΑ (θα διαγραφούν)</value>
+  </data>
+  <data name="NoResultsYetText.Text" xml:space="preserve">
+    <value>Δεν υπάρχουν αποτελέσματα ακόμη</value>
+  </data>
+  <data name="StartText.Text" xml:space="preserve">
+    <value>Εκκίνηση</value>
+  </data>
+  <data name="ImagePreviewHeader.Text" xml:space="preserve">
+    <value>Προεπισκόπηση εικόνας</value>
+  </data>
+  <data name="NoPhotoLoadedText.Text" xml:space="preserve">
+    <value>Δεν έχει φορτωθεί φωτογραφία</value>
+  </data>
+  <data name="PhotoDropHint.Text" xml:space="preserve">
+    <value>Σύρετε και αποθέστε εδώ μια εικόνα JPG ή PNG (λειτουργεί μόνο όταν η εφαρμογή εκτελείται χωρίς αυξημένα δικαιώματα) ή επιλέξτε μια εικόνα με το κουμπί «Περιήγηση».</value>
+  </data>
+  <data name="VaultTokensTab.Text" xml:space="preserve">
+    <value>Διακριτικά</value>
+  </data>
+  <data name="VaultSilosTab.Text" xml:space="preserve">
+    <value>Περιέκτες</value>
+  </data>
+  <data name="ManagePasskeysMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Διαχείριση κλειδιών πρόσβασης</value>
+  </data>
+  <data name="SelectQRImagesText.Text" xml:space="preserve">
+    <value>Επιλογή εικόνων με κωδικούς QR</value>
+  </data>
+  <data name="CaptureFromScreenMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Καταγραφή από την οθόνη</value>
+  </data>
+  <data name="SelectScreenAreaMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Επιλογή περιοχής της οθόνης</value>
+  </data>
+  <data name="UnlockVaultWithPasskeyButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ξεκλείδωμα του θησαυροφυλακίου με ένα από τα καταχωρημένα κλειδιά πρόσβασής του</value>
+  </data>
+  <data name="UnlockWithPasskeyText.Text" xml:space="preserve">
+    <value>Ξεκλείδωμα με κλειδί πρόσβασης</value>
+  </data>
+  <data name="CancelText.Text" xml:space="preserve">
+    <value>Ακύρωση</value>
+  </data>
+  <data name="NewSiloText.Text" xml:space="preserve">
+    <value>Νέος περιέκτης</value>
+  </data>
+  <data name="OpenExistingSiloText.Text" xml:space="preserve">
+    <value>Άνοιγμα υπάρχοντος περιέκτη</value>
+  </data>
+  <data name="LockAllSilosText.Text" xml:space="preserve">
+    <value>Κλείδωμα όλων των περιεκτών</value>
+  </data>
+  <data name="SettingsText.Text" xml:space="preserve">
+    <value>Ρυθμίσεις</value>
+  </data>
+  <data name="DeleteSiloOriginalsToggle.Header" xml:space="preserve">
+    <value>Διαγραφή των αρχικών αρχείων μετά την προσθήκη τους σε περιέκτη</value>
+  </data>
+  <data name="DeleteSiloOriginalsDescription.Text" xml:space="preserve">
+    <value>Τα πρωτότυπα διαγράφονται μόνο αφού εγγραφούν με επιτυχία όλα τα αρχεία στον περιέκτη. Διαγράφονται επίσης οι φάκελοι που αδειάζουν. Η διαγραφή δεν συνεπάγεται ασφαλή απαλοιφή των δεδομένων από τον δίσκο.</value>
+  </data>
+  <data name="RemoveSiloDriveSetupText.Text" xml:space="preserve">
+    <value>Κατάργηση εγκατάστασης μονάδων δίσκου περιεκτών</value>
+  </data>
+  <data name="RemoveSiloDriveSetupDescription.Text" xml:space="preserve">
+    <value>Καταργεί ό,τι πρόσθεσε η αρχική ρύθμιση στον υπολογιστή για τις μονάδες δίσκου περιεκτών. Η ρύθμιση επαναλαμβάνεται όταν ανοίγετε έναν περιέκτη ως μονάδα δίσκου.</value>
+  </data>
+  <data name="SiloDriveSelfTestText.Text" xml:space="preserve">
+    <value>Εκτέλεση αυτοδιαγνωστικού ελέγχου μονάδων δίσκου περιεκτών</value>
+  </data>
+  <data name="SiloDriveSelfTestDescription.Text" xml:space="preserve">
+    <value>Ελέγχει πώς αποθηκεύουν αρχεία οι μονάδες δίσκου περιεκτών, χρησιμοποιώντας προσωρινούς περιέκτες που διαγράφονται μετά τον έλεγχο. Γράφει την αναφορά στο αρχείο SiloDriveSelfTest.txt στην επιφάνεια εργασίας.</value>
+  </data>
+  <data name="SiloActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ενέργειες περιέκτη</value>
+  </data>
+  <data name="LockText.Text" xml:space="preserve">
+    <value>Κλείδωμα</value>
+  </data>
+  <data name="OpenAsDriveText.Text" xml:space="preserve">
+    <value>Άνοιγμα ως μονάδας δίσκου</value>
+  </data>
+  <data name="OpenDriveInExplorerText.Text" xml:space="preserve">
+    <value>Άνοιγμα μονάδας δίσκου στην Εξερεύνηση αρχείων</value>
+  </data>
+  <data name="CloseDriveText.Text" xml:space="preserve">
+    <value>Κλείσιμο μονάδας δίσκου</value>
+  </data>
+  <data name="RenameText.Text" xml:space="preserve">
+    <value>Μετονομασία</value>
+  </data>
+  <data name="ResizeText.Text" xml:space="preserve">
+    <value>Αλλαγή μεγέθους</value>
+  </data>
+  <data name="ChangePasswordText.Text" xml:space="preserve">
+    <value>Αλλαγή κωδικού πρόσβασης</value>
+  </data>
+  <data name="ShowInExplorerText.Text" xml:space="preserve">
+    <value>Εμφάνιση στην Εξερεύνηση αρχείων</value>
+  </data>
+  <data name="RemoveFromListText.Text" xml:space="preserve">
+    <value>Αφαίρεση από τη λίστα</value>
+  </data>
+  <data name="DeleteSiloText.Text" xml:space="preserve">
+    <value>Διαγραφή περιέκτη</value>
+  </data>
+  <data name="NoSilosText.Text" xml:space="preserve">
+    <value>Δεν υπάρχουν ακόμη περιέκτες</value>
+  </data>
+  <data name="NewSiloHint.Text" xml:space="preserve">
+    <value>Ο περιέκτης είναι ένα κρυπτογραφημένο αρχείο με επέκταση .HSSEncryptedSilo. Δημιουργήστε έναν νέο περιέκτη ή ανοίξτε έναν υπάρχοντα.</value>
+  </data>
+  <data name="BackToSilosButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Επιστροφή στη λίστα περιεκτών</value>
+  </data>
+  <data name="SiloParentFolderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Μετάβαση στον γονικό φάκελο μέσα σε αυτόν τον περιέκτη (Backspace)</value>
+  </data>
+  <data name="AddFilesText.Text" xml:space="preserve">
+    <value>Προσθήκη αρχείων</value>
+  </data>
+  <data name="AddFoldersText.Text" xml:space="preserve">
+    <value>Προσθήκη φακέλων</value>
+  </data>
+  <data name="NewFolderText.Text" xml:space="preserve">
+    <value>Νέος φάκελος</value>
+  </data>
+  <data name="ExtractSelectedText.Text" xml:space="preserve">
+    <value>Εξαγωγή επιλεγμένων</value>
+  </data>
+  <data name="ExtractEverythingText.Text" xml:space="preserve">
+    <value>Εξαγωγή όλων</value>
+  </data>
+  <data name="OpenAsTextLabel.Text" xml:space="preserve">
+    <value>Άνοιγμα ως κειμένου</value>
+  </data>
+  <data name="SiloText.Text" xml:space="preserve">
+    <value>Περιέκτης</value>
+  </data>
+  <data name="RenameSiloText.Text" xml:space="preserve">
+    <value>Μετονομασία περιέκτη</value>
+  </data>
+  <data name="SortDropDownButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ταξινόμηση</value>
+  </data>
+  <data name="DateModifiedText.Text" xml:space="preserve">
+    <value>Ημερομηνία τροποποίησης</value>
+  </data>
+  <data name="SortAscendingText.Text" xml:space="preserve">
+    <value>Αύξουσα</value>
+  </data>
+  <data name="SortDescendingText.Text" xml:space="preserve">
+    <value>Φθίνουσα</value>
+  </data>
+  <data name="ShowAsListButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Προβολή ως λίστα</value>
+  </data>
+  <data name="ShowAsGridButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Προβολή ως πλέγμα</value>
+  </data>
+  <data name="MoveUpOneLevelText.Text" xml:space="preserve">
+    <value>Μετακίνηση ένα επίπεδο επάνω</value>
+  </data>
+  <data name="EmptyFolderText.Text" xml:space="preserve">
+    <value>Αυτός ο φάκελος είναι κενός</value>
+  </data>
+  <data name="SiloDropFilesHint.Text" xml:space="preserve">
+    <value>Σύρετε και αποθέστε αρχεία και φακέλους εδώ (λειτουργεί μόνο όταν η εφαρμογή εκτελείται χωρίς αυξημένα δικαιώματα) ή χρησιμοποιήστε το κουμπί «Προσθήκη αρχείων».</value>
+  </data>
+  <data name="FileHandleHeading.Text" xml:space="preserve">
+    <value>Αναγνωριστικό χειρισμού</value>
+  </data>
+  <data name="SidebarSplitView.AutomationProperties.LocalizedLandmarkType" xml:space="preserve">
+    <value>Πλευρική γραμμή</value>
+  </data>
+  <data name="PowerModeLabel.Text" xml:space="preserve">
+    <value>Λειτουργία ενέργειας</value>
+  </data>
+  <data name="LiveGraphsWindow.Title" xml:space="preserve">
+    <value>Πληροφορίες συστήματος σε πραγματικό χρόνο</value>
+  </data>
+  <data name="TesseractBackgroundItem.Content" xml:space="preserve">
+    <value>Υπερκύβος</value>
+  </data>
+  <data name="BlackHoleBackgroundItem.Content" xml:space="preserve">
+    <value>Μαύρη τρύπα</value>
+  </data>
+  <data name="BackgroundPresetComboBox.Header" xml:space="preserve">
+    <value>Προρύθμιση υπερκύβου</value>
+  </data>
+  <data name="GreenPresetItem.Content" xml:space="preserve">
+    <value>Πράσινο</value>
+  </data>
+  <data name="BlueWhitePresetItem.Content" xml:space="preserve">
+    <value>Μπλε / Λευκό</value>
+  </data>
+  <data name="ChartAnimationsToggle.Header" xml:space="preserve">
+    <value>Κινήσεις γραφημάτων</value>
+  </data>
+  <data name="PopOutChartButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Κάντε κλικ ή πατήστε για άνοιγμα σε ξεχωριστό παράθυρο</value>
+  </data>
+  <data name="AppRamLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>RAM εφαρμογής</value>
+  </data>
+  <data name="MemoryUtilizationLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Αξιοποίηση μνήμης</value>
+  </data>
+  <data name="StorageTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Θερμοκρασία χώρου αποθήκευσης</value>
+  </data>
+  <data name="CpuTemperatureLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Θερμοκρασία CPU</value>
+  </data>
+  <data name="CpuUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Χρήση CPU</value>
+  </data>
+  <data name="DiskActivityLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Εγγραφή</value>
+  </data>
+  <data name="DiskActivityLiveGraph.SecondarySeriesName" xml:space="preserve">
+    <value>Ανάγνωση</value>
+  </data>
+  <data name="NetworkUsageLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Χρήση δικτύου</value>
+  </data>
+  <data name="TotalSystemPowerTitle.Text" xml:space="preserve">
+    <value>Συνολική ισχύς συστήματος</value>
+  </data>
+  <data name="TotalSystemPowerLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Συνολική ισχύς συστήματος</value>
+  </data>
+  <data name="BatteryDischargeTitle.Text" xml:space="preserve">
+    <value>Εκφόρτιση μπαταρίας</value>
+  </data>
+  <data name="BatteryDischargeLiveGraph.PrimarySeriesName" xml:space="preserve">
+    <value>Εκφόρτιση μπαταρίας</value>
+  </data>
+  <data name="WifiInterfaceLabel.Text" xml:space="preserve">
+    <value>Διασύνδεση</value>
+  </data>
+  <data name="StateLabel.Text" xml:space="preserve">
+    <value>Κατάσταση</value>
+  </data>
+  <data name="WifiAuthLabel.Text" xml:space="preserve">
+    <value>Έλεγχος ταυτότητας</value>
+  </data>
+  <data name="WifiEncryptionLabel.Text" xml:space="preserve">
+    <value>Κρυπτογράφηση</value>
+  </data>
+  <data name="WifiConnectionLabel.Text" xml:space="preserve">
+    <value>Σύνδεση</value>
+  </data>
+  <data name="WifiSharedKeyLabel.Text" xml:space="preserve">
+    <value>Κοινόχρηστο κλειδί</value>
+  </data>
+  <data name="OrientationPitchLabel.Text" xml:space="preserve">
+    <value>Πρόνευση</value>
+  </data>
+  <data name="OrientationRollLabel.Text" xml:space="preserve">
+    <value>Διατοιχισμός</value>
+  </data>
+  <data name="OrientationYawLabel.Text" xml:space="preserve">
+    <value>Εκτροπή</value>
+  </data>
+  <data name="OrientationLabel.Text" xml:space="preserve">
+    <value>Προσανατολισμός</value>
+  </data>
+  <data name="GyroscopeLabel.Text" xml:space="preserve">
+    <value>Γυροσκόπιο</value>
+  </data>
+  <data name="CompassHeadingLabel.Text" xml:space="preserve">
+    <value>Πορεία</value>
+  </data>
+  <data name="MagneticNorthLabel.Text" xml:space="preserve">
+    <value>Μαγνητικός βορράς</value>
+  </data>
+  <data name="TrueNorthLabel.Text" xml:space="preserve">
+    <value>Γεωγραφικός βορράς</value>
+  </data>
+  <data name="CompassAccuracyLabel.Text" xml:space="preserve">
+    <value>Ακρίβεια</value>
+  </data>
+  <data name="NoteLabel.Text" xml:space="preserve">
+    <value>Σημείωση</value>
+  </data>
+  <data name="LightRatingLabel.Text" xml:space="preserve">
+    <value>Αξιολόγηση</value>
+  </data>
+  <data name="SensorSessionLabel.Text" xml:space="preserve">
+    <value>Περίοδος λειτουργίας</value>
+  </data>
+  <data name="LightMeaningLabel.Text" xml:space="preserve">
+    <value>Σημασία</value>
+  </data>
+  <data name="QuickActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Γρήγορες ενέργειες</value>
+  </data>
+  <data name="DisplayedCountText.Text" xml:space="preserve">
+    <value> | Εμφανίζονται: </value>
+  </data>
+  <data name="SelectPoliciesCountText.Text" xml:space="preserve">
+    <value>Επιλογή πολιτικών (</value>
+  </data>
+  <data name="DeleteAllButton.Content" xml:space="preserve">
+    <value>Διαγραφή όλων</value>
+  </data>
+  <data name="UsersHeader.Text" xml:space="preserve">
+    <value>Χρήστες</value>
+  </data>
+  <data name="ManagedDevicesHeader.Text" xml:space="preserve">
+    <value>Διαχειριζόμενες συσκευές</value>
+  </data>
+  <data name="RemoveAssignmentText.Text" xml:space="preserve">
+    <value>Κατάργηση ανάθεσης</value>
+  </data>
+  <data name="BackButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Πίσω</value>
+  </data>
+  <data name="PlatformLabel.Text" xml:space="preserve">
+    <value>Πλατφόρμα: </value>
+  </data>
+  <data name="TechnologiesLabel.Text" xml:space="preserve">
+    <value>Τεχνολογίες: </value>
+  </data>
+  <data name="SettingsCountLabel.Text" xml:space="preserve">
+    <value>Ρυθμίσεις: </value>
+  </data>
+  <data name="PolicyIdLabel.Text" xml:space="preserve">
+    <value>Αναγνωριστικό πολιτικής: </value>
+  </data>
+  <data name="RemoveAllAssignmentsButton.Content" xml:space="preserve">
+    <value>Κατάργηση όλων των αναθέσεων</value>
+  </data>
+  <data name="AddAssignmentButton.Content" xml:space="preserve">
+    <value>Προσθήκη ανάθεσης</value>
+  </data>
+  <data name="AllUsersText.Text" xml:space="preserve">
+    <value>Όλοι οι χρήστες</value>
+  </data>
+  <data name="AllDevicesText.Text" xml:space="preserve">
+    <value>Όλες οι συσκευές</value>
+  </data>
+  <data name="AssignmentTargetsLabel.Text" xml:space="preserve">
+    <value>Στόχοι ανάθεσης: </value>
+  </data>
+  <data name="AssignmentTargetHeader.Text" xml:space="preserve">
+    <value>Στόχος ανάθεσης</value>
+  </data>
+  <data name="AssignmentDetailsHeader.Text" xml:space="preserve">
+    <value>Λεπτομέρειες ανάθεσης</value>
+  </data>
+  <data name="OpenUrlButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Άνοιγμα διεύθυνσης URL</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Λεπτομερής ρύθμιση</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ελέγξτε και τροποποιήστε ένα υπάρχον αρχείο αντιγράφου ασφαλείας της κατάστασης του συστήματος και αποθηκεύστε τις αλλαγές στο ίδιο αρχείο χωρίς να τις εφαρμόσετε στο σύστημα.</value>
+  </data>
+  <data name="FineTuneSystemStateMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Ελέγξτε και τροποποιήστε ένα υπάρχον αρχείο αντιγράφου ασφαλείας της κατάστασης του συστήματος και αποθηκεύστε τις αλλαγές στο ίδιο αρχείο χωρίς να τις εφαρμόσετε στο σύστημα.</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>Ακύρωση</value>
+  </data>
+  <data name="VerificationResultsHeader.Text" xml:space="preserve">
+    <value>Αποτελέσματα επαλήθευσης</value>
+  </data>
+  <data name="VerificationTotalItemsLabel.Text" xml:space="preserve">
+    <value>Σύνολο στοιχείων:</value>
+  </data>
+  <data name="CompliantLabel.Text" xml:space="preserve">
+    <value>Σε συμμόρφωση:</value>
+  </data>
+  <data name="NonCompliantLabel.Text" xml:space="preserve">
+    <value>Εκτός συμμόρφωσης:</value>
+  </data>
+  <data name="ComplianceScoreLabel.Text" xml:space="preserve">
+    <value>Βαθμολογία συμμόρφωσης</value>
+  </data>
+  <data name="AwesomeButton.Content" xml:space="preserve">
+    <value>Τέλεια!</value>
+  </data>
+  <data name="StateFieldLabel.Text" xml:space="preserve">
+    <value>Κατάσταση:</value>
+  </data>
+  <data name="NotConfiguredItem.Content" xml:space="preserve">
+    <value>Δεν έχει ρυθμιστεί</value>
+  </data>
+  <data name="BlockItem.Content" xml:space="preserve">
+    <value>Αποκλεισμός</value>
+  </data>
+  <data name="AuditItem.Content" xml:space="preserve">
+    <value>Έλεγχος</value>
+  </data>
+  <data name="WarnItem.Content" xml:space="preserve">
+    <value>Προειδοποίηση</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.Content" xml:space="preserve">
+    <value>Συμπερίληψη μη έγκυρων αλυσίδων</value>
+  </data>
+  <data name="IncludeInvalidChainsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Συμπερίληψη πιστοποιητικών όταν τα Windows δεν μπορούν να δημιουργήσουν πλήρη και έγκυρη αλυσίδα που εμπιστεύεται το σύστημα.</value>
+  </data>
+  <data name="PKCS7MessageLabel.Text" xml:space="preserve">
+    <value>Μήνυμα PKCS7:</value>
+  </data>
+  <data name="CertificateContentTypeLabel.Text" xml:space="preserve">
+    <value>  Τύπος περιεχομένου: '1.3.6.1.4.1.311.10.1' Λίστα αξιόπιστων πιστοποιητικών</value>
+  </data>
+  <data name="CertificateTrustListLabel.Text" xml:space="preserve">
+    <value>Λίστα αξιόπιστων πιστοποιητικών:</value>
+  </data>
+  <data name="CertificateVersionLabel.Text" xml:space="preserve">
+    <value>Έκδοση:</value>
+  </data>
+  <data name="CertificateUsageEntriesLabel.Text" xml:space="preserve">
+    <value>Καταχωρήσεις χρήσης:</value>
+  </data>
+  <data name="CertificateUsageLabel.Text" xml:space="preserve">
+    <value>Χρήση:</value>
+  </data>
+  <data name="CertificateSequenceNumberLabel.Text" xml:space="preserve">
+    <value>Αριθμός ακολουθίας:</value>
+  </data>
+  <data name="CertificateThisUpdateLabel.Text" xml:space="preserve">
+    <value>Τρέχουσα ενημέρωση:</value>
+  </data>
+  <data name="CertificateNextUpdateLabel.Text" xml:space="preserve">
+    <value>Επόμενη ενημέρωση:</value>
+  </data>
+  <data name="CertificateSubjectAlgorithmLabel.Text" xml:space="preserve">
+    <value>Αλγόριθμος υποκειμένου:</value>
+  </data>
+  <data name="CertificateAlgorithmOidLabel.Text" xml:space="preserve">
+    <value>Αναγνωριστικό αντικειμένου αλγορίθμου:</value>
+  </data>
+  <data name="CertificateAlgorithmParametersLabel.Text" xml:space="preserve">
+    <value>Παράμετροι αλγορίθμου:</value>
+  </data>
+  <data name="CTLEntriesLabel.Text" xml:space="preserve">
+    <value>Καταχωρήσεις CTL:</value>
+  </data>
+  <data name="IPv4SourceLink.Content" xml:space="preserve">
+    <value>Πηγή IPv4</value>
+  </data>
+  <data name="IPv6SourceLink.Content" xml:space="preserve">
+    <value>Πηγή IPv6</value>
+  </data>
+  <data name="EdgeManagementTab.Header" xml:space="preserve">
+    <value>Διαχείριση</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Header" xml:space="preserve">
+    <value>Διαχείριση πολιτικών DNS μέσω HTTPS</value>
+  </data>
+  <data name="EdgeDnsPoliciesCard.Description" xml:space="preserve">
+    <value>Η «Ανανέωση» συμπληρώνει τα παρακάτω στοιχεία ελέγχου από τις τρέχουσες πολιτικές του υπολογιστή και αντικαθιστά τις μη αποθηκευμένες αλλαγές. Η «Εφαρμογή» αποθηκεύει την επιλεγμένη λειτουργία και τα πρότυπα επίλυσης ονομάτων.</value>
+  </data>
+  <data name="EdgeDnsModeCard.Header" xml:space="preserve">
+    <value>Λειτουργία DNS μέσω HTTPS</value>
+  </data>
+  <data name="EdgeDnsModeCard.Description" xml:space="preserve">
+    <value>Η λειτουργία automatic επιτρέπει την επιστροφή σε μη ασφαλή σύνδεση. Η secure απαιτεί πρότυπο επίλυσης ονομάτων και η επίλυση DNS αποτυγχάνει σε περίπτωση σφάλματος DoH. Η off απενεργοποιεί το DoH.</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Header" xml:space="preserve">
+    <value>Πρότυπα επίλυσης DNS μέσω HTTPS</value>
+  </data>
+  <data name="EdgeDnsResolverTemplatesCard.Description" xml:space="preserve">
+    <value>Εισαγάγετε ένα ή περισσότερα πρότυπα URI HTTPS, χωρισμένα με κενά ή αλλαγές γραμμής. Αν υπάρχει μεταβλητή dns, χρησιμοποιείται GET, διαφορετικά ο Edge χρησιμοποιεί POST. Αν αφήσετε το πεδίο κενό, καταργείται η πολιτική προτύπων. Αυτό δεν επιτρέπεται στη λειτουργία secure.</value>
+  </data>
+  <data name="EnableText.Text" xml:space="preserve">
+    <value>Ενεργοποίηση</value>
+  </data>
+  <data name="DisableText.Text" xml:space="preserve">
+    <value>Απενεργοποίηση</value>
+  </data>
+  <data name="DescriptionFieldLabel.Text" xml:space="preserve">
+    <value>Περιγραφή:</value>
+  </data>
+  <data name="FilterByStatusText.Text" xml:space="preserve">
+    <value>Φιλτράρισμα κατά κατάσταση</value>
+  </data>
+  <data name="NotPresentStateText.Text" xml:space="preserve">
+    <value>Δεν υπάρχει</value>
+  </data>
+  <data name="UninstallPendingStateText.Text" xml:space="preserve">
+    <value>Εκκρεμεί απεγκατάσταση</value>
+  </data>
+  <data name="StagedStateText.Text" xml:space="preserve">
+    <value>Προετοιμασμένο</value>
+  </data>
+  <data name="RemovedStateText.Text" xml:space="preserve">
+    <value>Έχει καταργηθεί</value>
+  </data>
+  <data name="InstallPendingStateText.Text" xml:space="preserve">
+    <value>Εκκρεμεί εγκατάσταση</value>
+  </data>
+  <data name="SupersededStateText.Text" xml:space="preserve">
+    <value>Έχει αντικατασταθεί</value>
+  </data>
+  <data name="PartiallyInstalledStateText.Text" xml:space="preserve">
+    <value>Μερικώς εγκατεστημένο</value>
+  </data>
+  <data name="NotAvailableOnSystemText.Text" xml:space="preserve">
+    <value>Μη διαθέσιμο στο σύστημα</value>
+  </data>
+  <data name="SelectionText.Text" xml:space="preserve">
+    <value>Επιλογή</value>
+  </data>
+  <data name="ClearUpdatesButton.Content" xml:space="preserve">
+    <value>Εκκαθάριση</value>
+  </data>
+  <data name="UpdateChangedLabel.Text" xml:space="preserve">
+    <value>Τροποποίηση:</value>
+  </data>
+  <data name="UpdateRequiresRebootLabel.Text" xml:space="preserve">
+    <value>Απαιτείται επανεκκίνηση:</value>
+  </data>
+  <data name="UpdateOverviewHeading.Text" xml:space="preserve">
+    <value>Επισκόπηση</value>
+  </data>
+  <data name="UpdatePriorityLabel.Text" xml:space="preserve">
+    <value>Προτεραιότητα</value>
+  </data>
+  <data name="UpdateMinSizeLabel.Text" xml:space="preserve">
+    <value>Ελάχιστο μέγεθος</value>
+  </data>
+  <data name="UpdateMaxSizeLabel.Text" xml:space="preserve">
+    <value>Μέγιστο μέγεθος</value>
+  </data>
+  <data name="UpdateDeadlineLabel.Text" xml:space="preserve">
+    <value>Προθεσμία</value>
+  </data>
+  <data name="UpdateMandatoryLabel.Text" xml:space="preserve">
+    <value>Υποχρεωτική</value>
+  </data>
+  <data name="UpdateBetaLabel.Text" xml:space="preserve">
+    <value>Δοκιμαστική έκδοση</value>
+  </data>
+  <data name="UpdateBrowseOnlyLabel.Text" xml:space="preserve">
+    <value>Μόνο περιήγηση</value>
+  </data>
+  <data name="UpdateEulaAcceptedLabel.Text" xml:space="preserve">
+    <value>Αποδοχή άδειας χρήσης τελικού χρήστη</value>
+  </data>
+  <data name="UpdateRequiresSourceLabel.Text" xml:space="preserve">
+    <value>Απαιτείται προέλευση</value>
+  </data>
+  <data name="UpdateAutoSelectLabel.Text" xml:space="preserve">
+    <value>Αυτόματη επιλογή σε τοποθεσίες web</value>
+  </data>
+  <data name="UpdateSeverityLabel.Text" xml:space="preserve">
+    <value>Σοβαρότητα</value>
+  </data>
+  <data name="UpdateRevisionLabel.Text" xml:space="preserve">
+    <value>Αναθεώρηση</value>
+  </data>
+  <data name="UpdateUninstallableLabel.Text" xml:space="preserve">
+    <value>Δυνατότητα απεγκατάστασης</value>
+  </data>
+  <data name="UpdateRecommendedCpuLabel.Text" xml:space="preserve">
+    <value>Προτεινόμενη CPU</value>
+  </data>
+  <data name="UpdateRecommendedMemoryLabel.Text" xml:space="preserve">
+    <value>Προτεινόμενη μνήμη</value>
+  </data>
+  <data name="UpdateRecommendedDiskLabel.Text" xml:space="preserve">
+    <value>Προτεινόμενος χώρος στον δίσκο</value>
+  </data>
+  <data name="UpdateAutoDownloadLabel.Text" xml:space="preserve">
+    <value>Αυτόματη λήψη</value>
+  </data>
+  <data name="UpdateAutoSelectionLabel.Text" xml:space="preserve">
+    <value>Αυτόματη επιλογή</value>
+  </data>
+  <data name="UpdateIdLabel.Text" xml:space="preserve">
+    <value>Αναγνωριστικό ενημέρωσης</value>
+  </data>
+  <data name="UpdateSupportUrlLabel.Text" xml:space="preserve">
+    <value>Διεύθυνση URL υποστήριξης</value>
+  </data>
+  <data name="UpdateClassificationHeading.Text" xml:space="preserve">
+    <value>Ταξινόμηση και περιεχόμενο</value>
+  </data>
+  <data name="UpdateBulletinsLabel.Text" xml:space="preserve">
+    <value>Δελτία</value>
+  </data>
+  <data name="UpdateLanguagesLabel.Text" xml:space="preserve">
+    <value>Γλώσσες</value>
+  </data>
+  <data name="UpdateSupersededIdsLabel.Text" xml:space="preserve">
+    <value>Αναγνωριστικά ενημερώσεων που αντικαταστάθηκαν</value>
+  </data>
+  <data name="UpdateMoreInfoUrlsLabel.Text" xml:space="preserve">
+    <value>Διευθύνσεις URL για περισσότερες πληροφορίες</value>
+  </data>
+  <data name="UpdateCategoriesLabel.Text" xml:space="preserve">
+    <value>Κατηγορίες</value>
+  </data>
+  <data name="UpdateBundledUpdatesLabel.Text" xml:space="preserve">
+    <value>Ομαδοποιημένες ενημερώσεις</value>
+  </data>
+  <data name="UpdateDownloadContentsLabel.Text" xml:space="preserve">
+    <value>Περιεχόμενα λήψης</value>
+  </data>
+  <data name="UpdateHandlerIdLabel.Text" xml:space="preserve">
+    <value>Αναγνωριστικό προγράμματος χειρισμού</value>
+  </data>
+  <data name="UpdateReleaseNotesLabel.Text" xml:space="preserve">
+    <value>Σημειώσεις έκδοσης</value>
+  </data>
+  <data name="UpdateUninstallNotesLabel.Text" xml:space="preserve">
+    <value>Σημειώσεις απεγκατάστασης</value>
+  </data>
+  <data name="UpdateUninstallStepsLabel.Text" xml:space="preserve">
+    <value>Βήματα απεγκατάστασης</value>
+  </data>
+  <data name="UpdateEulaTextLabel.Text" xml:space="preserve">
+    <value>Κείμενο άδειας χρήσης τελικού χρήστη</value>
+  </data>
+  <data name="UpdateDriverDetailsLabel.Text" xml:space="preserve">
+    <value>Λεπτομέρειες προγράμματος οδήγησης</value>
+  </data>
+  <data name="UpdateBehaviorHeading.Text" xml:space="preserve">
+    <value>Συμπεριφορά και περιγραφή</value>
+  </data>
+  <data name="UpdateInstallBehaviorLabel.Text" xml:space="preserve">
+    <value>Συμπεριφορά εγκατάστασης</value>
+  </data>
+  <data name="UpdateUninstallBehaviorLabel.Text" xml:space="preserve">
+    <value>Συμπεριφορά απεγκατάστασης</value>
+  </data>
+  <data name="NoUpdatesLoadedText.Text" xml:space="preserve">
+    <value>Δεν έχουν φορτωθεί ενημερώσεις</value>
+  </data>
+  <data name="RetrieveUpdatesHint.Text" xml:space="preserve">
+    <value>Κάντε κλικ στην επιλογή «Ανάκτηση ενημερώσεων» για να ανακτήσετε τις διαθέσιμες ενημερώσεις των Windows.</value>
+  </data>
+  <data name="ChangeLocationText.Text" xml:space="preserve">
+    <value>Αλλαγή τοποθεσίας</value>
+  </data>
+  <data name="RestoreDefaultText.Text" xml:space="preserve">
+    <value>Επαναφορά προεπιλογής</value>
+  </data>
+  <data name="SandboxRamNumberBox.Header" xml:space="preserve">
+    <value>Προσαρμοσμένη RAM (MB)</value>
+  </data>
+  <data name="SandboxDisableInternetText.Text" xml:space="preserve">
+    <value>Απενεργοποίηση πρόσβασης στο Internet</value>
+  </data>
+  <data name="SandboxDisableInternetDescription.Text" xml:space="preserve">
+    <value>Απενεργοποιεί τη δικτύωση στο Sandbox για να μειωθεί η επιφάνεια επίθεσης που εκθέτει.</value>
+  </data>
+  <data name="SandboxVGpuText.Text" xml:space="preserve">
+    <value>Ενεργοποίηση vGPU</value>
+  </data>
+  <data name="SandboxVGpuDescription.Text" xml:space="preserve">
+    <value>Επιτρέπει την κοινή χρήση της GPU στο Sandbox. Αν απενεργοποιηθεί, το Windows Sandbox χρησιμοποιεί απόδοση μέσω λογισμικού.</value>
+  </data>
+  <data name="SandboxClipboardText.Text" xml:space="preserve">
+    <value>Ενεργοποίηση ανακατεύθυνσης προχείρου</value>
+  </data>
+  <data name="SandboxClipboardDescription.Text" xml:space="preserve">
+    <value>Κοινοποιεί το πρόχειρο του κεντρικού υπολογιστή στο Sandbox για επικόλληση κειμένου και αρχείων και προς τις δύο κατευθύνσεις.</value>
+  </data>
+  <data name="SandboxAudioInputText.Text" xml:space="preserve">
+    <value>Ενεργοποίηση εισόδου ήχου</value>
+  </data>
+  <data name="SandboxAudioInputDescription.Text" xml:space="preserve">
+    <value>Κοινοποιεί την είσοδο μικροφώνου του κεντρικού υπολογιστή στο Sandbox για εφαρμογές που χρειάζονται καταγραφή ήχου.</value>
+  </data>
+  <data name="SandboxVideoInputText.Text" xml:space="preserve">
+    <value>Ενεργοποίηση εισόδου βίντεο</value>
+  </data>
+  <data name="SandboxVideoInputDescription.Text" xml:space="preserve">
+    <value>Κοινοποιεί την κάμερα web του κεντρικού υπολογιστή στο Sandbox για εφαρμογές που χρειάζονται είσοδο βίντεο.</value>
+  </data>
+  <data name="SandboxPrinterText.Text" xml:space="preserve">
+    <value>Ενεργοποίηση ανακατεύθυνσης εκτυπωτών</value>
+  </data>
+  <data name="SandboxPrinterDescription.Text" xml:space="preserve">
+    <value>Κοινοποιεί τους εκτυπωτές του κεντρικού υπολογιστή στο Sandbox ώστε να τους βλέπουν οι εφαρμογές που εκτελούνται σε αυτό.</value>
+  </data>
+  <data name="SandboxProtectedClientText.Text" xml:space="preserve">
+    <value>Ενεργοποίηση προστατευμένης λειτουργίας πελάτη</value>
+  </data>
+  <data name="SandboxProtectedClientDescription.Text" xml:space="preserve">
+    <value>Εκτελεί το Windows Sandbox με ενισχυμένες ρυθμίσεις ασφαλείας για την περίοδο λειτουργίας RDP μέσω απομόνωσης AppContainer.</value>
+  </data>
+  <data name="SandboxExecutableComboBox.PlaceholderText" xml:space="preserve">
+    <value>Επιλέξτε το κύριο εκτελέσιμο αρχείο στον επιλεγμένο φάκελο.</value>
+  </data>
+  <data name="SandboxReadOnlyFolderToggle.Header" xml:space="preserve">
+    <value>Αντιστοίχιση του επιλεγμένου φακέλου του κεντρικού υπολογιστή μόνο για ανάγνωση</value>
+  </data>
+  <data name="SandboxAutoLaunchToggle.Header" xml:space="preserve">
+    <value>Αυτόματη εκτέλεση του επιλεγμένου προγράμματος κατά την εκκίνηση του Sandbox</value>
+  </data>
+  <data name="SandboxPowerShellHeading.Text" xml:space="preserve">
+    <value>Προσαρμοσμένος κώδικας εκκίνησης PowerShell</value>
+  </data>
+  <data name="SandboxPowerShellDescription.Text" xml:space="preserve">
+    <value>Μπορείτε να εκτελέσετε προσαρμοσμένο κώδικα PowerShell κατά την εκκίνηση του Sandbox. Αν έχει ρυθμιστεί αυτόματη εκκίνηση ενός αντιστοιχισμένου προγράμματος, επιλέξτε αν ο κώδικας θα εκτελείται πριν ή μετά την εκκίνησή του.</value>
+  </data>
+  <data name="SandboxPowerShellToggle.Header" xml:space="preserve">
+    <value>Εκτέλεση προσαρμοσμένου κώδικα PowerShell κατά την εκκίνηση του Sandbox</value>
+  </data>
+  <data name="SandboxNameLabel.Text" xml:space="preserve">
+    <value>Όνομα Sandbox</value>
+  </data>
+  <data name="SandboxMappedProgramLabel.Text" xml:space="preserve">
+    <value>Αντιστοιχισμένο πρόγραμμα</value>
+  </data>
+  <data name="SandboxPowerShellLabel.Text" xml:space="preserve">
+    <value>Προσαρμοσμένο PowerShell</value>
+  </data>
+  <data name="DateLabel.Text" xml:space="preserve">
+    <value>Ημερομηνία</value>
+  </data>
+  <data name="SortByLabel.Text" xml:space="preserve">
+    <value>Ταξινόμηση κατά:</value>
+  </data>
+  <data name="ServiceStateSortItem.Content" xml:space="preserve">
+    <value>Κατάσταση</value>
+  </data>
+  <data name="ServiceStartTypeSortItem.Content" xml:space="preserve">
+    <value>Τύπος εκκίνησης</value>
+  </data>
+  <data name="ToggleSortOrderButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Εναλλαγή μεταξύ αύξουσας και φθίνουσας σειράς</value>
+  </data>
+  <data name="AdvancedFiltersHeader.Text" xml:space="preserve">
+    <value>Σύνθετα φίλτρα</value>
+  </data>
+  <data name="AllFiltersButton.Content" xml:space="preserve">
+    <value>Όλα</value>
+  </data>
+  <data name="AllFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Επιλογή όλων</value>
+  </data>
+  <data name="NoFiltersButton.Content" xml:space="preserve">
+    <value>Κανένα</value>
+  </data>
+  <data name="NoFiltersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αποεπιλογή όλων</value>
+  </data>
+  <data name="DynamicFilterCountsToggle.Header" xml:space="preserve">
+    <value>Δυναμική καταμέτρηση ανά φίλτρο</value>
+  </data>
+  <data name="ServiceStateControlText.Text" xml:space="preserve">
+    <value>Έλεγχος κατάστασης</value>
+  </data>
+  <data name="StopText.Text" xml:space="preserve">
+    <value>Διακοπή</value>
+  </data>
+  <data name="PauseText.Text" xml:space="preserve">
+    <value>Παύση</value>
+  </data>
+  <data name="ResumeText.Text" xml:space="preserve">
+    <value>Συνέχιση</value>
+  </data>
+  <data name="RestartText.Text" xml:space="preserve">
+    <value>Επανεκκίνηση</value>
+  </data>
+  <data name="OpenInRegistryText.Text" xml:space="preserve">
+    <value>Άνοιγμα στο μητρώο</value>
+  </data>
+  <data name="BrowseText.Text" xml:space="preserve">
+    <value>Περιήγηση</value>
+  </data>
+  <data name="SearchText.Text" xml:space="preserve">
+    <value>Αναζήτηση</value>
+  </data>
+  <data name="SecurityText.Text" xml:space="preserve">
+    <value>Ασφάλεια</value>
+  </data>
+  <data name="DeleteServiceText.Text" xml:space="preserve">
+    <value>Διαγραφή υπηρεσίας</value>
+  </data>
+  <data name="ServiceExecutableLabel.Text" xml:space="preserve">
+    <value>Εκτελέσιμο αρχείο:</value>
+  </data>
+  <data name="ServiceConfigurationDetailsTab.Text" xml:space="preserve">
+    <value>Λεπτομέρειες ρύθμισης παραμέτρων</value>
+  </data>
+  <data name="ServicePeMetadataTab.Text" xml:space="preserve">
+    <value>Μεταδεδομένα φορητού εκτελέσιμου αρχείου (PE)</value>
+  </data>
+  <data name="CopyDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή περιγραφής</value>
+  </data>
+  <data name="ServiceRawPathLabel.Text" xml:space="preserve">
+    <value>Αρχική διαδρομή</value>
+  </data>
+  <data name="CopyRawPathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή αρχικής διαδρομής</value>
+  </data>
+  <data name="ServiceProcessIdLabel.Text" xml:space="preserve">
+    <value>Αναγνωριστικό διεργασίας (PID)</value>
+  </data>
+  <data name="CopyProcessIdButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή αναγνωριστικού διεργασίας</value>
+  </data>
+  <data name="ServiceStartTypeLabel.Text" xml:space="preserve">
+    <value>Τύπος εκκίνησης</value>
+  </data>
+  <data name="SaveServiceConfigurationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αποθήκευση ρυθμίσεων</value>
+  </data>
+  <data name="CopyServiceSelectionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή επιλογής</value>
+  </data>
+  <data name="ServiceTypeLabel.Text" xml:space="preserve">
+    <value>Τύπος υπηρεσίας</value>
+  </data>
+  <data name="ServiceErrorControlLabel.Text" xml:space="preserve">
+    <value>Έλεγχος σφαλμάτων</value>
+  </data>
+  <data name="ServiceLaunchProtectedLabel.Text" xml:space="preserve">
+    <value>Προστατευμένη εκκίνηση</value>
+  </data>
+  <data name="ServiceGroupLabel.Text" xml:space="preserve">
+    <value>Ομάδα υπηρεσιών</value>
+  </data>
+  <data name="CopyServiceGroupButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή ομάδας υπηρεσιών</value>
+  </data>
+  <data name="ServiceAccountLabel.Text" xml:space="preserve">
+    <value>Λογαριασμός εκτέλεσης</value>
+  </data>
+  <data name="CopyServiceAccountButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή λογαριασμού εκτέλεσης</value>
+  </data>
+  <data name="ServiceExecutablePathLabel.Text" xml:space="preserve">
+    <value>Διαδρομή εκτελέσιμου αρχείου</value>
+  </data>
+  <data name="FileSecurityButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ασφάλεια αρχείου</value>
+  </data>
+  <data name="CopyExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή διαδρομής εκτελέσιμου αρχείου</value>
+  </data>
+  <data name="ServiceFlagsLabel.Text" xml:space="preserve">
+    <value>Σημαίες υπηρεσίας</value>
+  </data>
+  <data name="CopyServiceFlagsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή σημαιών υπηρεσίας</value>
+  </data>
+  <data name="ServiceControlsAcceptedLabel.Text" xml:space="preserve">
+    <value>Αποδεκτές εντολές ελέγχου</value>
+  </data>
+  <data name="CopyControlsAcceptedButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή αποδεκτών εντολών ελέγχου</value>
+  </data>
+  <data name="CopyDependenciesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή εξαρτήσεων</value>
+  </data>
+  <data name="ServiceSidTypeLabel.Text" xml:space="preserve">
+    <value>Τύπος SID υπηρεσίας</value>
+  </data>
+  <data name="CopyServiceSidTypeButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή τύπου SID υπηρεσίας</value>
+  </data>
+  <data name="ServicePrivilegesLabel.Text" xml:space="preserve">
+    <value>Απαιτούμενα δικαιώματα</value>
+  </data>
+  <data name="CopyRequiredPrivilegesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή απαιτούμενων δικαιωμάτων</value>
+  </data>
+  <data name="ServicePreShutdownTimeoutLabel.Text" xml:space="preserve">
+    <value>Χρονικό όριο πριν από τον τερματισμό λειτουργίας</value>
+  </data>
+  <data name="CopyPreShutdownTimeoutButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή χρονικού ορίου πριν από τον τερματισμό λειτουργίας</value>
+  </data>
+  <data name="ServiceExitCodesLabel.Text" xml:space="preserve">
+    <value>Κωδικοί εξόδου</value>
+  </data>
+  <data name="CopyExitCodesButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή κωδικών εξόδου</value>
+  </data>
+  <data name="ServiceTriggersLabel.Text" xml:space="preserve">
+    <value>Εναύσματα</value>
+  </data>
+  <data name="CopyTriggersButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή εναυσμάτων</value>
+  </data>
+  <data name="ServiceFailureActionsLabel.Text" xml:space="preserve">
+    <value>Ενέργειες σε περίπτωση αποτυχίας</value>
+  </data>
+  <data name="CopyFailureActionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή ενεργειών σε περίπτωση αποτυχίας</value>
+  </data>
+  <data name="ServiceFileDescriptionLabel.Text" xml:space="preserve">
+    <value>Περιγραφή αρχείου</value>
+  </data>
+  <data name="CopyFileDescriptionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή περιγραφής αρχείου</value>
+  </data>
+  <data name="ServiceCompanyNameLabel.Text" xml:space="preserve">
+    <value>Επωνυμία εταιρείας</value>
+  </data>
+  <data name="CopyCompanyNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή επωνυμίας εταιρείας</value>
+  </data>
+  <data name="ServiceProductNameLabel.Text" xml:space="preserve">
+    <value>Όνομα προϊόντος</value>
+  </data>
+  <data name="CopyProductNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή ονόματος προϊόντος</value>
+  </data>
+  <data name="ServiceFileVersionLabel.Text" xml:space="preserve">
+    <value>Έκδοση αρχείου</value>
+  </data>
+  <data name="CopyFileVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή έκδοσης αρχείου</value>
+  </data>
+  <data name="ServiceProductVersionLabel.Text" xml:space="preserve">
+    <value>Έκδοση προϊόντος</value>
+  </data>
+  <data name="CopyProductVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή έκδοσης προϊόντος</value>
+  </data>
+  <data name="ServiceOriginalNameLabel.Text" xml:space="preserve">
+    <value>Αρχικό όνομα</value>
+  </data>
+  <data name="CopyOriginalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή αρχικού ονόματος</value>
+  </data>
+  <data name="ServiceInternalNameLabel.Text" xml:space="preserve">
+    <value>Εσωτερικό όνομα</value>
+  </data>
+  <data name="CopyInternalNameButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή εσωτερικού ονόματος</value>
+  </data>
+  <data name="ServiceCopyrightLabel.Text" xml:space="preserve">
+    <value>Πνευματικά δικαιώματα</value>
+  </data>
+  <data name="CopyCopyrightButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή πνευματικών δικαιωμάτων</value>
+  </data>
+  <data name="ServiceTrademarksLabel.Text" xml:space="preserve">
+    <value>Εμπορικά σήματα</value>
+  </data>
+  <data name="CopyTrademarksButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή εμπορικών σημάτων</value>
+  </data>
+  <data name="ServiceCommentsLabel.Text" xml:space="preserve">
+    <value>Σχόλια</value>
+  </data>
+  <data name="CopyCommentsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή σχολίων</value>
+  </data>
+  <data name="ServicePrivateBuildLabel.Text" xml:space="preserve">
+    <value>Ιδιωτική δομή</value>
+  </data>
+  <data name="CopyPrivateBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή ιδιωτικής δομής</value>
+  </data>
+  <data name="ServiceSpecialBuildLabel.Text" xml:space="preserve">
+    <value>Ειδική δομή</value>
+  </data>
+  <data name="CopySpecialBuildButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή ειδικής δομής</value>
+  </data>
+  <data name="NoServicesLoadedText.Text" xml:space="preserve">
+    <value>Δεν έχουν φορτωθεί υπηρεσίες</value>
+  </data>
+  <data name="LoadServicesHint.Text" xml:space="preserve">
+    <value>Κάντε κλικ στην επιλογή «Φόρτωση Υπηρεσιών» για να ανακτήσετε τη λίστα υπηρεσιών του συστήματος.</value>
+  </data>
+  <data name="ThinAcrylicBackdropItem.Content" xml:space="preserve">
+    <value>Λεπτό ακρυλικό</value>
+  </data>
+  <data name="CustomMicaBackdropItem.Content" xml:space="preserve">
+    <value>Προσαρμοσμένο Mica</value>
+  </data>
+  <data name="CustomBlurBackdropItem.Content" xml:space="preserve">
+    <value>Προσαρμοσμένη θόλωση</value>
+  </data>
+  <data name="SystemThemeItem.Content" xml:space="preserve">
+    <value>Χρήση ρύθμισης συστήματος</value>
+  </data>
+  <data name="DarkThemeItem.Content" xml:space="preserve">
+    <value>Σκούρο</value>
+  </data>
+  <data name="LightThemeItem.Content" xml:space="preserve">
+    <value>Ανοιχτό</value>
+  </data>
+  <data name="AnimatedIconsItem.Content" xml:space="preserve">
+    <value>Κινούμενα</value>
+  </data>
+  <data name="AccentIconsItem.Content" xml:space="preserve">
+    <value>Χρώμα έμφασης των Windows</value>
+  </data>
+  <data name="MonochromeIconsItem.Content" xml:space="preserve">
+    <value>Μονόχρωμα</value>
+  </data>
+  <data name="LeftNavigationItem.Content" xml:space="preserve">
+    <value>Αριστερά</value>
+  </data>
+  <data name="TopNavigationItem.Content" xml:space="preserve">
+    <value>Επάνω</value>
+  </data>
+  <data name="RainbowBorderItem.Content" xml:space="preserve">
+    <value>Ουράνιο τόξο</value>
+  </data>
+  <data name="CustomColorBorderItem.Content" xml:space="preserve">
+    <value>Προσαρμοσμένο χρώμα</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Header" xml:space="preserve">
+    <value>Πρόσθετο πακέτο επιπλέον γλωσσών 1</value>
+  </data>
+  <data name="ExtraLanguagesPack1SettingsCard.Description" xml:space="preserve">
+    <value>Προσθέτει υποστήριξη για επιπλέον γλώσσες: ουκρανικά, περσικά, ιταλικά, μανδαρινικά κινεζικά, ινδονησιακά και ταϊλανδικά.</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OnContent" xml:space="preserve">
+    <value>Προστέθηκε</value>
+  </data>
+  <data name="ExtraLanguagesPack1ToggleSwitch.OffContent" xml:space="preserve">
+    <value>Δεν προστέθηκε</value>
+  </data>
+  <data name="Icons8WebsiteHyperLinkButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αποποίηση ευθύνης: Η άδεια χρήσης των γραφικών του Icons8 που χρησιμοποιούνται σε αυτή την εφαρμογή ανοικτού κώδικα ισχύει μόνο για τη συγκεκριμένη εφαρμογή. Η εξαγωγή, αντιγραφή ή επαναχρησιμοποίηση αυτών των γραφικών χωρίς έγκυρη άδεια του Icons8 απαγορεύεται αυστηρά. Για να συμπεριλάβετε τα γραφικά σε δικά σας έργα, πρέπει να αποκτήσετε την κατάλληλη άδεια απευθείας από το Icons8.</value>
+  </data>
+  <data name="TemporaryPathText.Text" xml:space="preserve">
+    <value>Προσωρινή διαδρομή</value>
+  </data>
+  <data name="SharedLocalPathText.Text" xml:space="preserve">
+    <value>Κοινόχρηστη τοπική διαδρομή</value>
+  </data>
+  <data name="MachinePathText.Text" xml:space="preserve">
+    <value>Διαδρομή υπολογιστή</value>
+  </data>
+  <data name="LocalCachePathText.Text" xml:space="preserve">
+    <value>Διαδρομή τοπικής μνήμης cache</value>
+  </data>
+  <data name="LocalPathText.Text" xml:space="preserve">
+    <value>Τοπική διαδρομή</value>
+  </data>
+  <data name="PackageInstallationExpander.Header" xml:space="preserve">
+    <value>Εγκατάσταση πακέτου</value>
+  </data>
+  <data name="PackageInstallationExpander.Description" xml:space="preserve">
+    <value>Εγκατάσταση επιλεγμένου πακέτου με τις υπάρχουσες επιλογές εγκατάστασης.</value>
+  </data>
+  <data name="PackageInstallationExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Εγκατάσταση πακέτου</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Header" xml:space="preserve">
+    <value>Κατάργηση υπογραφών πακέτου</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.Description" xml:space="preserve">
+    <value>Δημιουργία ανυπόγραφου αντιγράφου με δυνατότητα κατάργησης των υπογραφών των ενσωματωμένων πακέτων.</value>
+  </data>
+  <data name="RemovePackageSignaturesExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Κατάργηση υπογραφών πακέτου</value>
+  </data>
+  <data name="SaveUnsignedCopyButton.Content" xml:space="preserve">
+    <value>Αποθήκευση ανυπόγραφου αντιγράφου</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Header" xml:space="preserve">
+    <value>Κατάργηση υπογραφών εσωτερικών πακέτων</value>
+  </data>
+  <data name="RemoveInnerSignaturesCard.Description" xml:space="preserve">
+    <value>Η επιλογή «Ανενεργό» καταργεί μόνο την υπογραφή της δέσμης. Η επιλογή «Ενεργό» καταργεί επίσης τις υπογραφές των ενσωματωμένων πακέτων περιεχομένου. Ισχύει μόνο για αρχεία MSIXBundle.</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OnContent" xml:space="preserve">
+    <value>Ενεργό</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.OffContent" xml:space="preserve">
+    <value>Ανενεργό</value>
+  </data>
+  <data name="RemoveInnerSignaturesToggle.AutomationProperties.Name" xml:space="preserve">
+    <value>Κατάργηση υπογραφών από τα εσωτερικά πακέτα της δέσμης</value>
+  </data>
+  <data name="PackageExplorerExpander.Header" xml:space="preserve">
+    <value>Εξερεύνηση πακέτων</value>
+  </data>
+  <data name="PackageExplorerExpander.Description" xml:space="preserve">
+    <value>Περιήγηση στα περιεχόμενα του πακέτου μόνο για ανάγνωση, συμπεριλαμβανομένων των αρχείων σε ενσωματωμένα πακέτα.</value>
+  </data>
+  <data name="PackageExplorerExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Εξερεύνηση πακέτων</value>
+  </data>
+  <data name="SelectPackageToExploreText.Text" xml:space="preserve">
+    <value>Επιλέξτε πακέτο για εξερεύνηση</value>
+  </data>
+  <data name="PackageExplorerHint.Text" xml:space="preserve">
+    <value>Επιλέξτε ένα αρχείο MSIX ή MSIXBundle για να περιηγηθείτε στα αρχεία, τους φακέλους και τα ενσωματωμένα πακέτα του.</value>
+  </data>
+  <data name="PackageContentsTree.AutomationProperties.Name" xml:space="preserve">
+    <value>Περιεχόμενα πακέτου</value>
+  </data>
+  <data name="PackageVersionsExpander.Header" xml:space="preserve">
+    <value>Εκδόσεις πακέτου</value>
+  </data>
+  <data name="PackageVersionsExpander.Description" xml:space="preserve">
+    <value>Επεξεργαστείτε μία έκδοση κάθε φορά στο επιλεγμένο αρχείο. Με κάθε «Αποθήκευση» το αρχείο γράφεται μόνο μετά την αναδόμηση και την επικύρωση. Τα άλλα εσωτερικά πακέτα και οι μη αποθηκευμένες εκδόσεις δεν αλλάζουν. Το τροποποιημένο πακέτο δεν έχει υπογραφή.</value>
+  </data>
+  <data name="PackageVersionsExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Εκδόσεις πακέτου</value>
+  </data>
+  <data name="SelectPackageToEditText.Text" xml:space="preserve">
+    <value>Επιλέξτε πακέτο για επεξεργασία εκδόσεων</value>
+  </data>
+  <data name="PackageVersionsHint.Text" xml:space="preserve">
+    <value>Επιλέξτε ένα αρχείο MSIX ή MSIXBundle για να φορτώσετε τις εκδόσεις του.</value>
+  </data>
+  <data name="SavePackageVersionButton.Content" xml:space="preserve">
+    <value>Αποθήκευση</value>
+  </data>
+  <data name="SavePackageVersionButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αποθήκευση μόνο αυτής της έκδοσης στο επιλεγμένο αρχείο μετά την επικύρωση.</value>
+  </data>
+  <data name="UnsignedPackageExpander.Header" xml:space="preserve">
+    <value>Δημιουργία ανυπόγραφου πακέτου MSIX</value>
+  </data>
+  <data name="UnsignedPackageExpander.Description" xml:space="preserve">
+    <value>Αυτή η δυνατότητα διευκολύνει τις γρήγορες δοκιμές εφαρμογών κατά την ανάπτυξη. Το νέο πακέτο εφαρμογής θα αποθηκευτεί δίπλα στο αρχικό χωρίς να το αντικαταστήσει.</value>
+  </data>
+  <data name="UnsignedPackageExpander.AutomationProperties.Name" xml:space="preserve">
+    <value>Δημιουργία ανυπόγραφου αντιγράφου με δυνατότητα εγκατάστασης</value>
+  </data>
+  <data name="CreatePackageCopyButton.Content" xml:space="preserve">
+    <value>Δημιουργία αντιγράφου</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Header" xml:space="preserve">
+    <value>Οδηγός Microsoft Learn</value>
+  </data>
+  <data name="MicrosoftLearnGuideCard.Description" xml:space="preserve">
+    <value>Ανοίξτε τον οδηγό δημιουργίας ανυπόγραφων πακέτων MSIX στο πρόγραμμα περιήγησης για τεχνικές λεπτομέρειες.</value>
+  </data>
+  <data name="ExportsCountText.Text" xml:space="preserve">
+    <value>Εξαγωγές: </value>
+  </data>
+  <data name="NoExportedFunctionsText.Text" xml:space="preserve">
+    <value>Δεν υπάρχουν εξαγόμενες συναρτήσεις για την τρέχουσα επιλογή DLL ή αναζήτηση.</value>
+  </data>
+  <data name="PopulateExportsHint.Text" xml:space="preserve">
+    <value>Επιλέξτε ένα ή περισσότερα αρχεία DLL ή καταλόγους για να συμπληρωθεί η λίστα εξαγωγών.</value>
+  </data>
+  <data name="ExportColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Εξαγωγή</value>
+  </data>
+  <data name="OrdinalColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Αύξων αριθμός</value>
+  </data>
+  <data name="ForwarderColumnHeaderBtn.Content" xml:space="preserve">
+    <value>Προορισμός προώθησης</value>
+  </data>
+  <data name="ItemsCountText.Text" xml:space="preserve">
+    <value>Στοιχεία: </value>
+  </data>
+  <data name="ItemsOfText.Text" xml:space="preserve">
+    <value> από </value>
+  </data>
 </root>

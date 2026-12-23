@@ -485,16 +485,22 @@ internal sealed partial class MainWindow : Window, INPCImplant
 		{
 			case WinMsg.WM_NCRBUTTONUP:
 				{
-					if (wParam.ToUInt32() is 2 && instance.Content is not null && instance.Content.XamlRoot is not null)
+					if (wParam.ToUInt32() is 2 && instance.Content?.XamlRoot is XamlRoot xamlRoot)
 					{
-						Point local = instance.contentCoordinateConverter.ConvertScreenToLocal(new PointInt32(lParam.ToInt32() & 0xFFFF, lParam.ToInt32() >> 16));
+						int screenX = unchecked((short)lParam);
+						int screenY = unchecked((short)(lParam >> 16));
+						Point local = instance.contentCoordinateConverter.ConvertScreenToLocal(new PointInt32(screenX, screenY));
+						double scale = xamlRoot.RasterizationScale;
+						double x = local.X / scale;
 
-						double RasterizationScale = instance.Content.XamlRoot.RasterizationScale;
+						// WS_EX_LAYOUTRTL measures X from the right, but ShowAt(null, ...) expects a left-origin XAML root point.
+						if (MainWindowVM.IsWindowRTL())
+							x = xamlRoot.Size.Width - x;
 
 						FlyoutShowOptions options = new()
 						{
 							ShowMode = FlyoutShowMode.Standard,
-							Position = new(local.X / RasterizationScale, local.Y / RasterizationScale)
+							Position = new(x, local.Y / scale)
 						};
 
 						instance.TopBarOverrideMenuFlyout.ShowAt(null, options);

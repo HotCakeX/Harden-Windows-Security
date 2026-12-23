@@ -74,15 +74,15 @@
                         <DropDownButton x:Uid="ApplicationDataDropDownButton">
                             <DropDownButton.Flyout>
                                 <MenuFlyout>
-                                    <MenuFlyoutItem Text="Temporary Path"
+                                    <MenuFlyoutItem x:Uid="TemporaryPathText"
                                                     Click="{x:Bind ViewModel.OpenTemporaryPath}"/>
-                                    <MenuFlyoutItem Text="Shared Local Path"
+                                    <MenuFlyoutItem x:Uid="SharedLocalPathText"
                                                     Click="{x:Bind ViewModel.OpenSharedLocalPath}"/>
-                                    <MenuFlyoutItem Text="Machine Path"
+                                    <MenuFlyoutItem x:Uid="MachinePathText"
                                                     Click="{x:Bind ViewModel.OpenMachinePath}"/>
-                                    <MenuFlyoutItem Text="Local Cache Path"
+                                    <MenuFlyoutItem x:Uid="LocalCachePathText"
                                                     Click="{x:Bind ViewModel.OpenLocalCachePath}"/>
-                                    <MenuFlyoutItem Text="Local Path"
+                                    <MenuFlyoutItem x:Uid="LocalPathText"
                                                     Click="{x:Bind ViewModel.OpenLocalPath}"/>
                                 </MenuFlyout>
                             </DropDownButton.Flyout>

@@ -320,7 +320,7 @@
                                                   Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
                                                   VerticalAlignment="Center"/>
                                         <TextBlock FontSize="13" VerticalAlignment="Center">
-                                            <Run Text="Total:"/>
+                                            <Run x:Uid="DuplicateFinderTotalLabel"/>
                                             <Run Text="{x:Bind ViewModel.TotalProcessed, Mode=OneWay}" FontWeight="SemiBold"/>
                                         </TextBlock>
                                     </StackPanel>
@@ -338,7 +338,7 @@
                                                   Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                                                   VerticalAlignment="Center"/>
                                         <TextBlock FontSize="13" VerticalAlignment="Center">
-                                            <Run Text="Duplicates:"/>
+                                            <Run x:Uid="DuplicatesLabel"/>
                                             <Run Text="{x:Bind ViewModel.DuplicateCount, Mode=OneWay}" FontWeight="SemiBold"/>
                                         </TextBlock>
                                     </StackPanel>
@@ -376,7 +376,7 @@
                     <Button.Flyout>
                         <Flyout>
                             <StackPanel Spacing="10" MaxWidth="350">
-                                <TextBlock Text="Similarity Threshold (%)" FontWeight="SemiBold"/>
+                                <TextBlock x:Uid="SimilarityThresholdLabel" FontWeight="SemiBold"/>
                                 <Slider Minimum="50" Maximum="100"
                                         Value="{x:Bind ViewModel.SimilarityThreshold, Mode=TwoWay}"
                                         Header="{x:Bind ViewModel.SimilarityThreshold, Mode=OneWay}"
@@ -402,7 +402,7 @@
                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
 
                     <!-- Inline label sits flush with the ComboBox, no Header property used -->
-                    <TextBlock Text="Keep Original:"
+                    <TextBlock x:Uid="KeepOriginalLabel"
                                FontSize="12"
                                VerticalAlignment="Center"
                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
@@ -455,7 +455,7 @@
                                     <Border Background="{ThemeResource LayerFillColorDefaultBrush}"
                                             CornerRadius="8" Padding="12" BorderThickness="1" BorderBrush="{ThemeResource SurfaceStrokeColorDefaultBrush}">
                                         <StackPanel Spacing="8">
-                                            <TextBlock Text="ORIGINAL (Kept)"
+                                            <TextBlock x:Uid="OriginalKeptLabel"
                                                        FontWeight="Bold"
                                                        Foreground="{ThemeResource SystemFillColorSuccessBrush}"
                                                        HorizontalAlignment="Center" Margin="0,0,0,4"/>
@@ -529,7 +529,7 @@
 
                                 <!-- Right: Duplicates List -->
                                 <StackPanel Grid.Column="1" Spacing="8">
-                                    <TextBlock Text="DUPLICATES (To be deleted)"
+                                    <TextBlock x:Uid="DuplicatesToDeleteLabel"
                                                FontWeight="SemiBold"
                                                Foreground="{ThemeResource SystemFillColorCriticalBrush}"
                                                Margin="0,0,0,8"/>
@@ -633,7 +633,7 @@
                               Foreground="{ThemeResource TextFillColorTertiaryBrush}"/>
 
                     <!-- Primary message -->
-                    <TextBlock Text="No results yet"
+                    <TextBlock x:Uid="NoResultsYetText"
                                Style="{StaticResource SubtitleTextBlockStyle}"
                                HorizontalAlignment="Center"/>
 

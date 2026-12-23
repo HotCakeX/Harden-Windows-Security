@@ -31,7 +31,7 @@
                 <FontIcon Glyph="&#xE80F;" FontSize="12"/>
             </Button>
 
-            <Button Click="{x:Bind OpenURL_Click}" ToolTipService.ToolTip="Open URL" Style="{StaticResource AccentButtonStyle}">
+            <Button Click="{x:Bind OpenURL_Click}" x:Uid="OpenUrlButton" Style="{StaticResource AccentButtonStyle}">
                 <FontIcon Glyph="&#xE71B;" FontSize="12"/>
             </Button>
         </CCToolKit:WrapPanel>

@@ -5,8 +5,7 @@
     xmlns:customUI="using:AppControlManager.CustomUIElements"
     xmlns:local="using:AppControlManager.Pages"
     xmlns:CCToolKit="using:CommonCore.ToolKits"
-    Closed="{x:Bind Dispose}"
-    Title="Live System Intelligence">
+    Closed="{x:Bind Dispose}">
     <Grid Background="#000503" Loaded="{x:Bind OnRootGridLoaded}">
         <!--Animated Backgrounds-->
         <Grid x:Name="AnimatedBackgroundLayer" IsHitTestVisible="False" />
@@ -85,16 +84,16 @@
             <Border Grid.Row="0" Background="{ThemeResource CardBackgroundFillColorDefault}" CornerRadius="10" HorizontalAlignment="Center" Padding="15,5,15,5">
                 <CCToolKit:WrapPanel Orientation="Horizontal" HorizontalAlignment="Center" HorizontalSpacing="12" VerticalSpacing="12" VerticalAlignment="Center">
                     <ComboBox x:Name="BackgroundTypeComboBox" x:Uid="BackgroundTypeComboBox" Width="150" SelectedIndex="0" SelectionChanged="{x:Bind OnBackgroundTypeComboBoxSelectionChanged}">
-                        <ComboBoxItem Content="Tesseract" />
-                        <ComboBoxItem Content="Black Hole" />
+                        <ComboBoxItem x:Uid="TesseractBackgroundItem" />
+                        <ComboBoxItem x:Uid="BlackHoleBackgroundItem" />
                     </ComboBox>
-                    <ComboBox x:Name="BackgroundPresetComboBox" Header="Tesseract preset" Width="150" SelectedIndex="0" SelectionChanged="{x:Bind OnBackgroundPresetComboBoxSelectionChanged}">
-                        <ComboBoxItem Content="Green" />
-                        <ComboBoxItem Content="Blue / White" />
+                    <ComboBox x:Name="BackgroundPresetComboBox" x:Uid="BackgroundPresetComboBox" Width="150" SelectedIndex="0" SelectionChanged="{x:Bind OnBackgroundPresetComboBoxSelectionChanged}">
+                        <ComboBoxItem x:Uid="GreenPresetItem" />
+                        <ComboBoxItem x:Uid="BlueWhitePresetItem" />
                     </ComboBox>
                     <Slider x:Uid="BackgroundOpacitySlider" Width="170" Minimum="0" Maximum="1" Value="1" StepFrequency="0.01" SmallChange="0.01" LargeChange="0.1" ValueChanged="{x:Bind OnBackgroundOpacitySliderValueChanged}" />
                     <ToggleSwitch x:Name="ChartAnimationsToggleSwitch"
-                                  Header="Chart animations"
+                                  x:Uid="ChartAnimationsToggle"
                                   Toggled="{x:Bind OnChartAnimationsToggleSwitchToggled}" />
                     <ComboBox x:Name="GraphSizeComboBox" x:Uid="GraphSizeComboBox" Width="120" SelectedIndex="1" SelectionChanged="{x:Bind OnGraphSizeComboBoxSelectionChanged}">
                         <ComboBoxItem x:Uid="GraphSizeSmallComboBoxItem" />
@@ -140,7 +139,7 @@
                                     <Grid>
                                         <TextBlock x:Name="AppRamChartMaxLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="1000 MB" />
                                         <ToggleButton x:Name="AppRamTitleToggleButton"
-                                                      ToolTipService.ToolTip="Click or tap to pop out"
+                                                      x:Uid="PopOutChartButton"
                                                       HorizontalAlignment="Center"
                                                       VerticalAlignment="Center"
                                                       Padding="8,2"
@@ -155,7 +154,7 @@
                                     </Grid>
                                     <customUI:HomeLiveLineGraph x:Name="AppRamLiveGraph"
                                                             Grid.Row="1"
-                                                            Samples="{x:Bind ViewModel.AppRamChartSamples, Mode=OneWay}" EffectiveMaximumChanged="{x:Bind OnEffectiveMaximumChanged}" PrimarySeriesName="App RAM" ValueUnit="MB" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="True" FixedMaximum="1000" StrokeColor="#FFE87500" GridColor="#FFC75F00" />
+                                                            Samples="{x:Bind ViewModel.AppRamChartSamples, Mode=OneWay}" EffectiveMaximumChanged="{x:Bind OnEffectiveMaximumChanged}" x:Uid="AppRamLiveGraph" ValueUnit="MB" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="True" FixedMaximum="1000" StrokeColor="#FFE87500" GridColor="#FFC75F00" />
                                     <Grid Grid.Row="2" MinHeight="24" VerticalAlignment="Stretch">
                                         <TextBlock x:Name="AppRamChartMinLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="0 MB" />
                                         <TextBlock x:Name="AppRamChartStartSecondsLabelTextBlock" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="{x:Bind ViewModel.HomeChartStartSecondsLabel}" />
@@ -192,7 +191,7 @@
                                     <Grid>
                                         <TextBlock x:Name="SystemMemoryUtilizationChartMaxLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="100%" />
                                         <ToggleButton x:Name="SystemMemoryUtilizationTitleToggleButton"
-                                                      ToolTipService.ToolTip="Click or tap to pop out"
+                                                      x:Uid="PopOutChartButton"
                                                       HorizontalAlignment="Center"
                                                       VerticalAlignment="Center"
                                                       Padding="8,2"
@@ -205,7 +204,7 @@
                                         </ToggleButton>
                                         <TextBlock x:Name="SystemMemoryUtilizationValueTextBlock" HorizontalAlignment="Right" VerticalAlignment="Center" MaxWidth="150" TextTrimming="CharacterEllipsis" Text="0.0 %" />
                                     </Grid>
-                                    <customUI:HomeLiveLineGraph x:Name="SystemMemoryUtilizationLiveGraph" Grid.Row="1" PrimarySeriesName="Memory Utilization" ValueUnit="%" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="True" FixedMaximum="100" StrokeColor="#FF76B9ED" GridColor="#FF0078D4" />
+                                    <customUI:HomeLiveLineGraph x:Name="SystemMemoryUtilizationLiveGraph" Grid.Row="1" x:Uid="MemoryUtilizationLiveGraph" ValueUnit="%" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="True" FixedMaximum="100" StrokeColor="#FF76B9ED" GridColor="#FF0078D4" />
                                     <Grid Grid.Row="2" MinHeight="24" VerticalAlignment="Stretch">
                                         <TextBlock x:Name="SystemMemoryUtilizationChartMinLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="0%" />
                                         <TextBlock x:Name="SystemMemoryUtilizationChartStartSecondsLabelTextBlock" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="{x:Bind ViewModel.HomeChartStartSecondsLabel}" />
@@ -242,7 +241,7 @@
                                     <Grid>
                                         <TextBlock x:Name="StorageTemperatureChartMaxLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="100 °C" />
                                         <ToggleButton x:Name="StorageTemperatureTitleToggleButton"
-                                                      ToolTipService.ToolTip="Click or tap to pop out"
+                                                      x:Uid="PopOutChartButton"
                                                       HorizontalAlignment="Center"
                                                       VerticalAlignment="Center"
                                                       Padding="8,2"
@@ -255,7 +254,7 @@
                                         </ToggleButton>
                                         <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" MaxWidth="150" TextTrimming="CharacterEllipsis" Text="{x:Bind ViewModel.DiskTemperatureText, Mode=OneWay}" />
                                     </Grid>
-                                    <customUI:HomeLiveLineGraph x:Name="StorageTemperatureLiveGraph" Grid.Row="1" Samples="{x:Bind ViewModel.StorageTemperatureChartSamples, Mode=OneWay}" EffectiveMaximumChanged="{x:Bind OnEffectiveMaximumChanged}" PrimarySeriesName="Storage Temperature" ValueUnit="°C" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="True" FixedMaximum="100" StrokeColor="#FF13A10E" GridColor="#FF10893E" />
+                                    <customUI:HomeLiveLineGraph x:Name="StorageTemperatureLiveGraph" Grid.Row="1" Samples="{x:Bind ViewModel.StorageTemperatureChartSamples, Mode=OneWay}" EffectiveMaximumChanged="{x:Bind OnEffectiveMaximumChanged}" x:Uid="StorageTemperatureLiveGraph" ValueUnit="°C" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="True" FixedMaximum="100" StrokeColor="#FF13A10E" GridColor="#FF10893E" />
                                     <Grid Grid.Row="2" MinHeight="24" VerticalAlignment="Stretch">
                                         <TextBlock x:Name="StorageTemperatureChartMinLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="0 °C" />
                                         <TextBlock x:Name="StorageTemperatureChartStartSecondsLabelTextBlock" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="{x:Bind ViewModel.HomeChartStartSecondsLabel}" />
@@ -292,7 +291,7 @@
                                     <Grid>
                                         <TextBlock x:Name="CpuTemperatureChartMaxLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="100 °C" />
                                         <ToggleButton x:Name="CpuTemperatureTitleToggleButton"
-                                                      ToolTipService.ToolTip="Click or tap to pop out"
+                                                      x:Uid="PopOutChartButton"
                                                       HorizontalAlignment="Center"
                                                       VerticalAlignment="Center"
                                                       Padding="8,2"
@@ -305,7 +304,7 @@
                                         </ToggleButton>
                                         <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" MaxWidth="150" TextTrimming="CharacterEllipsis" Text="{x:Bind ViewModel.CpuTemperatureText, Mode=OneWay}" />
                                     </Grid>
-                                    <customUI:HomeLiveLineGraph x:Name="CpuTemperatureLiveGraph" Grid.Row="1" Samples="{x:Bind ViewModel.CpuTemperatureChartSamples, Mode=OneWay}" EffectiveMaximumChanged="{x:Bind OnEffectiveMaximumChanged}" PrimarySeriesName="CPU Temperature" ValueUnit="°C" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="True" FixedMaximum="100" StrokeColor="#FF40B6E6" GridColor="#FF0078D4" />
+                                    <customUI:HomeLiveLineGraph x:Name="CpuTemperatureLiveGraph" Grid.Row="1" Samples="{x:Bind ViewModel.CpuTemperatureChartSamples, Mode=OneWay}" EffectiveMaximumChanged="{x:Bind OnEffectiveMaximumChanged}" x:Uid="CpuTemperatureLiveGraph" ValueUnit="°C" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="True" FixedMaximum="100" StrokeColor="#FF40B6E6" GridColor="#FF0078D4" />
                                     <Grid Grid.Row="2" MinHeight="24" VerticalAlignment="Stretch">
                                         <TextBlock x:Name="CpuTemperatureChartMinLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="0 °C" />
                                         <TextBlock x:Name="CpuTemperatureChartStartSecondsLabelTextBlock" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="{x:Bind ViewModel.HomeChartStartSecondsLabel}" />
@@ -342,7 +341,7 @@
                                     <Grid>
                                         <TextBlock x:Name="CpuUsageChartMaxLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="100%" />
                                         <ToggleButton x:Name="CpuUsageTitleToggleButton"
-                                                      ToolTipService.ToolTip="Click or tap to pop out"
+                                                      x:Uid="PopOutChartButton"
                                                       HorizontalAlignment="Center"
                                                       VerticalAlignment="Center"
                                                       Padding="8,2"
@@ -355,7 +354,7 @@
                                         </ToggleButton>
                                         <TextBlock x:Name="CpuUsageValueTextBlock" HorizontalAlignment="Right" VerticalAlignment="Center" MaxWidth="150" TextTrimming="CharacterEllipsis" Text="0.0 %" />
                                     </Grid>
-                                    <customUI:HomeLiveLineGraph x:Name="CpuUsageLiveGraph" Grid.Row="1" PrimarySeriesName="CPU Usage" ValueUnit="%" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="True" FixedMaximum="100" StrokeColor="#FFBF5AF2" GridColor="#FF881798" />
+                                    <customUI:HomeLiveLineGraph x:Name="CpuUsageLiveGraph" Grid.Row="1" x:Uid="CpuUsageLiveGraph" ValueUnit="%" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="True" FixedMaximum="100" StrokeColor="#FFBF5AF2" GridColor="#FF881798" />
                                     <Grid Grid.Row="2" MinHeight="24" VerticalAlignment="Stretch">
                                         <TextBlock x:Name="CpuUsageChartMinLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="0%" />
                                         <TextBlock x:Name="CpuUsageChartStartSecondsLabelTextBlock" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="{x:Bind ViewModel.HomeChartStartSecondsLabel}" />
@@ -392,7 +391,7 @@
                                     <Grid>
                                         <TextBlock x:Name="DiskActivityMaxLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="0 MB/s" />
                                         <ToggleButton x:Name="DiskActivityTitleToggleButton"
-                                                      ToolTipService.ToolTip="Click or tap to pop out"
+                                                      x:Uid="PopOutChartButton"
                                                       HorizontalAlignment="Center"
                                                       VerticalAlignment="Center"
                                                       Padding="8,2"
@@ -405,7 +404,7 @@
                                         </ToggleButton>
                                         <TextBlock x:Name="DiskActivityValueTextBlock" HorizontalAlignment="Right" VerticalAlignment="Center" MaxWidth="210" TextTrimming="CharacterEllipsis" Text="R: 0 B/s - W: 0 B/s" />
                                     </Grid>
-                                    <customUI:HomeLiveLineGraph x:Name="DiskActivityLiveGraph" Grid.Row="1" PrimarySeriesName="Write" SecondarySeriesName="Read" ValueUnit="MB/s" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="False" FixedMaximum="0" StrokeColor="#FFFFB900" SecondaryStrokeColor="#FF13A10E" GridColor="#FFFF8C00" />
+                                    <customUI:HomeLiveLineGraph x:Name="DiskActivityLiveGraph" Grid.Row="1" x:Uid="DiskActivityLiveGraph" ValueUnit="MB/s" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="False" FixedMaximum="0" StrokeColor="#FFFFB900" SecondaryStrokeColor="#FF13A10E" GridColor="#FFFF8C00" />
                                     <Grid Grid.Row="2" MinHeight="24" VerticalAlignment="Stretch">
                                         <TextBlock x:Name="DiskActivityMinLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="0 MB/s" />
                                         <TextBlock x:Name="DiskActivityStartSecondsLabelTextBlock" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="{x:Bind ViewModel.HomeChartStartSecondsLabel}" />
@@ -442,7 +441,7 @@
                                     <Grid>
                                         <TextBlock x:Name="NetworkUsageChartMaxLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="0 MB/s" />
                                         <ToggleButton x:Name="NetworkUsageTitleToggleButton"
-                                                      ToolTipService.ToolTip="Click or tap to pop out"
+                                                      x:Uid="PopOutChartButton"
                                                       HorizontalAlignment="Center"
                                                       VerticalAlignment="Center"
                                                       Padding="8,2"
@@ -455,7 +454,7 @@
                                         </ToggleButton>
                                         <TextBlock x:Name="NetworkUsageValueTextBlock" HorizontalAlignment="Right" VerticalAlignment="Center" MaxWidth="150" TextTrimming="CharacterEllipsis" Text="0 B/s" />
                                     </Grid>
-                                    <customUI:HomeLiveLineGraph x:Name="NetworkUsageLiveGraph" Grid.Row="1" PrimarySeriesName="Network Usage" ValueUnit="MB/s" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="False" FixedMaximum="0" StrokeColor="#FF00B7C3" GridColor="#FF038387" />
+                                    <customUI:HomeLiveLineGraph x:Name="NetworkUsageLiveGraph" Grid.Row="1" x:Uid="NetworkUsageLiveGraph" ValueUnit="MB/s" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="False" FixedMaximum="0" StrokeColor="#FF00B7C3" GridColor="#FF038387" />
                                     <Grid Grid.Row="2" MinHeight="24" VerticalAlignment="Stretch">
                                         <TextBlock x:Name="NetworkUsageChartMinLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="0 MB/s" />
                                         <TextBlock x:Name="NetworkUsageChartStartSecondsLabelTextBlock" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="{x:Bind ViewModel.HomeChartStartSecondsLabel}" />
@@ -492,13 +491,13 @@
                                     <Grid>
                                         <TextBlock x:Name="TotalSystemPowerChartMaxLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="0 W" />
                                         <ToggleButton x:Name="TotalSystemPowerTitleToggleButton"
-                                                      ToolTipService.ToolTip="Click or tap to pop out"
+                                                      x:Uid="PopOutChartButton"
                                                       HorizontalAlignment="Center"
                                                       VerticalAlignment="Center"
                                                       Padding="8,2"
                                                       Checked="{x:Bind OnChartTitleToggled}"
                                                       Unchecked="{x:Bind OnChartTitleToggled}">
-                                            <TextBlock Text="Total System Power"
+                                            <TextBlock x:Uid="TotalSystemPowerTitle"
                                                        FontWeight="SemiBold"
                                                        TextAlignment="Center"
                                                        TextWrapping="NoWrap" />
@@ -507,7 +506,7 @@
                                     </Grid>
                                     <customUI:HomeLiveLineGraph x:Name="TotalSystemPowerLiveGraph"
                                                                     Grid.Row="1"
-                                                                    EffectiveMaximumChanged="{x:Bind OnEffectiveMaximumChanged}" PrimarySeriesName="Total system power" ValueUnit="W" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="False" FixedMaximum="0" StrokeColor="#FFFFA6C9" GridColor="#FFFFD7A8" />
+                                                                    EffectiveMaximumChanged="{x:Bind OnEffectiveMaximumChanged}" x:Uid="TotalSystemPowerLiveGraph" ValueUnit="W" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="False" FixedMaximum="0" StrokeColor="#FFFFA6C9" GridColor="#FFFFD7A8" />
                                     <Grid Grid.Row="2" MinHeight="24" VerticalAlignment="Stretch">
                                         <TextBlock x:Name="TotalSystemPowerChartMinLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="0 W" />
                                         <TextBlock x:Name="TotalSystemPowerChartStartSecondsLabelTextBlock" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="{x:Bind ViewModel.HomeChartStartSecondsLabel}" />
@@ -544,13 +543,13 @@
                                     <Grid>
                                         <TextBlock x:Name="BatteryDischargeChartMaxLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="0 W" />
                                         <ToggleButton x:Name="BatteryDischargeTitleToggleButton"
-                                                      ToolTipService.ToolTip="Click or tap to pop out"
+                                                      x:Uid="PopOutChartButton"
                                                       HorizontalAlignment="Center"
                                                       VerticalAlignment="Center"
                                                       Padding="8,2"
                                                       Checked="{x:Bind OnChartTitleToggled}"
                                                       Unchecked="{x:Bind OnChartTitleToggled}">
-                                            <TextBlock Text="Battery Discharge"
+                                            <TextBlock x:Uid="BatteryDischargeTitle"
                                                        FontWeight="SemiBold"
                                                        TextAlignment="Center"
                                                        TextWrapping="NoWrap" />
@@ -559,7 +558,7 @@
                                     </Grid>
                                     <customUI:HomeLiveLineGraph x:Name="BatteryDischargeLiveGraph"
                                                                     Grid.Row="1"
-                                                                    EffectiveMaximumChanged="{x:Bind OnEffectiveMaximumChanged}" PrimarySeriesName="Battery discharge" ValueUnit="W" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="False" FixedMaximum="0" StrokeColor="#FFC9B6FF" GridColor="#FFB8F2E6" />
+                                                                    EffectiveMaximumChanged="{x:Bind OnEffectiveMaximumChanged}" x:Uid="BatteryDischargeLiveGraph" ValueUnit="W" UseFixedMinimum="True" FixedMinimum="0" UseFixedMaximum="False" FixedMaximum="0" StrokeColor="#FFC9B6FF" GridColor="#FFB8F2E6" />
                                     <Grid Grid.Row="2" MinHeight="24" VerticalAlignment="Stretch">
                                         <TextBlock x:Name="BatteryDischargeChartMinLabelTextBlock" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="0 W" />
                                         <TextBlock x:Name="BatteryDischargeChartStartSecondsLabelTextBlock" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" Text="{x:Bind ViewModel.HomeChartStartSecondsLabel}" />
@@ -811,19 +810,19 @@
                                                     <RowDefinition Height="Auto" />
                                                     <RowDefinition Height="Auto" />
                                                 </Grid.RowDefinitions>
-                                                <TextBlock Text="Interface" Grid.Row="0" Opacity="0.7" />
+                                                <TextBlock x:Uid="WifiInterfaceLabel" Grid.Row="0" Opacity="0.7" />
                                                 <TextBlock x:Name="WifiSelectedInterfaceTextBlock" Text="" Grid.Row="0" Grid.Column="1" TextWrapping="Wrap" />
-                                                <TextBlock Text="State" Grid.Row="1" Opacity="0.7" />
+                                                <TextBlock x:Uid="StateLabel" Grid.Row="1" Opacity="0.7" />
                                                 <TextBlock x:Name="WifiSelectedInterfaceStateTextBlock" Text="" Grid.Row="1" Grid.Column="1" TextWrapping="Wrap" />
-                                                <TextBlock Text="Auth" Grid.Row="2" Opacity="0.7" />
+                                                <TextBlock x:Uid="WifiAuthLabel" Grid.Row="2" Opacity="0.7" />
                                                 <TextBlock x:Name="WifiSelectedAuthenticationTextBlock" Text="" Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" />
-                                                <TextBlock Text="Encryption" Grid.Row="3" Opacity="0.7" />
+                                                <TextBlock x:Uid="WifiEncryptionLabel" Grid.Row="3" Opacity="0.7" />
                                                 <TextBlock x:Name="WifiSelectedEncryptionTextBlock" Text="" Grid.Row="3" Grid.Column="1" TextWrapping="Wrap" />
-                                                <TextBlock Text="Connection" Grid.Row="4" Opacity="0.7" />
+                                                <TextBlock x:Uid="WifiConnectionLabel" Grid.Row="4" Opacity="0.7" />
                                                 <TextBlock x:Name="WifiSelectedConnectionTextBlock" Text="" Grid.Row="4" Grid.Column="1" TextWrapping="Wrap" />
                                                 <TextBlock Text="802.1X" Grid.Row="5" Opacity="0.7" />
                                                 <TextBlock x:Name="WifiSelectedOneXTextBlock" Text="" Grid.Row="5" Grid.Column="1" TextWrapping="Wrap" />
-                                                <TextBlock Text="Shared key" Grid.Row="6" Opacity="0.7" />
+                                                <TextBlock x:Uid="WifiSharedKeyLabel" Grid.Row="6" Opacity="0.7" />
                                                 <TextBlock x:Name="WifiSelectedSharedKeyTextBlock" Text="" Grid.Row="6" Grid.Column="1" TextWrapping="Wrap" />
                                             </Grid>
                                         </StackPanel>
@@ -874,17 +873,17 @@
                                                     <RowDefinition Height="Auto" />
                                                     <RowDefinition Height="Auto" />
                                                 </Grid.RowDefinitions>
-                                                <TextBlock Text="Pitch" Grid.Row="0" Opacity="0.7" />
+                                                <TextBlock x:Uid="OrientationPitchLabel" Grid.Row="0" Opacity="0.7" />
                                                 <TextBlock x:Name="PhysicalOrientationPitchTextBlock" Text="0.0°" Grid.Row="0" Grid.Column="1" FontWeight="SemiBold" />
-                                                <TextBlock Text="Roll" Grid.Row="1" Opacity="0.7" />
+                                                <TextBlock x:Uid="OrientationRollLabel" Grid.Row="1" Opacity="0.7" />
                                                 <TextBlock x:Name="PhysicalOrientationRollTextBlock" Text="0.0°" Grid.Row="1" Grid.Column="1" FontWeight="SemiBold" />
-                                                <TextBlock Text="Yaw" Grid.Row="2" Opacity="0.7" />
+                                                <TextBlock x:Uid="OrientationYawLabel" Grid.Row="2" Opacity="0.7" />
                                                 <TextBlock x:Name="PhysicalOrientationYawTextBlock" Text="0.0°" Grid.Row="2" Grid.Column="1" FontWeight="SemiBold" />
-                                                <TextBlock Text="Orientation" Grid.Row="3" Opacity="0.7" />
+                                                <TextBlock x:Uid="OrientationLabel" Grid.Row="3" Opacity="0.7" />
                                                 <TextBlock x:Name="PhysicalOrientationSimpleTextBlock" Text="Unavailable" Grid.Row="3" Grid.Column="1" FontWeight="SemiBold" />
-                                                <TextBlock Text="Gyro" Grid.Row="4" Opacity="0.7" />
+                                                <TextBlock x:Uid="GyroscopeLabel" Grid.Row="4" Opacity="0.7" />
                                                 <TextBlock x:Name="PhysicalOrientationGyroTextBlock" Text="Gyro unavailable" Grid.Row="4" Grid.Column="1" TextWrapping="Wrap" FontWeight="SemiBold" />
-                                                <TextBlock Text="State" Grid.Row="5" Opacity="0.7" />
+                                                <TextBlock x:Uid="StateLabel" Grid.Row="5" Opacity="0.7" />
                                                 <TextBlock x:Name="PhysicalOrientationStatusTextBlock" Text="Initializing sensors..." Grid.Row="5" Grid.Column="1" TextWrapping="Wrap" />
                                             </Grid>
                                         </StackPanel>
@@ -915,7 +914,7 @@
                                     <customUI:HomeCompassView x:Name="CompassView" MinHeight="360" />
                                     <Border Grid.Column="1" CornerRadius="10" Padding="14" Background="#101525" BorderBrush="#502C3A" BorderThickness="1">
                                         <StackPanel Spacing="12">
-                                            <TextBlock Text="Heading" FontSize="16" FontWeight="SemiBold" />
+                                            <TextBlock x:Uid="CompassHeadingLabel" FontSize="16" FontWeight="SemiBold" />
                                             <Grid ColumnSpacing="12" RowSpacing="8">
                                                 <Grid.ColumnDefinitions>
                                                     <ColumnDefinition Width="Auto" />
@@ -929,17 +928,17 @@
                                                     <RowDefinition Height="Auto" />
                                                     <RowDefinition Height="Auto" />
                                                 </Grid.RowDefinitions>
-                                                <TextBlock Text="Heading" Grid.Row="0" Opacity="0.7" />
+                                                <TextBlock x:Uid="CompassHeadingLabel" Grid.Row="0" Opacity="0.7" />
                                                 <TextBlock x:Name="CompassHeadingTextBlock" Text="Unavailable" Grid.Row="0" Grid.Column="1" FontSize="24" FontWeight="SemiBold" />
-                                                <TextBlock Text="Direction" Grid.Row="1" Opacity="0.7" />
+                                                <TextBlock x:Uid="DirectionHeader" Grid.Row="1" Opacity="0.7" />
                                                 <TextBlock x:Name="CompassDirectionTextBlock" Text="Unavailable" Grid.Row="1" Grid.Column="1" FontWeight="SemiBold" />
-                                                <TextBlock Text="Magnetic" Grid.Row="2" Opacity="0.7" />
+                                                <TextBlock x:Uid="MagneticNorthLabel" Grid.Row="2" Opacity="0.7" />
                                                 <TextBlock x:Name="CompassMagneticNorthTextBlock" Text="Unavailable" Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" />
-                                                <TextBlock Text="True" Grid.Row="3" Opacity="0.7" />
+                                                <TextBlock x:Uid="TrueNorthLabel" Grid.Row="3" Opacity="0.7" />
                                                 <TextBlock x:Name="CompassTrueNorthTextBlock" Text="Unavailable" Grid.Row="3" Grid.Column="1" TextWrapping="Wrap" />
-                                                <TextBlock Text="Accuracy" Grid.Row="4" Opacity="0.7" />
+                                                <TextBlock x:Uid="CompassAccuracyLabel" Grid.Row="4" Opacity="0.7" />
                                                 <TextBlock x:Name="CompassAccuracyTextBlock" Text="Unavailable" Grid.Row="4" Grid.Column="1" TextWrapping="Wrap" />
-                                                <TextBlock Text="Note" Grid.Row="5" Opacity="0.7" />
+                                                <TextBlock x:Uid="NoteLabel" Grid.Row="5" Opacity="0.7" />
                                                 <TextBlock x:Name="CompassAdviceTextBlock" Text="Waiting for compass data." Grid.Row="5" Grid.Column="1" TextWrapping="Wrap" />
                                             </Grid>
                                         </StackPanel>
@@ -991,11 +990,11 @@
                                                 </Grid.RowDefinitions>
                                                 <TextBlock Text="Lux" Grid.Row="0" Opacity="0.7" />
                                                 <TextBlock x:Name="LightSensorLuxTextBlock" Text="Unavailable" Grid.Row="0" Grid.Column="1" FontSize="24" FontWeight="SemiBold" />
-                                                <TextBlock Text="Rating" Grid.Row="1" Opacity="0.7" />
+                                                <TextBlock x:Uid="LightRatingLabel" Grid.Row="1" Opacity="0.7" />
                                                 <TextBlock x:Name="LightSensorRatingTextBlock" Text="Unavailable" Grid.Row="1" Grid.Column="1" FontWeight="SemiBold" TextWrapping="Wrap" />
-                                                <TextBlock Text="Session" Grid.Row="2" Opacity="0.7" />
+                                                <TextBlock x:Uid="SensorSessionLabel" Grid.Row="2" Opacity="0.7" />
                                                 <TextBlock x:Name="LightSensorMinMaxTextBlock" Text="Session min: unavailable   Session max: unavailable" Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" />
-                                                <TextBlock Text="Meaning" Grid.Row="3" Opacity="0.7" />
+                                                <TextBlock x:Uid="LightMeaningLabel" Grid.Row="3" Opacity="0.7" />
                                                 <TextBlock x:Name="LightSensorAdviceTextBlock" Text="Waiting for light sensor data." Grid.Row="3" Grid.Column="1" TextWrapping="Wrap" />
                                             </Grid>
                                         </StackPanel>

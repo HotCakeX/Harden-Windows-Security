@@ -37,7 +37,7 @@
                         <StackPanel Spacing="12" Orientation="Vertical">
 
                             <TextBlock x:Uid="SelectWindowsISOFile" Style="{StaticResource SubtitleTextBlockStyle}"/>
-                            <HyperlinkButton Content="Download Windows ISO Files" Margin="0,-8,0,0" NavigateUri="https://www.microsoft.com/software-download/windows11" />
+                            <HyperlinkButton x:Uid="DownloadWindowsISOLink" Margin="0,-8,0,0" NavigateUri="https://www.microsoft.com/software-download/windows11" />
 
                             <CCToolKit:WrapPanel Orientation="Horizontal"
                                                 HorizontalSpacing="6"
@@ -142,7 +142,7 @@
 
                                 <!-- Boot Drive -->
                                 <StackPanel Grid.Column="0" Grid.Row="1" Spacing="8">
-                                    <TextBlock Text="BOOT Partition (Min 2GB, Max 32GB)" FontWeight="SemiBold"/>
+                                    <TextBlock x:Uid="BootPartitionLabel" FontWeight="SemiBold"/>
                                     <ComboBox ItemsSource="{x:Bind ViewModel.AvailableDrives, Mode=OneWay}"
                                               SelectedItem="{x:Bind ViewModel.SelectedBootDrive, Mode=TwoWay}"
                                               IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}"
@@ -157,7 +157,7 @@
 
                                 <!-- Data Drive -->
                                 <StackPanel Grid.Column="1" Grid.Row="1" Spacing="8">
-                                    <TextBlock Text="DATA Partition (Min 10GB)" FontWeight="SemiBold"/>
+                                    <TextBlock x:Uid="DataPartitionLabel" FontWeight="SemiBold"/>
                                     <ComboBox ItemsSource="{x:Bind ViewModel.AvailableDrives, Mode=OneWay}"
                                               SelectedItem="{x:Bind ViewModel.SelectedDataDrive, Mode=TwoWay}"
                                               IsEnabled="{x:Bind ViewModel.ElementsAreEnabled, Mode=OneWay}"

@@ -237,7 +237,7 @@
                                 </Button>
 
                                 <Button VerticalAlignment="Center"
-                                        Content="Clear"
+                                        x:Uid="ClearUpdatesButton"
                                         Click="{x:Bind ViewModel.ClearAvailableUpdates_Click}"
                                         IsEnabled="{x:Bind ViewModel.ManagementElementsAreEnabled, Mode=OneWay}">
                                     <Button.ContentTemplate>
@@ -343,7 +343,7 @@
                                                         <Border Style="{StaticResource WindowsUpdateStatusPillStyle}">
                                                             <StackPanel Orientation="Horizontal" Spacing="6">
                                                                 <FontIcon Glyph="&#xE787;" FontSize="12"/>
-                                                                <TextBlock Text="Changed:"
+                                                                <TextBlock x:Uid="UpdateChangedLabel"
                                                                            Style="{StaticResource CaptionTextBlockStyle}"
                                                                            FontWeight="SemiBold"
                                                                            TextWrapping="Wrap"/>
@@ -356,7 +356,7 @@
                                                         <Border Style="{StaticResource WindowsUpdateStatusPillStyle}">
                                                             <StackPanel Orientation="Horizontal" Spacing="6">
                                                                 <FontIcon Glyph="&#xF305;" FontSize="12"/>
-                                                                <TextBlock Text="Requires Reboot:"
+                                                                <TextBlock x:Uid="UpdateRequiresRebootLabel"
                                                                                Style="{StaticResource CaptionTextBlockStyle}"
                                                                                FontWeight="SemiBold"
                                                                                TextWrapping="Wrap"/>
@@ -376,7 +376,7 @@
 
                                                     <!-- Overview -->
                                                     <StackPanel Style="{StaticResource WindowsUpdateDetailSectionStackStyle}">
-                                                        <TextBlock Text="Overview" Style="{StaticResource WindowsUpdateSectionTitleStyle}"/>
+                                                        <TextBlock x:Uid="UpdateOverviewHeading" Style="{StaticResource WindowsUpdateSectionTitleStyle}"/>
 
                                                         <CCToolKit:WrapPanel Orientation="Horizontal"
                                                                              HorizontalSpacing="8"
@@ -384,142 +384,142 @@
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Action" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="ActionHeader" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind DeploymentAction}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Priority" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdatePriorityLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind DownloadPriority}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Min size" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateMinSizeLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind MinDownloadSizeDisplay}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Max size" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateMaxSizeLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind MaxDownloadSizeDisplay}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Deadline" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateDeadlineLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind Deadline}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Downloaded" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="DNSDownloadedHeader" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind IsDownloaded}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Installed" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="WinGetPackageInstalledLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind IsInstalled}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Mandatory" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateMandatoryLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind IsMandatory}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Beta" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateBetaLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind IsBeta}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Browse only" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateBrowseOnlyLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind BrowseOnly}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="EULA accepted" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateEulaAcceptedLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind EulaAccepted}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Requires source" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateRequiresSourceLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind CanRequireSource}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Auto select" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateAutoSelectLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind AutoSelectOnWebSites}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Severity" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateSeverityLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind MsrcSeverity}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Revision" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateRevisionLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind RevisionNumberDisplay}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Uninstallable" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateUninstallableLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind IsUninstallable}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Recommended CPU" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateRecommendedCpuLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind RecommendedCpuSpeed}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Recommended memory" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateRecommendedMemoryLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind RecommendedMemory}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Recommended disk" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateRecommendedDiskLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind RecommendedHardDiskSpace}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Auto download" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateAutoDownloadLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind AutoDownload}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Auto selection" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateAutoSelectionLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind AutoSelection}" Style="{StaticResource WindowsUpdateCompactValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
@@ -528,14 +528,14 @@
 
                                                         <Border Style="{StaticResource WindowsUpdateDetailCardStyle}">
                                                             <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                <TextBlock Text="Update ID" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                <TextBlock x:Uid="UpdateIdLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                 <TextBlock Text="{x:Bind UpdateId}" Style="{StaticResource WindowsUpdateMonoValueStyle}"/>
                                                             </StackPanel>
                                                         </Border>
 
                                                         <Border Style="{StaticResource WindowsUpdateDetailCardStyle}">
                                                             <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                <TextBlock Text="Support URL" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                <TextBlock x:Uid="UpdateSupportUrlLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
 
                                                                 <ItemsControl ItemsSource="{x:Bind SupportUrlLinks}"
                                                                               Visibility="{x:Bind SupportUrlLinksVisibility}"
@@ -553,21 +553,21 @@
 
                                                     <!-- Classification and content -->
                                                     <StackPanel Style="{StaticResource WindowsUpdateDetailSectionStackStyle}">
-                                                        <TextBlock Text="Classification and content" Style="{StaticResource WindowsUpdateSectionTitleStyle}"/>
+                                                        <TextBlock x:Uid="UpdateClassificationHeading" Style="{StaticResource WindowsUpdateSectionTitleStyle}"/>
 
                                                         <CCToolKit:WrapPanel Orientation="Horizontal"
                                                                              HorizontalSpacing="8"
                                                                              VerticalSpacing="8">
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Bulletins" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateBulletinsLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind SecurityBulletinIdsDisplay}" Style="{StaticResource WindowsUpdateValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
 
                                                             <Border Style="{StaticResource WindowsUpdateCompactDetailCardStyle}">
                                                                 <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                    <TextBlock Text="Languages" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                    <TextBlock x:Uid="UpdateLanguagesLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                     <TextBlock Text="{x:Bind LanguagesDisplay}" Style="{StaticResource WindowsUpdateValueStyle}"/>
                                                                 </StackPanel>
                                                             </Border>
@@ -575,14 +575,14 @@
 
                                                         <Border Style="{StaticResource WindowsUpdateDetailCardStyle}">
                                                             <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                <TextBlock Text="Superseded IDs" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                <TextBlock x:Uid="UpdateSupersededIdsLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                 <TextBlock Text="{x:Bind SupersededUpdateIdsDisplay}" Style="{StaticResource WindowsUpdateMonoValueStyle}"/>
                                                             </StackPanel>
                                                         </Border>
 
                                                         <Border Style="{StaticResource WindowsUpdateDetailCardStyle}">
                                                             <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                <TextBlock Text="More info URLs" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                <TextBlock x:Uid="UpdateMoreInfoUrlsLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
 
                                                                 <ItemsControl ItemsSource="{x:Bind MoreInfoUrlLinks}"
                                                                               Visibility="{x:Bind MoreInfoUrlLinksVisibility}"
@@ -597,28 +597,28 @@
 
                                                         <Border Style="{StaticResource WindowsUpdateDetailCardStyle}">
                                                             <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                <TextBlock Text="Categories" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                <TextBlock x:Uid="UpdateCategoriesLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                 <TextBlock Text="{x:Bind CategoriesDisplay}" Style="{StaticResource WindowsUpdateValueStyle}"/>
                                                             </StackPanel>
                                                         </Border>
 
                                                         <Border Style="{StaticResource WindowsUpdateDetailCardStyle}">
                                                             <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                <TextBlock Text="Bundled updates" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                <TextBlock x:Uid="UpdateBundledUpdatesLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                 <TextBlock Text="{x:Bind BundledUpdatesDisplay}" Style="{StaticResource WindowsUpdateValueStyle}"/>
                                                             </StackPanel>
                                                         </Border>
 
                                                         <Border Style="{StaticResource WindowsUpdateDetailCardStyle}">
                                                             <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                <TextBlock Text="Download contents" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                <TextBlock x:Uid="UpdateDownloadContentsLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                 <TextBlock Text="{x:Bind DownloadContentsDisplay}" Style="{StaticResource WindowsUpdateValueStyle}"/>
                                                             </StackPanel>
                                                         </Border>
 
                                                         <Border Style="{StaticResource WindowsUpdateDetailCardStyle}">
                                                             <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                <TextBlock Text="Handler ID" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                <TextBlock x:Uid="UpdateHandlerIdLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
 
                                                                 <ItemsControl ItemsSource="{x:Bind HandlerIdLinks}"
                                                                               Visibility="{x:Bind HandlerIdLinksVisibility}"
@@ -633,31 +633,31 @@
 
                                                         <Border Style="{StaticResource WindowsUpdateDetailCardStyle}">
                                                             <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                <TextBlock Text="Release notes" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                <TextBlock x:Uid="UpdateReleaseNotesLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                 <TextBlock Text="{x:Bind ReleaseNotes}" Style="{StaticResource WindowsUpdateValueStyle}"/>
                                                             </StackPanel>
                                                         </Border>
                                                         <Border Style="{StaticResource WindowsUpdateDetailCardStyle}">
                                                             <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                <TextBlock Text="Uninstallation notes" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                <TextBlock x:Uid="UpdateUninstallNotesLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                 <TextBlock Text="{x:Bind UninstallationNotes}" Style="{StaticResource WindowsUpdateValueStyle}"/>
                                                             </StackPanel>
                                                         </Border>
                                                         <Border Style="{StaticResource WindowsUpdateDetailCardStyle}">
                                                             <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                <TextBlock Text="Uninstallation steps" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                <TextBlock x:Uid="UpdateUninstallStepsLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                 <TextBlock Text="{x:Bind UninstallationStepsDisplay}" Style="{StaticResource WindowsUpdateValueStyle}"/>
                                                             </StackPanel>
                                                         </Border>
                                                         <Border Style="{StaticResource WindowsUpdateDetailCardStyle}">
                                                             <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                <TextBlock Text="EULA text" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                <TextBlock x:Uid="UpdateEulaTextLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                 <TextBlock Text="{x:Bind EulaText}" Style="{StaticResource WindowsUpdateValueStyle}"/>
                                                             </StackPanel>
                                                         </Border>
                                                         <Border Style="{StaticResource WindowsUpdateDetailCardStyle}">
                                                             <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                <TextBlock Text="Driver details" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                <TextBlock x:Uid="UpdateDriverDetailsLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                 <TextBlock Text="{x:Bind DriverDetailsDisplay}" Style="{StaticResource WindowsUpdateValueStyle}"/>
                                                             </StackPanel>
                                                         </Border>
@@ -668,25 +668,25 @@
 
                                                     <!-- Behavior and description -->
                                                     <StackPanel Style="{StaticResource WindowsUpdateDetailSectionStackStyle}">
-                                                        <TextBlock Text="Behavior and description" Style="{StaticResource WindowsUpdateSectionTitleStyle}"/>
+                                                        <TextBlock x:Uid="UpdateBehaviorHeading" Style="{StaticResource WindowsUpdateSectionTitleStyle}"/>
 
                                                         <Border Style="{StaticResource WindowsUpdateDetailCardStyle}">
                                                             <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                <TextBlock Text="Install behavior" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                <TextBlock x:Uid="UpdateInstallBehaviorLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                 <TextBlock Text="{x:Bind InstallationBehaviorDisplay}" Style="{StaticResource WindowsUpdateValueStyle}"/>
                                                             </StackPanel>
                                                         </Border>
 
                                                         <Border Style="{StaticResource WindowsUpdateDetailCardStyle}">
                                                             <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                <TextBlock Text="Uninstall behavior" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                <TextBlock x:Uid="UpdateUninstallBehaviorLabel" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                 <TextBlock Text="{x:Bind UninstallationBehaviorDisplay}" Style="{StaticResource WindowsUpdateValueStyle}"/>
                                                             </StackPanel>
                                                         </Border>
 
                                                         <Border Style="{StaticResource WindowsUpdateDetailCardStyle}">
                                                             <StackPanel Style="{StaticResource WindowsUpdateDetailFieldStackStyle}">
-                                                                <TextBlock Text="Description" Style="{StaticResource WindowsUpdateLabelStyle}"/>
+                                                                <TextBlock x:Uid="DescriptionHeader" Style="{StaticResource WindowsUpdateLabelStyle}"/>
                                                                 <TextBlock Text="{x:Bind Description}" Style="{StaticResource WindowsUpdateValueStyle}"/>
                                                             </StackPanel>
                                                         </Border>
@@ -712,11 +712,11 @@
                                               FontSize="52"
                                               HorizontalAlignment="Center"
                                               Foreground="{ThemeResource TextFillColorTertiaryBrush}"/>
-                                    <TextBlock Text="No updates loaded"
+                                    <TextBlock x:Uid="NoUpdatesLoadedText"
                                                Style="{StaticResource SubtitleTextBlockStyle}"
                                                HorizontalAlignment="Center"
                                                TextWrapping="Wrap"/>
-                                    <TextBlock Text="Click 'Retrieve updates' to fetch available Windows updates."
+                                    <TextBlock x:Uid="RetrieveUpdatesHint"
                                                Style="{StaticResource BodyTextBlockStyle}"
                                                HorizontalAlignment="Center"
                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"

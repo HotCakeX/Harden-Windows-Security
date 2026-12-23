@@ -110,7 +110,7 @@ Please feel free to open a discussion if you have any questions about the build 
 
 <br>
 
-> [TIP]\
+> [!TIP]\
 > Review and blog by Tharros (Will Dormann): [Locking down Windows Part 1: Harden System Security](https://tharros.com/locking-down-windows-part-1-harden-system-security/)
 
 <br>

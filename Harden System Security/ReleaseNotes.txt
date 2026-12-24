@@ -1,3 +1,0 @@
-* Translated a lot of the remaining UI strings to all the 17 supported languages, making the UI fully localized.
-
-* Fixed an issue in the right-to-left layout where right-clicks on the title bar would make the flyout menu appear on a different side.

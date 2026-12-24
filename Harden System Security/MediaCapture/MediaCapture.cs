@@ -168,49 +168,6 @@ internal static class MediaCaptureFormats
 }
 
 /// <summary>
-/// Sites whose videos Media Capture never opens, lists or adds to the download list.
-/// Each entry also covers its subdomains, so the sites' embedded players and the servers that deliver their streams are blocked with them.
-/// </summary>
-internal static class MediaCaptureBlockList
-{
-	internal const string BlockedMessage = "YouTube is blocked in Media Capture.";
-
-	private static readonly FrozenSet<string> BlockedHosts = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-	{
-		"youtube.com",
-		"youtu.be",
-		"youtube-nocookie.com",
-		"youtubekids.com",
-		"youtube.googleapis.com",
-		"youtubei.googleapis.com",
-		"googlevideo.com"
-	}.ToFrozenSet(StringComparer.OrdinalIgnoreCase);
-
-	internal static bool IsBlocked(Uri link)
-	{
-		string host = link.IdnHost.TrimEnd('.');
-
-		while (host.Length > 0)
-		{
-			if (BlockedHosts.Contains(host))
-			{
-				return true;
-			}
-
-			int separatorIndex = host.IndexOf('.', StringComparison.Ordinal);
-			if (separatorIndex < 0)
-			{
-				break;
-			}
-
-			host = host[(separatorIndex + 1)..];
-		}
-
-		return false;
-	}
-}
-
-/// <summary>
 /// The scripts Media Capture runs in its browser. They are content files of the app, in its MediaCapture folder.
 /// </summary>
 internal static class MediaCaptureScripts

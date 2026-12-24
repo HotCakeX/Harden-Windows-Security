@@ -68,11 +68,6 @@ internal sealed partial class DownloadManagerVM
 	/// <returns>The stream's qualities.</returns>
 	internal async Task<MediaStreamCatalog> ReadCapturedStreamAsync(Uri manifest, string format, string? capturedText, string referrer, string userAgent, List<Cookie> cookies, CancellationToken cancellationToken)
 	{
-		if (MediaCaptureBlockList.IsBlocked(manifest))
-		{
-			throw new InvalidOperationException(MediaCaptureBlockList.BlockedMessage);
-		}
-
 		ImportCapturedCookies(cookies);
 
 		return await MediaCaptureStreams.ReadCatalogAsync(
@@ -100,11 +95,6 @@ internal sealed partial class DownloadManagerVM
 	/// <returns>The files as one quality.</returns>
 	internal async Task<MediaStreamCatalog> ReadCapturedFilesAsync(Uri file, Uri? audioFile, bool hasVideo, int width, int height, double durationSeconds, string referrer, string userAgent, List<Cookie> cookies, CancellationToken cancellationToken)
 	{
-		if (MediaCaptureBlockList.IsBlocked(file) || (audioFile is not null && MediaCaptureBlockList.IsBlocked(audioFile)))
-		{
-			throw new InvalidOperationException(MediaCaptureBlockList.BlockedMessage);
-		}
-
 		ImportCapturedCookies(cookies);
 
 		return await MediaCaptureStreams.ReadFilesCatalogAsync(
@@ -129,12 +119,6 @@ internal sealed partial class DownloadManagerVM
 	/// <returns>The file name the download was queued under.</returns>
 	internal async Task<string> QueueCapturedStreamAsync(MediaStreamChoice choice, string fileName, string referrer, string userAgent, List<Cookie> cookies)
 	{
-		if (MediaCaptureBlockList.IsBlocked(choice.Source)
-			|| (Uri.TryCreate(choice.Audio, UriKind.Absolute, out Uri? audioLink) && MediaCaptureBlockList.IsBlocked(audioLink)))
-		{
-			throw new InvalidOperationException(MediaCaptureBlockList.BlockedMessage);
-		}
-
 		_ = Directory.CreateDirectory(ResolvedDownloadDirectory);
 		ArmCompletionAction();
 		ImportCapturedCookies(cookies);
@@ -324,12 +308,6 @@ internal sealed partial class DownloadManagerVM
 			if (track.SingleFile is { } singleFile)
 			{
 				await SplitStreamFileAsync(item, track, singleFile, cancellationToken).ConfigureAwait(false);
-			}
-
-			if ((track.Initialization is { } initialization && MediaCaptureBlockList.IsBlocked(initialization.Link))
-				|| track.Pieces.Exists(static piece => MediaCaptureBlockList.IsBlocked(piece.Link)))
-			{
-				throw new InvalidOperationException(MediaCaptureBlockList.BlockedMessage);
 			}
 		}
 

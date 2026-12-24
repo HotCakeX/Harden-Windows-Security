@@ -220,7 +220,6 @@ internal sealed partial class MediaCaptureDialog : ContentDialogV2
 		_userAgent = coreWebView.Settings.UserAgent;
 
 		coreWebView.NavigationStarting += CoreWebView_NavigationStarting;
-		coreWebView.FrameNavigationStarting += CoreWebView_FrameNavigationStarting;
 		coreWebView.ContentLoading += CoreWebView_ContentLoading;
 		coreWebView.NavigationCompleted += CoreWebView_NavigationCompleted;
 		coreWebView.SourceChanged += CoreWebView_SourceChanged;
@@ -310,12 +309,6 @@ internal sealed partial class MediaCaptureDialog : ContentDialogV2
 			return;
 		}
 
-		if (MediaCaptureBlockList.IsBlocked(link))
-		{
-			SetStatus(MediaCaptureBlockList.BlockedMessage);
-			return;
-		}
-
 		try
 		{
 			coreWebView.Navigate(link.AbsoluteUri);
@@ -331,28 +324,6 @@ internal sealed partial class MediaCaptureDialog : ContentDialogV2
 	private void CoreWebView_NavigationStarting(CoreWebView2 sender, CoreWebView2NavigationStartingEventArgs args)
 	{
 		_suppressLoadError = false;
-
-		if (IsBlockedLink(args.Uri))
-		{
-			args.Cancel = true;
-			SetStatus(MediaCaptureBlockList.BlockedMessage);
-		}
-	}
-
-	private void CoreWebView_FrameNavigationStarting(CoreWebView2 sender, CoreWebView2NavigationStartingEventArgs args) => CancelBlockedNavigation(args);
-
-	private void Frame_NavigationStarting(CoreWebView2Frame sender, CoreWebView2NavigationStartingEventArgs args) => CancelBlockedNavigation(args);
-
-	/// <summary>
-	/// Sites embed players in frames, so blocking only top-level pages would leave those players playable and their videos listed.
-	/// </summary>
-	private void CancelBlockedNavigation(CoreWebView2NavigationStartingEventArgs args)
-	{
-		if (IsBlockedLink(args.Uri))
-		{
-			args.Cancel = true;
-			SetStatus(MediaCaptureBlockList.BlockedMessage);
-		}
 	}
 
 	/// <summary>
@@ -404,12 +375,6 @@ internal sealed partial class MediaCaptureDialog : ContentDialogV2
 			return;
 		}
 
-		if (MediaCaptureBlockList.IsBlocked(target))
-		{
-			SetStatus(MediaCaptureBlockList.BlockedMessage);
-			return;
-		}
-
 		if (args.IsUserInitiated && TryCreateWebUri(sender.Source, out Uri? current) && IsSameSite(current, target))
 		{
 			sender.Navigate(target.AbsoluteUri);
@@ -436,12 +401,6 @@ internal sealed partial class MediaCaptureDialog : ContentDialogV2
 		args.Cancel = true;
 		_suppressLoadError = true;
 
-		if (MediaCaptureBlockList.IsBlocked(link))
-		{
-			SetStatus(MediaCaptureBlockList.BlockedMessage);
-			return;
-		}
-
 		long? totalBytes = operation.TotalBytesToReceive;
 		string fileName = Path.GetFileName(args.ResultFilePath);
 
@@ -457,13 +416,9 @@ internal sealed partial class MediaCaptureDialog : ContentDialogV2
 
 	private void Frame_FrameCreated(CoreWebView2Frame sender, CoreWebView2FrameCreatedEventArgs args) => TrackFrame(args.Frame);
 
-	/// <summary>
-	/// Players are often embedded from other sites. Their frames, nested ones included, are scanned and checked against the block list like the page.
-	/// </summary>
 	private void TrackFrame(CoreWebView2Frame frame)
 	{
 		_frames.Add(frame);
-		frame.NavigationStarting += Frame_NavigationStarting;
 		frame.FrameCreated += Frame_FrameCreated;
 		frame.Destroyed += Frame_Destroyed;
 	}
@@ -507,7 +462,7 @@ internal sealed partial class MediaCaptureDialog : ContentDialogV2
 			}
 
 			CoreWebView2WebResourceRequest request = args.Request;
-			if (!TryCreateWebUri(request.Uri, out Uri? link) || MediaCaptureBlockList.IsBlocked(link))
+			if (!TryCreateWebUri(request.Uri, out Uri? link))
 			{
 				return;
 			}
@@ -861,9 +816,7 @@ internal sealed partial class MediaCaptureDialog : ContentDialogV2
 			return existingItem;
 		}
 
-		if (MediaCaptureBlockList.IsBlocked(link)
-			|| (!isWebsiteDownload && MediaCaptureFormats.IsStreamSegment(link))
-			|| !MakeRoom())
+		if ((!isWebsiteDownload && MediaCaptureFormats.IsStreamSegment(link)) || !MakeRoom())
 		{
 			return null;
 		}
@@ -956,7 +909,6 @@ internal sealed partial class MediaCaptureDialog : ContentDialogV2
 		if (_released
 			|| _coveredPlaylists.Contains(key)
 			|| _streamManifests.Count >= MaxStreamManifests
-			|| MediaCaptureBlockList.IsBlocked(link)
 			|| !_streamManifests.Add(key))
 		{
 			return;
@@ -1279,9 +1231,7 @@ internal sealed partial class MediaCaptureDialog : ContentDialogV2
 	private void AddStreamCandidate(Uri link, string format, string? text, string pageUrl)
 	{
 		string key = text is null ? NormalizeUrl(link) : GetTextKey(text);
-		if (MediaCaptureBlockList.IsBlocked(link)
-			|| _streamManifests.Contains(key)
-			|| !_candidateKeys.Add(key))
+		if (_streamManifests.Contains(key) || !_candidateKeys.Add(key))
 		{
 			return;
 		}
@@ -1467,10 +1417,7 @@ internal sealed partial class MediaCaptureDialog : ContentDialogV2
 			return !_failedPlayerFiles.Contains(key);
 		}
 
-		if (_released
-			|| _requestedPlayerFiles.Count >= MaxPlayerFileReads
-			|| MediaCaptureBlockList.IsBlocked(file)
-			|| (audioFile is not null && MediaCaptureBlockList.IsBlocked(audioFile)))
+		if (_released || _requestedPlayerFiles.Count >= MaxPlayerFileReads)
 		{
 			return false;
 		}
@@ -1952,8 +1899,6 @@ internal sealed partial class MediaCaptureDialog : ContentDialogV2
 
 	private static bool GetBoolean(JsonElement element, string name) =>
 		element.TryGetProperty(name, out JsonElement value) && value.ValueKind is JsonValueKind.True;
-
-	private static bool IsBlockedLink(string link) => Uri.TryCreate(link, UriKind.Absolute, out Uri? uri) && MediaCaptureBlockList.IsBlocked(uri);
 
 	private static bool IsWebUri(Uri uri) => uri.Scheme == Uri.UriSchemeHttps || uri.Scheme == Uri.UriSchemeHttp;
 

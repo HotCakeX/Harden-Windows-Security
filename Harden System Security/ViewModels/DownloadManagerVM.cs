@@ -2028,11 +2028,6 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 	/// <returns>The file name the download was queued under.</returns>
 	internal async Task<string> QueueCapturedMediaAsync(Uri link, string fileName, string referrer, string userAgent, List<Cookie> cookies)
 	{
-		if (MediaCapture.MediaCaptureBlockList.IsBlocked(link))
-		{
-			throw new InvalidOperationException(MediaCapture.MediaCaptureBlockList.BlockedMessage);
-		}
-
 		_ = Directory.CreateDirectory(ResolvedDownloadDirectory);
 		ArmCompletionAction();
 		ImportCapturedCookies(cookies);

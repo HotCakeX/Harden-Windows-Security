@@ -1682,7 +1682,7 @@
   <value>复议:{0}-{1}({2},{3}).</value>
 </data>
 <data name="DependencyNotFound" xml:space="preserve">
-  <value>不明地点:{0}</value>
+  <value>未找到依赖项：{0}，引用该依赖项的安全措施：{1}</value>
 </data>
 <data name="GroupPolicyApplyBulkInvokeError" xml:space="preserve">
   <value>应通过应用政策进行批量投票</value>

@@ -1271,13 +1271,13 @@
     <value>配置此页面上的每一个减少攻击面的规则。 它们可以防止恶意软件感染和利用脆弱性。</value>
   </data>
   <data name="BitLockerPageTitle" xml:space="preserve">
-    <value>你可以在此页面上应用能够使 BitLocker 比默认更坚固的策略，并在休息时保护你的数据。</value>
+    <value>在此页面应用安全策略，进一步增强 BitLocker 的默认防护能力，保护静态数据。</value>
   </data>
   <data name="CertificateCheckingPageTitle" xml:space="preserve">
     <value>查找系统中无法将信任链追溯到 Microsoft 受信任根证书列表中任何证书的所有证书。</value>
   </data>
   <data name="CountryIPBlockingPageTitle" xml:space="preserve">
-    <value>阻止以下名单所列国家或地区的 IP 地址范围：</value>
+    <value>阻止以下列表中所列国家的 IP 地址段：支持恐怖主义的国家、美国海外资产控制办公室 (OFAC)</value>
   </data>
   <data name="DeviceGuardPageTitle" xml:space="preserve">
     <value>利用硬件安全功能，在多个执行层面加固操作系统。</value>
@@ -1376,10 +1376,10 @@
     <value>检索系统安全策略</value>
   </data>
   <data name="RetrieveSecurityPolicyMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
-    <value>收回该系统目前制定的所有安全策略。</value>
+    <value>获取该系统目前制定的所有安全策略。</value>
   </data>
   <data name="RetrieveSecurityPolicyMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
-    <value>收回该系统目前制定的所有安全策略。</value>
+    <value>获取该系统目前制定的所有安全策略。</value>
   </data>
   <data name="UnsupportedFileTypeError" xml:space="preserve">
   <value>不支持的文件类型: {0}</value>
@@ -1961,10 +1961,10 @@
     <value>应用、验证或移除攻击面减少规则。</value>
   </data>
   <data name="BitLockerNavItem.ToolTipService.ToolTip" xml:space="preserve">
-    <value>管理 BitLocker 安全设置，用于定义如何在休息时保护你的设备和数据。</value>
+    <value>管理 BitLocker 安全设置，用于定义如何在保护你的设备和静态数据。</value>
   </data>
   <data name="BitLockerNavItem.AutomationProperties.HelpText" xml:space="preserve">
-    <value>管理 BitLocker 安全设置，用于定义如何在休息时保护你的设备和数据。</value>
+    <value>管理 BitLocker 安全设置，用于定义如何在保护你的设备和静态数据。</value>
   </data>
   <data name="TLSSecurityNavItem.ToolTipService.ToolTip" xml:space="preserve">
     <value>管理 TLS 和 Cipher Suites 以保护你在中转中的数据。</value>
@@ -2521,10 +2521,10 @@
     <value>获取本地证书</value>
   </data>
   <data name="GetLocalCertificatesButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>从本地计算机和当前用户的证书存储中获取所有本地证书。</value>
+    <value>从本地计算机和当前用户的证书存储中获取所有本地证书。以列表形式显示，并支持对这些证书进行排序、搜索、复制详细信息或删除</value>
   </data>
   <data name="GetLocalCertificatesButton.AutomationProperties.HelpText" xml:space="preserve">
-   <value>从本地计算机和当前用户的证书存储中获取所有本地证书。</value>
+   <value>从本地计算机和当前用户的证书存储中获取所有本地证书。以列表形式显示，并支持对这些证书进行排序、搜索、复制详细信息或删除</value>
   </data>
   <data name="IncludeExpiredCertsToggleButton.Content" xml:space="preserve">
     <value>包括已过期的证书</value>
@@ -4083,28 +4083,28 @@
     <value>为虚拟机配置嵌套虚拟化</value>
   </data>
   <data name="ConfigureHyperVMNestedVirtualizationButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>为系统上的所有Hyper-V虚拟机配置 Nested虚拟化功能. 启用后,该功能允许虚拟机在它们内部运行其他虚拟机,或使用依赖于虚拟化的OS安全功能,增强测试和开发能力. 请注意,所有VMs都需要被关闭才能使这一行动获得成功.</value>
+    <value>为系统上的所有Hyper-V虚拟机配置嵌套虚拟化功能. 启用后,该功能允许虚拟机在它们内部运行其他虚拟机,或使用依赖于虚拟化的OS安全功能,增强测试和开发能力. 请注意,所有VMs都需要被关闭才能使这一行动获得成功.</value>
   </data>
   <data name="ConfigureHyperVMNestedVirtualizationButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>为系统上的所有Hyper-V虚拟机配置 Nested虚拟化功能. 启用后,该功能允许虚拟机在它们内部运行其他虚拟机,或使用依赖于虚拟化的OS安全功能,增强测试和开发能力. 请注意,所有VMs都需要被关闭才能使这一行动获得成功.</value>
+    <value>为系统上的所有Hyper-V虚拟机配置嵌套虚拟化功能. 启用后,该功能允许虚拟机在它们内部运行其他虚拟机,或使用依赖于虚拟化的OS安全功能,增强测试和开发能力. 请注意,所有VMs都需要被关闭才能使这一行动获得成功.</value>
   </data>
   <data name="EnableHyperVMNestedVirtualizationMenuFlyoutItem.Text" xml:space="preserve">
-    <value>启用所有虚拟机</value>
+    <value>为所有虚拟机启用</value>
   </data>
   <data name="EnableHyperVMNestedVirtualizationMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
-    <value>启用系统中所有超V虚拟机的 Nested 虚拟化 。</value>
+    <value>启用系统中所有Hyper-v虚拟机的嵌套虚拟化 。</value>
   </data>
   <data name="EnableHyperVMNestedVirtualizationMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
-    <value>启用系统中所有超V虚拟机的 Nested 虚拟化 。</value>
+    <value>启用系统中所有Hyper-v虚拟机的嵌套虚拟化 。</value>
   </data>
   <data name="DisableHyperVMNestedVirtualizationMenuFlyoutItem.Text" xml:space="preserve">
-    <value>禁用所有虚拟机</value>
+    <value>为所有虚拟机禁用</value>
   </data>
   <data name="DisableHyperVMNestedVirtualizationMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
-    <value>禁用系统中所有超V虚拟机的嵌入虚拟化.</value>
+    <value>禁用系统中所有Hyper-v虚拟机的嵌入虚拟化.</value>
   </data>
   <data name="DisableHyperVMNestedVirtualizationMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
-    <value>禁用系统中所有超V虚拟机的嵌入虚拟化.</value>
+    <value>禁用系统中所有Hyper-v虚拟机的嵌入虚拟化.</value>
   </data>
   <data name="ConfigureUltimatePerformancePowerPlanButton.Content" xml:space="preserve">
     <value>卓越性能电源计划</value>
@@ -4212,7 +4212,7 @@
    <value>仅适用在所提供文件中标出适用或符合的安全措施,而忽略未相应标出的措施。 这导致了系统状态的部分恢复.</value>
   </data>
   <data name="FullRestoreModeMenuFlyoutItem.Text" xml:space="preserve">
-    <value>全速</value>
+    <value>全部恢复</value>
   </data>
   <data name="FullRestoreModeMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
     <value>执行所提供的文件中定义的所有安全措施。 系统中将执行标为已实施或已达标的各项措施,而标为未实施或已达标的将予以删除。 这确保了系统状态按照文件完全恢复.</value>
@@ -5262,13 +5262,13 @@
     <value>重复照片查找器</value>
   </data>
   <data name="DuplicatePhotosFinderNavigationViewItem.ToolTipService.ToolTip" xml:space="preserve">
-    <value>查找并删除计算机上的照片。 在删除前可以快速和完全审查。</value>
+    <value>查找并删除计算机上的重复照片。 在删除前可以快速和完全审查。</value>
   </data>
   <data name="DuplicatePhotosFinderNavigationViewItem.AutomationProperties.HelpText" xml:space="preserve">
-    <value>查找并删除计算机上的照片。 在删除前可以快速和完全审查。</value>
+    <value>查找并删除计算机上的重复照片。 在删除前可以快速和完全审查。</value>
   </data>
   <data name="DuplicatePhotosFinderPageTitle" xml:space="preserve">
-    <value>查找并删除计算机上的照片。 在删除前可以快速和完全审查。</value>
+    <value>查找并删除计算机上的重复照片。 在删除前可以快速和完全审查。</value>
   </data>
   <data name="BrowseForPhotosButton.Content" xml:space="preserve">
     <value>浏览照片</value>
@@ -6846,7 +6846,7 @@
     <value>创建详细的电池健康报告,用于诊断设备是否有电池。</value>
   </data>
   <data name="ConfigureHyperVMNestedVirtualizationButtonDescriptionTextBlock.Text" xml:space="preserve">
-    <value>启用或禁用超V虚拟机的嵌入虚拟化.</value>
+    <value>启用或禁用Hyper-v虚拟机的嵌入虚拟化.</value>
   </data>
   <data name="ConfigureUltimatePerformancePowerPlanButtonDescriptionTextBlock.Text" xml:space="preserve">
     <value>切换最终性能动力计划.</value>

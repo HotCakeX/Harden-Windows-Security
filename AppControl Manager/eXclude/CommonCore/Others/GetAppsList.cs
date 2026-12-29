@@ -128,6 +128,45 @@ internal static class GetAppsList
 	}
 
 	/// <summary>
+	/// Safely retrieves the publisher display name of a package.
+	/// Some packages declare their publisher through a resource reference that cannot be resolved, so reading the property
+	/// fails with errors such as ERROR_MRM_MAP_NOT_FOUND. The failure is contained here so it never discards the whole package entry.
+	/// </summary>
+	/// <param name="package">The package whose publisher display name should be retrieved.</param>
+	/// <returns>The publisher display name, or the publisher ID when it cannot be resolved.</returns>
+	private static string GetPackagePublisher(Package package)
+	{
+		try
+		{
+			return package.PublisherDisplayName;
+		}
+		catch
+		{
+			return package.Id.PublisherId;
+		}
+	}
+
+	/// <summary>
+	/// Safely retrieves the description of a package.
+	/// The description can be a resource reference that cannot be resolved, so the failure is contained here
+	/// and never discards the whole package entry.
+	/// </summary>
+	/// <param name="package">The package whose description should be retrieved.</param>
+	/// <returns>The package description, or "N/A" when it is empty or cannot be resolved.</returns>
+	private static string GetPackageDescription(Package package)
+	{
+		try
+		{
+			string description = package.Description;
+			return string.IsNullOrEmpty(description) ? "N/A" : description;
+		}
+		catch
+		{
+			return "N/A";
+		}
+	}
+
+	/// <summary>
 	/// Reads PNG image dimensions from header
 	/// </summary>
 	private static (int width, int height) ReadPngDimensions(BinaryReader reader)
@@ -316,11 +355,11 @@ internal static class GetAppsList
 						version: FormatPackageVersion(packageId.Version),
 						packageFamilyName: packageId.FamilyName,
 						logo: logoStr,
-						publisher: item.PublisherDisplayName,
+						publisher: GetPackagePublisher(item),
 						architecture: packageId.Architecture.ToString(),
 						publisherID: packageId.PublisherId,
 						fullName: packageId.FullName,
-						description: string.IsNullOrEmpty(item.Description) ? "N/A" : item.Description,
+						description: GetPackageDescription(item),
 						installLocation: GetInstallLocation(item),
 						installedDate: GetInstalledDate(item, notApplicableText),
 						isFramework: item.IsFramework ? bool.TrueString : bool.FalseString,

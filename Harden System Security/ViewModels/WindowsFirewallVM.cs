@@ -395,36 +395,13 @@ internal sealed partial class WindowsFirewallVM : MUnitListViewModelBase
 
 			using IDisposable taskTracker = TaskTracking.RegisterOperation();
 
-			await Task.Run(() =>
-			{
-				string action = FirewallActionBlock ? "block" : "allow";
-				string store = FirewallStoreGPO ? "localhost" : "PersistentStore";
-
-				foreach (string file in SelectedFiles)
-				{
-					string ruleNameInbound = $"{(FirewallActionBlock ? "Blocking" : "Allowing")}-{file}-Inbound";
-					string ruleNameOutbound = $"{(FirewallActionBlock ? "Blocking" : "Allowing")}-{file}-Outbound";
-
-					MainInfoBar.WriteInfo(string.Format(Atlas.GetStr("WindowsFirewallCreateRuleForMessage"), file));
-
-					if (FirewallDirectionInbound)
-					{
-						Logger.Write(QuantumRelayHSS.Client.RunCommand(Atlas.ComManagerProcessPath, $"""firewallprogram "{ruleNameInbound}" inbound {action} "{ruleNameInbound}" --program "{file}" --store "{store}" """));
-					}
-					else if (FirewallDirectionOutbound)
-					{
-						Logger.Write(QuantumRelayHSS.Client.RunCommand(Atlas.ComManagerProcessPath, $"""firewallprogram "{ruleNameOutbound}" outbound {action} "{ruleNameOutbound}" --program "{file}" --store "{store}" """));
-					}
-					else if (FirewallDirectionBoth)
-					{
-						Logger.Write(QuantumRelayHSS.Client.RunCommand(Atlas.ComManagerProcessPath, $"""firewallprogram "{ruleNameInbound}" inbound {action} "{ruleNameInbound}" --program "{file}" --store "{store}" """));
-						Logger.Write(QuantumRelayHSS.Client.RunCommand(Atlas.ComManagerProcessPath, $"""firewallprogram "{ruleNameOutbound}" outbound {action} "{ruleNameOutbound}" --program "{file}" --store "{store}" """));
-					}
-				}
-
-				// Update policies to take effect immediately
-				CSEMgr.RegisterCSEGuids();
-			});
+			await Task.Run(() => CreateProgramRules(
+				files: SelectedFiles,
+				inbound: FirewallDirectionInbound || FirewallDirectionBoth,
+				outbound: FirewallDirectionOutbound || FirewallDirectionBoth,
+				block: FirewallActionBlock,
+				useGPOStore: FirewallStoreGPO,
+				infoBar: MainInfoBar));
 
 			await RetrieveFirewallRules_internal();
 
@@ -433,6 +410,83 @@ internal sealed partial class WindowsFirewallVM : MUnitListViewModelBase
 		catch (Exception ex)
 		{
 			MainInfoBar.WriteError(ex);
+		}
+		finally
+		{
+			ManagementUIIsEnabled = true;
+		}
+	}
+
+	/// <summary>
+	/// Creates the firewall rules for programs and makes them take effect. Must not run on the UI thread.
+	/// </summary>
+	/// <param name="files">The full paths of the programs.</param>
+	/// <param name="inbound">Whether to create an inbound rule for each program.</param>
+	/// <param name="outbound">Whether to create an outbound rule for each program.</param>
+	/// <param name="block">If true, the rules block the programs. If false, they allow them.</param>
+	/// <param name="useGPOStore">If true, the rules are saved in the Group Policy store. If false, in the Persistent Store.</param>
+	/// <param name="infoBar">The InfoBar that shows the progress.</param>
+	private static void CreateProgramRules(IEnumerable<string> files, bool inbound, bool outbound, bool block, bool useGPOStore, InfoBarSettings infoBar)
+	{
+		string action = block ? "block" : "allow";
+		string store = useGPOStore ? "localhost" : "PersistentStore";
+
+		foreach (string file in files)
+		{
+			string ruleNameInbound = $"{(block ? "Blocking" : "Allowing")}-{file}-Inbound";
+			string ruleNameOutbound = $"{(block ? "Blocking" : "Allowing")}-{file}-Outbound";
+
+			infoBar.WriteInfo(string.Format(Atlas.GetStr("WindowsFirewallCreateRuleForMessage"), file));
+
+			if (inbound)
+			{
+				Logger.Write(QuantumRelayHSS.Client.RunCommand(Atlas.ComManagerProcessPath, $"""firewallprogram "{ruleNameInbound}" inbound {action} "{ruleNameInbound}" --program "{file}" --store "{store}" """));
+			}
+
+			if (outbound)
+			{
+				Logger.Write(QuantumRelayHSS.Client.RunCommand(Atlas.ComManagerProcessPath, $"""firewallprogram "{ruleNameOutbound}" outbound {action} "{ruleNameOutbound}" --program "{file}" --store "{store}" """));
+			}
+		}
+
+		// Update policies to take effect immediately
+		CSEMgr.RegisterCSEGuids();
+	}
+
+	/// <summary>
+	/// Blocks one program in both directions through the Group Policy store. Suitable for other parts of the app that need this functionality.
+	/// It does not use or change the options, selected files and rules list of the Firewall Management tab.
+	/// </summary>
+	/// <param name="file">The full path of the program.</param>
+	/// <param name="infoBar">The InfoBar of the page that requested the block.</param>
+	internal async Task BlockProgram(string file, InfoBarSettings infoBar)
+	{
+		// The Firewall Management tab disables its UI during each operation. Respect that so two operations never change the rules at once.
+		if (!ManagementUIIsEnabled)
+		{
+			infoBar.WriteWarning($"Another firewall operation is still running. Try again when it is finished to block {file}.");
+			return;
+		}
+
+		try
+		{
+			ManagementUIIsEnabled = false;
+
+			using IDisposable taskTracker = TaskTracking.RegisterOperation();
+
+			await Task.Run(() => CreateProgramRules(
+				files: new string[] { file },
+				inbound: true,
+				outbound: true,
+				block: true,
+				useGPOStore: true,
+				infoBar: infoBar));
+
+			infoBar.WriteSuccess($"Created inbound and outbound firewall rules that block {file}. You can manage them in the Windows Firewall page.");
+		}
+		catch (Exception ex)
+		{
+			infoBar.WriteError(ex, file);
 		}
 		finally
 		{

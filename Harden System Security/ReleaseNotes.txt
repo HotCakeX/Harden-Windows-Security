@@ -1,1 +1,5 @@
 * Updated dependencies to the latest versions.
+
+* Improved the Chinese localizations: https://github.com/HotCakeX/Harden-Windows-Security/pull/1273
+
+* Added a new section to the Windows Networking page called Network Connections: Your PC is talking to the outside world right now, even if you are not touching it. It brings that hidden activity into view. See which programs are online, which countries they reach, how much data they send and receive, and even the links they download from, live and on one screen. Disconnect unwanted active connections, block programs via Firewall or end their processed immediately. Find out more in the GitHub's Wiki documentation: https://github.com/HotCakeX/Harden-Windows-Security/wiki/Windows-Networking

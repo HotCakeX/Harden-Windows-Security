@@ -7,6 +7,7 @@
     xmlns:vm="using:HardenSystemSecurity.ViewModels"
     xmlns:CommonCore="using:CommonCore"
     xmlns:CCToolKit="using:CommonCore.ToolKits"
+    KeyboardAcceleratorPlacementMode="Hidden"
     FlowDirection="{x:Bind ViewModel.AppSettings.ApplicationGlobalFlowDirection, Mode=OneWay}">
 
     <Page.Resources>

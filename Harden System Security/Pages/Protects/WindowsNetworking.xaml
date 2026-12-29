@@ -4,24 +4,536 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:customUI="using:AppControlManager.CustomUIElements"
+    xmlns:CommonCore="using:CommonCore"
+    xmlns:CCToolKit="using:CommonCore.ToolKits"
+    xmlns:vm="using:HardenSystemSecurity.ViewModels"
+    KeyboardAcceleratorPlacementMode="Hidden"
     FlowDirection="{x:Bind ViewModel.AppSettings.ApplicationGlobalFlowDirection, Mode=OneWay}">
+
+    <Page.Resources>
+        <DataTemplate x:Key="NetworkTrafficTemplate" x:DataType="vm:NetworkTraffic">
+            <StackPanel FlowDirection="LeftToRight">
+                <TextBlock Text="{x:Bind Upload, Mode=OneWay}"
+                           Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                           Style="{StaticResource CaptionTextBlockStyle}"/>
+                <TextBlock Text="{x:Bind Download, Mode=OneWay}"
+                           Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                           Style="{StaticResource CaptionTextBlockStyle}"/>
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="NetworkProcessHeader" x:DataType="vm:NetworkProcess">
+            <Grid ColumnSpacing="7" Background="Transparent" ToolTipService.ToolTip="{x:Bind ImagePath}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Image Width="22" Height="22" Source="{x:Bind Icon, Mode=OneWay}"/>
+                <TextBlock Grid.Column="1" Text="{x:Bind Name}" TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+            </Grid>
+        </DataTemplate>
+
+        <!-- The negative margin keeps the button from making its row taller than the 22 pixels of the process icon -->
+        <DataTemplate x:Key="NetworkProcessOptions" x:DataType="vm:NetworkProcess">
+            <Button Width="32" Height="28" Margin="0,-3" Padding="0" Style="{StaticResource SubtleButtonStyle}"
+                    AutomationProperties.Name="More options" ToolTipService.ToolTip="More options">
+                <FontIcon Glyph="&#xE712;" FontSize="14"/>
+                <Button.Flyout>
+                    <MenuFlyout Placement="BottomEdgeAlignedRight">
+                        <MenuFlyoutItem Text="Open location" Icon="Folder"
+                                        IsEnabled="{x:Bind HasLocation}" Click="{x:Bind OpenLocation_Click}"/>
+                        <MenuFlyoutItem Text="Block via Firewall"
+                                        IsEnabled="{x:Bind HasLocation}" Click="{x:Bind BlockViaFirewall_Click}">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xE733;"/>
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                    </MenuFlyout>
+                </Button.Flyout>
+            </Button>
+        </DataTemplate>
+
+        <!-- The options of the process above, plus the ones that only apply to a single connection -->
+        <DataTemplate x:Key="NetworkConnectionOptions" x:DataType="vm:NetworkConnection">
+            <Button Width="32" Height="28" Margin="0,-3" Padding="0" Style="{StaticResource SubtleButtonStyle}"
+                    AutomationProperties.Name="More options" ToolTipService.ToolTip="More options">
+                <FontIcon Glyph="&#xE712;" FontSize="14"/>
+                <Button.Flyout>
+                    <MenuFlyout Placement="BottomEdgeAlignedRight">
+                        <MenuFlyoutItem Text="Open location" Icon="Folder"
+                                        IsEnabled="{x:Bind Owner.HasLocation}" Click="{x:Bind Owner.OpenLocation_Click}"/>
+                        <MenuFlyoutItem Text="Block via Firewall"
+                                        IsEnabled="{x:Bind Owner.HasLocation}" Click="{x:Bind Owner.BlockViaFirewall_Click}">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xE733;"/>
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <MenuFlyoutItem Text="Disconnect"
+                                        IsEnabled="{x:Bind CanDisconnect, Mode=OneWay}" Click="{x:Bind Disconnect_Click}">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xE8CD;"/>
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <MenuFlyoutItem Text="End process" Icon="Cancel" Click="{x:Bind EndProcess_Click}"/>
+                    </MenuFlyout>
+                </Button.Flyout>
+            </Button>
+        </DataTemplate>
+
+        <Style x:Key="NetworkField" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="IsTextSelectionEnabled" Value="True"/>
+        </Style>
+    </Page.Resources>
 
     <Grid>
 
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <customUI:InfoBarV2 Grid.Row="0"
-                    IsOpen="{x:Bind ViewModel.MainInfoBar.IsOpen, Mode=TwoWay}"
-                    Message="{x:Bind ViewModel.MainInfoBar.Message, Mode=OneWay}"
-                    Severity="{x:Bind ViewModel.MainInfoBar.Severity, Mode=OneWay}"
-                    IsClosable="{x:Bind ViewModel.MainInfoBar.IsClosable, Mode=OneWay}" />
+                            IsOpen="{x:Bind ViewModel.MainInfoBar.IsOpen, Mode=TwoWay}"
+                            Message="{x:Bind ViewModel.MainInfoBar.Message, Mode=OneWay}"
+                            Severity="{x:Bind ViewModel.MainInfoBar.Severity, Mode=OneWay}"
+                            IsClosable="{x:Bind ViewModel.MainInfoBar.IsClosable, Mode=OneWay}" />
 
-        <customUI:MUnitListViewControl Grid.Row="1"
-                       ViewModel="{x:Bind ViewModel}"
-                       ListViewItemsSource="{x:Bind ViewModel.ListViewItemsSource, Mode=OneWay}"/>
+        <customUI:InfoBarV2 Grid.Row="1"
+                            IsOpen="{x:Bind ViewModel.ConnectionsInfoBar.IsOpen, Mode=TwoWay}"
+                            Message="{x:Bind ViewModel.ConnectionsInfoBar.Message, Mode=OneWay}"
+                            Severity="{x:Bind ViewModel.ConnectionsInfoBar.Severity, Mode=OneWay}"
+                            IsClosable="{x:Bind ViewModel.ConnectionsInfoBar.IsClosable, Mode=OneWay}"/>
+
+        <TabView VerticalAlignment="Stretch"
+                 IsAddTabButtonVisible="False"
+                 Grid.Row="2"
+                 TabWidthMode="Equal"
+                 CanReorderTabs="{x:Bind CommonCore:ViewModelBase.IsNotElevated}">
+
+            <!-- These controls only apply to the Network Connections tab -->
+            <TabView.TabStripFooter>
+                <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0"
+                            Visibility="{x:Bind NetworkConnectionsTab.IsSelected, Mode=OneWay}">
+                    <Button VerticalAlignment="Stretch" AutomationProperties.Name="Start monitoring" ToolTipService.ToolTip="Start monitoring"
+                            IsEnabled="{x:Bind ViewModel.IsStopped, Mode=OneWay}" Click="{x:Bind ViewModel.StartMonitoring_Click}">
+                        <FontIcon Glyph="&#xE768;" FontSize="16"/>
+                    </Button>
+                    <Button VerticalAlignment="Stretch" AutomationProperties.Name="Stop monitoring" ToolTipService.ToolTip="Stop monitoring and clear the collected data"
+                            IsEnabled="{x:Bind ViewModel.IsMonitoring, Mode=OneWay}" Click="{x:Bind ViewModel.StopMonitoring_Click}">
+                        <FontIcon Glyph="&#xE71A;" FontSize="16"/>
+                    </Button>
+                    <Button AutomationProperties.Name="Options">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE712;" FontSize="16"/>
+                            <TextBlock Text="Options"/>
+                        </StackPanel>
+                        <Button.Flyout>
+                            <Flyout Placement="BottomEdgeAlignedRight">
+                                <Flyout.FlyoutPresenterStyle>
+                                    <Style TargetType="FlyoutPresenter" BasedOn="{StaticResource DefaultFlyoutPresenterStyle}">
+                                        <Setter Property="Padding" Value="16"/>
+                                        <Setter Property="CornerRadius" Value="8"/>
+                                        <Setter Property="ScrollViewer.HorizontalScrollMode" Value="Disabled"/>
+                                        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+                                    </Style>
+                                </Flyout.FlyoutPresenterStyle>
+
+                                <StackPanel Width="360" Spacing="8">
+
+                                    <!-- Country data -->
+                                    <TextBlock Text="Country data" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+                                    <Border Style="{StaticResource GridCardStyle}" Padding="12">
+                                        <StackPanel Spacing="12">
+                                            <Grid ColumnSpacing="12">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <FontIcon Glyph="&#xE774;" FontSize="20" VerticalAlignment="Center"/>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock Text="{x:Bind ViewModel.CountryDataSize, Mode=OneWay}"/>
+                                                    <TextBlock Text="{x:Bind ViewModel.CountryDataDate, Mode=OneWay}" TextTrimming="CharacterEllipsis"
+                                                               Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Button HorizontalAlignment="Stretch"
+                                                        IsEnabled="{x:Bind ViewModel.CanDownloadCountries, Mode=OneWay}"
+                                                        Click="{x:Bind ViewModel.DownloadCountries_Click}">
+                                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                                        <ProgressRing Width="16" Height="16" IsActive="{x:Bind ViewModel.IsLoadingCountries, Mode=OneWay}"
+                                                                      Visibility="{x:Bind ViewModel.IsLoadingCountries, Mode=OneWay}"/>
+                                                        <TextBlock Text="{x:Bind ViewModel.DownloadCountriesLabel, Mode=OneWay}"/>
+                                                    </StackPanel>
+                                                </Button>
+                                                <Button Grid.Column="1" Content="Open" ToolTipService.ToolTip="Open the local IP data archive"
+                                                        IsEnabled="{x:Bind ViewModel.CanManageCountryData, Mode=OneWay}" Click="{x:Bind ViewModel.OpenCountryData_Click}"/>
+                                                <Button Grid.Column="2" Content="Clear" ToolTipService.ToolTip="Delete the local IP data archive"
+                                                        IsEnabled="{x:Bind ViewModel.CanManageCountryData, Mode=OneWay}" Click="{x:Bind ViewModel.ClearCountryData_Click}"/>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Connection options -->
+                                    <TextBlock Text="Connections" Margin="0,8,0,0" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+                                    <Border Style="{StaticResource GridCardStyle}" Padding="12">
+                                        <Grid ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="Resolve domain names" TextWrapping="Wrap"/>
+                                                <TextBlock Text="Look up remote IP addresses using Cloudflare and Google encrypted DNS" TextWrapping="Wrap"
+                                                           Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                            </StackPanel>
+                                            <ToggleSwitch Grid.Column="1" MinWidth="0" OnContent="" OffContent="" VerticalAlignment="Center"
+                                                          AutomationProperties.Name="Resolve domain names"
+                                                          AutomationProperties.HelpText="Look up remote IP addresses using Cloudflare and Google encrypted DNS"
+                                                          IsOn="{x:Bind ViewModel.ResolveDomainNames, Mode=TwoWay}"/>
+                                        </Grid>
+                                    </Border>
+                                    <Border Style="{StaticResource GridCardStyle}" Padding="12">
+                                        <Grid ColumnSpacing="12">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="Hide local connections" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                            <ToggleSwitch Grid.Column="1" MinWidth="0" OnContent="" OffContent="" VerticalAlignment="Center"
+                                                          AutomationProperties.Name="Hide local connections"
+                                                          IsOn="{x:Bind ViewModel.HideLocalConnections, Mode=TwoWay}"/>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </Flyout>
+                        </Button.Flyout>
+                    </Button>
+                </StackPanel>
+            </TabView.TabStripFooter>
+
+            <!-- Security Measures Tab -->
+            <TabViewItem x:Uid="WindowsFirewallSecurityMeasuresTab" IsClosable="False" MinHeight="40">
+                <TabViewItem.IconSource>
+                    <BitmapIconSource UriSource="/Assets/External/SecurityMeasures.png" ShowAsMonochrome="False" />
+                </TabViewItem.IconSource>
+                <TabViewItem.Content>
+                    <Grid>
+                        <Grid.ChildrenTransitions>
+                            <EntranceThemeTransition FromVerticalOffset="50" />
+                            <RepositionThemeTransition IsStaggeringEnabled="False" />
+                        </Grid.ChildrenTransitions>
+
+                        <customUI:MUnitListViewControl x:Name="SecurityMeasuresList"
+                                                       ViewModel="{x:Bind ViewModel}"
+                                                       DisposeOnlyOnExplicitCall="True"
+                                                       ChildButtonsDisposeOnlyOnExplicitCall="True"
+                                                       ListViewItemsSource="{x:Bind ViewModel.ListViewItemsSource, Mode=OneWay}"/>
+                    </Grid>
+                </TabViewItem.Content>
+            </TabViewItem>
+
+            <TabViewItem x:Name="NetworkConnectionsTab" Header="Network Connections" IsClosable="False" MinHeight="40">
+                <TabViewItem.IconSource>
+                    <FontIconSource Glyph="&#xE774;"/>
+                </TabViewItem.IconSource>
+                <TabViewItem.Content>
+                    <Grid RowSpacing="6" ColumnSpacing="8"
+                          Loaded="{x:Bind Connections_Loaded}"
+                          Unloaded="{x:Bind Connections_Unloaded}">
+                        <Grid.ChildrenTransitions>
+                            <EntranceThemeTransition FromVerticalOffset="50" />
+                        </Grid.ChildrenTransitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="{x:Bind ViewModel.MapHeight, Mode=TwoWay}" MinHeight="140"/>
+                            <RowDefinition Height="{x:Bind ViewModel.DetailsHeight, Mode=TwoWay}" MinHeight="110"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" MinWidth="190" MaxWidth="300"/>
+                            <ColumnDefinition Width="5*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.RowSpan="2" Padding="6" Style="{StaticResource GridCardStyle}">
+                            <Grid RowSpacing="6">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                                        Click="{x:Bind ViewModel.ShowAllProcesses_Click}">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="All processes" Style="{StaticResource BodyStrongTextBlockStyle}"/>
+                                        <TextBlock Text="{x:Bind ViewModel.AllProcesses.CountText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"/>
+                                        <ContentPresenter Content="{x:Bind ViewModel.AllProcesses.Traffic, Mode=OneWay}"
+                                                          ContentTemplate="{StaticResource NetworkTrafficTemplate}"/>
+                                    </StackPanel>
+                                </Button>
+                                <TextBox Grid.Row="1" PlaceholderText="Search processes..." AutomationProperties.Name="Search processes"
+                                         Text="{x:Bind ViewModel.ProcessSearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                <ComboBox Grid.Row="2" HorizontalAlignment="Stretch" AutomationProperties.Name="Sort processes"
+                                          SelectedIndex="{x:Bind ViewModel.ProcessSortIndex, Mode=TwoWay}">
+                                    <x:String>Newest first</x:String>
+                                    <x:String>Name</x:String>
+                                    <x:String>Most connections</x:String>
+                                    <x:String>Most data</x:String>
+                                </ComboBox>
+                                <ListView Grid.Row="3"
+                                          ItemsSource="{x:Bind ViewModel.Processes}"
+                                          SelectedItem="{x:Bind ViewModel.SelectedProcess, Mode=TwoWay}">
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:NetworkProcess">
+                                            <StackPanel Margin="0,5" Spacing="3">
+                                                <Grid ColumnSpacing="7">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <ContentPresenter Content="{x:Bind}" ContentTemplate="{StaticResource NetworkProcessHeader}"/>
+                                                    <ContentPresenter Grid.Column="1" Content="{x:Bind}" ContentTemplate="{StaticResource NetworkProcessOptions}"/>
+                                                </Grid>
+                                                <TextBlock Text="{x:Bind CountText, Mode=OneWay}" Style="{StaticResource CaptionTextBlockStyle}"/>
+                                                <ContentPresenter Content="{x:Bind Traffic, Mode=OneWay}" ContentTemplate="{StaticResource NetworkTrafficTemplate}"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </Grid>
+                        </Border>
+
+                        <Grid Grid.Column="1" CornerRadius="8" Background="#101216" FlowDirection="LeftToRight">
+                            <Grid x:Name="MapBackground" IsHitTestVisible="False"/>
+                            <ScrollViewer x:Name="MapScroll" ZoomMode="Enabled" MinZoomFactor="1" MaxZoomFactor="16"
+                                          Background="Transparent"
+                                          HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto"
+                                          VerticalScrollBarVisibility="Auto" SizeChanged="{x:Bind Map_SizeChanged}"
+                                          ViewChanged="{x:Bind Map_ViewChanged}">
+                                <Grid x:Name="MapViewport" Background="Transparent"
+                                      PointerWheelChanged="{x:Bind Map_PointerWheelChanged}"
+                                      PointerPressed="{x:Bind Map_PointerPressed}"
+                                      PointerMoved="{x:Bind Map_PointerMoved}"
+                                      PointerExited="{x:Bind Map_PointerExited}"
+                                      PointerReleased="{x:Bind Map_PanEnded}"
+                                      PointerCanceled="{x:Bind Map_PanEnded}"
+                                      PointerCaptureLost="{x:Bind Map_PanEnded}">
+                                    <Viewbox Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Grid x:Name="MapWorld" Width="1440" Height="720">
+                                            <Rectangle Fill="Transparent" Tapped="{x:Bind Map_Tapped}"/>
+                                            <Canvas x:Name="Routes" IsHitTestVisible="False"/>
+                                            <Canvas x:Name="Pulses" IsHitTestVisible="False"/>
+                                            <Canvas x:Name="Markers"/>
+                                        </Grid>
+                                    </Viewbox>
+                                </Grid>
+                            </ScrollViewer>
+                            <Border Visibility="{x:Bind ViewModel.HoveredCountryVisibility, Mode=OneWay}" IsHitTestVisible="False"
+                                    HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" Padding="10,5"
+                                    Background="#EA1A202A" BorderBrush="#507DB3FF" BorderThickness="1" CornerRadius="6">
+                                <TextBlock Text="{x:Bind ViewModel.HoveredCountry, Mode=OneWay}" Foreground="White" FontWeight="SemiBold"/>
+                            </Border>
+                            <StackPanel HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                        Margin="10" Spacing="3" RequestedTheme="Dark">
+                                <Button AutomationProperties.Name="Zoom in" Click="{x:Bind ZoomIn_Click}" HorizontalAlignment="Stretch">
+                                    <FontIcon Glyph="&#xE710;" FontSize="14"/>
+                                </Button>
+                                <Button AutomationProperties.Name="Zoom out" Click="{x:Bind ZoomOut_Click}" HorizontalAlignment="Stretch">
+                                    <FontIcon Glyph="&#xE738;" FontSize="14"/>
+                                </Button>
+                                <Button Content="Reset" Click="{x:Bind ResetMap_Click}" FontSize="12"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource GridCardStyle}" Padding="8">
+                            <Grid RowSpacing="5">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+                                <Grid ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Bind ViewModel.ConnectionsSummary, Mode=OneWay}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{x:Bind ViewModel.CountryFilterTitle, Mode=OneWay}" FontWeight="SemiBold" TextWrapping="Wrap"
+                                                   Visibility="{x:Bind ViewModel.ConnectionsVisibility, Mode=OneWay}"/>
+                                    </StackPanel>
+                                    <ToggleButton Grid.Column="1" Content="Web requests" VerticalAlignment="Center"
+                                                  ToolTipService.ToolTip="Capture the web addresses that programs request"
+                                                  IsChecked="{x:Bind ViewModel.ShowWebRequests, Mode=TwoWay}"/>
+                                    <TextBox Grid.Column="2" Width="220" VerticalAlignment="Center" PlaceholderText="Search addresses..." AutomationProperties.Name="Search web addresses"
+                                             Visibility="{x:Bind ViewModel.WebRequestsVisibility, Mode=OneWay}"
+                                             Text="{x:Bind ViewModel.WebRequestSearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    <ComboBox Grid.Column="3" VerticalAlignment="Center" AutomationProperties.Name="Sort web requests"
+                                              Visibility="{x:Bind ViewModel.WebRequestsVisibility, Mode=OneWay}"
+                                              SelectedIndex="{x:Bind ViewModel.WebRequestSortIndex, Mode=TwoWay}">
+                                        <x:String>Newest first</x:String>
+                                        <x:String>Largest first</x:String>
+                                    </ComboBox>
+                                    <ComboBox Grid.Column="3" VerticalAlignment="Center" AutomationProperties.Name="Sort connections"
+                                              Visibility="{x:Bind ViewModel.ConnectionsVisibility, Mode=OneWay}"
+                                              SelectedIndex="{x:Bind ViewModel.ConnectionSortIndex, Mode=TwoWay}">
+                                        <x:String>Newest first</x:String>
+                                        <x:String>Most data</x:String>
+                                    </ComboBox>
+                                </Grid>
+                                <ListView Grid.Row="1" SelectionMode="None" ItemsSource="{x:Bind ViewModel.VisibleWebRequests, Mode=OneWay}"
+                                          Visibility="{x:Bind ViewModel.WebRequestsVisibility, Mode=OneWay}">
+                                    <ListView.ItemContainerStyle>
+                                        <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                        </Style>
+                                    </ListView.ItemContainerStyle>
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:NetworkWebRequest">
+                                            <Border Style="{StaticResource GridCardStyle}" Padding="10" Margin="0,3,0,3">
+                                                <Grid ColumnSpacing="8" RowSpacing="6">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto"/>
+                                                        <RowDefinition Height="Auto"/>
+                                                        <RowDefinition Height="Auto"/>
+                                                    </Grid.RowDefinitions>
+                                                    <ContentPresenter Content="{x:Bind Owner}" ContentTemplate="{StaticResource NetworkProcessHeader}"/>
+                                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                                                        <Button Click="{x:Bind CopyUrl_Click}" AutomationProperties.Name="Copy address"
+                                                                ToolTipService.ToolTip="Copy address">
+                                                            <FontIcon Glyph="&#xE8C8;" FontSize="14"/>
+                                                        </Button>
+                                                        <ContentPresenter Content="{x:Bind Owner}" ContentTemplate="{StaticResource NetworkProcessOptions}"/>
+                                                    </StackPanel>
+                                                    <HyperlinkButton Grid.Row="1" Grid.ColumnSpan="2" Padding="0" FlowDirection="LeftToRight" Click="{x:Bind OpenUrl_Click}"
+                                                                     AutomationProperties.Name="{x:Bind Url}" ToolTipService.ToolTip="Open in the default browser">
+                                                        <TextBlock Style="{StaticResource CaptionTextBlockStyle}" TextWrapping="Wrap" Text="{x:Bind Url}"/>
+                                                    </HyperlinkButton>
+                                                    <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnSpacing="12" RowSpacing="3" FlowDirection="LeftToRight">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock Style="{StaticResource NetworkField}">
+                                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Method: "/><Run Text="{x:Bind MethodText}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Grid.Column="1" Style="{StaticResource NetworkField}">
+                                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Status: "/><Run Text="{x:Bind Status, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Grid.Column="2" Style="{StaticResource NetworkField}">
+                                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Size: "/><Run Text="{x:Bind Size, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Grid.Row="1" Style="{StaticResource NetworkField}">
+                                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="First seen: "/><Run Text="{x:Bind Time}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource NetworkField}">
+                                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Requests: "/><Run Text="{x:Bind Count, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Grid.Row="1" Grid.Column="2" Style="{StaticResource NetworkField}">
+                                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Type: "/><Run Text="{x:Bind ContentType, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                    </Grid>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                                <ListView Grid.Row="1" SelectionMode="None" ItemsSource="{x:Bind ViewModel.VisibleConnections, Mode=OneWay}"
+                                          Visibility="{x:Bind ViewModel.ConnectionsVisibility, Mode=OneWay}">
+                                    <ListView.ItemContainerStyle>
+                                        <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                        </Style>
+                                    </ListView.ItemContainerStyle>
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:NetworkConnection">
+                                            <Border Style="{StaticResource GridCardStyle}" Padding="10" Margin="0,3,0,3">
+                                                <StackPanel Spacing="6">
+                                                    <Grid ColumnSpacing="12">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <ContentPresenter Content="{x:Bind Owner}" ContentTemplate="{StaticResource NetworkProcessHeader}"/>
+                                                        <!-- The negative margin leaves 3 of the 6 pixels below it, the same as between the rows of the next grid -->
+                                                        <TextBlock Grid.Column="1" VerticalAlignment="Bottom" Margin="0,0,0,-3" Style="{StaticResource NetworkField}">
+                                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="PID: "/><Run Text="{x:Bind ProcessId}"/>
+                                                        </TextBlock>
+                                                        <ContentPresenter Grid.Column="1" HorizontalAlignment="Right"
+                                                                          Content="{x:Bind}" ContentTemplate="{StaticResource NetworkConnectionOptions}"/>
+                                                    </Grid>
+                                                    <Grid ColumnSpacing="12" RowSpacing="3" FlowDirection="LeftToRight">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <Grid.RowDefinitions>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                            <RowDefinition Height="Auto"/>
+                                                        </Grid.RowDefinitions>
+                                                        <TextBlock Style="{StaticResource NetworkField}">
+                                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Direction: "/><Run Text="{x:Bind Direction, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Grid.Column="1" Style="{StaticResource NetworkField}">
+                                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Country: "/><Run Text="{x:Bind Country, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Grid.Row="1" Style="{StaticResource NetworkField}">
+                                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Protocol: "/><Run Text="{x:Bind Protocol}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Grid.Row="1" Grid.Column="1" Style="{StaticResource NetworkField}">
+                                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="State: "/><Run Text="{x:Bind State, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Grid.Row="2" Style="{StaticResource NetworkField}">
+                                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Local: "/><Run Text="{x:Bind Local}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource NetworkField}">
+                                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Remote: "/><Run Text="{x:Bind Remote, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Grid.Row="3" Style="{StaticResource NetworkField}">
+                                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Sent: "/><Run Foreground="{ThemeResource SystemFillColorCautionBrush}" Text="{x:Bind Upload, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Grid.Row="3" Grid.Column="1" Style="{StaticResource NetworkField}">
+                                                            <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Received: "/><Run Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" Text="{x:Bind Download, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                    </Grid>
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </Grid>
+                        </Border>
+
+                        <!-- Fills the gap between the map and the details section -->
+                        <CCToolKit:GridSplitter Grid.Row="1" Grid.Column="1" Width="Auto" Height="12"
+                                                HorizontalAlignment="Stretch" AutomationProperties.Name="Resize the map and the details">
+                            <CCToolKit:GridSplitter.RenderTransform>
+                                <TranslateTransform Y="-9"/>
+                            </CCToolKit:GridSplitter.RenderTransform>
+                        </CCToolKit:GridSplitter>
+                    </Grid>
+                </TabViewItem.Content>
+            </TabViewItem>
+        </TabView>
 
     </Grid>
 </Page>

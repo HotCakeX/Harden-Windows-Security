@@ -6,6 +6,7 @@
     xmlns:bitLocker="using:HardenSystemSecurity.BitLocker"
     xmlns:CCToolKit="using:CommonCore.ToolKits"
     xmlns:CommonCore="using:CommonCore"
+    KeyboardAcceleratorPlacementMode="Hidden"
     xmlns:customUI="using:AppControlManager.CustomUIElements"
     FlowDirection="{x:Bind ViewModel.AppSettings.ApplicationGlobalFlowDirection, Mode=OneWay}">
 

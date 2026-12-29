@@ -7,6 +7,7 @@
     xmlns:customUI="using:AppControlManager.CustomUIElements"
     xmlns:CommonCore="using:CommonCore"
     xmlns:helpers="using:HardenSystemSecurity.Helpers"
+    KeyboardAcceleratorPlacementMode="Hidden"
     FlowDirection="{x:Bind ViewModel.AppSettings.ApplicationGlobalFlowDirection, Mode=OneWay}">
 
     <Grid>

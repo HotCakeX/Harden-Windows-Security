@@ -307,9 +307,9 @@ internal static partial class Firmware
 	}
 
 	/// <summary>
-	/// Enables a privilege required for firmware or reboot operations.
+	/// Enables a privilege for the current process, such as the ones required for firmware or reboot operations.
 	/// </summary>
-	private static void EnablePrivilege(string privilegeName)
+	internal static void EnablePrivilege(string privilegeName)
 	{
 		if (!NativeMethods.OpenProcessToken(NativeMethods.GetCurrentProcess(), TOKEN_ADJUST_PRIVILEGES | TOKEN_QUERY, out IntPtr tokenHandle))
 		{

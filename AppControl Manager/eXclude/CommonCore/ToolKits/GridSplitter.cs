@@ -106,8 +106,13 @@ internal abstract class SizerBase : UserControl
 		Content = _rootGrid;
 
 		// Event Subscription
+		// These handlers are never detached, and there is no Unloaded handler on purpose:
+		// 1. Unloaded does not mean that the control is discarded. TabView unloads the content of a tab when another tab is selected
+		//    and loads the same instance again later. Detaching the handlers there would leave the splitter unresponsive from then on.
+		// 2. It does not cause memory leaks. The control only subscribes to its own events, so nothing that outlives it holds a reference to it.
+		//    WinUI reports event handlers to the garbage collector, which collects the control and its handlers together.
+		// Only subscriptions to objects that outlive the control, such as static events, the window or a ViewModel, would have to be detached.
 		Loaded += SizerBase_Loaded;
-		Unloaded += SizerBase_Unloaded;
 
 		PointerEntered += OnPointerEntered;
 		PointerExited += OnPointerExited;
@@ -147,22 +152,6 @@ internal abstract class SizerBase : UserControl
 		UpdateVisualState();
 		OnLoaded(e); // Call child implementation
 		OnOrientationChanged(); // Set correct cursor
-	}
-
-	private void SizerBase_Unloaded(object sender, RoutedEventArgs e)
-	{
-		Loaded -= SizerBase_Loaded;
-		Unloaded -= SizerBase_Unloaded;
-		PointerEntered -= OnPointerEntered;
-		PointerExited -= OnPointerExited;
-		PointerPressed -= OnPointerPressed;
-		PointerReleased -= OnPointerReleased;
-		ManipulationStarted -= OnManipulationStarted;
-		ManipulationDelta -= OnManipulationDelta;
-		ManipulationCompleted -= OnManipulationCompleted;
-		IsEnabledChanged -= OnIsEnabledChanged;
-		KeyDown -= OnKeyDown;
-		ActualThemeChanged -= OnActualThemeChanged;
 	}
 
 	private void OnActualThemeChanged(FrameworkElement sender, object args) => UpdateVisualState();

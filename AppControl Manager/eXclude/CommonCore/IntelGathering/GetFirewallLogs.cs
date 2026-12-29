@@ -20,6 +20,7 @@ using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.Eventing.Reader;
 using System.IO;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -55,6 +56,9 @@ internal static class GetFirewallLogs
 
 	// Cache to hold resolved destination addresses
 	private static readonly ConcurrentDictionary<string, string> ResolvedAddressCache = new(StringComparer.OrdinalIgnoreCase);
+
+	// Keeps the cache from growing without limit while addresses are monitored for a long time
+	private const int MaxResolvedAddresses = 16384;
 
 	// Counter used to alternate between Cloudflare and Google DNS over HTTPS APIs across multiple threads
 	private static long _dnsRequestCounter;
@@ -229,7 +233,7 @@ internal static class GetFirewallLogs
 	/// Synchronously resolves an IP address to a domain name using Cloudflare's direct 1.1.1.1 or Google's direct 8.8.8.8 DoH API.
 	/// </summary>
 	/// <param name="ipAddress">The IP address to resolve.</param>
-	private static string ResolveIpAddress(string ipAddress)
+	internal static string ResolveIpAddress(string ipAddress)
 	{
 		if (ResolvedAddressCache.TryGetValue(ipAddress, out string? cachedHostName))
 		{
@@ -255,6 +259,11 @@ internal static class GetFirewallLogs
 				return ipAddress;
 			}
 
+			if (ResolvedAddressCache.Count >= MaxResolvedAddresses)
+			{
+				ResolvedAddressCache.Clear();
+			}
+
 			// Alternate between Cloudflare (1.1.1.1) and Google (8.8.8.8) DoH APIs
 			long counter = Interlocked.Increment(ref _dnsRequestCounter);
 			bool useCloudflare = (counter % 2) != 0;
@@ -276,8 +285,9 @@ internal static class GetFirewallLogs
 					answers.ValueKind == JsonValueKind.Array &&
 					answers.GetArrayLength() > 0)
 				{
-					JsonElement firstAnswer = answers[0];
-					if (firstAnswer.TryGetProperty("data", out JsonElement dataElement))
+					// Delegated reverse zones return CNAME aliases before the PTR record (type 12) that has the actual name.
+					JsonElement firstAnswer = answers.EnumerateArray().FirstOrDefault(static answer => answer.GetProperty("type").GetInt32() == 12);
+					if (firstAnswer.ValueKind == JsonValueKind.Object && firstAnswer.TryGetProperty("data", out JsonElement dataElement))
 					{
 						string? hostName = dataElement.GetString();
 						if (!string.IsNullOrWhiteSpace(hostName))

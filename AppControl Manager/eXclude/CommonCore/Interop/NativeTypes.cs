@@ -2090,6 +2090,131 @@ internal struct MIB_TCP6ROW_OWNER_PID
 }
 
 [StructLayout(LayoutKind.Sequential)]
+internal struct MIB_TCP6ROW
+{
+	internal uint State;
+	internal fixed byte LocalAddr[16];
+	internal uint LocalScopeId;
+	internal uint LocalPort;
+	internal fixed byte RemoteAddr[16];
+	internal uint RemoteScopeId;
+	internal uint RemotePort;
+}
+
+/// <summary>
+/// https://learn.microsoft.com/windows/win32/api/ws2ipdef/ns-ws2ipdef-sockaddr_in6_lh
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct SOCKADDR_IN6
+{
+	internal ushort Family;
+	internal ushort Port;
+	internal uint FlowInfo;
+	internal fixed byte Address[16];
+	internal uint ScopeId;
+}
+
+/// <summary>
+/// The undocumented 56 byte structure that identifies an IPv6 TCP connection for NsiSetAllParameters.
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct NSI_TCP6_KEY
+{
+	internal SOCKADDR_IN6 Local;
+	internal SOCKADDR_IN6 Remote;
+}
+
+[StructLayout(LayoutKind.Sequential)]
+internal struct TCP_ESTATS_SYN_OPTS_ROS_V0
+{
+	internal byte ActiveOpen;
+	internal uint MssRcvd;
+	internal uint MssSent;
+}
+
+// evntrace.h: only the fields used by the real-time consumer, with the SDK's x64/ARM64 offsets.
+[StructLayout(LayoutKind.Explicit, Size = 120)]
+internal struct EVENT_TRACE_PROPERTIES
+{
+	[FieldOffset(0)] internal uint WnodeBufferSize;
+	[FieldOffset(24)] internal Guid WnodeGuid;
+	[FieldOffset(40)] internal uint WnodeClientContext;
+	[FieldOffset(44)] internal uint WnodeFlags;
+	[FieldOffset(48)] internal uint BufferSize;
+	[FieldOffset(56)] internal uint MaximumBuffers;
+	[FieldOffset(64)] internal uint LogFileMode;
+	[FieldOffset(68)] internal uint FlushTimer;
+	[FieldOffset(88)] internal uint EventsLost;
+	[FieldOffset(100)] internal uint RealTimeBuffersLost;
+	[FieldOffset(116)] internal uint LoggerNameOffset;
+}
+
+// OpenTraceW writes the full x64/ARM64 structure, including the unused CurrentEvent and LogfileHeader.
+[StructLayout(LayoutKind.Explicit, Size = 448)]
+internal struct EVENT_TRACE_LOGFILEW
+{
+	[FieldOffset(8)] internal char* LoggerName;
+	[FieldOffset(28)] internal uint ProcessTraceMode;
+	[FieldOffset(424)] internal delegate* unmanaged[Stdcall]<EVENT_RECORD*, void> EventRecordCallback;
+	[FieldOffset(440)] internal nint Context;
+}
+
+// evntcons.h: the first 80 bytes are EVENT_HEADER, including EVENT_DESCRIPTOR at offset 40.
+[StructLayout(LayoutKind.Explicit, Size = 112)]
+internal struct EVENT_RECORD
+{
+	[FieldOffset(4)] internal ushort Flags;
+	[FieldOffset(12)] internal uint ProcessId;
+	[FieldOffset(16)] internal long TimeStamp;
+	[FieldOffset(24)] internal Guid ProviderId;
+	[FieldOffset(40)] internal ushort Id;
+	[FieldOffset(42)] internal byte Version;
+	[FieldOffset(84)] internal ushort ExtendedDataCount;
+	[FieldOffset(86)] internal ushort UserDataLength;
+	[FieldOffset(88)] internal EVENT_HEADER_EXTENDED_DATA_ITEM* ExtendedData;
+	[FieldOffset(96)] internal void* UserData;
+	[FieldOffset(104)] internal nint UserContext;
+}
+
+/// <summary>
+/// https://learn.microsoft.com/windows/win32/api/evntcons/ns-evntcons-event_header_extended_data_item
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct EVENT_HEADER_EXTENDED_DATA_ITEM
+{
+	internal ushort Reserved1;
+	internal ushort ExtType;
+	internal ushort Linkage;
+	internal ushort DataSize;
+	internal ulong DataPtr;
+}
+
+/// <summary>
+/// https://learn.microsoft.com/windows/win32/api/evntprov/ns-evntprov-event_filter_descriptor
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct EVENT_FILTER_DESCRIPTOR
+{
+	internal ulong Ptr;
+	internal uint Size;
+	internal uint Type;
+}
+
+/// <summary>
+/// https://learn.microsoft.com/windows/win32/api/evntrace/ns-evntrace-enable_trace_parameters
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct ENABLE_TRACE_PARAMETERS
+{
+	internal uint Version;
+	internal uint EnableProperty;
+	internal uint ControlFlags;
+	internal Guid SourceId;
+	internal EVENT_FILTER_DESCRIPTOR* EnableFilterDesc;
+	internal uint FilterDescCount;
+}
+
+[StructLayout(LayoutKind.Sequential)]
 internal struct MIB_UDP6ROW_OWNER_PID
 {
 	internal fixed byte localAddr[16];

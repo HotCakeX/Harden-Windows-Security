@@ -372,6 +372,9 @@
         <Content Include="Resources\CountryIPsData\CountriesData.json">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </Content>
+        <Content Include="Resources\CountryIPsData\MapPoints.csv">
+            <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+        </Content>
         <Content Include="Resources\DeviceGuard.json">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </Content>

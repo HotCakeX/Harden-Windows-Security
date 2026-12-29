@@ -2673,15 +2673,15 @@ internal sealed partial class HomeVM : ViewModelBase, IDisposable
 		await LoadPublicIpAsync(forceRefresh: IsPublicIpTileRevealed);
 	}
 
-	private static async Task<string> TryResolvePublicIpAsync()
+	internal static async Task<string> TryResolvePublicIpAsync(CancellationToken token = default)
 	{
-		string? cloudflareIp = await TryGetCloudflarePublicIpAsync().ConfigureAwait(false);
+		string? cloudflareIp = await TryGetCloudflarePublicIpAsync(token).ConfigureAwait(false);
 		if (!string.IsNullOrWhiteSpace(cloudflareIp))
 		{
 			return cloudflareIp;
 		}
 
-		string? awsIp = await TryGetAwsPublicIpAsync().ConfigureAwait(false);
+		string? awsIp = await TryGetAwsPublicIpAsync(token).ConfigureAwait(false);
 		if (!string.IsNullOrWhiteSpace(awsIp))
 		{
 			return awsIp;
@@ -2690,11 +2690,12 @@ internal sealed partial class HomeVM : ViewModelBase, IDisposable
 		return "Unavailable";
 	}
 
-	private static async Task<string?> TryGetCloudflarePublicIpAsync()
+	private static async Task<string?> TryGetCloudflarePublicIpAsync(CancellationToken token)
 	{
 		try
 		{
-			using CancellationTokenSource cancellationTokenSource = new(TimeSpan.FromSeconds(10));
+			using CancellationTokenSource cancellationTokenSource = CancellationTokenSource.CreateLinkedTokenSource(token);
+			cancellationTokenSource.CancelAfter(TimeSpan.FromSeconds(10));
 			using HttpResponseMessage response = await SecHttpClient.Instance.GetAsync(CloudflareTraceUri, cancellationTokenSource.Token).ConfigureAwait(false);
 			_ = response.EnsureSuccessStatusCode();
 
@@ -2743,11 +2744,12 @@ internal sealed partial class HomeVM : ViewModelBase, IDisposable
 		return null;
 	}
 
-	private static async Task<string?> TryGetAwsPublicIpAsync()
+	private static async Task<string?> TryGetAwsPublicIpAsync(CancellationToken token)
 	{
 		try
 		{
-			using CancellationTokenSource cancellationTokenSource = new(TimeSpan.FromSeconds(10));
+			using CancellationTokenSource cancellationTokenSource = CancellationTokenSource.CreateLinkedTokenSource(token);
+			cancellationTokenSource.CancelAfter(TimeSpan.FromSeconds(10));
 			using HttpResponseMessage response = await SecHttpClient.Instance.GetAsync(AwsCheckIpUri, cancellationTokenSource.Token).ConfigureAwait(false);
 			_ = response.EnsureSuccessStatusCode();
 

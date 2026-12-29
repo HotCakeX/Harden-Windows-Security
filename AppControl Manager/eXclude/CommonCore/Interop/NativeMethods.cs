@@ -4854,4 +4854,70 @@ internal static unsafe partial class NativeMethods
 	[return: MarshalAs(UnmanagedType.Bool)]
 	internal static partial bool RevertToSelf();
 
+
+	[LibraryImport("iphlpapi.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint GetPerTcpConnectionEStats(MIB_TCPROW_OWNER_PID* row, int type, void* rw, uint rwVersion, uint rwSize,
+		TCP_ESTATS_SYN_OPTS_ROS_V0* ros, uint rosVersion, uint rosSize, void* rod, uint rodVersion, uint rodSize);
+
+
+	[LibraryImport("iphlpapi.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint GetPerTcp6ConnectionEStats(MIB_TCP6ROW* row, int type, void* rw, uint rwVersion, uint rwSize,
+		TCP_ESTATS_SYN_OPTS_ROS_V0* ros, uint rosVersion, uint rosSize, void* rod, uint rodVersion, uint rodSize);
+
+
+	/// <summary>
+	/// Closes an IPv4 TCP connection. The row begins with the same fields as MIB_TCPROW.
+	/// https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-settcpentry
+	/// </summary>
+	[LibraryImport("iphlpapi.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint SetTcpEntry(MIB_TCPROW_OWNER_PID* row);
+
+
+	/// <summary>
+	/// The undocumented function that SetTcpEntry itself calls. Unlike SetTcpEntry, it accepts IPv6 connections.
+	/// </summary>
+	[LibraryImport("nsi.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint NsiSetAllParameters(uint store, uint action, void* moduleId, uint objectId, void* key, uint keySize, void* readWrite, uint readWriteSize);
+
+
+	[LibraryImport("advapi32.dll", StringMarshalling = StringMarshalling.Utf16)]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint StartTraceW(out ulong handle, string name, EVENT_TRACE_PROPERTIES* properties);
+
+
+	[LibraryImport("advapi32.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint EnableTraceEx2(ulong handle, in Guid provider, uint controlCode, byte level, ulong matchAnyKeyword,
+		ulong matchAllKeyword, uint timeout, void* parameters);
+
+
+	[LibraryImport("advapi32.dll", SetLastError = true)]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial ulong OpenTraceW(EVENT_TRACE_LOGFILEW* logFile);
+
+
+	[LibraryImport("advapi32.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint ProcessTrace(ulong* handles, uint count, void* startTime, void* endTime);
+
+
+	[LibraryImport("advapi32.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint CloseTrace(ulong handle);
+
+
+	[LibraryImport("advapi32.dll", StringMarshalling = StringMarshalling.Utf16)]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint ControlTraceW(ulong handle, string? name, EVENT_TRACE_PROPERTIES* properties, uint controlCode);
+
+
+	[LibraryImport("kernel32.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	[return: MarshalAs(UnmanagedType.Bool)]
+	internal static partial bool GetProcessTimes(nint process, out long creationTime, out long exitTime, out long kernelTime, out long userTime);
+
 }

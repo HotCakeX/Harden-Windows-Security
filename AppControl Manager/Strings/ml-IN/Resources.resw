@@ -7791,4 +7791,31 @@
   <data name="NoAppManifestsSelectedWarning" xml:space="preserve">
     <value>ആപ്പ് മാനിഫെസ്റ്റുകളൊന്നും തിരഞ്ഞെടുത്തിട്ടില്ല.</value>
   </data>
+  <data name="AppInstallationSettingsCard.Header" xml:space="preserve">
+    <value>ആപ്പ് ഇൻസ്റ്റാളേഷൻ</value>
+  </data>
+  <data name="AppInstallationSettingsCard.Description" xml:space="preserve">
+    <value>ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്തിരിക്കുന്ന ഫോൾഡർ തുറക്കുക അല്ലെങ്കിൽ അതിന്റെ പ്രധാന എക്സിക്യൂട്ടബിൾ ഫയലിന്റെ പാത പകർത്തുക.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.Content" xml:space="preserve">
+    <value>ഇൻസ്റ്റാളേഷൻ സ്ഥാനം തുറക്കുക</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>ആപ്പിന്റെ ഇൻസ്റ്റാളേഷൻ ഫോൾഡർ File Explorer-ൽ തുറക്കുക.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ആപ്പിന്റെ ഇൻസ്റ്റാളേഷൻ ഫോൾഡർ File Explorer-ൽ തുറക്കുക.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.Content" xml:space="preserve">
+    <value>എക്സിക്യൂട്ടബിൾ ഫയലിന്റെ പാത പകർത്തുക</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>ആപ്പിന്റെ പ്രധാന എക്സിക്യൂട്ടബിൾ ഫയലിന്റെ പൂർണ്ണ പാത ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തുക.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ആപ്പിന്റെ പ്രധാന എക്സിക്യൂട്ടബിൾ ഫയലിന്റെ പൂർണ്ണ പാത ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തുക.</value>
+  </data>
+  <data name="CouldNotOpenAppInstallLocation" xml:space="preserve">
+    <value>File Explorer-ന് ആപ്പിന്റെ ഇൻസ്റ്റാളേഷൻ ഫോൾഡർ തുറക്കാൻ കഴിഞ്ഞില്ല: {0}</value>
+  </data>
 </root>

@@ -9950,4 +9950,31 @@ Fingerabdruck: {3}</value>
   <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
     <value>Lokale Verbindungen ausblenden</value>
   </data>
+  <data name="AppInstallationSettingsCard.Header" xml:space="preserve">
+    <value>App-Installation</value>
+  </data>
+  <data name="AppInstallationSettingsCard.Description" xml:space="preserve">
+    <value>Öffnen Sie den Ordner, in dem die App installiert ist, oder kopieren Sie den Pfad ihrer ausführbaren Hauptdatei.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.Content" xml:space="preserve">
+    <value>Installationsort öffnen</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Den Installationsordner der App im Datei-Explorer öffnen.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Den Installationsordner der App im Datei-Explorer öffnen.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.Content" xml:space="preserve">
+    <value>Pfad der ausführbaren Datei kopieren</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Den vollständigen Pfad der ausführbaren Hauptdatei der App in die Zwischenablage kopieren.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Den vollständigen Pfad der ausführbaren Hauptdatei der App in die Zwischenablage kopieren.</value>
+  </data>
+  <data name="CouldNotOpenAppInstallLocation" xml:space="preserve">
+    <value>Der Datei-Explorer konnte den Installationsordner der App nicht öffnen: {0}</value>
+  </data>
 </root>

@@ -7,3 +7,5 @@
 * Improved the Installed Apps Management page, it now displays more types of apps, especially those that might not be properly installed.
 
 * The Secure Vault page now displays the exact date and time each token (2FA or TOTP) was added to your vault.
+
+* The About section in the Settings page now has a new area that lets you quickly open the installation folder of the app and copy its main executable's path to clipboard.

@@ -7791,4 +7791,31 @@
   <data name="NoAppManifestsSelectedWarning" xml:space="preserve">
     <value>Маніфести програм не вибрано.</value>
   </data>
+  <data name="AppInstallationSettingsCard.Header" xml:space="preserve">
+    <value>Інсталяція програми</value>
+  </data>
+  <data name="AppInstallationSettingsCard.Description" xml:space="preserve">
+    <value>Відкрийте папку, у якій інстальовано програму, або скопіюйте шлях до її основного виконуваного файлу.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.Content" xml:space="preserve">
+    <value>Відкрити розташування інсталяції</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Відкрити папку інсталяції програми у Файловому провіднику.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Відкрити папку інсталяції програми у Файловому провіднику.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.Content" xml:space="preserve">
+    <value>Копіювати шлях до виконуваного файлу</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Скопіювати повний шлях до основного виконуваного файлу програми в буфер обміну.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Скопіювати повний шлях до основного виконуваного файлу програми в буфер обміну.</value>
+  </data>
+  <data name="CouldNotOpenAppInstallLocation" xml:space="preserve">
+    <value>Файловому провіднику не вдалося відкрити папку інсталяції програми: {0}</value>
+  </data>
 </root>

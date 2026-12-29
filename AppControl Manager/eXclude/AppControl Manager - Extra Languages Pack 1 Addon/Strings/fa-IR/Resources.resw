@@ -7791,4 +7791,31 @@
   <data name="NoAppManifestsSelectedWarning" xml:space="preserve">
     <value>هیچ App Manifest انتخاب نشده است.</value>
   </data>
+  <data name="AppInstallationSettingsCard.Header" xml:space="preserve">
+    <value>نصب برنامه</value>
+  </data>
+  <data name="AppInstallationSettingsCard.Description" xml:space="preserve">
+    <value>پوشه‌ای را که برنامه در آن نصب شده است باز کنید یا مسیر فایل اجرایی اصلی آن را کپی کنید.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.Content" xml:space="preserve">
+    <value>باز کردن محل نصب</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>پوشه نصب برنامه را در File Explorer باز کنید.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>پوشه نصب برنامه را در File Explorer باز کنید.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.Content" xml:space="preserve">
+    <value>کپی مسیر فایل اجرایی</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>مسیر کامل فایل اجرایی اصلی برنامه را در کلیپ‌بورد کپی کنید.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>مسیر کامل فایل اجرایی اصلی برنامه را در کلیپ‌بورد کپی کنید.</value>
+  </data>
+  <data name="CouldNotOpenAppInstallLocation" xml:space="preserve">
+    <value>File Explorer نتوانست پوشه نصب برنامه را باز کند: {0}</value>
+  </data>
 </root>

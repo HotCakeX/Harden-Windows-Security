@@ -9950,4 +9950,31 @@ Thumbprint: {3}</value>
   <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
     <value>Nascondi connessioni locali</value>
   </data>
+  <data name="AppInstallationSettingsCard.Header" xml:space="preserve">
+    <value>Installazione dell'app</value>
+  </data>
+  <data name="AppInstallationSettingsCard.Description" xml:space="preserve">
+    <value>Apri la cartella in cui è installata l'app o copia il percorso del suo eseguibile principale.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.Content" xml:space="preserve">
+    <value>Apri percorso di installazione</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Apri la cartella di installazione dell'app in Esplora file.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Apri la cartella di installazione dell'app in Esplora file.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.Content" xml:space="preserve">
+    <value>Copia percorso eseguibile</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Copia negli Appunti il percorso completo dell'eseguibile principale dell'app.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Copia negli Appunti il percorso completo dell'eseguibile principale dell'app.</value>
+  </data>
+  <data name="CouldNotOpenAppInstallLocation" xml:space="preserve">
+    <value>Esplora file non è riuscito ad aprire la cartella di installazione dell'app: {0}</value>
+  </data>
 </root>

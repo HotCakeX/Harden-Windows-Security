@@ -9950,4 +9950,31 @@ Odcisk Palca: {3}</value>
   <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
     <value>Ukryj połączenia lokalne</value>
   </data>
+  <data name="AppInstallationSettingsCard.Header" xml:space="preserve">
+    <value>Instalacja aplikacji</value>
+  </data>
+  <data name="AppInstallationSettingsCard.Description" xml:space="preserve">
+    <value>Otwórz folder, w którym zainstalowano aplikację, lub skopiuj ścieżkę jej głównego pliku wykonywalnego.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.Content" xml:space="preserve">
+    <value>Otwórz lokalizację instalacji</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Otwórz folder instalacyjny aplikacji w Eksploratorze plików.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Otwórz folder instalacyjny aplikacji w Eksploratorze plików.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.Content" xml:space="preserve">
+    <value>Kopiuj ścieżkę pliku wykonywalnego</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Skopiuj do schowka pełną ścieżkę głównego pliku wykonywalnego aplikacji.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Skopiuj do schowka pełną ścieżkę głównego pliku wykonywalnego aplikacji.</value>
+  </data>
+  <data name="CouldNotOpenAppInstallLocation" xml:space="preserve">
+    <value>Eksplorator plików nie mógł otworzyć folderu instalacyjnego aplikacji: {0}</value>
+  </data>
 </root>

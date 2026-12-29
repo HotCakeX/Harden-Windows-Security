@@ -7791,4 +7791,31 @@
   <data name="NoAppManifestsSelectedWarning" xml:space="preserve">
     <value>アプリ マニフェストが選択されていません。</value>
   </data>
+  <data name="AppInstallationSettingsCard.Header" xml:space="preserve">
+    <value>アプリのインストール</value>
+  </data>
+  <data name="AppInstallationSettingsCard.Description" xml:space="preserve">
+    <value>アプリがインストールされているフォルダーを開くか、メインの実行可能ファイルのパスをコピーします。</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.Content" xml:space="preserve">
+    <value>インストール場所を開く</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>アプリのインストール フォルダーをエクスプローラーで開きます。</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>アプリのインストール フォルダーをエクスプローラーで開きます。</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.Content" xml:space="preserve">
+    <value>実行可能ファイルのパスをコピー</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>アプリのメインの実行可能ファイルの完全なパスをクリップボードにコピーします。</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>アプリのメインの実行可能ファイルの完全なパスをクリップボードにコピーします。</value>
+  </data>
+  <data name="CouldNotOpenAppInstallLocation" xml:space="preserve">
+    <value>エクスプローラーでアプリのインストール フォルダーを開けませんでした: {0}</value>
+  </data>
 </root>

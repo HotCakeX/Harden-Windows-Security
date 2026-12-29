@@ -9950,4 +9950,31 @@ Empreinte : {3}</value>
   <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
     <value>Masquer les connexions locales</value>
   </data>
+  <data name="AppInstallationSettingsCard.Header" xml:space="preserve">
+    <value>Installation de l’application</value>
+  </data>
+  <data name="AppInstallationSettingsCard.Description" xml:space="preserve">
+    <value>Ouvrez le dossier dans lequel l’application est installée ou copiez le chemin de son exécutable principal.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.Content" xml:space="preserve">
+    <value>Ouvrir l’emplacement d’installation</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Ouvrir le dossier d’installation de l’application dans l’Explorateur de fichiers.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ouvrir le dossier d’installation de l’application dans l’Explorateur de fichiers.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.Content" xml:space="preserve">
+    <value>Copier le chemin de l’exécutable</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Copier le chemin complet de l’exécutable principal de l’application dans le Presse-papiers.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Copier le chemin complet de l’exécutable principal de l’application dans le Presse-papiers.</value>
+  </data>
+  <data name="CouldNotOpenAppInstallLocation" xml:space="preserve">
+    <value>L’Explorateur de fichiers n’a pas pu ouvrir le dossier d’installation de l’application : {0}</value>
+  </data>
 </root>

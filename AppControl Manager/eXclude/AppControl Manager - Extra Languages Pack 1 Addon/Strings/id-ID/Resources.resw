@@ -7791,4 +7791,31 @@ CATATAN: Opsi ini selalu ditegakkan jika ada kebijakan App Control UMCI yang men
   <data name="NoAppManifestsSelectedWarning" xml:space="preserve">
     <value>Tidak ada App Manifests yang dipilih.</value>
   </data>
+  <data name="AppInstallationSettingsCard.Header" xml:space="preserve">
+    <value>Instalasi aplikasi</value>
+  </data>
+  <data name="AppInstallationSettingsCard.Description" xml:space="preserve">
+    <value>Buka folder tempat aplikasi diinstal atau salin jalur file utamanya yang dapat dieksekusi.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.Content" xml:space="preserve">
+    <value>Buka lokasi instalasi</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Buka folder instalasi aplikasi di File Explorer.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Buka folder instalasi aplikasi di File Explorer.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.Content" xml:space="preserve">
+    <value>Salin jalur file yang dapat dieksekusi</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Salin jalur lengkap file utama aplikasi yang dapat dieksekusi ke clipboard.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin jalur lengkap file utama aplikasi yang dapat dieksekusi ke clipboard.</value>
+  </data>
+  <data name="CouldNotOpenAppInstallLocation" xml:space="preserve">
+    <value>File Explorer tidak dapat membuka folder instalasi aplikasi: {0}</value>
+  </data>
 </root>

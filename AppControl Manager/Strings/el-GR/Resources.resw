@@ -7791,4 +7791,31 @@
   <data name="NoAppManifestsSelectedWarning" xml:space="preserve">
     <value>Δεν επιλέχθηκαν δηλωτικά εφαρμογών.</value>
   </data>
+  <data name="AppInstallationSettingsCard.Header" xml:space="preserve">
+    <value>Εγκατάσταση εφαρμογής</value>
+  </data>
+  <data name="AppInstallationSettingsCard.Description" xml:space="preserve">
+    <value>Ανοίξτε τον φάκελο όπου είναι εγκατεστημένη η εφαρμογή ή αντιγράψτε τη διαδρομή του κύριου εκτελέσιμου αρχείου της.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.Content" xml:space="preserve">
+    <value>Άνοιγμα τοποθεσίας εγκατάστασης</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Άνοιγμα του φακέλου εγκατάστασης της εφαρμογής στην Εξερεύνηση αρχείων.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Άνοιγμα του φακέλου εγκατάστασης της εφαρμογής στην Εξερεύνηση αρχείων.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.Content" xml:space="preserve">
+    <value>Αντιγραφή διαδρομής εκτελέσιμου αρχείου</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Αντιγραφή της πλήρους διαδρομής του κύριου εκτελέσιμου αρχείου της εφαρμογής στο πρόχειρο.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή της πλήρους διαδρομής του κύριου εκτελέσιμου αρχείου της εφαρμογής στο πρόχειρο.</value>
+  </data>
+  <data name="CouldNotOpenAppInstallLocation" xml:space="preserve">
+    <value>Η Εξερεύνηση αρχείων δεν μπόρεσε να ανοίξει τον φάκελο εγκατάστασης της εφαρμογής: {0}</value>
+  </data>
 </root>

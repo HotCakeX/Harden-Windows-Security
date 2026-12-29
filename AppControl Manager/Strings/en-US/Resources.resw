@@ -7791,4 +7791,31 @@ NOTE: This option is always enforced if any App Control UMCI policy enables it. 
   <data name="NoAppManifestsSelectedWarning" xml:space="preserve">
     <value>No App Manifests selected.</value>
   </data>
+  <data name="AppInstallationSettingsCard.Header" xml:space="preserve">
+    <value>App installation</value>
+  </data>
+  <data name="AppInstallationSettingsCard.Description" xml:space="preserve">
+    <value>Open the folder where the app is installed or copy the path of its main executable.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.Content" xml:space="preserve">
+    <value>Open install location</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Open the app's installation folder in File Explorer.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Open the app's installation folder in File Explorer.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.Content" xml:space="preserve">
+    <value>Copy executable path</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Copy the full path of the app's main executable to the clipboard.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Copy the full path of the app's main executable to the clipboard.</value>
+  </data>
+  <data name="CouldNotOpenAppInstallLocation" xml:space="preserve">
+    <value>File Explorer could not open the app's installation folder: {0}</value>
+  </data>
 </root>

@@ -9950,4 +9950,31 @@
   <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
     <value>ซ่อนการเชื่อมต่อภายใน</value>
   </data>
+  <data name="AppInstallationSettingsCard.Header" xml:space="preserve">
+    <value>การติดตั้งแอป</value>
+  </data>
+  <data name="AppInstallationSettingsCard.Description" xml:space="preserve">
+    <value>เปิดโฟลเดอร์ที่ติดตั้งแอปหรือคัดลอกเส้นทางของไฟล์ปฏิบัติการหลัก</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.Content" xml:space="preserve">
+    <value>เปิดตำแหน่งการติดตั้ง</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>เปิดโฟลเดอร์การติดตั้งของแอปใน File Explorer</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>เปิดโฟลเดอร์การติดตั้งของแอปใน File Explorer</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.Content" xml:space="preserve">
+    <value>คัดลอกเส้นทางไฟล์ปฏิบัติการ</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>คัดลอกเส้นทางแบบเต็มของไฟล์ปฏิบัติการหลักของแอปไปยังคลิปบอร์ด</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกเส้นทางแบบเต็มของไฟล์ปฏิบัติการหลักของแอปไปยังคลิปบอร์ด</value>
+  </data>
+  <data name="CouldNotOpenAppInstallLocation" xml:space="preserve">
+    <value>File Explorer ไม่สามารถเปิดโฟลเดอร์การติดตั้งของแอปได้: {0}</value>
+  </data>
 </root>

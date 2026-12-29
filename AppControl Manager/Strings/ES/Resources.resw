@@ -7791,4 +7791,31 @@ NOTA: Esta opción siempre se aplica si alguna directiva UMCI de App Control la 
   <data name="NoAppManifestsSelectedWarning" xml:space="preserve">
     <value>No se seleccionaron manifiestos de aplicaciones.</value>
   </data>
+  <data name="AppInstallationSettingsCard.Header" xml:space="preserve">
+    <value>Instalación de la aplicación</value>
+  </data>
+  <data name="AppInstallationSettingsCard.Description" xml:space="preserve">
+    <value>Abre la carpeta donde está instalada la aplicación o copia la ruta de su ejecutable principal.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.Content" xml:space="preserve">
+    <value>Abrir ubicación de instalación</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Abre la carpeta de instalación de la aplicación en el Explorador de archivos.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Abre la carpeta de instalación de la aplicación en el Explorador de archivos.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.Content" xml:space="preserve">
+    <value>Copiar ruta del ejecutable</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Copia la ruta completa del ejecutable principal de la aplicación al portapapeles.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Copia la ruta completa del ejecutable principal de la aplicación al portapapeles.</value>
+  </data>
+  <data name="CouldNotOpenAppInstallLocation" xml:space="preserve">
+    <value>El Explorador de archivos no pudo abrir la carpeta de instalación de la aplicación: {0}</value>
+  </data>
 </root>

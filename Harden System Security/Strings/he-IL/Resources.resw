@@ -9950,4 +9950,31 @@
   <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
     <value>הסתר חיבורים מקומיים</value>
   </data>
+  <data name="AppInstallationSettingsCard.Header" xml:space="preserve">
+    <value>התקנת האפליקציה</value>
+  </data>
+  <data name="AppInstallationSettingsCard.Description" xml:space="preserve">
+    <value>פתח את התיקייה שבה האפליקציה מותקנת או העתק את הנתיב של קובץ ההפעלה הראשי שלה.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.Content" xml:space="preserve">
+    <value>פתח מיקום התקנה</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>פתח את תיקיית ההתקנה של האפליקציה בסייר הקבצים.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>פתח את תיקיית ההתקנה של האפליקציה בסייר הקבצים.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.Content" xml:space="preserve">
+    <value>העתק את נתיב קובץ ההפעלה</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>העתק ללוח את הנתיב המלא של קובץ ההפעלה הראשי של האפליקציה.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק ללוח את הנתיב המלא של קובץ ההפעלה הראשי של האפליקציה.</value>
+  </data>
+  <data name="CouldNotOpenAppInstallLocation" xml:space="preserve">
+    <value>סייר הקבצים לא הצליח לפתוח את תיקיית ההתקנה של האפליקציה: {0}</value>
+  </data>
 </root>

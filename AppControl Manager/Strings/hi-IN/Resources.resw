@@ -7791,4 +7791,31 @@ NOTE: यदि कोई भी App Control UMCI नीति इसे सक�
   <data name="NoAppManifestsSelectedWarning" xml:space="preserve">
     <value>कोई ऐप मैनिफ़ेस्ट चयनित नहीं है.</value>
   </data>
+  <data name="AppInstallationSettingsCard.Header" xml:space="preserve">
+    <value>ऐप इंस्टॉलेशन</value>
+  </data>
+  <data name="AppInstallationSettingsCard.Description" xml:space="preserve">
+    <value>वह फ़ोल्डर खोलें जहाँ ऐप इंस्टॉल है या उसकी मुख्य निष्पादन योग्य फ़ाइल का पथ कॉपी करें।</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.Content" xml:space="preserve">
+    <value>इंस्टॉल स्थान खोलें</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>ऐप का इंस्टॉलेशन फ़ोल्डर File Explorer में खोलें।</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ऐप का इंस्टॉलेशन फ़ोल्डर File Explorer में खोलें।</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.Content" xml:space="preserve">
+    <value>निष्पादन योग्य फ़ाइल का पथ कॉपी करें</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>ऐप की मुख्य निष्पादन योग्य फ़ाइल का पूरा पथ क्लिपबोर्ड पर कॉपी करें।</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ऐप की मुख्य निष्पादन योग्य फ़ाइल का पूरा पथ क्लिपबोर्ड पर कॉपी करें।</value>
+  </data>
+  <data name="CouldNotOpenAppInstallLocation" xml:space="preserve">
+    <value>File Explorer ऐप का इंस्टॉलेशन फ़ोल्डर नहीं खोल सका: {0}</value>
+  </data>
 </root>

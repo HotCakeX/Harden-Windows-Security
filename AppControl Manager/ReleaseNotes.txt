@@ -1,3 +1,5 @@
 * Fixed an issue in the right-to-left layout where right-clicks on the title bar would make the flyout menu appear on a different side.
 
 * Updated dependencies to the latest versions.
+
+The About section in the Settings page now has a new area that lets you quickly open the installation folder of the app and copy its main executable's path to clipboard.

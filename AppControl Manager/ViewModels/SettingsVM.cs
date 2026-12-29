@@ -961,6 +961,45 @@ internal sealed partial class SettingsVM : ViewModelBase
 
 	#endregion
 
+	#region App Installation
+
+	/// <summary>
+	/// Opens the folder where the app is installed in File Explorer.
+	/// </summary>
+	internal async void OpenAppInstallLocation()
+	{
+		try
+		{
+			string installLocation = Package.Current.EffectivePath;
+
+			if (!await Windows.System.Launcher.LaunchFolderPathAsync(installLocation))
+			{
+				MainInfoBar.WriteWarning(string.Format(Atlas.GetStr("CouldNotOpenAppInstallLocation"), installLocation));
+			}
+		}
+		catch (Exception ex)
+		{
+			MainInfoBar.WriteError(ex);
+		}
+	}
+
+	/// <summary>
+	/// Copies the full path of the app's main executable to the clipboard.
+	/// </summary>
+	internal void CopyAppExecutablePath()
+	{
+		try
+		{
+			ClipboardManagement.CopyText(Environment.ProcessPath);
+		}
+		catch (Exception ex)
+		{
+			MainInfoBar.WriteError(ex);
+		}
+	}
+
+	#endregion
+
 	internal async void OpenWindowsSettings() => await OpenFileInDefaultFileHandler("ms-settings:personalization-colors");
 
 	internal async void OpenSettingsBackupRestorePage() => await ViewModelProvider.NavigationService.Navigate(typeof(AppControlManager.Pages.SettingsBackupRestore), null);

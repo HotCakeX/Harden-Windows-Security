@@ -7791,4 +7791,31 @@
   <data name="NoAppManifestsSelectedWarning" xml:space="preserve">
     <value>لم يتم تحديد أي ملفات بيان للتطبيقات.</value>
   </data>
+  <data name="AppInstallationSettingsCard.Header" xml:space="preserve">
+    <value>تثبيت التطبيق</value>
+  </data>
+  <data name="AppInstallationSettingsCard.Description" xml:space="preserve">
+    <value>افتح المجلد المثبَّت فيه التطبيق أو انسخ مسار ملفه التنفيذي الرئيسي.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.Content" xml:space="preserve">
+    <value>فتح موقع التثبيت</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>افتح مجلد تثبيت التطبيق في مستكشف الملفات.</value>
+  </data>
+  <data name="OpenAppInstallLocationButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>افتح مجلد تثبيت التطبيق في مستكشف الملفات.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.Content" xml:space="preserve">
+    <value>نسخ مسار الملف التنفيذي</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.AutomationProperties.HelpText" xml:space="preserve">
+    <value>انسخ المسار الكامل للملف التنفيذي الرئيسي للتطبيق إلى الحافظة.</value>
+  </data>
+  <data name="CopyAppExecutablePathButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>انسخ المسار الكامل للملف التنفيذي الرئيسي للتطبيق إلى الحافظة.</value>
+  </data>
+  <data name="CouldNotOpenAppInstallLocation" xml:space="preserve">
+    <value>تعذّر على مستكشف الملفات فتح مجلد تثبيت التطبيق: {0}</value>
+  </data>
 </root>

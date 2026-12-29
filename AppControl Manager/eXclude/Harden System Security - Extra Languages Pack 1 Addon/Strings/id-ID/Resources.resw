@@ -9800,4 +9800,154 @@ Thumbprint: {3}</value>
   <data name="ItemsOfText.Text" xml:space="preserve">
     <value> dari </value>
   </data>
+  <data name="MoreOptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Opsi lainnya</value>
+  </data>
+  <data name="BlockViaFirewallMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Blokir melalui Firewall</value>
+  </data>
+  <data name="DisconnectMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Putuskan koneksi</value>
+  </data>
+  <data name="EndProcessMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Akhiri proses</value>
+  </data>
+  <data name="StartMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Mulai pemantauan</value>
+  </data>
+  <data name="StopMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Hentikan pemantauan</value>
+  </data>
+  <data name="StopMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Hentikan pemantauan dan hapus data yang terkumpul</value>
+  </data>
+  <data name="OptionsText.Text" xml:space="preserve">
+    <value>Opsi</value>
+  </data>
+  <data name="CountryDataHeader.Text" xml:space="preserve">
+    <value>Data negara</value>
+  </data>
+  <data name="OpenCountryDataButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Buka arsip data IP lokal</value>
+  </data>
+  <data name="DeleteCountryDataToolTip.Content" xml:space="preserve">
+    <value>Hapus arsip data IP lokal</value>
+  </data>
+  <data name="ResolveDomainNamesText.Text" xml:space="preserve">
+    <value>Terjemahkan ke nama domain</value>
+  </data>
+  <data name="ResolveDomainNamesDescriptionText.Text" xml:space="preserve">
+    <value>Cari alamat IP jarak jauh menggunakan DNS terenkripsi Cloudflare dan Google</value>
+  </data>
+  <data name="HideLocalConnectionsText.Text" xml:space="preserve">
+    <value>Sembunyikan koneksi lokal</value>
+  </data>
+  <data name="NetworkConnectionsTab.Header" xml:space="preserve">
+    <value>Koneksi Jaringan</value>
+  </data>
+  <data name="AllProcessesText.Text" xml:space="preserve">
+    <value>Semua proses</value>
+  </data>
+  <data name="SearchProcessesTextBox.PlaceholderText" xml:space="preserve">
+    <value>Cari proses...</value>
+  </data>
+  <data name="SearchProcessesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Cari proses</value>
+  </data>
+  <data name="SortProcessesComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Urutkan proses</value>
+  </data>
+  <data name="NewestFirstSortItem.Content" xml:space="preserve">
+    <value>Terbaru lebih dulu</value>
+  </data>
+  <data name="MostConnectionsSortItem.Content" xml:space="preserve">
+    <value>Koneksi terbanyak</value>
+  </data>
+  <data name="MostDataSortItem.Content" xml:space="preserve">
+    <value>Data terbanyak</value>
+  </data>
+  <data name="LargestFirstSortItem.Content" xml:space="preserve">
+    <value>Terbesar lebih dulu</value>
+  </data>
+  <data name="ZoomInButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Perbesar</value>
+  </data>
+  <data name="ZoomOutButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Perkecil</value>
+  </data>
+  <data name="WebRequestsToggleButton.Content" xml:space="preserve">
+    <value>Permintaan web</value>
+  </data>
+  <data name="WebRequestsToggleButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Tangkap alamat web yang diminta oleh program</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.PlaceholderText" xml:space="preserve">
+    <value>Cari alamat...</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Cari alamat web</value>
+  </data>
+  <data name="SortWebRequestsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Urutkan permintaan web</value>
+  </data>
+  <data name="SortConnectionsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Urutkan koneksi</value>
+  </data>
+  <data name="CopyAddressButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Salin alamat</value>
+  </data>
+  <data name="OpenWebAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Buka di browser bawaan</value>
+  </data>
+  <data name="MethodText.Text" xml:space="preserve">
+    <value>Metode</value>
+  </data>
+  <data name="FirstSeenText.Text" xml:space="preserve">
+    <value>Pertama kali terlihat</value>
+  </data>
+  <data name="RequestsText.Text" xml:space="preserve">
+    <value>Permintaan</value>
+  </data>
+  <data name="CountryText.Text" xml:space="preserve">
+    <value>Negara</value>
+  </data>
+  <data name="ProtocolText.Text" xml:space="preserve">
+    <value>Protokol</value>
+  </data>
+  <data name="LocalEndpointText.Text" xml:space="preserve">
+    <value>Alamat lokal</value>
+  </data>
+  <data name="RemoteEndpointText.Text" xml:space="preserve">
+    <value>Alamat jarak jauh</value>
+  </data>
+  <data name="SentText.Text" xml:space="preserve">
+    <value>Dikirim</value>
+  </data>
+  <data name="ReceivedText.Text" xml:space="preserve">
+    <value>Diterima</value>
+  </data>
+  <data name="MapDetailsGridSplitter.AutomationProperties.Name" xml:space="preserve">
+    <value>Ubah ukuran peta dan detail</value>
+  </data>
+  <data name="MoreOptionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Opsi lainnya</value>
+  </data>
+  <data name="StartMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Mulai pemantauan</value>
+  </data>
+  <data name="CopyAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Salin alamat</value>
+  </data>
+  <data name="OptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Opsi</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>Terjemahkan ke nama domain</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Cari alamat IP jarak jauh menggunakan DNS terenkripsi Cloudflare dan Google</value>
+  </data>
+  <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>Sembunyikan koneksi lokal</value>
+  </data>
 </root>

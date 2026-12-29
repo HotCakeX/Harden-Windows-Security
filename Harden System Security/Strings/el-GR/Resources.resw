@@ -9800,4 +9800,154 @@
   <data name="ItemsOfText.Text" xml:space="preserve">
     <value> από </value>
   </data>
+  <data name="MoreOptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Περισσότερες επιλογές</value>
+  </data>
+  <data name="BlockViaFirewallMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Αποκλεισμός μέσω του τείχους προστασίας</value>
+  </data>
+  <data name="DisconnectMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Αποσύνδεση</value>
+  </data>
+  <data name="EndProcessMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Τερματισμός διεργασίας</value>
+  </data>
+  <data name="StartMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Έναρξη παρακολούθησης</value>
+  </data>
+  <data name="StopMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Διακοπή παρακολούθησης</value>
+  </data>
+  <data name="StopMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Διακοπή παρακολούθησης και εκκαθάριση των δεδομένων που συλλέχθηκαν</value>
+  </data>
+  <data name="OptionsText.Text" xml:space="preserve">
+    <value>Επιλογές</value>
+  </data>
+  <data name="CountryDataHeader.Text" xml:space="preserve">
+    <value>Δεδομένα χωρών</value>
+  </data>
+  <data name="OpenCountryDataButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Άνοιγμα του τοπικού αρχείου δεδομένων IP</value>
+  </data>
+  <data name="DeleteCountryDataToolTip.Content" xml:space="preserve">
+    <value>Διαγραφή του τοπικού αρχείου δεδομένων IP</value>
+  </data>
+  <data name="ResolveDomainNamesText.Text" xml:space="preserve">
+    <value>Επίλυση ονομάτων τομέα</value>
+  </data>
+  <data name="ResolveDomainNamesDescriptionText.Text" xml:space="preserve">
+    <value>Αναζήτηση απομακρυσμένων διευθύνσεων IP μέσω του κρυπτογραφημένου DNS της Cloudflare και της Google</value>
+  </data>
+  <data name="HideLocalConnectionsText.Text" xml:space="preserve">
+    <value>Απόκρυψη τοπικών συνδέσεων</value>
+  </data>
+  <data name="NetworkConnectionsTab.Header" xml:space="preserve">
+    <value>Συνδέσεις δικτύου</value>
+  </data>
+  <data name="AllProcessesText.Text" xml:space="preserve">
+    <value>Όλες οι διεργασίες</value>
+  </data>
+  <data name="SearchProcessesTextBox.PlaceholderText" xml:space="preserve">
+    <value>Αναζήτηση διεργασιών...</value>
+  </data>
+  <data name="SearchProcessesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Αναζήτηση διεργασιών</value>
+  </data>
+  <data name="SortProcessesComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Ταξινόμηση διεργασιών</value>
+  </data>
+  <data name="NewestFirstSortItem.Content" xml:space="preserve">
+    <value>Πρώτα τα νεότερα</value>
+  </data>
+  <data name="MostConnectionsSortItem.Content" xml:space="preserve">
+    <value>Με τις περισσότερες συνδέσεις</value>
+  </data>
+  <data name="MostDataSortItem.Content" xml:space="preserve">
+    <value>Με τα περισσότερα δεδομένα</value>
+  </data>
+  <data name="LargestFirstSortItem.Content" xml:space="preserve">
+    <value>Πρώτα τα μεγαλύτερα</value>
+  </data>
+  <data name="ZoomInButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Μεγέθυνση</value>
+  </data>
+  <data name="ZoomOutButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Σμίκρυνση</value>
+  </data>
+  <data name="WebRequestsToggleButton.Content" xml:space="preserve">
+    <value>Αιτήματα ιστού</value>
+  </data>
+  <data name="WebRequestsToggleButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Καταγραφή των διευθύνσεων ιστού που ζητούν τα προγράμματα</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.PlaceholderText" xml:space="preserve">
+    <value>Αναζήτηση διευθύνσεων...</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Αναζήτηση διευθύνσεων ιστού</value>
+  </data>
+  <data name="SortWebRequestsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Ταξινόμηση αιτημάτων ιστού</value>
+  </data>
+  <data name="SortConnectionsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Ταξινόμηση συνδέσεων</value>
+  </data>
+  <data name="CopyAddressButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Αντιγραφή διεύθυνσης</value>
+  </data>
+  <data name="OpenWebAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Άνοιγμα στο προεπιλεγμένο πρόγραμμα περιήγησης</value>
+  </data>
+  <data name="MethodText.Text" xml:space="preserve">
+    <value>Μέθοδος</value>
+  </data>
+  <data name="FirstSeenText.Text" xml:space="preserve">
+    <value>Πρώτη εμφάνιση</value>
+  </data>
+  <data name="RequestsText.Text" xml:space="preserve">
+    <value>Αιτήματα</value>
+  </data>
+  <data name="CountryText.Text" xml:space="preserve">
+    <value>Χώρα</value>
+  </data>
+  <data name="ProtocolText.Text" xml:space="preserve">
+    <value>Πρωτόκολλο</value>
+  </data>
+  <data name="LocalEndpointText.Text" xml:space="preserve">
+    <value>Τοπική διεύθυνση</value>
+  </data>
+  <data name="RemoteEndpointText.Text" xml:space="preserve">
+    <value>Απομακρυσμένη διεύθυνση</value>
+  </data>
+  <data name="SentText.Text" xml:space="preserve">
+    <value>Απεσταλμένα</value>
+  </data>
+  <data name="ReceivedText.Text" xml:space="preserve">
+    <value>Ληφθέντα</value>
+  </data>
+  <data name="MapDetailsGridSplitter.AutomationProperties.Name" xml:space="preserve">
+    <value>Αλλαγή μεγέθους του χάρτη και των λεπτομερειών</value>
+  </data>
+  <data name="MoreOptionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Περισσότερες επιλογές</value>
+  </data>
+  <data name="StartMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Έναρξη παρακολούθησης</value>
+  </data>
+  <data name="CopyAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Αντιγραφή διεύθυνσης</value>
+  </data>
+  <data name="OptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Επιλογές</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>Επίλυση ονομάτων τομέα</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Αναζήτηση απομακρυσμένων διευθύνσεων IP μέσω του κρυπτογραφημένου DNS της Cloudflare και της Google</value>
+  </data>
+  <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>Απόκρυψη τοπικών συνδέσεων</value>
+  </data>
 </root>

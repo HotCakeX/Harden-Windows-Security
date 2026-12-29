@@ -652,7 +652,7 @@ internal sealed partial class WindowsNetworkingVM : MUnitListViewModelBase
 					process.Add(activity, local);
 					continue;
 				}
-				row = new(key, process, local, ++_sequence);
+				row = new(key, process, local, sample.LocalAddresses.GetValueOrDefault(key.Local.Address), ++_sequence);
 				row.Locate(_countries);
 				_connections.Add(key, row);
 				process.Rows.Add(row);
@@ -774,8 +774,7 @@ internal sealed partial class WindowsNetworkingVM : MUnitListViewModelBase
 		CancellationToken session = CancellationToken.None;
 		try
 		{
-			using CancellationTokenSource timeout = new(TimeSpan.FromMinutes(3));
-			IPCountryLookup countries = await IPCountryLookup.DownloadAsync(CountryDataPath, timeout.Token);
+			IPCountryLookup countries = await IPCountryLookup.DownloadAsync(CountryDataPath, CancellationToken.None);
 			// This can be a newer session than the one that started the download, or none at all.
 			if (_session is not null)
 			{
@@ -918,7 +917,7 @@ internal sealed partial class WindowsNetworkingVM : MUnitListViewModelBase
 		internal TcpState State;
 	}
 
-	internal readonly record struct NetworkSample(Dictionary<NetworkFlow, FlowActivity> Flows, Dictionary<uint, NetworkSampler.ProcessIdentity> Owners, HashSet<IPNetwork> LocalNetworks, List<WebActivity> WebActivities);
+	internal readonly record struct NetworkSample(Dictionary<NetworkFlow, FlowActivity> Flows, Dictionary<uint, NetworkSampler.ProcessIdentity> Owners, HashSet<IPNetwork> LocalNetworks, Dictionary<UInt128, string> LocalAddresses, List<WebActivity> WebActivities);
 
 	/// <summary>
 	/// A request that started, a response (with a status), or both. The method is empty when the source does not report it.
@@ -934,7 +933,8 @@ internal sealed partial class WindowsNetworkingVM : MUnitListViewModelBase
 		private readonly char[] _path = new char[32768];
 		private Dictionary<NetworkFlow, bool?> _directions = [];
 		private Dictionary<uint, ProcessIdentity> _owners = [];
-		private HashSet<UInt128> _localAddresses = [];
+		// The addresses of this PC with the names of the network adapters they belong to.
+		private Dictionary<UInt128, string> _localAddresses = [];
 		private HashSet<IPNetwork> _localNetworks = [];
 		private volatile bool _addressesChanged = true;
 
@@ -951,7 +951,7 @@ internal sealed partial class WindowsNetworkingVM : MUnitListViewModelBase
 		{
 			_addressesChanged = false;
 			HashSet<IPNetwork> networks = [];
-			HashSet<UInt128> addresses = [];
+			Dictionary<UInt128, string> addresses = [];
 			try
 			{
 				foreach (NetworkInterface adapter in NetworkInterface.GetAllNetworkInterfaces())
@@ -960,7 +960,9 @@ internal sealed partial class WindowsNetworkingVM : MUnitListViewModelBase
 						continue;
 					foreach (UnicastIPAddressInformation address in adapter.GetIPProperties().UnicastAddresses)
 					{
-						_ = addresses.Add(NetworkEndpoint.ToNumber(address.Address));
+						// Adapters rarely share an address. The address alone cannot tell them apart, so list all of them.
+						UInt128 number = NetworkEndpoint.ToNumber(address.Address);
+						addresses[number] = addresses.TryGetValue(number, out string? other) ? $"{other}, {adapter.Name}" : adapter.Name;
 						if (address.PrefixLength > 0)
 							_ = networks.Add(new IPNetwork(address.Address, address.PrefixLength));
 					}
@@ -982,7 +984,7 @@ internal sealed partial class WindowsNetworkingVM : MUnitListViewModelBase
 			Dictionary<NetworkFlow, FlowActivity> flows = new(events.Count);
 			foreach ((NetworkFlow flow, FlowActivity activity) in events)
 			{
-				NetworkFlow key = !_localAddresses.Contains(flow.Local.Address) && _localAddresses.Contains(flow.Remote.Address)
+				NetworkFlow key = !_localAddresses.ContainsKey(flow.Local.Address) && _localAddresses.ContainsKey(flow.Remote.Address)
 					? flow with { Local = flow.Remote, Remote = flow.Local }
 					: flow;
 				ref FlowActivity total = ref CollectionsMarshal.GetValueRefOrAddDefault(flows, key, out _);
@@ -1021,7 +1023,7 @@ internal sealed partial class WindowsNetworkingVM : MUnitListViewModelBase
 					owners.Add(pid, previous with { SamplesSinceExit = previous.SamplesSinceExit + 1 });
 			}
 			_owners = owners;
-			return new(sample, owners, _localNetworks, webActivities);
+			return new(sample, owners, _localNetworks, _localAddresses, webActivities);
 
 			void AddOwner(uint pid)
 			{
@@ -1944,6 +1946,7 @@ internal sealed partial class WindowsNetworkingVM : MUnitListViewModelBase
 		internal static async Task<IPCountryLookup> DownloadAsync(string path, CancellationToken token)
 		{
 			string temporary = $"{path}.{Guid.NewGuid():N}.tmp";
+			byte[] buffer = GC.AllocateUninitializedArray<byte>(81920);
 			try
 			{
 				await using (ZipArchive archive = await ZipFile.OpenAsync(temporary, ZipArchiveMode.Create, token).ConfigureAwait(false))
@@ -1952,11 +1955,7 @@ internal sealed partial class WindowsNetworkingVM : MUnitListViewModelBase
 					{
 						string name = registry.Equals("arin", StringComparison.OrdinalIgnoreCase) ? "arin-extended" : registry;
 						Uri url = new(Source, $"delegated-{name}-latest.txt");
-						using HttpResponseMessage response = await SecHttpClient.Instance.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
-						_ = response.EnsureSuccessStatusCode();
-						await response.Content.LoadIntoBufferAsync(MaximumBytes, token).ConfigureAwait(false);
-						await using Stream output = await archive.CreateEntry(registry, CompressionLevel.Fastest).OpenAsync(token).ConfigureAwait(false);
-						await response.Content.CopyToAsync(output, token).ConfigureAwait(false);
+						await DownloadRegistryAsync(url, archive.CreateEntry(registry, CompressionLevel.Fastest), buffer, token).ConfigureAwait(false);
 					}
 				}
 				IPCountryLookup result = Load(temporary, token);
@@ -1974,6 +1973,55 @@ internal sealed partial class WindowsNetworkingVM : MUnitListViewModelBase
 			finally
 			{
 				File.Delete(temporary);
+			}
+		}
+
+		private static async Task DownloadRegistryAsync(Uri url, ZipArchiveEntry entry, byte[] buffer, CancellationToken token)
+		{
+			using HttpRequestMessage request = new(HttpMethod.Get, url);
+			// Requests created manually do not inherit the version settings of the client.
+			request.Version = SecHttpClient.Instance.DefaultRequestVersion;
+			request.VersionPolicy = SecHttpClient.Instance.DefaultVersionPolicy;
+			// Compression makes these text files several times smaller to download.
+			request.Headers.AcceptEncoding.Add(new("gzip"));
+			using HttpResponseMessage response = await SecHttpClient.Instance.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
+			_ = response.EnsureSuccessStatusCode();
+			await using Stream body = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
+			await using Stream output = await entry.OpenAsync(token).ConfigureAwait(false);
+			// The server is free to ignore the requested compression.
+			if (string.Equals(string.Join(',', response.Content.Headers.ContentEncoding), "gzip", StringComparison.OrdinalIgnoreCase))
+			{
+				await using GZipStream decompressed = new(body, CompressionMode.Decompress);
+				await CopyRegistryAsync(decompressed, output, buffer, token).ConfigureAwait(false);
+			}
+			else
+			{
+				await CopyRegistryAsync(body, output, buffer, token).ConfigureAwait(false);
+			}
+		}
+
+		private static async Task CopyRegistryAsync(Stream source, Stream output, byte[] buffer, CancellationToken token)
+		{
+			using CancellationTokenSource readTimeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+			int totalBytes = 0;
+			while (true)
+			{
+				int bytesRead;
+				try
+				{
+					bytesRead = await DownloadManagerVM.ReadDownloadAsync(source, buffer, readTimeout).ConfigureAwait(false);
+				}
+				catch (OperationCanceledException ex) when (!token.IsCancellationRequested)
+				{
+					throw new IOException("The server stopped sending data. Check your internet connection and try again.", ex);
+				}
+				if (bytesRead == 0)
+					return;
+				// Counts the decompressed bytes, so a small compressed response cannot expand past the limit.
+				totalBytes += bytesRead;
+				if (totalBytes > MaximumBytes)
+					throw new InvalidDataException();
+				await output.WriteAsync(buffer.AsMemory(0, bytesRead), token).ConfigureAwait(false);
 			}
 		}
 
@@ -2261,7 +2309,7 @@ internal sealed partial class NetworkProcess(string path, bool hideLocal) : View
 	}
 }
 
-internal sealed partial class NetworkConnection(NetworkFlow flow, NetworkProcess owner, bool isLocal, long sequence) : NetworkTraffic
+internal sealed partial class NetworkConnection(NetworkFlow flow, NetworkProcess owner, bool isLocal, string? adapterName, long sequence) : NetworkTraffic
 {
 	private static readonly IPNetwork IPv4Multicast = IPNetwork.Parse("224.0.0.0/4");
 	private readonly IPEndPoint _remote = flow.Remote.ToEndPoint();
@@ -2275,7 +2323,9 @@ internal sealed partial class NetworkConnection(NetworkFlow flow, NetworkProcess
 
 	// Tells this process apart from a later one with the same PID, or 0 if Windows did not expose it.
 	internal long ProcessCreated { get; set; }
-	internal string Local { get; } = flow.Local.ToEndPoint().ToString();
+
+	// Wildcard and multicast addresses do not belong to a single adapter, so they have no name.
+	internal string Local { get; } = adapterName is null ? flow.Local.ToEndPoint().ToString() : $"{flow.Local.ToEndPoint()} ({adapterName})";
 	internal IPAddress RemoteAddress => _remote.Address;
 	internal string Remote => HostName is null ? _remote.ToString() : $"{HostName}  ({_remote})";
 	internal string? HostName

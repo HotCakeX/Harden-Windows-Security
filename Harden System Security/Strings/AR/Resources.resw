@@ -9800,4 +9800,154 @@
   <data name="ItemsOfText.Text" xml:space="preserve">
     <value> من </value>
   </data>
+  <data name="MoreOptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>المزيد من الخيارات</value>
+  </data>
+  <data name="BlockViaFirewallMenuFlyoutItem.Text" xml:space="preserve">
+    <value>حظر عبر جدار الحماية</value>
+  </data>
+  <data name="DisconnectMenuFlyoutItem.Text" xml:space="preserve">
+    <value>قطع الاتصال</value>
+  </data>
+  <data name="EndProcessMenuFlyoutItem.Text" xml:space="preserve">
+    <value>إنهاء العملية</value>
+  </data>
+  <data name="StartMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>بدء المراقبة</value>
+  </data>
+  <data name="StopMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>إيقاف المراقبة</value>
+  </data>
+  <data name="StopMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>إيقاف المراقبة ومسح البيانات التي تم جمعها</value>
+  </data>
+  <data name="OptionsText.Text" xml:space="preserve">
+    <value>خيارات</value>
+  </data>
+  <data name="CountryDataHeader.Text" xml:space="preserve">
+    <value>بيانات البلدان</value>
+  </data>
+  <data name="OpenCountryDataButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>فتح أرشيف بيانات IP المحلي</value>
+  </data>
+  <data name="DeleteCountryDataToolTip.Content" xml:space="preserve">
+    <value>حذف أرشيف بيانات IP المحلي</value>
+  </data>
+  <data name="ResolveDomainNamesText.Text" xml:space="preserve">
+    <value>تحليل أسماء النطاقات</value>
+  </data>
+  <data name="ResolveDomainNamesDescriptionText.Text" xml:space="preserve">
+    <value>الاستعلام عن عناوين IP البعيدة عبر خدمة DNS المشفرة من Cloudflare وGoogle</value>
+  </data>
+  <data name="HideLocalConnectionsText.Text" xml:space="preserve">
+    <value>إخفاء الاتصالات المحلية</value>
+  </data>
+  <data name="NetworkConnectionsTab.Header" xml:space="preserve">
+    <value>اتصالات الشبكة</value>
+  </data>
+  <data name="AllProcessesText.Text" xml:space="preserve">
+    <value>كل العمليات</value>
+  </data>
+  <data name="SearchProcessesTextBox.PlaceholderText" xml:space="preserve">
+    <value>البحث عن العمليات...</value>
+  </data>
+  <data name="SearchProcessesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>البحث عن العمليات</value>
+  </data>
+  <data name="SortProcessesComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>فرز العمليات</value>
+  </data>
+  <data name="NewestFirstSortItem.Content" xml:space="preserve">
+    <value>الأحدث أولاً</value>
+  </data>
+  <data name="MostConnectionsSortItem.Content" xml:space="preserve">
+    <value>أكبر عدد من الاتصالات</value>
+  </data>
+  <data name="MostDataSortItem.Content" xml:space="preserve">
+    <value>أكبر كمية من البيانات</value>
+  </data>
+  <data name="LargestFirstSortItem.Content" xml:space="preserve">
+    <value>الأكبر أولاً</value>
+  </data>
+  <data name="ZoomInButton.AutomationProperties.Name" xml:space="preserve">
+    <value>تكبير</value>
+  </data>
+  <data name="ZoomOutButton.AutomationProperties.Name" xml:space="preserve">
+    <value>تصغير</value>
+  </data>
+  <data name="WebRequestsToggleButton.Content" xml:space="preserve">
+    <value>طلبات الويب</value>
+  </data>
+  <data name="WebRequestsToggleButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>التقاط عناوين الويب التي تطلبها البرامج</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.PlaceholderText" xml:space="preserve">
+    <value>البحث في العناوين...</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>البحث في عناوين الويب</value>
+  </data>
+  <data name="SortWebRequestsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>فرز طلبات الويب</value>
+  </data>
+  <data name="SortConnectionsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>فرز الاتصالات</value>
+  </data>
+  <data name="CopyAddressButton.AutomationProperties.Name" xml:space="preserve">
+    <value>نسخ العنوان</value>
+  </data>
+  <data name="OpenWebAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>فتح في المتصفح الافتراضي</value>
+  </data>
+  <data name="MethodText.Text" xml:space="preserve">
+    <value>الطريقة</value>
+  </data>
+  <data name="FirstSeenText.Text" xml:space="preserve">
+    <value>أول ظهور</value>
+  </data>
+  <data name="RequestsText.Text" xml:space="preserve">
+    <value>الطلبات</value>
+  </data>
+  <data name="CountryText.Text" xml:space="preserve">
+    <value>البلد</value>
+  </data>
+  <data name="ProtocolText.Text" xml:space="preserve">
+    <value>البروتوكول</value>
+  </data>
+  <data name="LocalEndpointText.Text" xml:space="preserve">
+    <value>العنوان المحلي</value>
+  </data>
+  <data name="RemoteEndpointText.Text" xml:space="preserve">
+    <value>العنوان البعيد</value>
+  </data>
+  <data name="SentText.Text" xml:space="preserve">
+    <value>البيانات المرسلة</value>
+  </data>
+  <data name="ReceivedText.Text" xml:space="preserve">
+    <value>البيانات المستلمة</value>
+  </data>
+  <data name="MapDetailsGridSplitter.AutomationProperties.Name" xml:space="preserve">
+    <value>تغيير حجم الخريطة والتفاصيل</value>
+  </data>
+  <data name="MoreOptionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>المزيد من الخيارات</value>
+  </data>
+  <data name="StartMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>بدء المراقبة</value>
+  </data>
+  <data name="CopyAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>نسخ العنوان</value>
+  </data>
+  <data name="OptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>خيارات</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>تحليل أسماء النطاقات</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.HelpText" xml:space="preserve">
+    <value>الاستعلام عن عناوين IP البعيدة عبر خدمة DNS المشفرة من Cloudflare وGoogle</value>
+  </data>
+  <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>إخفاء الاتصالات المحلية</value>
+  </data>
 </root>

@@ -9800,4 +9800,154 @@
   <data name="ItemsOfText.Text" xml:space="preserve">
     <value> з </value>
   </data>
+  <data name="MoreOptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Додаткові параметри</value>
+  </data>
+  <data name="BlockViaFirewallMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Заблокувати через брандмауер</value>
+  </data>
+  <data name="DisconnectMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Розірвати з’єднання</value>
+  </data>
+  <data name="EndProcessMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Завершити процес</value>
+  </data>
+  <data name="StartMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Почати моніторинг</value>
+  </data>
+  <data name="StopMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Зупинити моніторинг</value>
+  </data>
+  <data name="StopMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Зупинити моніторинг і очистити зібрані дані</value>
+  </data>
+  <data name="OptionsText.Text" xml:space="preserve">
+    <value>Параметри</value>
+  </data>
+  <data name="CountryDataHeader.Text" xml:space="preserve">
+    <value>Дані країн</value>
+  </data>
+  <data name="OpenCountryDataButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Відкрити локальний архів IP-даних</value>
+  </data>
+  <data name="DeleteCountryDataToolTip.Content" xml:space="preserve">
+    <value>Видалити локальний архів IP-даних</value>
+  </data>
+  <data name="ResolveDomainNamesText.Text" xml:space="preserve">
+    <value>Визначати доменні імена</value>
+  </data>
+  <data name="ResolveDomainNamesDescriptionText.Text" xml:space="preserve">
+    <value>Перевіряти віддалені IP-адреси через зашифрований DNS від Cloudflare і Google</value>
+  </data>
+  <data name="HideLocalConnectionsText.Text" xml:space="preserve">
+    <value>Приховати локальні з’єднання</value>
+  </data>
+  <data name="NetworkConnectionsTab.Header" xml:space="preserve">
+    <value>Мережеві з’єднання</value>
+  </data>
+  <data name="AllProcessesText.Text" xml:space="preserve">
+    <value>Усі процеси</value>
+  </data>
+  <data name="SearchProcessesTextBox.PlaceholderText" xml:space="preserve">
+    <value>Пошук процесів...</value>
+  </data>
+  <data name="SearchProcessesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Пошук процесів</value>
+  </data>
+  <data name="SortProcessesComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Сортувати процеси</value>
+  </data>
+  <data name="NewestFirstSortItem.Content" xml:space="preserve">
+    <value>Спочатку найновіші</value>
+  </data>
+  <data name="MostConnectionsSortItem.Content" xml:space="preserve">
+    <value>Найбільше з’єднань</value>
+  </data>
+  <data name="MostDataSortItem.Content" xml:space="preserve">
+    <value>Найбільше даних</value>
+  </data>
+  <data name="LargestFirstSortItem.Content" xml:space="preserve">
+    <value>Спочатку найбільші</value>
+  </data>
+  <data name="ZoomInButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Збільшити</value>
+  </data>
+  <data name="ZoomOutButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Зменшити</value>
+  </data>
+  <data name="WebRequestsToggleButton.Content" xml:space="preserve">
+    <value>Вебзапити</value>
+  </data>
+  <data name="WebRequestsToggleButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Фіксувати вебадреси, до яких звертаються програми</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.PlaceholderText" xml:space="preserve">
+    <value>Пошук адрес...</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Пошук вебадрес</value>
+  </data>
+  <data name="SortWebRequestsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Сортувати вебзапити</value>
+  </data>
+  <data name="SortConnectionsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Сортувати з’єднання</value>
+  </data>
+  <data name="CopyAddressButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Копіювати адресу</value>
+  </data>
+  <data name="OpenWebAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Відкрити в браузері за замовчуванням</value>
+  </data>
+  <data name="MethodText.Text" xml:space="preserve">
+    <value>Метод</value>
+  </data>
+  <data name="FirstSeenText.Text" xml:space="preserve">
+    <value>Уперше виявлено</value>
+  </data>
+  <data name="RequestsText.Text" xml:space="preserve">
+    <value>Запити</value>
+  </data>
+  <data name="CountryText.Text" xml:space="preserve">
+    <value>Країна</value>
+  </data>
+  <data name="ProtocolText.Text" xml:space="preserve">
+    <value>Протокол</value>
+  </data>
+  <data name="LocalEndpointText.Text" xml:space="preserve">
+    <value>Локальна адреса</value>
+  </data>
+  <data name="RemoteEndpointText.Text" xml:space="preserve">
+    <value>Віддалена адреса</value>
+  </data>
+  <data name="SentText.Text" xml:space="preserve">
+    <value>Надіслано</value>
+  </data>
+  <data name="ReceivedText.Text" xml:space="preserve">
+    <value>Отримано</value>
+  </data>
+  <data name="MapDetailsGridSplitter.AutomationProperties.Name" xml:space="preserve">
+    <value>Змінити розмір карти та відомостей</value>
+  </data>
+  <data name="MoreOptionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Додаткові параметри</value>
+  </data>
+  <data name="StartMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Почати моніторинг</value>
+  </data>
+  <data name="CopyAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копіювати адресу</value>
+  </data>
+  <data name="OptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Параметри</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>Визначати доменні імена</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Перевіряти віддалені IP-адреси через зашифрований DNS від Cloudflare і Google</value>
+  </data>
+  <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>Приховати локальні з’єднання</value>
+  </data>
 </root>

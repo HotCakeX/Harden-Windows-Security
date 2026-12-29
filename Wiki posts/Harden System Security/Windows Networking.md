@@ -76,6 +76,14 @@
 
 ## Network Connections
 
+<div align="center">
+
+<img src="https://github.com/HotCakeX/.github/blob/main/Pictures/PNG%20and%20JPG/Network%20Connections%20Tab%20in%20the%20Windows%20Networking%20Page%20of%20HSS%20App.png?raw=true" alt="Network Connections screenshot" />
+
+</div>
+
+<br>
+
 Your PC is talking to the outside world right now, even if you are not touching it. **Network Connections** brings that hidden activity into view. See which programs are online, which countries they reach, how much they send and receive, and even the links they download from, live and on one screen.
 
 It turns questions that are usually hard to answer into a quick look:
@@ -102,6 +110,8 @@ The same button of a connection has two more options:
 - **End process** immediately ends the process with the displayed PID. Other running instances of the same program are not affected. Windows does not allow ending some protected processes.
 
 Each connection shows its process ID (PID), direction, protocol, state, country, endpoints, and sent and received traffic. The PID tells you which running instance of a program owns the connection, so you can find the same one in Task Manager. The list includes open TCP connections and traffic seen in the last 30 seconds. UDP has no handshake, so its direction is the first datagram observed.
+
+The local endpoint also shows the name of the network adapter that its IP address belongs to, for example `192.168.1.20:50312 (Wi-Fi)`. The names are the same ones that Windows shows in its network settings. This makes it easy to see which connections use your VPN: traffic inside the tunnel shows the VPN adapter, while the connection of the VPN program to its server usually shows your Wi-Fi or Ethernet adapter. Addresses that do not belong to a specific adapter, such as `0.0.0.0`, `::` and multicast addresses, have no name next to them.
 
 The monitor updates once per second. TCP states come directly from Windows:
 

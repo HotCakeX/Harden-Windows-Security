@@ -9800,4 +9800,154 @@
   <data name="ItemsOfText.Text" xml:space="preserve">
     <value> מתוך </value>
   </data>
+  <data name="MoreOptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>אפשרויות נוספות</value>
+  </data>
+  <data name="BlockViaFirewallMenuFlyoutItem.Text" xml:space="preserve">
+    <value>חסום באמצעות חומת האש</value>
+  </data>
+  <data name="DisconnectMenuFlyoutItem.Text" xml:space="preserve">
+    <value>נתק</value>
+  </data>
+  <data name="EndProcessMenuFlyoutItem.Text" xml:space="preserve">
+    <value>סיים תהליך</value>
+  </data>
+  <data name="StartMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>התחל ניטור</value>
+  </data>
+  <data name="StopMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>הפסק ניטור</value>
+  </data>
+  <data name="StopMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>הפסק ניטור ונקה את הנתונים שנאספו</value>
+  </data>
+  <data name="OptionsText.Text" xml:space="preserve">
+    <value>אפשרויות</value>
+  </data>
+  <data name="CountryDataHeader.Text" xml:space="preserve">
+    <value>נתוני מדינות</value>
+  </data>
+  <data name="OpenCountryDataButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>פתח את ארכיון נתוני ה-IP המקומי</value>
+  </data>
+  <data name="DeleteCountryDataToolTip.Content" xml:space="preserve">
+    <value>מחק את ארכיון נתוני ה-IP המקומי</value>
+  </data>
+  <data name="ResolveDomainNamesText.Text" xml:space="preserve">
+    <value>פענח שמות מתחם</value>
+  </data>
+  <data name="ResolveDomainNamesDescriptionText.Text" xml:space="preserve">
+    <value>בדוק כתובות IP מרוחקות באמצעות ה-DNS המוצפן של Cloudflare ושל Google</value>
+  </data>
+  <data name="HideLocalConnectionsText.Text" xml:space="preserve">
+    <value>הסתר חיבורים מקומיים</value>
+  </data>
+  <data name="NetworkConnectionsTab.Header" xml:space="preserve">
+    <value>חיבורי רשת</value>
+  </data>
+  <data name="AllProcessesText.Text" xml:space="preserve">
+    <value>כל התהליכים</value>
+  </data>
+  <data name="SearchProcessesTextBox.PlaceholderText" xml:space="preserve">
+    <value>חפש תהליכים...</value>
+  </data>
+  <data name="SearchProcessesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>חפש תהליכים</value>
+  </data>
+  <data name="SortProcessesComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>מיין תהליכים</value>
+  </data>
+  <data name="NewestFirstSortItem.Content" xml:space="preserve">
+    <value>מהחדש לישן</value>
+  </data>
+  <data name="MostConnectionsSortItem.Content" xml:space="preserve">
+    <value>הכי הרבה חיבורים</value>
+  </data>
+  <data name="MostDataSortItem.Content" xml:space="preserve">
+    <value>הכי הרבה נתונים</value>
+  </data>
+  <data name="LargestFirstSortItem.Content" xml:space="preserve">
+    <value>מהגדול לקטן</value>
+  </data>
+  <data name="ZoomInButton.AutomationProperties.Name" xml:space="preserve">
+    <value>הגדל תצוגה</value>
+  </data>
+  <data name="ZoomOutButton.AutomationProperties.Name" xml:space="preserve">
+    <value>הקטן תצוגה</value>
+  </data>
+  <data name="WebRequestsToggleButton.Content" xml:space="preserve">
+    <value>בקשות אינטרנט</value>
+  </data>
+  <data name="WebRequestsToggleButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>לכוד את כתובות האינטרנט שהתוכניות מבקשות</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.PlaceholderText" xml:space="preserve">
+    <value>חפש כתובות...</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>חפש כתובות אינטרנט</value>
+  </data>
+  <data name="SortWebRequestsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>מיין בקשות אינטרנט</value>
+  </data>
+  <data name="SortConnectionsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>מיין חיבורים</value>
+  </data>
+  <data name="CopyAddressButton.AutomationProperties.Name" xml:space="preserve">
+    <value>העתק כתובת</value>
+  </data>
+  <data name="OpenWebAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>פתח בדפדפן ברירת המחדל</value>
+  </data>
+  <data name="MethodText.Text" xml:space="preserve">
+    <value>שיטה</value>
+  </data>
+  <data name="FirstSeenText.Text" xml:space="preserve">
+    <value>נראה לראשונה</value>
+  </data>
+  <data name="RequestsText.Text" xml:space="preserve">
+    <value>בקשות</value>
+  </data>
+  <data name="CountryText.Text" xml:space="preserve">
+    <value>מדינה</value>
+  </data>
+  <data name="ProtocolText.Text" xml:space="preserve">
+    <value>פרוטוקול</value>
+  </data>
+  <data name="LocalEndpointText.Text" xml:space="preserve">
+    <value>מקומי</value>
+  </data>
+  <data name="RemoteEndpointText.Text" xml:space="preserve">
+    <value>מרוחק</value>
+  </data>
+  <data name="SentText.Text" xml:space="preserve">
+    <value>נשלח</value>
+  </data>
+  <data name="ReceivedText.Text" xml:space="preserve">
+    <value>התקבל</value>
+  </data>
+  <data name="MapDetailsGridSplitter.AutomationProperties.Name" xml:space="preserve">
+    <value>שנה את גודל המפה והפרטים</value>
+  </data>
+  <data name="MoreOptionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>אפשרויות נוספות</value>
+  </data>
+  <data name="StartMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>התחל ניטור</value>
+  </data>
+  <data name="CopyAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>העתק כתובת</value>
+  </data>
+  <data name="OptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>אפשרויות</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>פענח שמות מתחם</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.HelpText" xml:space="preserve">
+    <value>בדוק כתובות IP מרוחקות באמצעות ה-DNS המוצפן של Cloudflare ושל Google</value>
+  </data>
+  <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>הסתר חיבורים מקומיים</value>
+  </data>
 </root>

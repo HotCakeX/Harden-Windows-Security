@@ -9800,4 +9800,154 @@
   <data name="ItemsOfText.Text" xml:space="preserve">
     <value> / </value>
   </data>
+  <data name="MoreOptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>その他のオプション</value>
+  </data>
+  <data name="BlockViaFirewallMenuFlyoutItem.Text" xml:space="preserve">
+    <value>ファイアウォールでブロック</value>
+  </data>
+  <data name="DisconnectMenuFlyoutItem.Text" xml:space="preserve">
+    <value>切断</value>
+  </data>
+  <data name="EndProcessMenuFlyoutItem.Text" xml:space="preserve">
+    <value>プロセスを終了</value>
+  </data>
+  <data name="StartMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>監視を開始</value>
+  </data>
+  <data name="StopMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>監視を停止</value>
+  </data>
+  <data name="StopMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>監視を停止し、収集したデータをクリア</value>
+  </data>
+  <data name="OptionsText.Text" xml:space="preserve">
+    <value>オプション</value>
+  </data>
+  <data name="CountryDataHeader.Text" xml:space="preserve">
+    <value>国別データ</value>
+  </data>
+  <data name="OpenCountryDataButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ローカルの IP データ アーカイブを開く</value>
+  </data>
+  <data name="DeleteCountryDataToolTip.Content" xml:space="preserve">
+    <value>ローカルの IP データ アーカイブを削除</value>
+  </data>
+  <data name="ResolveDomainNamesText.Text" xml:space="preserve">
+    <value>ドメイン名を解決</value>
+  </data>
+  <data name="ResolveDomainNamesDescriptionText.Text" xml:space="preserve">
+    <value>Cloudflare と Google の暗号化 DNS を使用してリモート IP アドレスを照会</value>
+  </data>
+  <data name="HideLocalConnectionsText.Text" xml:space="preserve">
+    <value>ローカル接続を非表示</value>
+  </data>
+  <data name="NetworkConnectionsTab.Header" xml:space="preserve">
+    <value>ネットワーク接続</value>
+  </data>
+  <data name="AllProcessesText.Text" xml:space="preserve">
+    <value>すべてのプロセス</value>
+  </data>
+  <data name="SearchProcessesTextBox.PlaceholderText" xml:space="preserve">
+    <value>プロセスを検索...</value>
+  </data>
+  <data name="SearchProcessesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>プロセスを検索</value>
+  </data>
+  <data name="SortProcessesComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>プロセスを並べ替え</value>
+  </data>
+  <data name="NewestFirstSortItem.Content" xml:space="preserve">
+    <value>新しい順</value>
+  </data>
+  <data name="MostConnectionsSortItem.Content" xml:space="preserve">
+    <value>接続数の多い順</value>
+  </data>
+  <data name="MostDataSortItem.Content" xml:space="preserve">
+    <value>データ量の多い順</value>
+  </data>
+  <data name="LargestFirstSortItem.Content" xml:space="preserve">
+    <value>サイズの大きい順</value>
+  </data>
+  <data name="ZoomInButton.AutomationProperties.Name" xml:space="preserve">
+    <value>拡大</value>
+  </data>
+  <data name="ZoomOutButton.AutomationProperties.Name" xml:space="preserve">
+    <value>縮小</value>
+  </data>
+  <data name="WebRequestsToggleButton.Content" xml:space="preserve">
+    <value>Web リクエスト</value>
+  </data>
+  <data name="WebRequestsToggleButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>プログラムがリクエストする Web アドレスをキャプチャ</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.PlaceholderText" xml:space="preserve">
+    <value>アドレスを検索...</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Web アドレスを検索</value>
+  </data>
+  <data name="SortWebRequestsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Web リクエストを並べ替え</value>
+  </data>
+  <data name="SortConnectionsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>接続を並べ替え</value>
+  </data>
+  <data name="CopyAddressButton.AutomationProperties.Name" xml:space="preserve">
+    <value>アドレスをコピー</value>
+  </data>
+  <data name="OpenWebAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>既定のブラウザーで開く</value>
+  </data>
+  <data name="MethodText.Text" xml:space="preserve">
+    <value>メソッド</value>
+  </data>
+  <data name="FirstSeenText.Text" xml:space="preserve">
+    <value>初回検出</value>
+  </data>
+  <data name="RequestsText.Text" xml:space="preserve">
+    <value>リクエスト数</value>
+  </data>
+  <data name="CountryText.Text" xml:space="preserve">
+    <value>国</value>
+  </data>
+  <data name="ProtocolText.Text" xml:space="preserve">
+    <value>プロトコル</value>
+  </data>
+  <data name="LocalEndpointText.Text" xml:space="preserve">
+    <value>ローカル</value>
+  </data>
+  <data name="RemoteEndpointText.Text" xml:space="preserve">
+    <value>リモート</value>
+  </data>
+  <data name="SentText.Text" xml:space="preserve">
+    <value>送信</value>
+  </data>
+  <data name="ReceivedText.Text" xml:space="preserve">
+    <value>受信</value>
+  </data>
+  <data name="MapDetailsGridSplitter.AutomationProperties.Name" xml:space="preserve">
+    <value>地図と詳細のサイズを変更</value>
+  </data>
+  <data name="MoreOptionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>その他のオプション</value>
+  </data>
+  <data name="StartMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>監視を開始</value>
+  </data>
+  <data name="CopyAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>アドレスをコピー</value>
+  </data>
+  <data name="OptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>オプション</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>ドメイン名を解決</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Cloudflare と Google の暗号化 DNS を使用してリモート IP アドレスを照会</value>
+  </data>
+  <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>ローカル接続を非表示</value>
+  </data>
 </root>

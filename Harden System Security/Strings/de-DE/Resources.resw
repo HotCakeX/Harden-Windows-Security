@@ -9800,4 +9800,154 @@ Fingerabdruck: {3}</value>
   <data name="ItemsOfText.Text" xml:space="preserve">
     <value> von </value>
   </data>
+  <data name="MoreOptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Weitere Optionen</value>
+  </data>
+  <data name="BlockViaFirewallMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Per Firewall blockieren</value>
+  </data>
+  <data name="DisconnectMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Verbindung trennen</value>
+  </data>
+  <data name="EndProcessMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Prozess beenden</value>
+  </data>
+  <data name="StartMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Überwachung starten</value>
+  </data>
+  <data name="StopMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Überwachung stoppen</value>
+  </data>
+  <data name="StopMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Überwachung stoppen und gesammelte Daten löschen</value>
+  </data>
+  <data name="OptionsText.Text" xml:space="preserve">
+    <value>Optionen</value>
+  </data>
+  <data name="CountryDataHeader.Text" xml:space="preserve">
+    <value>Länderdaten</value>
+  </data>
+  <data name="OpenCountryDataButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Lokales IP-Datenarchiv öffnen</value>
+  </data>
+  <data name="DeleteCountryDataToolTip.Content" xml:space="preserve">
+    <value>Lokales IP-Datenarchiv löschen</value>
+  </data>
+  <data name="ResolveDomainNamesText.Text" xml:space="preserve">
+    <value>Domainnamen auflösen</value>
+  </data>
+  <data name="ResolveDomainNamesDescriptionText.Text" xml:space="preserve">
+    <value>Remote-IP-Adressen über das verschlüsselte DNS von Cloudflare und Google nachschlagen</value>
+  </data>
+  <data name="HideLocalConnectionsText.Text" xml:space="preserve">
+    <value>Lokale Verbindungen ausblenden</value>
+  </data>
+  <data name="NetworkConnectionsTab.Header" xml:space="preserve">
+    <value>Netzwerkverbindungen</value>
+  </data>
+  <data name="AllProcessesText.Text" xml:space="preserve">
+    <value>Alle Prozesse</value>
+  </data>
+  <data name="SearchProcessesTextBox.PlaceholderText" xml:space="preserve">
+    <value>Prozesse suchen...</value>
+  </data>
+  <data name="SearchProcessesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Prozesse suchen</value>
+  </data>
+  <data name="SortProcessesComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Prozesse sortieren</value>
+  </data>
+  <data name="NewestFirstSortItem.Content" xml:space="preserve">
+    <value>Neueste zuerst</value>
+  </data>
+  <data name="MostConnectionsSortItem.Content" xml:space="preserve">
+    <value>Meiste Verbindungen</value>
+  </data>
+  <data name="MostDataSortItem.Content" xml:space="preserve">
+    <value>Meiste Daten</value>
+  </data>
+  <data name="LargestFirstSortItem.Content" xml:space="preserve">
+    <value>Größte zuerst</value>
+  </data>
+  <data name="ZoomInButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Vergrößern</value>
+  </data>
+  <data name="ZoomOutButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Verkleinern</value>
+  </data>
+  <data name="WebRequestsToggleButton.Content" xml:space="preserve">
+    <value>Webanfragen</value>
+  </data>
+  <data name="WebRequestsToggleButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Von Programmen aufgerufene Webadressen erfassen</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.PlaceholderText" xml:space="preserve">
+    <value>Adressen suchen...</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Webadressen suchen</value>
+  </data>
+  <data name="SortWebRequestsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Webanfragen sortieren</value>
+  </data>
+  <data name="SortConnectionsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Verbindungen sortieren</value>
+  </data>
+  <data name="CopyAddressButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Adresse kopieren</value>
+  </data>
+  <data name="OpenWebAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Im Standardbrowser öffnen</value>
+  </data>
+  <data name="MethodText.Text" xml:space="preserve">
+    <value>Methode</value>
+  </data>
+  <data name="FirstSeenText.Text" xml:space="preserve">
+    <value>Erstmals gesehen</value>
+  </data>
+  <data name="RequestsText.Text" xml:space="preserve">
+    <value>Anfragen</value>
+  </data>
+  <data name="CountryText.Text" xml:space="preserve">
+    <value>Land</value>
+  </data>
+  <data name="ProtocolText.Text" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="LocalEndpointText.Text" xml:space="preserve">
+    <value>Lokal</value>
+  </data>
+  <data name="RemoteEndpointText.Text" xml:space="preserve">
+    <value>Remote</value>
+  </data>
+  <data name="SentText.Text" xml:space="preserve">
+    <value>Gesendet</value>
+  </data>
+  <data name="ReceivedText.Text" xml:space="preserve">
+    <value>Empfangen</value>
+  </data>
+  <data name="MapDetailsGridSplitter.AutomationProperties.Name" xml:space="preserve">
+    <value>Größe der Karte und der Details ändern</value>
+  </data>
+  <data name="MoreOptionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Weitere Optionen</value>
+  </data>
+  <data name="StartMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Überwachung starten</value>
+  </data>
+  <data name="CopyAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Adresse kopieren</value>
+  </data>
+  <data name="OptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Optionen</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>Domainnamen auflösen</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Remote-IP-Adressen über das verschlüsselte DNS von Cloudflare und Google nachschlagen</value>
+  </data>
+  <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>Lokale Verbindungen ausblenden</value>
+  </data>
 </root>

@@ -9800,4 +9800,154 @@
   <data name="ItemsOfText.Text" xml:space="preserve">
     <value> / </value>
   </data>
+  <data name="MoreOptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>更多选项</value>
+  </data>
+  <data name="BlockViaFirewallMenuFlyoutItem.Text" xml:space="preserve">
+    <value>通过防火墙阻止</value>
+  </data>
+  <data name="DisconnectMenuFlyoutItem.Text" xml:space="preserve">
+    <value>断开连接</value>
+  </data>
+  <data name="EndProcessMenuFlyoutItem.Text" xml:space="preserve">
+    <value>结束进程</value>
+  </data>
+  <data name="StartMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>开始监视</value>
+  </data>
+  <data name="StopMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>停止监视</value>
+  </data>
+  <data name="StopMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>停止监视并清除已收集的数据</value>
+  </data>
+  <data name="OptionsText.Text" xml:space="preserve">
+    <value>选项</value>
+  </data>
+  <data name="CountryDataHeader.Text" xml:space="preserve">
+    <value>国家或地区数据</value>
+  </data>
+  <data name="OpenCountryDataButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>打开本地 IP 数据存档</value>
+  </data>
+  <data name="DeleteCountryDataToolTip.Content" xml:space="preserve">
+    <value>删除本地 IP 数据存档</value>
+  </data>
+  <data name="ResolveDomainNamesText.Text" xml:space="preserve">
+    <value>解析域名</value>
+  </data>
+  <data name="ResolveDomainNamesDescriptionText.Text" xml:space="preserve">
+    <value>使用 Cloudflare 和 Google 的加密 DNS 查询远程 IP 地址</value>
+  </data>
+  <data name="HideLocalConnectionsText.Text" xml:space="preserve">
+    <value>隐藏本地连接</value>
+  </data>
+  <data name="NetworkConnectionsTab.Header" xml:space="preserve">
+    <value>网络连接</value>
+  </data>
+  <data name="AllProcessesText.Text" xml:space="preserve">
+    <value>所有进程</value>
+  </data>
+  <data name="SearchProcessesTextBox.PlaceholderText" xml:space="preserve">
+    <value>搜索进程...</value>
+  </data>
+  <data name="SearchProcessesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>搜索进程</value>
+  </data>
+  <data name="SortProcessesComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>对进程排序</value>
+  </data>
+  <data name="NewestFirstSortItem.Content" xml:space="preserve">
+    <value>从新到旧</value>
+  </data>
+  <data name="MostConnectionsSortItem.Content" xml:space="preserve">
+    <value>连接最多</value>
+  </data>
+  <data name="MostDataSortItem.Content" xml:space="preserve">
+    <value>数据最多</value>
+  </data>
+  <data name="LargestFirstSortItem.Content" xml:space="preserve">
+    <value>从大到小</value>
+  </data>
+  <data name="ZoomInButton.AutomationProperties.Name" xml:space="preserve">
+    <value>放大</value>
+  </data>
+  <data name="ZoomOutButton.AutomationProperties.Name" xml:space="preserve">
+    <value>缩小</value>
+  </data>
+  <data name="WebRequestsToggleButton.Content" xml:space="preserve">
+    <value>Web 请求</value>
+  </data>
+  <data name="WebRequestsToggleButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>捕获程序请求的网址</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.PlaceholderText" xml:space="preserve">
+    <value>搜索地址...</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>搜索网址</value>
+  </data>
+  <data name="SortWebRequestsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>对 Web 请求排序</value>
+  </data>
+  <data name="SortConnectionsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>对连接排序</value>
+  </data>
+  <data name="CopyAddressButton.AutomationProperties.Name" xml:space="preserve">
+    <value>复制地址</value>
+  </data>
+  <data name="OpenWebAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>在默认浏览器中打开</value>
+  </data>
+  <data name="MethodText.Text" xml:space="preserve">
+    <value>方法</value>
+  </data>
+  <data name="FirstSeenText.Text" xml:space="preserve">
+    <value>首次出现</value>
+  </data>
+  <data name="RequestsText.Text" xml:space="preserve">
+    <value>请求数</value>
+  </data>
+  <data name="CountryText.Text" xml:space="preserve">
+    <value>国家或地区</value>
+  </data>
+  <data name="ProtocolText.Text" xml:space="preserve">
+    <value>协议</value>
+  </data>
+  <data name="LocalEndpointText.Text" xml:space="preserve">
+    <value>本地</value>
+  </data>
+  <data name="RemoteEndpointText.Text" xml:space="preserve">
+    <value>远程</value>
+  </data>
+  <data name="SentText.Text" xml:space="preserve">
+    <value>已发送</value>
+  </data>
+  <data name="ReceivedText.Text" xml:space="preserve">
+    <value>已接收</value>
+  </data>
+  <data name="MapDetailsGridSplitter.AutomationProperties.Name" xml:space="preserve">
+    <value>调整地图和详细信息的大小</value>
+  </data>
+  <data name="MoreOptionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>更多选项</value>
+  </data>
+  <data name="StartMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>开始监视</value>
+  </data>
+  <data name="CopyAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制地址</value>
+  </data>
+  <data name="OptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>选项</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>解析域名</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.HelpText" xml:space="preserve">
+    <value>使用 Cloudflare 和 Google 的加密 DNS 查询远程 IP 地址</value>
+  </data>
+  <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>隐藏本地连接</value>
+  </data>
 </root>

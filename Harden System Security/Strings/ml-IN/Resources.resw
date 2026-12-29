@@ -9800,4 +9800,154 @@
   <data name="ItemsOfText.Text" xml:space="preserve">
     <value> / </value>
   </data>
+  <data name="MoreOptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>കൂടുതൽ ഓപ്ഷനുകൾ</value>
+  </data>
+  <data name="BlockViaFirewallMenuFlyoutItem.Text" xml:space="preserve">
+    <value>ഫയർവാൾ വഴി തടയുക</value>
+  </data>
+  <data name="DisconnectMenuFlyoutItem.Text" xml:space="preserve">
+    <value>വിച്ഛേദിക്കുക</value>
+  </data>
+  <data name="EndProcessMenuFlyoutItem.Text" xml:space="preserve">
+    <value>പ്രോസസ്സ് അവസാനിപ്പിക്കുക</value>
+  </data>
+  <data name="StartMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>നിരീക്ഷണം ആരംഭിക്കുക</value>
+  </data>
+  <data name="StopMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>നിരീക്ഷണം നിർത്തുക</value>
+  </data>
+  <data name="StopMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>നിരീക്ഷണം നിർത്തി ശേഖരിച്ച ഡാറ്റ മായ്ക്കുക</value>
+  </data>
+  <data name="OptionsText.Text" xml:space="preserve">
+    <value>ഓപ്ഷനുകൾ</value>
+  </data>
+  <data name="CountryDataHeader.Text" xml:space="preserve">
+    <value>രാജ്യങ്ങളുടെ ഡാറ്റ</value>
+  </data>
+  <data name="OpenCountryDataButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ലോക്കൽ IP ഡാറ്റ ആർക്കൈവ് തുറക്കുക</value>
+  </data>
+  <data name="DeleteCountryDataToolTip.Content" xml:space="preserve">
+    <value>ലോക്കൽ IP ഡാറ്റ ആർക്കൈവ് ഇല്ലാതാക്കുക</value>
+  </data>
+  <data name="ResolveDomainNamesText.Text" xml:space="preserve">
+    <value>ഡൊമെയ്ൻ നാമങ്ങൾ റിസോൾവ് ചെയ്യുക</value>
+  </data>
+  <data name="ResolveDomainNamesDescriptionText.Text" xml:space="preserve">
+    <value>Cloudflare, Google എന്നിവയുടെ എൻക്രിപ്റ്റ് ചെയ്ത DNS ഉപയോഗിച്ച് റിമോട്ട് IP വിലാസങ്ങൾ തിരയുക</value>
+  </data>
+  <data name="HideLocalConnectionsText.Text" xml:space="preserve">
+    <value>ലോക്കൽ കണക്ഷനുകൾ മറയ്ക്കുക</value>
+  </data>
+  <data name="NetworkConnectionsTab.Header" xml:space="preserve">
+    <value>നെറ്റ്‌വർക്ക് കണക്ഷനുകൾ</value>
+  </data>
+  <data name="AllProcessesText.Text" xml:space="preserve">
+    <value>എല്ലാ പ്രോസസ്സുകളും</value>
+  </data>
+  <data name="SearchProcessesTextBox.PlaceholderText" xml:space="preserve">
+    <value>പ്രോസസ്സുകൾ തിരയുക...</value>
+  </data>
+  <data name="SearchProcessesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>പ്രോസസ്സുകൾ തിരയുക</value>
+  </data>
+  <data name="SortProcessesComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>പ്രോസസ്സുകൾ അടുക്കുക</value>
+  </data>
+  <data name="NewestFirstSortItem.Content" xml:space="preserve">
+    <value>ഏറ്റവും പുതിയത് ആദ്യം</value>
+  </data>
+  <data name="MostConnectionsSortItem.Content" xml:space="preserve">
+    <value>ഏറ്റവും കൂടുതൽ കണക്ഷനുകൾ</value>
+  </data>
+  <data name="MostDataSortItem.Content" xml:space="preserve">
+    <value>ഏറ്റവും കൂടുതൽ ഡാറ്റ</value>
+  </data>
+  <data name="LargestFirstSortItem.Content" xml:space="preserve">
+    <value>ഏറ്റവും വലുത് ആദ്യം</value>
+  </data>
+  <data name="ZoomInButton.AutomationProperties.Name" xml:space="preserve">
+    <value>സൂം ഇൻ ചെയ്യുക</value>
+  </data>
+  <data name="ZoomOutButton.AutomationProperties.Name" xml:space="preserve">
+    <value>സൂം ഔട്ട് ചെയ്യുക</value>
+  </data>
+  <data name="WebRequestsToggleButton.Content" xml:space="preserve">
+    <value>വെബ് അഭ്യർത്ഥനകൾ</value>
+  </data>
+  <data name="WebRequestsToggleButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>പ്രോഗ്രാമുകൾ അഭ്യർത്ഥിക്കുന്ന വെബ് വിലാസങ്ങൾ ക്യാപ്‌ചർ ചെയ്യുക</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.PlaceholderText" xml:space="preserve">
+    <value>വിലാസങ്ങൾ തിരയുക...</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>വെബ് വിലാസങ്ങൾ തിരയുക</value>
+  </data>
+  <data name="SortWebRequestsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>വെബ് അഭ്യർത്ഥനകൾ അടുക്കുക</value>
+  </data>
+  <data name="SortConnectionsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>കണക്ഷനുകൾ അടുക്കുക</value>
+  </data>
+  <data name="CopyAddressButton.AutomationProperties.Name" xml:space="preserve">
+    <value>വിലാസം പകർത്തുക</value>
+  </data>
+  <data name="OpenWebAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ഡിഫോൾട്ട് ബ്രൗസറിൽ തുറക്കുക</value>
+  </data>
+  <data name="MethodText.Text" xml:space="preserve">
+    <value>രീതി</value>
+  </data>
+  <data name="FirstSeenText.Text" xml:space="preserve">
+    <value>ആദ്യം കണ്ടത്</value>
+  </data>
+  <data name="RequestsText.Text" xml:space="preserve">
+    <value>അഭ്യർത്ഥനകൾ</value>
+  </data>
+  <data name="CountryText.Text" xml:space="preserve">
+    <value>രാജ്യം</value>
+  </data>
+  <data name="ProtocolText.Text" xml:space="preserve">
+    <value>പ്രോട്ടോക്കോൾ</value>
+  </data>
+  <data name="LocalEndpointText.Text" xml:space="preserve">
+    <value>ലോക്കൽ</value>
+  </data>
+  <data name="RemoteEndpointText.Text" xml:space="preserve">
+    <value>റിമോട്ട്</value>
+  </data>
+  <data name="SentText.Text" xml:space="preserve">
+    <value>അയച്ചത്</value>
+  </data>
+  <data name="ReceivedText.Text" xml:space="preserve">
+    <value>ലഭിച്ചത്</value>
+  </data>
+  <data name="MapDetailsGridSplitter.AutomationProperties.Name" xml:space="preserve">
+    <value>മാപ്പിന്റെയും വിശദാംശങ്ങളുടെയും വലുപ്പം മാറ്റുക</value>
+  </data>
+  <data name="MoreOptionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>കൂടുതൽ ഓപ്ഷനുകൾ</value>
+  </data>
+  <data name="StartMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>നിരീക്ഷണം ആരംഭിക്കുക</value>
+  </data>
+  <data name="CopyAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>വിലാസം പകർത്തുക</value>
+  </data>
+  <data name="OptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>ഓപ്ഷനുകൾ</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>ഡൊമെയ്ൻ നാമങ്ങൾ റിസോൾവ് ചെയ്യുക</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Cloudflare, Google എന്നിവയുടെ എൻക്രിപ്റ്റ് ചെയ്ത DNS ഉപയോഗിച്ച് റിമോട്ട് IP വിലാസങ്ങൾ തിരയുക</value>
+  </data>
+  <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>ലോക്കൽ കണക്ഷനുകൾ മറയ്ക്കുക</value>
+  </data>
 </root>

@@ -2934,7 +2934,7 @@ internal sealed partial class DownloadManagerVM : ViewModelBase
 		}
 	}
 
-	private static async ValueTask<int> ReadDownloadAsync(Stream sourceStream, Memory<byte> buffer, CancellationTokenSource readTimeout)
+	internal static async ValueTask<int> ReadDownloadAsync(Stream sourceStream, Memory<byte> buffer, CancellationTokenSource readTimeout)
 	{
 		// ResponseHeadersRead does not apply HttpClient.Timeout to the body. Time out only stalled
 		// reads, not intentional rate-limit waits or disk writes between them.

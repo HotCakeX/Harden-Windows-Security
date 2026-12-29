@@ -9800,4 +9800,154 @@
   <data name="ItemsOfText.Text" xml:space="preserve">
     <value> จาก </value>
   </data>
+  <data name="MoreOptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>ตัวเลือกเพิ่มเติม</value>
+  </data>
+  <data name="BlockViaFirewallMenuFlyoutItem.Text" xml:space="preserve">
+    <value>บล็อกผ่านไฟร์วอลล์</value>
+  </data>
+  <data name="DisconnectMenuFlyoutItem.Text" xml:space="preserve">
+    <value>ตัดการเชื่อมต่อ</value>
+  </data>
+  <data name="EndProcessMenuFlyoutItem.Text" xml:space="preserve">
+    <value>สิ้นสุดโพรเซส</value>
+  </data>
+  <data name="StartMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>เริ่มการตรวจสอบ</value>
+  </data>
+  <data name="StopMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>หยุดการตรวจสอบ</value>
+  </data>
+  <data name="StopMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>หยุดการตรวจสอบและล้างข้อมูลที่รวบรวมไว้</value>
+  </data>
+  <data name="OptionsText.Text" xml:space="preserve">
+    <value>ตัวเลือก</value>
+  </data>
+  <data name="CountryDataHeader.Text" xml:space="preserve">
+    <value>ข้อมูลประเทศ</value>
+  </data>
+  <data name="OpenCountryDataButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>เปิดไฟล์เก็บถาวรของข้อมูล IP ในเครื่อง</value>
+  </data>
+  <data name="DeleteCountryDataToolTip.Content" xml:space="preserve">
+    <value>ลบไฟล์เก็บถาวรของข้อมูล IP ในเครื่อง</value>
+  </data>
+  <data name="ResolveDomainNamesText.Text" xml:space="preserve">
+    <value>แปลงเป็นชื่อโดเมน</value>
+  </data>
+  <data name="ResolveDomainNamesDescriptionText.Text" xml:space="preserve">
+    <value>ค้นหาที่อยู่ IP ระยะไกลโดยใช้ DNS ที่เข้ารหัสของ Cloudflare และ Google</value>
+  </data>
+  <data name="HideLocalConnectionsText.Text" xml:space="preserve">
+    <value>ซ่อนการเชื่อมต่อภายใน</value>
+  </data>
+  <data name="NetworkConnectionsTab.Header" xml:space="preserve">
+    <value>การเชื่อมต่อเครือข่าย</value>
+  </data>
+  <data name="AllProcessesText.Text" xml:space="preserve">
+    <value>โพรเซสทั้งหมด</value>
+  </data>
+  <data name="SearchProcessesTextBox.PlaceholderText" xml:space="preserve">
+    <value>ค้นหาโพรเซส...</value>
+  </data>
+  <data name="SearchProcessesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>ค้นหาโพรเซส</value>
+  </data>
+  <data name="SortProcessesComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>เรียงลำดับโพรเซส</value>
+  </data>
+  <data name="NewestFirstSortItem.Content" xml:space="preserve">
+    <value>ใหม่สุดก่อน</value>
+  </data>
+  <data name="MostConnectionsSortItem.Content" xml:space="preserve">
+    <value>การเชื่อมต่อมากที่สุด</value>
+  </data>
+  <data name="MostDataSortItem.Content" xml:space="preserve">
+    <value>ข้อมูลมากที่สุด</value>
+  </data>
+  <data name="LargestFirstSortItem.Content" xml:space="preserve">
+    <value>ใหญ่สุดก่อน</value>
+  </data>
+  <data name="ZoomInButton.AutomationProperties.Name" xml:space="preserve">
+    <value>ซูมเข้า</value>
+  </data>
+  <data name="ZoomOutButton.AutomationProperties.Name" xml:space="preserve">
+    <value>ซูมออก</value>
+  </data>
+  <data name="WebRequestsToggleButton.Content" xml:space="preserve">
+    <value>คำขอเว็บ</value>
+  </data>
+  <data name="WebRequestsToggleButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>บันทึกที่อยู่เว็บที่โปรแกรมร้องขอ</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.PlaceholderText" xml:space="preserve">
+    <value>ค้นหาที่อยู่...</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>ค้นหาที่อยู่เว็บ</value>
+  </data>
+  <data name="SortWebRequestsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>เรียงลำดับคำขอเว็บ</value>
+  </data>
+  <data name="SortConnectionsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>เรียงลำดับการเชื่อมต่อ</value>
+  </data>
+  <data name="CopyAddressButton.AutomationProperties.Name" xml:space="preserve">
+    <value>คัดลอกที่อยู่</value>
+  </data>
+  <data name="OpenWebAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>เปิดในเบราว์เซอร์เริ่มต้น</value>
+  </data>
+  <data name="MethodText.Text" xml:space="preserve">
+    <value>เมธอด</value>
+  </data>
+  <data name="FirstSeenText.Text" xml:space="preserve">
+    <value>พบครั้งแรก</value>
+  </data>
+  <data name="RequestsText.Text" xml:space="preserve">
+    <value>คำขอ</value>
+  </data>
+  <data name="CountryText.Text" xml:space="preserve">
+    <value>ประเทศ</value>
+  </data>
+  <data name="ProtocolText.Text" xml:space="preserve">
+    <value>โปรโตคอล</value>
+  </data>
+  <data name="LocalEndpointText.Text" xml:space="preserve">
+    <value>ที่อยู่ภายในเครื่อง</value>
+  </data>
+  <data name="RemoteEndpointText.Text" xml:space="preserve">
+    <value>ที่อยู่ระยะไกล</value>
+  </data>
+  <data name="SentText.Text" xml:space="preserve">
+    <value>ส่งแล้ว</value>
+  </data>
+  <data name="ReceivedText.Text" xml:space="preserve">
+    <value>ได้รับแล้ว</value>
+  </data>
+  <data name="MapDetailsGridSplitter.AutomationProperties.Name" xml:space="preserve">
+    <value>ปรับขนาดแผนที่และรายละเอียด</value>
+  </data>
+  <data name="MoreOptionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ตัวเลือกเพิ่มเติม</value>
+  </data>
+  <data name="StartMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>เริ่มการตรวจสอบ</value>
+  </data>
+  <data name="CopyAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>คัดลอกที่อยู่</value>
+  </data>
+  <data name="OptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>ตัวเลือก</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>แปลงเป็นชื่อโดเมน</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.HelpText" xml:space="preserve">
+    <value>ค้นหาที่อยู่ IP ระยะไกลโดยใช้ DNS ที่เข้ารหัสของ Cloudflare และ Google</value>
+  </data>
+  <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>ซ่อนการเชื่อมต่อภายใน</value>
+  </data>
 </root>

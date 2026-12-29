@@ -9800,4 +9800,154 @@ Empreinte : {3}</value>
   <data name="ItemsOfText.Text" xml:space="preserve">
     <value> sur </value>
   </data>
+  <data name="MoreOptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Plus d'options</value>
+  </data>
+  <data name="BlockViaFirewallMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Bloquer via le pare-feu</value>
+  </data>
+  <data name="DisconnectMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Déconnecter</value>
+  </data>
+  <data name="EndProcessMenuFlyoutItem.Text" xml:space="preserve">
+    <value>Arrêter le processus</value>
+  </data>
+  <data name="StartMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Démarrer la surveillance</value>
+  </data>
+  <data name="StopMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Arrêter la surveillance</value>
+  </data>
+  <data name="StopMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Arrêter la surveillance et effacer les données collectées</value>
+  </data>
+  <data name="OptionsText.Text" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="CountryDataHeader.Text" xml:space="preserve">
+    <value>Données des pays</value>
+  </data>
+  <data name="OpenCountryDataButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ouvrir l'archive locale des données IP</value>
+  </data>
+  <data name="DeleteCountryDataToolTip.Content" xml:space="preserve">
+    <value>Supprimer l'archive locale des données IP</value>
+  </data>
+  <data name="ResolveDomainNamesText.Text" xml:space="preserve">
+    <value>Résoudre les noms de domaine</value>
+  </data>
+  <data name="ResolveDomainNamesDescriptionText.Text" xml:space="preserve">
+    <value>Rechercher les adresses IP distantes à l'aide du DNS chiffré de Cloudflare et de Google</value>
+  </data>
+  <data name="HideLocalConnectionsText.Text" xml:space="preserve">
+    <value>Masquer les connexions locales</value>
+  </data>
+  <data name="NetworkConnectionsTab.Header" xml:space="preserve">
+    <value>Connexions réseau</value>
+  </data>
+  <data name="AllProcessesText.Text" xml:space="preserve">
+    <value>Tous les processus</value>
+  </data>
+  <data name="SearchProcessesTextBox.PlaceholderText" xml:space="preserve">
+    <value>Rechercher des processus...</value>
+  </data>
+  <data name="SearchProcessesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Rechercher des processus</value>
+  </data>
+  <data name="SortProcessesComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Trier les processus</value>
+  </data>
+  <data name="NewestFirstSortItem.Content" xml:space="preserve">
+    <value>Du plus récent au plus ancien</value>
+  </data>
+  <data name="MostConnectionsSortItem.Content" xml:space="preserve">
+    <value>Le plus de connexions</value>
+  </data>
+  <data name="MostDataSortItem.Content" xml:space="preserve">
+    <value>Le plus de données</value>
+  </data>
+  <data name="LargestFirstSortItem.Content" xml:space="preserve">
+    <value>Du plus grand au plus petit</value>
+  </data>
+  <data name="ZoomInButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Zoom avant</value>
+  </data>
+  <data name="ZoomOutButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Zoom arrière</value>
+  </data>
+  <data name="WebRequestsToggleButton.Content" xml:space="preserve">
+    <value>Requêtes web</value>
+  </data>
+  <data name="WebRequestsToggleButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Capturer les adresses web demandées par les programmes</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.PlaceholderText" xml:space="preserve">
+    <value>Rechercher des adresses...</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Rechercher des adresses web</value>
+  </data>
+  <data name="SortWebRequestsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Trier les requêtes web</value>
+  </data>
+  <data name="SortConnectionsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>Trier les connexions</value>
+  </data>
+  <data name="CopyAddressButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Copier l'adresse</value>
+  </data>
+  <data name="OpenWebAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ouvrir dans le navigateur par défaut</value>
+  </data>
+  <data name="MethodText.Text" xml:space="preserve">
+    <value>Méthode</value>
+  </data>
+  <data name="FirstSeenText.Text" xml:space="preserve">
+    <value>Première détection</value>
+  </data>
+  <data name="RequestsText.Text" xml:space="preserve">
+    <value>Requêtes</value>
+  </data>
+  <data name="CountryText.Text" xml:space="preserve">
+    <value>Pays</value>
+  </data>
+  <data name="ProtocolText.Text" xml:space="preserve">
+    <value>Protocole</value>
+  </data>
+  <data name="LocalEndpointText.Text" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="RemoteEndpointText.Text" xml:space="preserve">
+    <value>Distant</value>
+  </data>
+  <data name="SentText.Text" xml:space="preserve">
+    <value>Envoyé</value>
+  </data>
+  <data name="ReceivedText.Text" xml:space="preserve">
+    <value>Reçu</value>
+  </data>
+  <data name="MapDetailsGridSplitter.AutomationProperties.Name" xml:space="preserve">
+    <value>Redimensionner la carte et les détails</value>
+  </data>
+  <data name="MoreOptionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Plus d'options</value>
+  </data>
+  <data name="StartMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Démarrer la surveillance</value>
+  </data>
+  <data name="CopyAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>Copier l'adresse</value>
+  </data>
+  <data name="OptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>Résoudre les noms de domaine</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Rechercher les adresses IP distantes à l'aide du DNS chiffré de Cloudflare et de Google</value>
+  </data>
+  <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>Masquer les connexions locales</value>
+  </data>
 </root>

@@ -9800,4 +9800,154 @@
   <data name="ItemsOfText.Text" xml:space="preserve">
     <value> / </value>
   </data>
+  <data name="MoreOptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>अधिक विकल्प</value>
+  </data>
+  <data name="BlockViaFirewallMenuFlyoutItem.Text" xml:space="preserve">
+    <value>फ़ायरवॉल से ब्लॉक करें</value>
+  </data>
+  <data name="DisconnectMenuFlyoutItem.Text" xml:space="preserve">
+    <value>डिस्कनेक्ट करें</value>
+  </data>
+  <data name="EndProcessMenuFlyoutItem.Text" xml:space="preserve">
+    <value>प्रक्रिया समाप्त करें</value>
+  </data>
+  <data name="StartMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>निगरानी शुरू करें</value>
+  </data>
+  <data name="StopMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>निगरानी रोकें</value>
+  </data>
+  <data name="StopMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>निगरानी रोकें और एकत्र किया गया डेटा साफ़ करें</value>
+  </data>
+  <data name="OptionsText.Text" xml:space="preserve">
+    <value>विकल्प</value>
+  </data>
+  <data name="CountryDataHeader.Text" xml:space="preserve">
+    <value>देशों का डेटा</value>
+  </data>
+  <data name="OpenCountryDataButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>स्थानीय IP डेटा संग्रह खोलें</value>
+  </data>
+  <data name="DeleteCountryDataToolTip.Content" xml:space="preserve">
+    <value>स्थानीय IP डेटा संग्रह हटाएँ</value>
+  </data>
+  <data name="ResolveDomainNamesText.Text" xml:space="preserve">
+    <value>डोमेन नाम रिज़ॉल्व करें</value>
+  </data>
+  <data name="ResolveDomainNamesDescriptionText.Text" xml:space="preserve">
+    <value>Cloudflare और Google के एन्क्रिप्टेड DNS का उपयोग करके रिमोट IP पते खोजें</value>
+  </data>
+  <data name="HideLocalConnectionsText.Text" xml:space="preserve">
+    <value>स्थानीय कनेक्शन छिपाएँ</value>
+  </data>
+  <data name="NetworkConnectionsTab.Header" xml:space="preserve">
+    <value>नेटवर्क कनेक्शन</value>
+  </data>
+  <data name="AllProcessesText.Text" xml:space="preserve">
+    <value>सभी प्रक्रियाएँ</value>
+  </data>
+  <data name="SearchProcessesTextBox.PlaceholderText" xml:space="preserve">
+    <value>प्रक्रियाएँ खोजें...</value>
+  </data>
+  <data name="SearchProcessesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>प्रक्रियाएँ खोजें</value>
+  </data>
+  <data name="SortProcessesComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>प्रक्रियाएँ क्रमबद्ध करें</value>
+  </data>
+  <data name="NewestFirstSortItem.Content" xml:space="preserve">
+    <value>सबसे नए पहले</value>
+  </data>
+  <data name="MostConnectionsSortItem.Content" xml:space="preserve">
+    <value>सबसे ज़्यादा कनेक्शन</value>
+  </data>
+  <data name="MostDataSortItem.Content" xml:space="preserve">
+    <value>सबसे ज़्यादा डेटा</value>
+  </data>
+  <data name="LargestFirstSortItem.Content" xml:space="preserve">
+    <value>सबसे बड़े पहले</value>
+  </data>
+  <data name="ZoomInButton.AutomationProperties.Name" xml:space="preserve">
+    <value>ज़ूम इन करें</value>
+  </data>
+  <data name="ZoomOutButton.AutomationProperties.Name" xml:space="preserve">
+    <value>ज़ूम आउट करें</value>
+  </data>
+  <data name="WebRequestsToggleButton.Content" xml:space="preserve">
+    <value>वेब अनुरोध</value>
+  </data>
+  <data name="WebRequestsToggleButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>प्रोग्राम जिन वेब पतों का अनुरोध करते हैं, उन्हें कैप्चर करें</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.PlaceholderText" xml:space="preserve">
+    <value>पते खोजें...</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>वेब पते खोजें</value>
+  </data>
+  <data name="SortWebRequestsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>वेब अनुरोध क्रमबद्ध करें</value>
+  </data>
+  <data name="SortConnectionsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>कनेक्शन क्रमबद्ध करें</value>
+  </data>
+  <data name="CopyAddressButton.AutomationProperties.Name" xml:space="preserve">
+    <value>पता कॉपी करें</value>
+  </data>
+  <data name="OpenWebAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>डिफ़ॉल्ट ब्राउज़र में खोलें</value>
+  </data>
+  <data name="MethodText.Text" xml:space="preserve">
+    <value>विधि</value>
+  </data>
+  <data name="FirstSeenText.Text" xml:space="preserve">
+    <value>पहली बार देखा गया</value>
+  </data>
+  <data name="RequestsText.Text" xml:space="preserve">
+    <value>अनुरोध</value>
+  </data>
+  <data name="CountryText.Text" xml:space="preserve">
+    <value>देश</value>
+  </data>
+  <data name="ProtocolText.Text" xml:space="preserve">
+    <value>प्रोटोकॉल</value>
+  </data>
+  <data name="LocalEndpointText.Text" xml:space="preserve">
+    <value>स्थानीय</value>
+  </data>
+  <data name="RemoteEndpointText.Text" xml:space="preserve">
+    <value>रिमोट</value>
+  </data>
+  <data name="SentText.Text" xml:space="preserve">
+    <value>भेजा गया</value>
+  </data>
+  <data name="ReceivedText.Text" xml:space="preserve">
+    <value>प्राप्त हुआ</value>
+  </data>
+  <data name="MapDetailsGridSplitter.AutomationProperties.Name" xml:space="preserve">
+    <value>मानचित्र और विवरण का आकार बदलें</value>
+  </data>
+  <data name="MoreOptionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>अधिक विकल्प</value>
+  </data>
+  <data name="StartMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>निगरानी शुरू करें</value>
+  </data>
+  <data name="CopyAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>पता कॉपी करें</value>
+  </data>
+  <data name="OptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>विकल्प</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>डोमेन नाम रिज़ॉल्व करें</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.HelpText" xml:space="preserve">
+    <value>Cloudflare और Google के एन्क्रिप्टेड DNS का उपयोग करके रिमोट IP पते खोजें</value>
+  </data>
+  <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>स्थानीय कनेक्शन छिपाएँ</value>
+  </data>
 </root>

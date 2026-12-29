@@ -9800,4 +9800,154 @@ Thumbprint: {3}</value>
   <data name="ItemsOfText.Text" xml:space="preserve">
     <value> از </value>
   </data>
+  <data name="MoreOptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>گزینه‌های بیشتر</value>
+  </data>
+  <data name="BlockViaFirewallMenuFlyoutItem.Text" xml:space="preserve">
+    <value>مسدود کردن با فایروال</value>
+  </data>
+  <data name="DisconnectMenuFlyoutItem.Text" xml:space="preserve">
+    <value>قطع اتصال</value>
+  </data>
+  <data name="EndProcessMenuFlyoutItem.Text" xml:space="preserve">
+    <value>پایان دادن به فرایند</value>
+  </data>
+  <data name="StartMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>شروع پایش</value>
+  </data>
+  <data name="StopMonitoringButton.AutomationProperties.Name" xml:space="preserve">
+    <value>توقف پایش</value>
+  </data>
+  <data name="StopMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>توقف پایش و پاک کردن داده‌های جمع‌آوری‌شده</value>
+  </data>
+  <data name="OptionsText.Text" xml:space="preserve">
+    <value>گزینه‌ها</value>
+  </data>
+  <data name="CountryDataHeader.Text" xml:space="preserve">
+    <value>داده‌های کشورها</value>
+  </data>
+  <data name="OpenCountryDataButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>باز کردن بایگانی محلی داده‌های IP</value>
+  </data>
+  <data name="DeleteCountryDataToolTip.Content" xml:space="preserve">
+    <value>حذف بایگانی محلی داده‌های IP</value>
+  </data>
+  <data name="ResolveDomainNamesText.Text" xml:space="preserve">
+    <value>یافتن نام دامنه‌ها</value>
+  </data>
+  <data name="ResolveDomainNamesDescriptionText.Text" xml:space="preserve">
+    <value>جستجوی نشانی‌های IP راه دور با DNS رمزگذاری‌شدهٔ Cloudflare و Google</value>
+  </data>
+  <data name="HideLocalConnectionsText.Text" xml:space="preserve">
+    <value>پنهان کردن اتصال‌های محلی</value>
+  </data>
+  <data name="NetworkConnectionsTab.Header" xml:space="preserve">
+    <value>اتصال‌های شبکه</value>
+  </data>
+  <data name="AllProcessesText.Text" xml:space="preserve">
+    <value>همهٔ فرایندها</value>
+  </data>
+  <data name="SearchProcessesTextBox.PlaceholderText" xml:space="preserve">
+    <value>جستجوی فرایندها...</value>
+  </data>
+  <data name="SearchProcessesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>جستجوی فرایندها</value>
+  </data>
+  <data name="SortProcessesComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>مرتب‌سازی فرایندها</value>
+  </data>
+  <data name="NewestFirstSortItem.Content" xml:space="preserve">
+    <value>ابتدا جدیدترین‌ها</value>
+  </data>
+  <data name="MostConnectionsSortItem.Content" xml:space="preserve">
+    <value>بیشترین اتصال</value>
+  </data>
+  <data name="MostDataSortItem.Content" xml:space="preserve">
+    <value>بیشترین داده</value>
+  </data>
+  <data name="LargestFirstSortItem.Content" xml:space="preserve">
+    <value>ابتدا بزرگ‌ترین‌ها</value>
+  </data>
+  <data name="ZoomInButton.AutomationProperties.Name" xml:space="preserve">
+    <value>بزرگ‌نمایی</value>
+  </data>
+  <data name="ZoomOutButton.AutomationProperties.Name" xml:space="preserve">
+    <value>کوچک‌نمایی</value>
+  </data>
+  <data name="WebRequestsToggleButton.Content" xml:space="preserve">
+    <value>درخواست‌های وب</value>
+  </data>
+  <data name="WebRequestsToggleButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>ثبت نشانی‌های وبی که برنامه‌ها درخواست می‌کنند</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.PlaceholderText" xml:space="preserve">
+    <value>جستجوی نشانی‌ها...</value>
+  </data>
+  <data name="SearchWebAddressesTextBox.AutomationProperties.Name" xml:space="preserve">
+    <value>جستجوی نشانی‌های وب</value>
+  </data>
+  <data name="SortWebRequestsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>مرتب‌سازی درخواست‌های وب</value>
+  </data>
+  <data name="SortConnectionsComboBox.AutomationProperties.Name" xml:space="preserve">
+    <value>مرتب‌سازی اتصال‌ها</value>
+  </data>
+  <data name="CopyAddressButton.AutomationProperties.Name" xml:space="preserve">
+    <value>کپی نشانی</value>
+  </data>
+  <data name="OpenWebAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>باز کردن در مرورگر پیش‌فرض</value>
+  </data>
+  <data name="MethodText.Text" xml:space="preserve">
+    <value>روش</value>
+  </data>
+  <data name="FirstSeenText.Text" xml:space="preserve">
+    <value>اولین مشاهده</value>
+  </data>
+  <data name="RequestsText.Text" xml:space="preserve">
+    <value>درخواست‌ها</value>
+  </data>
+  <data name="CountryText.Text" xml:space="preserve">
+    <value>کشور</value>
+  </data>
+  <data name="ProtocolText.Text" xml:space="preserve">
+    <value>پروتکل</value>
+  </data>
+  <data name="LocalEndpointText.Text" xml:space="preserve">
+    <value>نشانی محلی</value>
+  </data>
+  <data name="RemoteEndpointText.Text" xml:space="preserve">
+    <value>نشانی راه دور</value>
+  </data>
+  <data name="SentText.Text" xml:space="preserve">
+    <value>ارسال‌شده</value>
+  </data>
+  <data name="ReceivedText.Text" xml:space="preserve">
+    <value>دریافت‌شده</value>
+  </data>
+  <data name="MapDetailsGridSplitter.AutomationProperties.Name" xml:space="preserve">
+    <value>تغییر اندازهٔ نقشه و جزئیات</value>
+  </data>
+  <data name="MoreOptionsButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>گزینه‌های بیشتر</value>
+  </data>
+  <data name="StartMonitoringButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>شروع پایش</value>
+  </data>
+  <data name="CopyAddressButton.ToolTipService.ToolTip" xml:space="preserve">
+    <value>کپی نشانی</value>
+  </data>
+  <data name="OptionsButton.AutomationProperties.Name" xml:space="preserve">
+    <value>گزینه‌ها</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>یافتن نام دامنه‌ها</value>
+  </data>
+  <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.HelpText" xml:space="preserve">
+    <value>جستجوی نشانی‌های IP راه دور با DNS رمزگذاری‌شدهٔ Cloudflare و Google</value>
+  </data>
+  <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
+    <value>پنهان کردن اتصال‌های محلی</value>
+  </data>
 </root>

@@ -19,7 +19,7 @@ Token records are encrypted with a separate record encryption key derived from t
 3. The vault data key derives the record encryption key.
 4. The record encryption key protects the encrypted TOTP records.
 
-Each TOTP record is encrypted independently with **AES-256-GCM**. A record contains the token metadata, TOTP algorithm, digit count, period, secret bytes, and notes. Each encrypted record has its own AES-GCM nonce, authentication tag, and ciphertext, so records are protected as separate authenticated payloads inside the same vault.
+Each TOTP record is encrypted independently with **AES-256-GCM**. A record contains the token metadata, TOTP algorithm, digit count, period, secret bytes, notes, and the date the token was added to the vault. Each encrypted record has its own AES-GCM nonce, authentication tag, and ciphertext, so records are protected as separate authenticated payloads inside the same vault.
 
 Secure Vault uses **AAD (Additional Authenticated Data)** with AES-GCM to bind encrypted data to vault-specific metadata. AAD is authenticated but not encrypted. This means vault context can become part of the authentication boundary without becoming part of the ciphertext itself. If that authenticated context changes, AES-GCM verification fails and the encrypted data is rejected.
 
@@ -127,7 +127,7 @@ QR import is available only while the vault is unlocked. If the selected content
 
 A search box allows tokens to be filtered quickly by their visible name or notes. This keeps large vaults usable without forcing the user to visually scan every stored entry.
 
-Each token appears as an individual card. A token card presents the current code, the remaining time before rotation, and the core actions for that token. The user can copy the active code, manage notes, or remove the token from the vault.
+Each token appears as an individual card. A token card presents the current code, the remaining time before rotation, the date the token was added to the vault, and the core actions for that token. The user can copy the active code, manage notes, or remove the token from the vault. Hover over the date to see the exact time the token was added. The date is also included for each token when you export the decrypted vault contents.
 
 Notes provide an optional place to store context for a token, such as account purpose, recovery hints, or environment details. Notes can be added, edited, previewed, or cleared from the token card controls.
 

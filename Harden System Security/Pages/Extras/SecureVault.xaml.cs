@@ -873,7 +873,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 				string effectiveIssuer = string.IsNullOrWhiteSpace(issuer) ? website : issuer;
 				string effectiveAccountName = string.IsNullOrWhiteSpace(accountName) ? website : accountName;
 				string displayLabel = CreateDisplayLabel(effectiveIssuer, effectiveAccountName);
-				TotpTokenItem tokenItem = CreateTokenItemFromSecretBytes(Guid.CreateVersion7().ToString("N"), displayLabel, TotpHashAlgorithm.Sha1, 6, 30, secretBytes, string.Empty);
+				TotpTokenItem tokenItem = CreateTokenItemFromSecretBytes(Guid.CreateVersion7().ToString("N"), displayLabel, TotpHashAlgorithm.Sha1, 6, 30, secretBytes, string.Empty, DateTimeOffset.UtcNow);
 				Tokens.Add(tokenItem);
 				UpdateToken(tokenItem, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
 				ClearManualTotpEntryInputs();
@@ -1143,7 +1143,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 							skippedCount++;
 							continue;
 						}
-						TotpTokenItem tokenItem = CreateTokenItemFromSecretBytes(Guid.CreateVersion7().ToString("N"), definition.DisplayLabel, definition.Algorithm, definition.Digits, definition.Period, secretBytes, string.Empty);
+						TotpTokenItem tokenItem = CreateTokenItemFromSecretBytes(Guid.CreateVersion7().ToString("N"), definition.DisplayLabel, definition.Algorithm, definition.Digits, definition.Period, secretBytes, string.Empty, DateTimeOffset.UtcNow);
 						Tokens.Add(tokenItem);
 						createdTokenItems.Add(tokenItem);
 						UpdateToken(tokenItem, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
@@ -1716,11 +1716,12 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 			if (currentVaultDataKey is null)
 				throw new InvalidOperationException("The vault data key is not loaded.");
 
+			bool hasCalculatedAddedDates;
 			UnprotectCurrentVaultDataKey();
 			try
 			{
 				TotpVaultEnvelope vaultEnvelope = ReadVaultEnvelope();
-				List<TotpTokenItem> loadedTokens = DecryptVaultRecords(vaultEnvelope, currentVaultDataKey);
+				List<TotpTokenItem> loadedTokens = DecryptVaultRecords(vaultEnvelope, currentVaultDataKey, out hasCalculatedAddedDates);
 				ClearTokenSensitiveState(Tokens);
 				Tokens.Clear();
 				Tokens.AddRange(loadedTokens);
@@ -1730,6 +1731,11 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 			{
 				ProtectCurrentVaultDataKey();
 			}
+
+			// Save the added dates that were calculated from the token IDs, so it happens only once per token.
+			// The vault is still usable if this fails, and it's tried again the next time the vault is unlocked.
+			if (hasCalculatedAddedDates)
+				_ = SaveStoredTokens(null);
 		}
 		catch (CryptographicException ex)
 		{
@@ -1853,8 +1859,12 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		}
 	}
 
-	private static List<TotpTokenItem> DecryptVaultRecords(TotpVaultEnvelope vaultEnvelope, byte[] vaultDataKey)
+	/// <param name="hasCalculatedAddedDates">
+	/// True when at least one token had no added date in the vault and it was calculated from the token's ID.
+	/// </param>
+	private static List<TotpTokenItem> DecryptVaultRecords(TotpVaultEnvelope vaultEnvelope, byte[] vaultDataKey, out bool hasCalculatedAddedDates)
 	{
+		hasCalculatedAddedDates = false;
 		ValidateVaultEnvelope(vaultEnvelope);
 		byte[] passwordKdfSalt = Convert.FromBase64String(vaultEnvelope.PasswordKdfSalt);
 		byte[] passwordWrapNonce = Convert.FromBase64String(vaultEnvelope.PasswordWrapNonce);
@@ -1888,11 +1898,19 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 						out int digits,
 						out int period,
 						out ReadOnlySpan<byte> secretBytes,
-						out string notes);
+						out string notes,
+						out DateTimeOffset? addedUtc);
 					if (ContainsEquivalentSecret(tokenItems, secretBytes))
 						continue;
 
-					tokenItems.Add(CreateTokenItemFromSecretBytes(id, displayName, algorithm, digits, period, secretBytes, notes));
+					// Tokens added by app versions that didn't store the added date.
+					if (addedUtc is null)
+					{
+						addedUtc = GetAddedUtcFromTokenId(id);
+						hasCalculatedAddedDates |= addedUtc is not null;
+					}
+
+					tokenItems.Add(CreateTokenItemFromSecretBytes(id, displayName, algorithm, digits, period, secretBytes, notes, addedUtc));
 				}
 				finally
 				{
@@ -1979,6 +1997,11 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		offset += tokenItem.SecretLength;
 		int notesByteCount = Encoding.UTF8.GetByteCount(tokenItem.Notes);
 		WriteLengthPrefixedUtf8(payload, ref offset, tokenItem.Notes, notesByteCount);
+		if (tokenItem.AddedUtc is DateTimeOffset addedUtc)
+		{
+			BinaryPrimitives.WriteInt64LittleEndian(payload.AsSpan(offset, sizeof(long)), addedUtc.UtcTicks);
+			offset += sizeof(long);
+		}
 		if (offset != payload.Length)
 			throw new CryptographicException("The TOTP vault token record was not written completely.");
 		return payload;
@@ -1992,6 +2015,8 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		payloadLength = checked(payloadLength + sizeof(int) + sizeof(int) + sizeof(int));
 		payloadLength = checked(payloadLength + GetLengthPrefixedFieldSize(tokenItem.SecretLength));
 		payloadLength = checked(payloadLength + GetLengthPrefixedFieldSize(Encoding.UTF8.GetByteCount(tokenItem.Notes)));
+		if (tokenItem.AddedUtc is not null)
+			payloadLength = checked(payloadLength + sizeof(long));
 		return payloadLength;
 	}
 
@@ -1999,7 +2024,7 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 	/// Deserializes the plaintext token record and returns a read-only secret span over the existing decrypted record buffer.
 	/// This avoids allocating a second managed plaintext copy of the secret before it is moved into the protected pinned buffer.
 	/// </summary>
-	private static void DeserializeTokenRecordBinary(ReadOnlySpan<byte> plaintextRecord, out string id, out string displayName, out TotpHashAlgorithm algorithm, out int digits, out int period, out ReadOnlySpan<byte> secretBytes, out string notes)
+	private static void DeserializeTokenRecordBinary(ReadOnlySpan<byte> plaintextRecord, out string id, out string displayName, out TotpHashAlgorithm algorithm, out int digits, out int period, out ReadOnlySpan<byte> secretBytes, out string notes, out DateTimeOffset? addedUtc)
 	{
 		int offset = 0;
 		id = ReadLengthPrefixedUtf8(plaintextRecord, ref offset);
@@ -2010,8 +2035,30 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		ReadLengthPrefixedByteRange(plaintextRecord, ref offset, out int secretOffset, out int secretLength);
 		secretBytes = plaintextRecord.Slice(secretOffset, secretLength);
 		notes = ReadLengthPrefixedUtf8(plaintextRecord, ref offset);
+		addedUtc = null;
+		// The added date is the last field. Records written by app versions that didn't store it end after the notes.
+		if (offset < plaintextRecord.Length)
+		{
+			EnsurePayloadHasAvailableBytes(plaintextRecord, offset, sizeof(long));
+			addedUtc = new(BinaryPrimitives.ReadInt64LittleEndian(plaintextRecord.Slice(offset, sizeof(long))), TimeSpan.Zero);
+			offset += sizeof(long);
+		}
 		if (offset != plaintextRecord.Length)
 			throw new InvalidDataException("The TOTP vault token record contains unexpected trailing data.");
+	}
+
+	/// <summary>
+	/// Calculates the added date of a token from its UUID version 7 ID, whose first 48 bits are the creation time as Unix time in milliseconds.
+	/// It returns null instead of throwing because a missing date must never prevent a vault from loading.
+	/// </summary>
+	private static DateTimeOffset? GetAddedUtcFromTokenId(string id)
+	{
+		if (!Guid.TryParseExact(id, "N", out Guid guid) || guid.Version != 7)
+			return null;
+		Span<byte> guidBytes = stackalloc byte[16];
+		_ = guid.TryWriteBytes(guidBytes, bigEndian: true, out _);
+		long unixTimeMilliseconds = BinaryPrimitives.ReadInt64BigEndian(guidBytes) >>> 16;
+		return unixTimeMilliseconds <= DateTimeOffset.MaxValue.ToUnixTimeMilliseconds() ? DateTimeOffset.FromUnixTimeMilliseconds(unixTimeMilliseconds) : null;
 	}
 
 	private static byte[] CreateVaultRecordAssociatedDataHash(string vaultId, int recordIndex, ReadOnlySpan<byte> recordNonce)
@@ -2231,12 +2278,12 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 		return "TOTP";
 	}
 
-	private static TotpTokenItem CreateTokenItemFromSecretBytes(string id, string displayName, TotpHashAlgorithm algorithm, int digits, int period, ReadOnlySpan<byte> secretBytes, string notes)
+	private static TotpTokenItem CreateTokenItemFromSecretBytes(string id, string displayName, TotpHashAlgorithm algorithm, int digits, int period, ReadOnlySpan<byte> secretBytes, string notes, DateTimeOffset? addedUtc)
 	{
 		if (secretBytes.IsEmpty)
 			throw new CryptographicException("The TOTP secret did not decode to any bytes.");
 		byte[] protectedSecretBytes = CreatePaddedProtectedSecretBuffer(secretBytes);
-		return new(id, displayName, algorithm, digits, period, protectedSecretBytes, secretBytes.Length, notes);
+		return new(id, displayName, algorithm, digits, period, protectedSecretBytes, secretBytes.Length, notes, addedUtc);
 	}
 
 	private bool ContainsEquivalentSecret(ReadOnlySpan<byte> candidateSecretBytes) => ContainsEquivalentSecret(Tokens, candidateSecretBytes);
@@ -2559,7 +2606,8 @@ internal sealed partial class SecureVault : Page, CommonCore.UI.IPageHeaderProvi
 					digits: tokenItem.TokenDigits,
 					period: tokenItem.TokenPeriod,
 					secret: EncodeBase32(secretBytes.AsSpan(0, tokenItem.SecretLength)),
-					notes: tokenItem.Notes));
+					notes: tokenItem.Notes,
+					addedUtc: tokenItem.AddedUtc?.ToString("O", CultureInfo.InvariantCulture)));
 			}
 			finally
 			{
@@ -2619,9 +2667,10 @@ internal sealed partial class TotpTokenItem : ViewModelBase
 	private readonly byte[] protectedSecretBytes;
 	private long? lastGeneratedCounter;
 
-	internal TotpTokenItem(string id, string displayName, TotpHashAlgorithm algorithm, int digits, int period, byte[] protectedSecretBytes, int secretLength, string notes = "")
+	internal TotpTokenItem(string id, string displayName, TotpHashAlgorithm algorithm, int digits, int period, byte[] protectedSecretBytes, int secretLength, string notes = "", DateTimeOffset? addedUtc = null)
 	{
 		Id = id;
+		AddedUtc = addedUtc;
 		Algorithm = algorithm;
 		TokenDigits = digits;
 		TokenPeriod = period;
@@ -2634,6 +2683,11 @@ internal sealed partial class TotpTokenItem : ViewModelBase
 	}
 
 	internal string Id { get; }
+	// When the token was added to the vault. Null only when it's not stored and can't be calculated from the ID, in which case it's hidden.
+	internal DateTimeOffset? AddedUtc { get; }
+	internal string AddedDateText => AddedUtc?.ToLocalTime().ToString("d", CultureInfo.CurrentCulture) ?? string.Empty;
+	internal string AddedDateToolTip => AddedUtc?.ToLocalTime().ToString("F", CultureInfo.CurrentCulture) ?? string.Empty;
+	internal Visibility AddedDateVisibility => AddedUtc is null ? Visibility.Collapsed : Visibility.Visible;
 	internal TotpHashAlgorithm Algorithm { get; }
 	internal int SecretLength { get; }
 	internal int TokenDigits { get; }
@@ -2764,7 +2818,7 @@ internal sealed class TotpVaultExportPayload(string exportedUtc, string encrypti
 	public List<TotpVaultExportToken> Tokens => tokens;
 }
 
-internal sealed class TotpVaultExportToken(string displayName, string algorithm, int digits, int period, string secret, string notes)
+internal sealed class TotpVaultExportToken(string displayName, string algorithm, int digits, int period, string secret, string notes, string? addedUtc)
 {
 	public string DisplayName => displayName;
 	public string Algorithm => algorithm;
@@ -2774,6 +2828,8 @@ internal sealed class TotpVaultExportToken(string displayName, string algorithm,
 	public int Period => period;
 	public string Secret => secret;
 	public string Notes => notes;
+	// When the token was added to the vault, in the same format as the ExportedUtc of the payload.
+	public string? AddedUtc => addedUtc;
 }
 
 internal sealed class TotpVaultKeyWrap(string kdfSalt, string nonce, string tag, string wrappedVaultKey)

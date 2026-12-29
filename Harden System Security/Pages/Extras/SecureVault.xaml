@@ -391,9 +391,22 @@
                                                    FontWeight="SemiBold"
                                                    IsTextSelectionEnabled="True"
                                                    Text="{x:Bind Code, Mode=OneWay}" />
-                                        <TextBlock Style="{StaticResource CaptionTextBlockStyle}"
-                                                   Text="{x:Bind RemainingText, Mode=OneWay}"
-                                                   TextWrapping="WrapWholeWords" />
+                                        <Grid ColumnSpacing="8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0"
+                                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                                       Text="{x:Bind RemainingText, Mode=OneWay}"
+                                                       TextWrapping="WrapWholeWords" />
+                                            <TextBlock Grid.Column="1"
+                                                       Style="{StaticResource CaptionTextBlockStyle}"
+                                                       ToolTipService.ToolTip="{x:Bind AddedDateToolTip}"
+                                                       Visibility="{x:Bind AddedDateVisibility}">
+                                                <Run x:Uid="DateAddedMenuFlyoutItem" Foreground="{ThemeResource TextFillColorSecondaryBrush}" /><Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text=": " /><Run Text="{x:Bind AddedDateText}" />
+                                            </TextBlock>
+                                        </Grid>
                                     </StackPanel>
                                     <StackPanel Grid.Column="2"
                                                 MinWidth="86"

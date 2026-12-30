@@ -797,6 +797,15 @@ internal sealed partial class WindowsNetworkingVM : MUnitListViewModelBase
 		}
 	}
 
+	/// <summary>
+	/// Starts the IP country data download if it is not already present. A download that is already running is left alone.
+	/// </summary>
+	internal void DownloadMissingCountries()
+	{
+		if (!File.Exists(CountryDataPath))
+			DownloadCountries_Click();
+	}
+
 	private async Task ShowCountriesAsync(IPCountryLookup countries, CancellationToken token)
 	{
 		token.ThrowIfCancellationRequested();
@@ -2053,8 +2062,8 @@ internal sealed partial class WindowsNetworkingVM : MUnitListViewModelBase
 				using StreamReader reader = new(entry.Open());
 				result.ReadRegistry(reader, registry, codes, token);
 			}
-			SortAndValidate(result._ipv4);
-			SortAndValidate(result._ipv6);
+			SortAndResolveOverlaps(result._ipv4);
+			SortAndResolveOverlaps(result._ipv6);
 			return result;
 		}
 
@@ -2118,14 +2127,57 @@ internal sealed partial class WindowsNetworkingVM : MUnitListViewModelBase
 				throw new InvalidDataException();
 		}
 
-		private static void SortAndValidate(List<Allocation> blocks)
+		/// <summary>
+		/// Sorts the blocks and removes overlaps, because <see cref="Find"/> needs blocks that do not share addresses.
+		/// Registries publish on their own schedules, so a block that moves between two of them can be listed by both for a while.
+		/// Addresses claimed for different countries are left without a country, and the rest of the data stays usable.
+		/// </summary>
+		private static void SortAndResolveOverlaps(List<Allocation> blocks)
 		{
 			blocks.Sort(static (left, right) => left.First.CompareTo(right.First));
-			for (int i = 1; i < blocks.Count; i++)
+			bool overlaps = false;
+			for (int i = 1; i < blocks.Count && !overlaps; i++)
+				overlaps = blocks[i - 1].Last >= blocks[i].First;
+			if (!overlaps)
+				return;
+
+			// The part of a block that extends past an overlap goes back in the queue, since later blocks can start before it.
+			PriorityQueue<Allocation, UInt128> pending = new(blocks.Count);
+			foreach (Allocation block in blocks)
+				pending.Enqueue(block, block.First);
+			blocks.Clear();
+			Allocation current = pending.Dequeue();
+			while (pending.TryDequeue(out Allocation next, out _))
 			{
-				if (blocks[i - 1].Last >= blocks[i].First)
-					throw new InvalidDataException();
+				if (next.First > current.Last)
+				{
+					AddResolved(blocks, current);
+					current = next;
+				}
+				else if (string.Equals(current.Country, next.Country, StringComparison.OrdinalIgnoreCase))
+				{
+					current = current with { Last = UInt128.Max(current.Last, next.Last) };
+				}
+				else
+				{
+					if (current.First < next.First)
+						AddResolved(blocks, current with { Last = next.First - 1 });
+					UInt128 overlapEnd = UInt128.Min(current.Last, next.Last);
+					Allocation longer = current.Last > next.Last ? current : next;
+					if (longer.Last > overlapEnd)
+						pending.Enqueue(longer with { First = overlapEnd + 1 }, overlapEnd + 1);
+					// An empty country marks disputed addresses.
+					current = new(next.First, overlapEnd, string.Empty);
+				}
 			}
+			AddResolved(blocks, current);
+		}
+
+		// Disputed addresses are left out, so looking them up finds no country.
+		private static void AddResolved(List<Allocation> blocks, Allocation block)
+		{
+			if (block.Country.Length != 0)
+				blocks.Add(block);
 		}
 
 		internal string? Find(IPAddress address)

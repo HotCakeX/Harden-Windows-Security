@@ -1,0 +1,3 @@
+* IP country database is now automatically downloaded from GitHub (if it isn't locally already available) when you visit the Network Connections tab in the Windows Networking page so that the interactive map will be able to immediately show the countries your device connects.
+
+* Improved the IP country database handling when there are overlapping IP blocks.

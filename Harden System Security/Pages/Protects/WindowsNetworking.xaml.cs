@@ -50,6 +50,8 @@ internal sealed partial class WindowsNetworking : Page, IDisposable, CommonCore.
 		_map = new(ViewModel, MapBackground, Routes, Pulses, Markers);
 		ResizeMap();
 		ViewModel.StartOnFirstVisit();
+		// When user first opens the Network Connections tab and the country IP data is not downloaded/available, start its download as if user pressed the Download button, improving user experience.
+		ViewModel.DownloadMissingCountries();
 		_map.DrawConnections();
 		await _map.ShowWorldAsync();
 	}

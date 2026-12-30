@@ -1804,6 +1804,7 @@ internal sealed partial class WindowsNetworkingVM : MUnitListViewModelBase
 				int offset = 2;
 				while ((schema[offset++] & 0x80) != 0)
 				{
+					// Skip the event tags. A set high bit means that another tag byte follows.
 				}
 				int end = FindEnd(schema, offset);
 				name = schema[offset..end];
@@ -1828,6 +1829,7 @@ internal sealed partial class WindowsNetworkingVM : MUnitListViewModelBase
 				{
 					while ((fields[offset++] & 0x80) != 0)
 					{
+						// Skip the field tags. A set high bit means that another tag byte follows.
 					}
 				}
 				int length;

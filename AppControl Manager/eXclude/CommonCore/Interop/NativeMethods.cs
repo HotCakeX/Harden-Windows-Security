@@ -4920,4 +4920,59 @@ internal static unsafe partial class NativeMethods
 	[return: MarshalAs(UnmanagedType.Bool)]
 	internal static partial bool GetProcessTimes(nint process, out long creationTime, out long exitTime, out long kernelTime, out long userTime);
 
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-initializeunicastipaddressentry
+	/// </summary>
+	[LibraryImport("iphlpapi.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial void InitializeUnicastIpAddressEntry(out MIB_UNICASTIPADDRESS_ROW row);
+
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-getunicastipaddressentry
+	/// </summary>
+	/// <returns>NO_ERROR (0) on success</returns>
+	[LibraryImport("iphlpapi.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint GetUnicastIpAddressEntry(ref MIB_UNICASTIPADDRESS_ROW row);
+
+
+	/// <summary>
+	/// Adds an address that is not persistent: it is gone after a restart, and it does not change the stored configuration of the adapter.
+	/// https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-createunicastipaddressentry
+	/// </summary>
+	/// <returns>NO_ERROR (0) on success</returns>
+	[LibraryImport("iphlpapi.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint CreateUnicastIpAddressEntry(in MIB_UNICASTIPADDRESS_ROW row);
+
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-setunicastipaddressentry
+	/// </summary>
+	/// <returns>NO_ERROR (0) on success</returns>
+	[LibraryImport("iphlpapi.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint SetUnicastIpAddressEntry(in MIB_UNICASTIPADDRESS_ROW row);
+
+
+	/// <summary>
+	/// https://learn.microsoft.com/windows/win32/api/netioapi/nf-netioapi-deleteunicastipaddressentry
+	/// </summary>
+	/// <returns>NO_ERROR (0) on success</returns>
+	[LibraryImport("iphlpapi.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint DeleteUnicastIpAddressEntry(in MIB_UNICASTIPADDRESS_ROW row);
+
+
+	/// <summary>
+	/// Both IPv4 addresses are in network byte order. The physical address is written to the first bytes of the 8-byte buffer.
+	/// https://learn.microsoft.com/windows/win32/api/iphlpapi/nf-iphlpapi-sendarp
+	/// </summary>
+	/// <returns>NO_ERROR (0) when a device answered for the destination address</returns>
+	[LibraryImport("iphlpapi.dll")]
+	[DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+	internal static partial uint SendARP(uint destinationAddress, uint sourceAddress, out ulong physicalAddress, ref uint physicalAddressLength);
+
 }

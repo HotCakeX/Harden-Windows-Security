@@ -259,6 +259,7 @@ internal static class SmartDNSEngine
 		LogSink = logSink;
 		DnsAddressCache.Clear();
 		PendingDnsAddressQueries.Clear();
+		SmartDNSAddressSelector.Reset(sourceAdapter.Address);
 
 		// The QUIC safety gate starts every run without knowledge from a previous run.
 		CertificateNameCache.Clear();
@@ -313,7 +314,7 @@ internal static class SmartDNSEngine
 			// Without it, a single listener failure (e.g. port 53 already in use) would leave the other listeners running
 			// indefinitely and the error would never surface until the user manually stopped the engine.
 			using CancellationTokenSource listenersCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-			List<Task> listeners = new(5)
+			List<Task> listeners = new(6)
 			{
 				RunUdpDnsAsync(lanAddress, outboundAddress, dnsServers, useTor, enableUdp, listenersCancellation.Token),
 				RunTcpDnsAsync(lanAddress, outboundAddress, dnsServers, useTor, enableUdp, listenersCancellation.Token),
@@ -323,6 +324,31 @@ internal static class SmartDNSEngine
 			if (!useTor && enableUdp)
 			{
 				listeners.Add(RunQuicProxyAsync(lanAddress, outboundAddress, dnsServers, HttpsPort, listenersCancellation.Token));
+			}
+
+			// Runs the listeners of an additional local address. They relay exactly like the ones of the LAN address, and they only end together.
+			async Task ServeExtraAddressAsync(IPAddress extraAddress, CancellationToken extraAddressToken)
+			{
+				using CancellationTokenSource extraListenersCancellation = CancellationTokenSource.CreateLinkedTokenSource(extraAddressToken);
+				List<Task> extraListeners = new(3)
+				{
+					RunProxyAsync(extraAddress, outboundAddress, dnsServers, HttpPort, false, useTor, extraListenersCancellation.Token),
+					RunProxyAsync(extraAddress, outboundAddress, dnsServers, HttpsPort, true, useTor, extraListenersCancellation.Token)
+				};
+				if (!useTor && enableUdp)
+				{
+					extraListeners.Add(RunQuicProxyAsync(extraAddress, outboundAddress, dnsServers, HttpsPort, extraListenersCancellation.Token));
+				}
+				_ = await Task.WhenAny(extraListeners);
+				await extraListenersCancellation.CancelAsync();
+				await Task.WhenAll(extraListeners);
+			}
+
+			// The additional addresses are only touched once the ports of the LAN address belong to this run, so another
+			// running instance never loses its addresses.
+			if (!listeners.Exists(static listener => listener.IsCompleted))
+			{
+				listeners.Add(Task.Run(() => SmartDNSAddressPool.RunAsync(sourceAdapter, ServeExtraAddressAsync, listenersCancellation.Token), CancellationToken.None));
 			}
 
 			// Whichever listener completes first (due to cancellation or failure), the rest are stopped too.
@@ -375,6 +401,7 @@ internal static class SmartDNSEngine
 	{
 		NetworkInterface[] networkInterfaces = NetworkInterface.GetAllNetworkInterfaces();
 		List<NetworkAdapterOption> adapters = [with(networkInterfaces.Length)];
+		HashSet<IPAddress> extraAddresses = SmartDNSAddressPool.GetRecordedAddresses();
 		foreach (NetworkInterface networkInterface in networkInterfaces)
 		{
 			if (networkInterface.OperationalStatus != OperationalStatus.Up || networkInterface.NetworkInterfaceType == NetworkInterfaceType.Loopback)
@@ -387,7 +414,11 @@ internal static class SmartDNSEngine
 			{
 				if (address.Address.AddressFamily == AddressFamily.InterNetwork && address.AddressPreferredLifetime != 0 && address.DuplicateAddressDetectionState == DuplicateAddressDetectionState.Preferred && !IsLinkLocal(address.Address))
 				{
-					preferredAddress ??= address;
+					// An additional address of the Smart DNS is never displayed as the address of the adapter when there is another one.
+					if (preferredAddress is null || extraAddresses.Contains(preferredAddress.Address))
+					{
+						preferredAddress = address;
+					}
 					if (address.PrefixOrigin == PrefixOrigin.Dhcp || address.SuffixOrigin == SuffixOrigin.OriginDhcp)
 					{
 						preferredAddress = address;
@@ -592,6 +623,17 @@ internal static class SmartDNSEngine
 			// QUIC is relayed in this configuration, so the safety gate has to know which hosts this client is
 			// about to use, and it has to close conflicting QUIC flows before the client receives its answer.
 			await ObserveClientResolutionAsync(clientAddress, question.Name, outboundAddress, dnsServers, cancellationToken);
+		}
+		if (question.Class == 1 && question.Type is 1 or 65)
+		{
+			// Hosts that a browser could wrongly reach over one shared connection are answered with different local addresses.
+			_ = TryGetKnownHostAddresses(question.Name, out IPAddress[] serverAddresses, out _);
+			localAddress = SmartDNSAddressSelector.SelectAddress(clientAddress, question.Name, question.Type == 65, serverAddresses, out bool connectionsWereClosed);
+			if (connectionsWereClosed)
+			{
+				// The client notices its closed connections before it can use the answer.
+				await Task.Delay(QuicConflictSettleDelay, cancellationToken);
+			}
 		}
 		if (question.Class == 1 && question.Type == 1)
 		{
@@ -1130,6 +1172,7 @@ internal static class SmartDNSEngine
 				string host = tls ? ExtractSni(initialData) : ExtractHttpHost(initialData);
 				TcpClient destinationClient;
 				string resolvedDestination;
+				IPAddress[] candidateAddresses = [];
 				if (useTor)
 				{
 					destinationClient = await ConnectTcpThroughTorAsync(host, port, connectionId, cancellationToken);
@@ -1156,7 +1199,7 @@ internal static class SmartDNSEngine
 							return;
 						}
 					}
-					IPAddress[] candidateAddresses = [.. addresses.Where(static item =>
+					candidateAddresses = [.. addresses.Where(static item =>
 						item.AddressFamily == AddressFamily.InterNetwork && IsPublic(item))];
 					(destinationClient, IPAddress destinationAddress) = await ConnectTcpToAnyAddressAsync(
 						candidateAddresses, outboundAddress, host, port, connectionId, cancellationToken);
@@ -1172,6 +1215,7 @@ internal static class SmartDNSEngine
 				_ = Interlocked.Add(ref clientTraffic.TotalBytesSent, initialData.LongLength);
 				WriteLine($"CONNECTION #{connectionId} OPEN client={clientEndPoint} protocol={(tls ? "TLS" : "HTTP")} destination={host}:{port} resolved={resolvedDestination} outboundLocal={destination.Client.LocalEndPoint} outboundRemote={destination.Client.RemoteEndPoint}");
 				long relayStarted = Stopwatch.GetTimestamp();
+				using SmartDNSAddressSelector.RelayedConnection relayedConnection = SmartDNSAddressSelector.Register(connectionId, remote.Address, host, candidateAddresses, client.Client, tls);
 				RelayResult[] relayResults = await RelayBidirectionallyAsync(
 					connectionId,
 					clientStream,
@@ -1181,6 +1225,7 @@ internal static class SmartDNSEngine
 					clientEndPoint,
 					destination.Client.RemoteEndPoint,
 					clientTraffic,
+					relayedConnection,
 					cancellationToken);
 				RelayResult outgoingResult = relayResults[0];
 				RelayResult incomingResult = relayResults[1];
@@ -1224,13 +1269,14 @@ internal static class SmartDNSEngine
 		EndPoint? clientEndPoint,
 		EndPoint? serverEndPoint,
 		ClientTrafficCounters clientTraffic,
+		SmartDNSAddressSelector.RelayedConnection relayedConnection,
 		CancellationToken cancellationToken)
 	{
 		// When one direction fails (reset, abort, write failure), the other direction is canceled as well.
 		// Otherwise it could wait forever on a peer that never sends or closes, leaking the connection.
 		using CancellationTokenSource relayCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-		Task<RelayResult> outgoing = CopyAsync(connectionId, clientStream, destinationStream, destinationSocket, "client", clientEndPoint, "server", serverEndPoint, clientTraffic, true, relayCancellation.Token, cancellationToken);
-		Task<RelayResult> incoming = CopyAsync(connectionId, destinationStream, clientStream, clientSocket, "server", serverEndPoint, "client", clientEndPoint, clientTraffic, false, relayCancellation.Token, cancellationToken);
+		Task<RelayResult> outgoing = CopyAsync(connectionId, clientStream, destinationStream, destinationSocket, "client", clientEndPoint, "server", serverEndPoint, clientTraffic, relayedConnection, true, relayCancellation.Token, cancellationToken);
+		Task<RelayResult> incoming = CopyAsync(connectionId, destinationStream, clientStream, clientSocket, "server", serverEndPoint, "client", clientEndPoint, clientTraffic, relayedConnection, false, relayCancellation.Token, cancellationToken);
 		Task<RelayResult> first = await Task.WhenAny(outgoing, incoming);
 		bool cancelOppositeDirection;
 		try
@@ -1630,8 +1676,9 @@ internal static class SmartDNSEngine
 	// answered by the wrong server, which shows up as failing downloads in Google Play app and YouTube videos that do not start in a timely fashion after playing 1 or 2 videos.
 	//
 	// The gate therefore only relays a QUIC connection while its certificate cannot cover a host that the
-	// client uses and that lives on a different server. A refused connection falls back to TCP, where the
-	// client opens a separate connection after the wrong server answers "421 Misdirected Request".
+	// client uses and that lives on a different server. A refused connection falls back to TCP. The same reuse
+	// is possible there, and not every server answers a misdirected request with the "421 Misdirected Request" that
+	// makes the client open a separate connection, so SmartDNSAddressSelector keeps such hosts on different addresses.
 
 	// Tells the safety gate that a client is resolving a host, and closes that client's QUIC flows that
 	// the client could wrongly reuse for the host.
@@ -2237,8 +2284,12 @@ internal static class SmartDNSEngine
 		WriteLine($"QUIC UDP proxy listening on {address}:{listenerPort} receiveBuffer={listener.ReceiveBufferSize}B sendBuffer={listener.SendBufferSize}B");
 
 		// ICMP reports tell a client at once that a QUIC connection was refused or is gone.
-		using Socket? icmpSocket = CreateIcmpSocket(address);
-		Volatile.Write(ref IcmpSocket, icmpSocket);
+		// The listener of the LAN address starts first, and the ones of the additional addresses share its socket.
+		using Socket? icmpSocket = Volatile.Read(ref IcmpSocket) is null ? CreateIcmpSocket(address) : null;
+		if (icmpSocket is not null)
+		{
+			Volatile.Write(ref IcmpSocket, icmpSocket);
+		}
 		IPEndPoint listenerEndPoint = new(address, listenerPort);
 
 		// Each active client endpoint owns one flow; the flow removes itself from this table when it ends.
@@ -2402,7 +2453,10 @@ internal static class SmartDNSEngine
 			// The flows are ended first: they all use the listener socket, and nothing delivers client datagrams to them anymore.
 			await flowsCancellation.CancelAsync();
 			await Task.WhenAll(handlers);
-			Volatile.Write(ref IcmpSocket, null);
+			if (icmpSocket is not null)
+			{
+				Volatile.Write(ref IcmpSocket, null);
+			}
 		}
 	}
 
@@ -3055,6 +3109,7 @@ internal static class SmartDNSEngine
 		string destinationRole,
 		EndPoint? destinationEndPoint,
 		ClientTrafficCounters clientTraffic,
+		SmartDNSAddressSelector.RelayedConnection relayedConnection,
 		bool upload,
 		CancellationToken cancellationToken,
 		CancellationToken shutdownToken)
@@ -3089,6 +3144,7 @@ internal static class SmartDNSEngine
 				{
 					break;
 				}
+				relayedConnection.ReportWriteStarted();
 				try
 				{
 					await destination.WriteAsync(buffer.AsMemory(0, bytesRead), cancellationToken);
@@ -3103,6 +3159,7 @@ internal static class SmartDNSEngine
 					termination = FormatRelaySocketException("destination-write", "destinationRole", destinationRole, "destinationEndpoint", destinationEndPoint, exception);
 					break;
 				}
+				relayedConnection.ReportWriteCompleted(upload);
 				totalBytes += bytesRead;
 				if (upload)
 				{
@@ -3222,7 +3279,7 @@ internal static class SmartDNSEngine
 		}
 	}
 
-	private static void WriteLine(string message) => LogSink?.Invoke($"[{DateTimeOffset.Now:yyyy-MM-dd HH:mm:ss.fff zzz}] {message}");
+	internal static void WriteLine(string message) => LogSink?.Invoke($"[{DateTimeOffset.Now:yyyy-MM-dd HH:mm:ss.fff zzz}] {message}");
 
 	private static bool IsLinkLocal(IPAddress address)
 	{

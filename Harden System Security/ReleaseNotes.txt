@@ -11,3 +11,5 @@
 * The About section in the Settings page now has a new area that lets you quickly open the installation folder of the app and copy its main executable's path to clipboard.
 
 * Improved the Exploit Mitigations page: Only mitigations that can be set for system are now displayed and extra warnings are shown for incompatible ones. Related: https://github.com/HotCakeX/Harden-Windows-Security/issues/1279
+
+* The Smart DNS engine now handles connections with more capability.

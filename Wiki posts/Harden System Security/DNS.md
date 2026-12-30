@@ -57,6 +57,20 @@ A QUIC connection is only relayed when it is safe to do so. Browsers and apps re
 >
 > When a server does not answer QUIC, the engine remembers it for 10 minutes. During that time, the devices are told that the host only supports HTTP/2, so they use TCP right away instead of waiting for QUIC first.
 
+### Additional Local Addresses
+
+Browsers can send the requests for one website over a connection that they already have to another website, when both names have the same address and share a certificate. All websites resolve to your computer's address, so such a request could reach the wrong server, which answers it with an error page like *Invalid URL*.
+
+To prevent this, the engine adds up to **2 more addresses** of the same subnet to the source adapter while it is running, and answers websites that could share a certificate with different addresses. You do not have to configure anything for it, and the other devices still only need the address of the source adapter as their DNS server.
+
+* An address is only used when no other device on the network has it. The search starts near the end of the subnet, for example at `192.168.1.250`.
+* The addresses are removed when the engine stops. If the app is forcefully terminated, they are removed the next time the engine starts on the same adapter, when they expire after 10 minutes, or when the computer restarts, whichever happens first.
+* Addresses that you or another program added are never changed.
+* When no address is available for a website, the engine closes the connection that is in the way after it has been idle for 5 seconds. A connection that is transferring data is never closed.
+
+> [!TIP]\
+> Your router does not know about these addresses. If its DHCP range includes the end of the subnet, you can shorten the range so that the last addresses, such as `192.168.1.239` to `192.168.1.250`, are never assigned to other devices.
+
 ### Statistics
 
 While the engine is running, the page displays the live upload and download speeds, the number of active connections and the total amount of relayed data.

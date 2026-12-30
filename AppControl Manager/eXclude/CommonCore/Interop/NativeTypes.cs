@@ -3324,3 +3324,40 @@ internal struct USE_INFO_5
 	internal uint ui5_use_options_length;
 	internal byte* ui5_use_options;
 }
+
+/// <summary>
+/// The IPv4 part of the SOCKADDR_INET union.
+/// https://learn.microsoft.com/windows/win32/api/ws2ipdef/ns-ws2ipdef-sockaddr_inet
+/// </summary>
+[StructLayout(LayoutKind.Explicit, Size = 28)]
+internal struct SOCKADDR_INET
+{
+	[FieldOffset(0)]
+	internal ushort Family;
+
+	/// <summary>
+	/// The IPv4 address in network byte order.
+	/// </summary>
+	[FieldOffset(4)]
+	internal uint Ipv4Address;
+}
+
+/// <summary>
+/// https://learn.microsoft.com/windows/win32/api/netioapi/ns-netioapi-mib_unicastipaddress_row
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+internal struct MIB_UNICASTIPADDRESS_ROW
+{
+	internal SOCKADDR_INET Address;
+	internal ulong InterfaceLuid;
+	internal uint InterfaceIndex;
+	internal uint PrefixOrigin;
+	internal uint SuffixOrigin;
+	internal uint ValidLifetime;
+	internal uint PreferredLifetime;
+	internal byte OnLinkPrefixLength;
+	internal byte SkipAsSource;
+	internal uint DadState;
+	internal uint ScopeId;
+	internal long CreationTimeStamp;
+}

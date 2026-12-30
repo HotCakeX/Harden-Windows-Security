@@ -9,3 +9,5 @@
 * The Secure Vault page now displays the exact date and time each token (2FA or TOTP) was added to your vault.
 
 * The About section in the Settings page now has a new area that lets you quickly open the installation folder of the app and copy its main executable's path to clipboard.
+
+* Improved the Exploit Mitigations page: Only mitigations that can be set for system are now displayed and extra warnings are shown for incompatible ones. Related: https://github.com/HotCakeX/Harden-Windows-Security/issues/1279

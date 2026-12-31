@@ -6011,7 +6011,7 @@
     <value>电源计划</value>
   </data>
   <data name="StorageSizeAndTemp.Text" xml:space="preserve">
-    <value>存储大小和温度</value>
+    <value>存储空间和温度</value>
   </data>
   <data name="CreateManagedInstallerButton.Content" xml:space="preserve">
     <value>创建托管安装程序</value>

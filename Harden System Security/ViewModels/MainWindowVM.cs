@@ -957,6 +957,9 @@ internal sealed partial class MainWindowVM : ViewModelBase
 					break;
 				}
 		}
+
+		// The bindings have already applied the new icons to the navigation items, so the tabs can use them now
+		ViewModelProvider.NavigationService.RefreshTabIcons();
 	}
 
 	/// <summary>

@@ -138,6 +138,56 @@ internal sealed class NavigationService
 	#region Tabs
 
 	/// <summary>
+	/// Creates the icon of a tab from the icon of the page's navigation item, or the navigation item of the section the page belongs to.
+	/// A new IconSource is created because an IconElement can only have one parent.
+	/// Animated icons are displayed without their animations.
+	/// </summary>
+	/// <param name="pageType">The type of the page displayed in the tab.</param>
+	/// <param name="info">The breadcrumb mapping of the page.</param>
+	[DynamicWindowsRuntimeCast(typeof(BitmapIcon))]
+	[DynamicWindowsRuntimeCast(typeof(FontIcon))]
+	[DynamicWindowsRuntimeCast(typeof(SymbolIcon))]
+	[DynamicWindowsRuntimeCast(typeof(PathIcon))]
+	[DynamicWindowsRuntimeCast(typeof(ImageIcon))]
+	[DynamicWindowsRuntimeCast(typeof(AnimatedIcon))]
+	private static IconSource? GetTabIcon(Type pageType, PageTitleMap info)
+	{
+		// The auto-created Settings item is not part of the navigation items map
+		if (Equals(info.Pages[0], typeof(Pages.Settings)))
+			return new SymbolIconSource { Symbol = Symbol.Setting };
+
+		if (MainWindowVM.PageTypeToNavItem is null ||
+			(!MainWindowVM.PageTypeToNavItem.TryGetValue(pageType, out NavigationViewItem? navItem) &&
+			!MainWindowVM.PageTypeToNavItem.TryGetValue(info.Pages[0], out navItem)))
+			return null;
+
+		return navItem.Icon switch
+		{
+			BitmapIcon b => new BitmapIconSource { UriSource = b.UriSource, ShowAsMonochrome = b.ShowAsMonochrome },
+			FontIcon f => new FontIconSource { Glyph = f.Glyph, FontFamily = f.FontFamily, Foreground = f.Foreground },
+			SymbolIcon s => new SymbolIconSource { Symbol = s.Symbol },
+			PathIcon p => new PathIconSource { Data = p.Data, Foreground = p.Foreground },
+			ImageIcon i => new ImageIconSource { ImageSource = i.Source },
+			AnimatedIcon a => new AnimatedIconSource { Source = a.Source, FallbackIconSource = a.FallbackIconSource },
+			_ => null
+		};
+	}
+
+	/// <summary>
+	/// Updates the icons of all tabs in the main window's TabView. Used after the icons of the navigation items change.
+	/// </summary>
+	internal void RefreshTabIcons()
+	{
+		foreach ((TabViewItem item, Frame frame) in _tabs)
+		{
+			if (frame.CurrentSourcePageType is Type pageType && mainWindowVM.breadCrumbMappingsV2.TryGetValue(pageType, out PageTitleMap? info))
+			{
+				item.IconSource = GetTabIcon(pageType, info);
+			}
+		}
+	}
+
+	/// <summary>
 	/// Adds an empty tab and makes it the active one.
 	/// </summary>
 	private void AddTab()
@@ -503,8 +553,10 @@ internal sealed class NavigationService
 				mainWindowVM.Breadcrumbs.Add(new Crumb(info.Titles[i], info.Pages[i]));
 			}
 
-			// The active tab has the same title as the page
-			_tabs.Find(tab => ReferenceEquals(tab.Frame, _frame)).Item.Header = info.Titles[currentPageLocation];
+			// The active tab has the same title and icon as the page
+			TabViewItem activeTabItem = _tabs.Find(tab => ReferenceEquals(tab.Frame, _frame)).Item;
+			activeTabItem.Header = info.Titles[currentPageLocation];
+			activeTabItem.IconSource = GetTabIcon(currentPageType, info);
 
 			// Since settings page doesn't have content when it is in Top mode (it only has Tag property)
 			// And also content for the auto-created Settings page varies based on localization, adding an explicit check for it here.

@@ -88,9 +88,11 @@ internal static class AppControlSimulation
 
 		Logger.Write(Atlas.GetStr("CheckingFilePathRulesMessage"));
 
-		HashSet<string> FilePathRules = XmlFilePathExtractor.GetFilePaths(policyObj);
+		// Allow and Deny FilePath rules extraction
+		(FilePathRules AllowedFilePathRules, FilePathRules DeniedFilePathRules) = XmlFilePathExtractor.GetFilePaths(policyObj);
 
-		bool HasFilePathRules = FilePathRules.Count > 0;
+		bool HasFilePathRules = AllowedFilePathRules.Count > 0;
+		bool HasDeniedFilePathRules = DeniedFilePathRules.Count > 0;
 
 		cToken?.ThrowIfCancellationRequested();
 
@@ -144,7 +146,13 @@ internal static class AppControlSimulation
 
 		#region Region Making Sure No AllowAll Rule Exists
 
-		if (PreDeploymentChecks.CheckForAllowAll(policyObj))
+		// Whether the policy has an AllowAll rule along with Deny FilePath rules.
+		// In that case, files must still be checked against the Deny FilePath rules, and everything else is allowed by the AllowAll rule.
+		bool PolicyHasAllowAllRule = PreDeploymentChecks.CheckForAllowAll(policyObj);
+
+		bool HasAllowAllWithDeniedFilePathRules = PolicyHasAllowAllRule && HasDeniedFilePathRules;
+
+		if (PolicyHasAllowAllRule && !HasDeniedFilePathRules)
 		{
 			Logger.Write(Atlas.GetStr("PolicyAllowsAllFilesMessage"));
 
@@ -221,7 +229,62 @@ internal static class AppControlSimulation
 
 						FileInfo CurrentFilePathObj = new(CurrentFilePath);
 
-						if (HasFilePathRules && FilePathRules.Contains(CurrentFilePathObj.FullName))
+						// Explicit Deny rules take precedence over Allow rules, so Deny FilePath rules are checked first
+						if (HasDeniedFilePathRules && DeniedFilePathRules.IsMatch(CurrentFilePathObj.FullName))
+						{
+							_ = FinalSimulationResults.TryAdd(CurrentFilePathObj.FullName,
+								new SimulationOutput(
+									CurrentFilePathObj.Name,
+									SimulationOutputSource.FilePath,
+									false,
+									null,
+									null,
+									null,
+									null,
+									null,
+									null,
+									"Blocked By File Path",
+									null,
+									null,
+									null,
+									null,
+									null,
+									CurrentFilePathObj.FullName
+								));
+
+							// Move to the next file
+							continue;
+						}
+
+						// The policy has an AllowAll rule and the file was not blocked by any Deny FilePath rule processed earlier.
+						if (HasAllowAllWithDeniedFilePathRules)
+						{
+							_ = FinalSimulationResults.TryAdd(CurrentFilePathObj.FullName,
+								new SimulationOutput(
+									CurrentFilePathObj.Name,
+									SimulationOutputSource.AllowAllRule,
+									true,
+									null,
+									null,
+									null,
+									null,
+									null,
+									null,
+									"Has AllowAll rule",
+									null,
+									null,
+									null,
+									null,
+									null,
+									CurrentFilePathObj.FullName
+								));
+
+							// Move to the next file
+							continue;
+						}
+
+						// If the file is allowed by FilePath rules then it is allowed don't check it further.
+						if (HasFilePathRules && AllowedFilePathRules.IsMatch(CurrentFilePathObj.FullName))
 						{
 							_ = FinalSimulationResults.TryAdd(CurrentFilePathObj.FullName,
 								new SimulationOutput(

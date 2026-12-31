@@ -1,1 +1,3 @@
 * The app now supports tabs! Right-click any item in the navigation menu and choose "Open in new tab" to keep several pages open at once. You can switch between features instantly, just like browser tabs. As AppControl Manager keeps adding features, tabs make it easier to work with several of them at the same time. The new tab strip is hidden by default and only becomes visible when there is more than 1 page open.
+
+* Improved the Simulation engine and feature to support file paths with wildcard characters "*" or "?", or file paths that contain macros such as (%OSDRIVE%, %WINDIR% and %SYSTEM32%). These changes improve the accuracy of the Simulation operations. Completes the following request: https://github.com/HotCakeX/Harden-Windows-Security/discussions/1280

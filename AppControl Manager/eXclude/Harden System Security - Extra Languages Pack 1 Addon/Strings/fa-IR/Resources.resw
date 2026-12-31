@@ -4506,10 +4506,10 @@ Thumbprint: {3}</value>
     <value>زمینه احراز هویت</value>
   </data>
   <data name="AuthenticationContextComboBox.ToolTipService.ToolTip" xml:space="preserve">
-    <value>زمینه احراز هویت مورد استفاده برای عملیات ورود را انتخاب کنید. هر زمینه مجموعه‌ای از مجوزهای Microsoft Graph است که برای تکمیل موفقیت‌آمیز وظایف ارائه‌شده در AppControl Manager لازم است.</value>
+    <value>زمینه احراز هویت مورد استفاده برای عملیات ورود را انتخاب کنید. هر زمینه مجموعه‌ای از مجوزهای Microsoft Graph است که برای تکمیل موفقیت‌آمیز وظایف ارائه‌شده در Harden System Security لازم است.</value>
   </data>
   <data name="AuthenticationContextComboBox.AutomationProperties.HelpText" xml:space="preserve">
-    <value>زمینه احراز هویت مورد استفاده برای عملیات ورود را انتخاب کنید. هر زمینه مجموعه‌ای از مجوزهای Microsoft Graph است که برای تکمیل موفقیت‌آمیز وظایف ارائه‌شده در AppControl Manager لازم است.</value>
+    <value>زمینه احراز هویت مورد استفاده برای عملیات ورود را انتخاب کنید. هر زمینه مجموعه‌ای از مجوزهای Microsoft Graph است که برای تکمیل موفقیت‌آمیز وظایف ارائه‌شده در Harden System Security لازم است.</value>
   </data>
     <data name="RemoveAccountButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>حساب را از فهرست حذف کنید. این حساب به‌طور کامل از حافظه برنامه و کش Microsoft Authentication Library حذف خواهد شد.</value>

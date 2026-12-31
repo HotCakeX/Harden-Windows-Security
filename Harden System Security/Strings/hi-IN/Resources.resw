@@ -4506,10 +4506,10 @@
     <value>प्रमाणीकरण संदर्भ</value>
   </data>
   <data name="AuthenticationContextComboBox.ToolTipService.ToolTip" xml:space="preserve">
-    <value>साइन-इन क्रिया के लिए उपयोग किए जाने वाले प्रमाणीकरण संदर्भ का चयन करें. प्रत्येक संदर्भ Microsoft Graph अनुमतियों का एक सेट है, जो AppControl Manager में दी गई कार्यों को सफलतापूर्वक पूरा करने के लिए आवश्यक हैं.</value>
+    <value>साइन-इन क्रिया के लिए उपयोग किए जाने वाले प्रमाणीकरण संदर्भ का चयन करें. प्रत्येक संदर्भ Microsoft Graph अनुमतियों का एक सेट है, जो Harden System Security में दी गई कार्यों को सफलतापूर्वक पूरा करने के लिए आवश्यक हैं.</value>
   </data>
   <data name="AuthenticationContextComboBox.AutomationProperties.HelpText" xml:space="preserve">
-    <value>साइन-इन क्रिया के लिए उपयोग किए जाने वाले प्रमाणीकरण संदर्भ का चयन करें. प्रत्येक संदर्भ Microsoft Graph अनुमतियों का एक सेट है, जो AppControl Manager में दी गई कार्यों को सफलतापूर्वक पूरा करने के लिए आवश्यक हैं.</value>
+    <value>साइन-इन क्रिया के लिए उपयोग किए जाने वाले प्रमाणीकरण संदर्भ का चयन करें. प्रत्येक संदर्भ Microsoft Graph अनुमतियों का एक सेट है, जो Harden System Security में दी गई कार्यों को सफलतापूर्वक पूरा करने के लिए आवश्यक हैं.</value>
   </data>
     <data name="RemoveAccountButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>खाते को सूची से हटाएँ. यह ऐप की मेमोरी और Microsoft Authentication Library के कैश से पूरी तरह हटा दिया जाएगा.</value>

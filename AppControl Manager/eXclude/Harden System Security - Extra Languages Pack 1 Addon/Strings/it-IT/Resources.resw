@@ -4506,10 +4506,10 @@ Thumbprint: {3}</value>
     <value>Contesto di autenticazione</value>
   </data>
   <data name="AuthenticationContextComboBox.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Seleziona il contesto di autenticazione da usare per l'operazione di accesso. Ogni contesto è un set di autorizzazioni Microsoft Graph necessarie per completare correttamente le attività offerte in AppControl Manager.</value>
+    <value>Seleziona il contesto di autenticazione da usare per l'operazione di accesso. Ogni contesto è un set di autorizzazioni Microsoft Graph necessarie per completare correttamente le attività offerte in Harden System Security.</value>
   </data>
   <data name="AuthenticationContextComboBox.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Seleziona il contesto di autenticazione da usare per l'operazione di accesso. Ogni contesto è un set di autorizzazioni Microsoft Graph necessarie per completare correttamente le attività offerte in AppControl Manager.</value>
+    <value>Seleziona il contesto di autenticazione da usare per l'operazione di accesso. Ogni contesto è un set di autorizzazioni Microsoft Graph necessarie per completare correttamente le attività offerte in Harden System Security.</value>
   </data>
     <data name="RemoveAccountButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Rimuove l'account dall'elenco. Verrà rimosso completamente dalla memoria dell'app e dalla cache di Microsoft Authentication Library.</value>

@@ -4506,10 +4506,10 @@
     <value>身份验证上下文</value>
   </data>
   <data name="AuthenticationContextComboBox.ToolTipService.ToolTip" xml:space="preserve">
-    <value>选择用于登录的身份验证上下文。每个上下文包含一组 Microsoft Graph 权限，用于完成 AppControl Manager 提供的任务。</value>
+    <value>选择用于登录的身份验证上下文。每个上下文包含一组 Microsoft Graph 权限，用于完成 Harden System Security 提供的任务。</value>
   </data>
   <data name="AuthenticationContextComboBox.AutomationProperties.HelpText" xml:space="preserve">
-    <value>选择用于登录的身份验证上下文。每个上下文包含一组 Microsoft Graph 权限，用于完成 AppControl Manager 提供的任务。</value>
+    <value>选择用于登录的身份验证上下文。每个上下文包含一组 Microsoft Graph 权限，用于完成 Harden System Security 提供的任务。</value>
   </data>
     <data name="RemoveAccountButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>从列表中删除账户 。 将完全从应用程序的内存和微软认证库缓存中去除.</value>

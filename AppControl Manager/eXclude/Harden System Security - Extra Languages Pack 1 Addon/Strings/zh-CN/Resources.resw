@@ -1268,7 +1268,7 @@
     <value>配置 Microsoft Defender 的各项设置，并启用多项默认关闭的功能。</value>
   </data>
   <data name="ASRRulesPageTitle" xml:space="preserve">
-    <value>配置此页面上的每一个减少攻击面的规则。 它们可以防止恶意软件感染和利用脆弱性。</value>
+    <value>配置此页面上的每一个减少攻击面的规则。 它们可以帮助防范恶意软件感染和漏洞利用。</value>
   </data>
   <data name="BitLockerPageTitle" xml:space="preserve">
     <value>在此页面应用安全策略，进一步增强 BitLocker 的默认防护能力，保护静态数据。</value>

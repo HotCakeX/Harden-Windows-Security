@@ -2192,16 +2192,16 @@
     <value>Quando abilitata, mostra un'anteprima della pagina web per ogni misura di sicurezza quando si passa il puntatore sul relativo pulsante di collegamento.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Description" xml:space="preserve">
-    <value>Quando abilitata, le visualizzazioni elenco che mostrano elementi in gruppi non hanno più intestazioni fisse. Le relative intestazioni scorreranno insieme al resto degli elementi.</value>
+    <value>Quando questa opzione è attiva, l’intestazione del gruppo corrente rimane visibile in cima all’elenco durante lo scorrimento.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Header" xml:space="preserve">
     <value>Abilita intestazioni fisse per visualizzazioni elenco raggruppate</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Quando abilitata, le visualizzazioni elenco che mostrano elementi in gruppi non hanno più intestazioni fisse. Le relative intestazioni scorreranno insieme al resto degli elementi.</value>
+    <value>Quando questa opzione è attiva, l’intestazione del gruppo corrente rimane visibile in cima all’elenco durante lo scorrimento.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Quando abilitata, le visualizzazioni elenco che mostrano elementi in gruppi non hanno più intestazioni fisse. Le relative intestazioni scorreranno insieme al resto degli elementi.</value>
+    <value>Quando questa opzione è attiva, l’intestazione del gruppo corrente rimane visibile in cima all’elenco durante lo scorrimento.</value>
   </data>
   <data name="FileActivationLaunchMessage" xml:space="preserve">
   <value>L'app è stata avviata con attivazione file per il seguente file: '{0}'</value>
@@ -4721,10 +4721,10 @@ Thumbprint: {3}</value>
     <value>Recupera dati</value>
   </data>
   <data name="LoadAndProcessDDFDataButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Recupera i dati di Configuration System Provider dal sistema.</value>
+    <value>Recupera i dati di Configuration Service Provider dal sistema.</value>
   </data>
   <data name="LoadAndProcessDDFDataButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Recupera i dati di Configuration System Provider dal sistema.</value>
+    <value>Recupera i dati di Configuration Service Provider dal sistema.</value>
   </data>
   <data name="SuccessfullyExportedCSPData" xml:space="preserve">
     <value>Dati CSP {0} esportati correttamente in {1}</value>

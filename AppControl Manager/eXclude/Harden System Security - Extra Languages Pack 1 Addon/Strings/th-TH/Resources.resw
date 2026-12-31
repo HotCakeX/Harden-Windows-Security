@@ -2192,16 +2192,16 @@
     <value>หากเปิดใช้ จะแสดงภาพตัวอย่างของหน้าเว็บ สําหรับวัดความปลอดภัยแต่ละตัว เมื่อคุณเคลื่อนเมาส์อยู่เหนือปุ่ม เชื่อมโยง</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Description" xml:space="preserve">
-    <value>หากเปิดใช้ตัวเลือกนี้ รายการของมุมมองที่แสดงเป็นกลุ่ม ๆ จะไม่มีส่วนหัวแบบกํากวมอีกต่อไป ส่วนหัวของพวกเขาจะม้วนกับส่วนที่เหลือของรายการ</value>
+    <value>เมื่อเปิดใช้ตัวเลือกนี้ หัวข้อของกลุ่มปัจจุบันจะยังคงแสดงอยู่ที่ด้านบนของรายการขณะเลื่อนรายการ</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Header" xml:space="preserve">
     <value>เปิดใช้การแสดงหัวจดหมายแบบปักหมุดในมุมมองรายการที่จัดกลุ่มไว้</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>หากเปิดใช้ตัวเลือกนี้ รายการของมุมมองที่แสดงเป็นกลุ่ม ๆ จะไม่มีส่วนหัวแบบกํากวมอีกต่อไป ส่วนหัวของพวกเขาจะม้วนกับส่วนที่เหลือของรายการ</value>
+    <value>เมื่อเปิดใช้ตัวเลือกนี้ หัวข้อของกลุ่มปัจจุบันจะยังคงแสดงอยู่ที่ด้านบนของรายการขณะเลื่อนรายการ</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>หากเปิดใช้ตัวเลือกนี้ รายการของมุมมองที่แสดงเป็นกลุ่ม ๆ จะไม่มีส่วนหัวแบบกํากวมอีกต่อไป ส่วนหัวของพวกเขาจะม้วนกับส่วนที่เหลือของรายการ</value>
+    <value>เมื่อเปิดใช้ตัวเลือกนี้ หัวข้อของกลุ่มปัจจุบันจะยังคงแสดงอยู่ที่ด้านบนของรายการขณะเลื่อนรายการ</value>
   </data>
   <data name="FileActivationLaunchMessage" xml:space="preserve">
   <value>App ถูกเรียกใช้ด้วยแฟ้มที่เรียกดูแฟ้มต่อไปนี้: '{0}'</value>

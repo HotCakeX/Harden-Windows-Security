@@ -2192,16 +2192,16 @@
     <value>Wenn aktiviert, wird bei Zeigerüberfahrt über die Link-Schaltfläche jeder Sicherheitsmaßnahme eine Vorschau der Webseite angezeigt.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Description" xml:space="preserve">
-    <value>Wenn aktiviert, haben Listenansichten, die Elemente in Gruppen anzeigen, keine fixierten Kopfzeilen mehr. Ihre Kopfzeilen scrollen mit den übrigen Elementen.</value>
+    <value>Wenn diese Option aktiviert ist, bleibt die Kopfzeile der aktuellen Gruppe beim Scrollen oben in der Liste sichtbar.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Header" xml:space="preserve">
     <value>Fixierte Kopfzeilen für gruppierte Listenansichten aktivieren</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Wenn aktiviert, haben Listenansichten, die Elemente in Gruppen anzeigen, keine fixierten Kopfzeilen mehr. Ihre Kopfzeilen scrollen mit den übrigen Elementen.</value>
+    <value>Wenn diese Option aktiviert ist, bleibt die Kopfzeile der aktuellen Gruppe beim Scrollen oben in der Liste sichtbar.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Wenn aktiviert, haben Listenansichten, die Elemente in Gruppen anzeigen, keine fixierten Kopfzeilen mehr. Ihre Kopfzeilen scrollen mit den übrigen Elementen.</value>
+    <value>Wenn diese Option aktiviert ist, bleibt die Kopfzeile der aktuellen Gruppe beim Scrollen oben in der Liste sichtbar.</value>
   </data>
   <data name="FileActivationLaunchMessage" xml:space="preserve">
   <value>Die App wurde mit Dateiaktivierung für folgende Datei gestartet: '{0}'</value>

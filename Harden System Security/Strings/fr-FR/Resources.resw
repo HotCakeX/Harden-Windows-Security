@@ -2192,16 +2192,16 @@
     <value>Lorsqu'activé, affiche un aperçu de la page web pour chaque mesure de sécurité lorsque vous survolez son bouton de lien.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Description" xml:space="preserve">
-    <value>Lorsqu'activé, les vues en liste affichant des éléments par groupes n'ont plus d'en-têtes fixes. Leurs en-têtes défileront avec le reste des éléments.</value>
+    <value>Lorsque cette option est activée, l’en-tête du groupe actuel reste visible en haut de la liste pendant le défilement.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Header" xml:space="preserve">
     <value>Activer les en-têtes fixes pour les vues en liste groupées</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Lorsqu'activé, les vues en liste affichant des éléments par groupes n'ont plus d'en-têtes fixes. Leurs en-têtes défileront avec le reste des éléments.</value>
+    <value>Lorsque cette option est activée, l’en-tête du groupe actuel reste visible en haut de la liste pendant le défilement.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Lorsqu'activé, les vues en liste affichant des éléments par groupes n'ont plus d'en-têtes fixes. Leurs en-têtes défileront avec le reste des éléments.</value>
+    <value>Lorsque cette option est activée, l’en-tête du groupe actuel reste visible en haut de la liste pendant le défilement.</value>
   </data>
   <data name="FileActivationLaunchMessage" xml:space="preserve">
   <value>L'application a été lancée avec l'activation de fichier pour le fichier suivant : '{0}'</value>
@@ -4473,10 +4473,10 @@ Empreinte : {3}</value>
     <value>Details of the account that's currently in use</value>
   </data>
     <data name="SignInButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Sign into your Microsoft tenant. After successful sign in, the account's information will be saved in memory of the application until the app is closed or remove it from the &quot;Signed In Accounts&quot; section.</value>
+    <value>Sign into your Microsoft tenant. After successful sign in, the account's information will be saved in memory of the application until the app is closed or you remove it from the &quot;Signed In Accounts&quot; section.</value>
   </data>
   <data name="SignInButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Sign into your Microsoft tenant. After successful sign in, the account's information will be saved in memory of the application until the app is closed or remove it from the &quot;Signed In Accounts&quot; section.</value>
+    <value>Sign into your Microsoft tenant. After successful sign in, the account's information will be saved in memory of the application until the app is closed or you remove it from the &quot;Signed In Accounts&quot; section.</value>
   </data>
     <data name="SignInTextBlock.Text" xml:space="preserve">
     <value>Sign In</value>

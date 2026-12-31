@@ -342,6 +342,8 @@ internal sealed partial class Main : ViewModelBase
 	/// <summary>
 	/// Whether ListView headers remain visible when scrolling through the list content.
 	/// Only applies to ListViews that have items grouping.
+	/// True -> Sticky headers are enabled.
+	/// False -> Sticky headers are not enabled.
 	/// </summary>
 	internal bool StickyHeadersForListViews
 	{

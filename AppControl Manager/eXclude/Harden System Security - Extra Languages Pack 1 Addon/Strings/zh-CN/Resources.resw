@@ -2192,16 +2192,16 @@
     <value>启用后，将鼠标指针悬停在安全措施的链接按钮上即可预览对应网页。</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Description" xml:space="preserve">
-    <value>启用时, 列表视图显示组中的项目不再有粘贴头 。 他们的头会和其余物品一起滚动.</value>
+    <value>启用此选项后，滚动列表时，当前组的标题会始终显示在列表顶部。</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Header" xml:space="preserve">
     <value>为分组列表视图启用固定组标题</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>启用时, 列表视图显示组中的项目不再有粘贴头 。 他们的头会和其余物品一起滚动.</value>
+    <value>启用此选项后，滚动列表时，当前组的标题会始终显示在列表顶部。</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>启用时, 列表视图显示组中的项目不再有粘贴头 。 他们的头会和其余物品一起滚动.</value>
+    <value>启用此选项后，滚动列表时，当前组的标题会始终显示在列表顶部。</value>
   </data>
   <data name="FileActivationLaunchMessage" xml:space="preserve">
   <value>通过打开文件“{0}”启动了应用。</value>

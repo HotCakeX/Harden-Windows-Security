@@ -2192,16 +2192,16 @@
     <value>जब सक्षम किया गया हो, तो यह प्रत्येक सुरक्षा उपाय के लिए वेब पेज का पूर्वावलोकन दिखाता है जब आप इसके लिंक बटन पर होवर करते हैं।</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Description" xml:space="preserve">
-    <value>जब सक्षम किया गया हो, तो सूची दृश्य जो समूहों में आइटम दिखाते हैं उनमें अब चिपकने वाले हेडर नहीं होंगे। उनके हेडर बाकी आइटमों के साथ स्क्रॉल होंगे।</value>
+    <value>इस विकल्प को चालू करने पर, स्क्रॉल करते समय मौजूदा समूह का हेडर सूची के शीर्ष पर दिखाई देता रहता है।</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Header" xml:space="preserve">
     <value>समूहीकृत सूची दृश्यों के लिए चिपकने वाले हेडर सक्षम करें</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>जब सक्षम किया गया हो, तो सूची दृश्य जो समूहों में आइटम दिखाते हैं उनमें अब चिपकने वाले हेडर नहीं होंगे। उनके हेडर बाकी आइटमों के साथ स्क्रॉल होंगे।</value>
+    <value>इस विकल्प को चालू करने पर, स्क्रॉल करते समय मौजूदा समूह का हेडर सूची के शीर्ष पर दिखाई देता रहता है।</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>जब सक्षम किया गया हो, तो सूची दृश्य जो समूहों में आइटम दिखाते हैं उनमें अब चिपकने वाले हेडर नहीं होंगे। उनके हेडर बाकी आइटमों के साथ स्क्रॉल होंगे।</value>
+    <value>इस विकल्प को चालू करने पर, स्क्रॉल करते समय मौजूदा समूह का हेडर सूची के शीर्ष पर दिखाई देता रहता है।</value>
   </data>
   <data name="FileActivationLaunchMessage" xml:space="preserve">
   <value>एप्लिकेशन निम्नलिखित फ़ाइल के लिए फ़ाइल सक्रियण के साथ लॉन्च किया गया था: '{0}'</value>

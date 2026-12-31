@@ -983,7 +983,7 @@
     <value>Disabling the WebClient service prevents attackers from abusing WebDAV to intercept and steal NTLM credentials and other sensitive data via malicious links.</value>
 </data>
 <data name="SetWinPowerShellExecutionToRestricted-Miscellaneous" xml:space="preserve">
-    <value>Set the execution policy of the Windows PowerShell to restricted so that individual commands will be permitted but running scripts will not not allowed.</value>
+    <value>Set the execution policy of the Windows PowerShell to restricted so that individual commands will be permitted but running scripts will not be allowed.</value>
 </data>
   <data name="EnhanceSecurityMode-Edge" xml:space="preserve">
     <value>Enhanced security mode in Microsoft Edge mitigates memory-related vulnerabilities by disabling just-in-time (JIT) JavaScript compilation and enabling additional operating system protections for the browser.</value>

@@ -3,3 +3,5 @@
 * Improved the Simulation engine and feature to support file paths with wildcard characters "*" or "?", or file paths that contain macros such as (%OSDRIVE%, %WINDIR% and %SYSTEM32%). These changes improve the accuracy of the Simulation operations. Completes the following request: https://github.com/HotCakeX/Harden-Windows-Security/discussions/1280
 
 * Double quotes around pasted file paths are now removed automatically when you create file path rules for Deny, Supplemental, or Base policies. If you paste a quoted path, for example one copied with File Explorer's "Copy as path," the app strips the quotes so the rule in your policy uses the correct path.
+
+* Fixed many localization and translation issues across different languages by using more accurate and native vocabulary.

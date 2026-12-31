@@ -2192,16 +2192,16 @@
     <value>有効にすると、各セキュリティ対策のリンク ボタンにマウス ポインターを合わせたときに、その Web ページのプレビューを表示します。</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Description" xml:space="preserve">
-    <value>有効にすると、項目をグループで表示するリスト ビューで固定ヘッダーが使用されなくなります。ヘッダーは他の項目と一緒にスクロールします。</value>
+    <value>このオプションを有効にすると、スクロール中も現在のグループのヘッダーがリストの上部に表示されます。</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Header" xml:space="preserve">
     <value>グループ化されたリスト ビューで固定ヘッダーを有効にする</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>有効にすると、項目をグループで表示するリスト ビューで固定ヘッダーが使用されなくなります。ヘッダーは他の項目と一緒にスクロールします。</value>
+    <value>このオプションを有効にすると、スクロール中も現在のグループのヘッダーがリストの上部に表示されます。</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>有効にすると、項目をグループで表示するリスト ビューで固定ヘッダーが使用されなくなります。ヘッダーは他の項目と一緒にスクロールします。</value>
+    <value>このオプションを有効にすると、スクロール中も現在のグループのヘッダーがリストの上部に表示されます。</value>
   </data>
   <data name="FileActivationLaunchMessage" xml:space="preserve">
   <value>アプリは次のファイルのファイル アクティベーションで起動されました: '{0}'</value>

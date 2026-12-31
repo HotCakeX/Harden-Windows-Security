@@ -181,7 +181,7 @@
     <value>阻止所有 Office 应用程序创建子进程</value>
   </data>
   <data name="9e6c4e1f-7d60-472f-ba1a-a39ef669e4b2-ASR" xml:space="preserve">
-    <value>阻止从 Windows 本地安全机构子系统窃取凭据</value>
+    <value>阻止从 Windows 本地安全机构子系统 (lsass.exe) 窃取凭据</value>
   </data>
   <data name="be9ba2d9-53ea-4cdc-84e5-9b1eeee46550-ASR" xml:space="preserve">
     <value>阻止来自电子邮件客户端和 Webmail 的可执行内容</value>
@@ -209,7 +209,7 @@
 * 不支持文件和文件夹排除。</value>
   </data>
   <data name="d1e49aac-8f56-4280-b9ba-993a6d77406c-ASR" xml:space="preserve">
-    <value>阻止源自 PSExec 和 WMI 命令的进程创建	</value>
+    <value>阻止源自 PSExec 和 WMI 命令的进程创建</value>
   </data>
   <data name="33ddedf1-c6e0-47cb-833e-de6133960387-ASR" xml:space="preserve">
     <value>在安全模式下阻止重新启动计算机</value>

@@ -3,3 +3,5 @@
 * Improved the IP country database handling when there are overlapping IP blocks.
 
 * The app now supports tabs! Right-click any item in the navigation menu and choose "Open in new tab" to keep several pages open at once. You can switch between features instantly, just like browser tabs. As Harden System Security keeps adding features, tabs make it easier to work with several of them at the same time. The new tab strip is hidden by default and only becomes visible when there is more than 1 page open.
+
+* Improved the Chinese localization and translation: https://github.com/HotCakeX/Harden-Windows-Security/pull/1281

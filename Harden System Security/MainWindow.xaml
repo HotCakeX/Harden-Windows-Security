@@ -11,6 +11,7 @@
     xmlns:animatedvisuals="using:AnimatedVisuals"
     xmlns:builtInAnimatedVisuals="using:Microsoft.UI.Xaml.Controls.AnimatedVisuals"
     xmlns:CC="using:CommonCore.Others"
+    xmlns:CommonCore="using:CommonCore"
     SystemBackdrop="{x:Bind ViewModel.SystemBackDropStyle, Mode=OneWay}"
     Title="Harden System Security">
 
@@ -121,6 +122,16 @@
                     </MenuFlyoutItem.KeyboardAccelerators>
                 </MenuFlyoutItem>
 
+            </MenuFlyout>
+
+            <!-- The context menu shared by all of the main navigation items. The NavigationService attaches it to them. -->
+            <MenuFlyout x:Name="NavItemContextMenu">
+                <MenuFlyoutItem Text="Open in new tab"
+                                Click="{x:Bind Nav.OpenInNewTab_Click}">
+                    <MenuFlyoutItem.Icon>
+                        <FontIcon Glyph="&#xF429;" />
+                    </MenuFlyoutItem.Icon>
+                </MenuFlyoutItem>
             </MenuFlyout>
 
         </Grid.Resources>
@@ -476,6 +487,27 @@
                         IsTitleBarAutoPaddingEnabled="False"
                         IsPaneToggleButtonVisible="False"
                         Loaded="{x:Bind RestoreNavigationViewLocation}">
+
+            <!-- Hint about opening pages in new tabs. Its size and margin line up the icon with the icons of the menu items, also when the pane is compact. -->
+            <NavigationView.PaneCustomContent>
+                <Button Style="{StaticResource SubtleButtonStyle}"
+                        Width="30"
+                        Height="26"
+                        Padding="0"
+                        Margin="4,2"
+                        HorizontalAlignment="Left"
+                        AutomationProperties.Name="Tip about opening pages in new tabs"
+                        ToolTipService.ToolTip="Tip about opening pages in new tabs">
+                    <FontIcon Glyph="&#xEA80;" FontSize="14" Foreground="#F8C90F" />
+                    <Button.Flyout>
+                        <Flyout Placement="BottomEdgeAlignedLeft">
+                            <TextBlock Text="Right-click a menu item and select &quot;Open in new tab&quot; to keep more than one page open."
+                                       TextWrapping="WrapWholeWords"
+                                       MaxWidth="300" />
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+            </NavigationView.PaneCustomContent>
 
             <NavigationView.MenuItems>
                 <NavigationViewItem x:Name="HomeNavItem" x:Uid="HomeNavItem" Icon="{x:Bind ViewModel.HomeIcon, Mode=OneWay}" Tag="Home" />
@@ -1130,17 +1162,29 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
+                        <!-- The tabs of the open pages. Only visible when more than 1 page is open.
+                             It has no content because each page is in its own Frame, switching the content of a TabView would unload the pages. -->
+                        <TabView x:Name="TabStrip"
+                                 Grid.Row="0"
+                                 Grid.ColumnSpan="2"
+                                 Visibility="Collapsed"
+                                 IsAddTabButtonVisible="False"
+                                 TabWidthMode="SizeToContent"
+                                 CanReorderTabs="{x:Bind CommonCore:ViewModelBase.IsNotElevated}"
+                                 AutomationProperties.Name="Open pages"
+                                 SelectionChanged="{x:Bind Nav.TabStrip_SelectionChanged}"
+                                 TabCloseRequested="{x:Bind Nav.TabStrip_TabCloseRequested}" />
+
                         <!-- BreadCrumbBar -->
-                        <BreadcrumbBar Grid.Row="0"
+                        <BreadcrumbBar Grid.Row="1"
                                        Grid.Column="0"
                                        x:Name="MainBreadcrumbBar"
                                        Visibility="{x:Bind ViewModel.IsCrumbBarVisible, Mode=OneWay}"
                                        HorizontalAlignment="Stretch"
-                                       VerticalAlignment="Top"
-                                       Padding="10"
+                                       VerticalAlignment="Top"                                       
                                        AutomationProperties.LandmarkType="Custom"
                                        AutomationProperties.LocalizedLandmarkType="Bread Crumb Bar Navigation and Page Title"
-                                       Margin="20,10,0,0"
+                                       Margin="20,5,0,0"
                                        ItemsSource="{x:Bind ViewModel.Breadcrumbs}"
                                        ItemClicked="{x:Bind Nav.BreadcrumbBar_ItemClicked}">
                             <BreadcrumbBar.ItemTemplate>
@@ -1154,7 +1198,7 @@
                         </BreadcrumbBar>
 
                         <!-- Header chevron flyout -->
-                        <Button Grid.Row="0"
+                        <Button Grid.Row="1"
                                 Grid.Column="1"
                                 x:Name="RulesHeaderFlyoutButton"
                                 Margin="0,10,16,5"
@@ -1224,12 +1268,9 @@
                                              Minimum="60"
                                              Visibility="{x:Bind MainNavigation.IsPaneOpen, Mode=OneWay}" />
 
-                    <!-- Global margin settings for every page's content -->
-                    <Frame x:Name="ContentFrame"
-                           Margin="10"
-                           Grid.Row="2"
-                           Navigated="{x:Bind Nav.UpdateHeaderFromCurrentPage}"
-                           AutomationProperties.LandmarkType="Main" />
+                    <!-- Hosts the Frames of the open pages, they are created by the NavigationService -->
+                    <Grid x:Name="ContentFrames"
+                          Grid.Row="2" />
 
                 </Grid>
             </SplitView>

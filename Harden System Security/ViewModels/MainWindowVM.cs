@@ -272,6 +272,12 @@ internal sealed partial class MainWindowVM : ViewModelBase
 			pages: [typeof(Pages.Intune), typeof(AppControlManager.Pages.IntuneDeploymentDetails)]
 		);
 
+		breadCrumbMappingsV2[typeof(Pages.IntunePolicyDetails)] = new PageTitleMap
+		(
+			titles: [Atlas.GetStr("IntuneNavItem/Content"), "Policy Details"],
+			pages: [typeof(Pages.Intune), typeof(Pages.IntunePolicyDetails)]
+		);
+
 		breadCrumbMappingsV2[typeof(Pages.CSP)] = new PageTitleMap
 		(
 			titles: [Atlas.GetStr("CSPNavItem/Content")],

@@ -45,13 +45,7 @@ internal sealed partial class IntunePolicyDetails : Page, CommonCore.UI.IPageHea
 	private void LayoutRoot_SizeChanged(object sender, SizeChangedEventArgs e) =>
 		ViewModel.SetPolicyDetailsLayout(e.NewSize.Width >= WideAssignmentLayoutMinimumWidth);
 
-	private void BackButton_Click(object sender, RoutedEventArgs e)
-	{
-		if (Frame.CanGoBack)
-		{
-			Frame.GoBack();
-		}
-	}
+	private void BackButton_Click(object sender, RoutedEventArgs e) => ViewModelProvider.NavigationService.BackButtonTitleBar_Click();
 
 	/// <summary>
 	/// Handles Back button through the same navigation path as the visible Back button.
@@ -59,11 +53,7 @@ internal sealed partial class IntunePolicyDetails : Page, CommonCore.UI.IPageHea
 	private void BackKeyboardAccelerator_Invoked(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
 	{
 		args.Handled = true;
-
-		if (Frame.CanGoBack)
-		{
-			Frame.GoBack();
-		}
+		ViewModelProvider.NavigationService.BackButtonTitleBar_Click();
 	}
 
 	/// <summary>

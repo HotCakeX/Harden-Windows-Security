@@ -1097,7 +1097,7 @@ internal sealed partial class MUnitListViewControl : UserControl, IDisposable
 	/// If one exists and belongs to the current data set, scrolls to and highlights it.
 	/// </summary>
 	[DynamicWindowsRuntimeCast(typeof(ListViewItem))]
-	private void CheckForPendingNavigationHighlight()
+	internal void CheckForPendingNavigationHighlight()
 	{
 		if (_isDisposed) return;
 		if (NavigationService.PendingNavigationTargetId == null) return;
@@ -1139,15 +1139,15 @@ internal sealed partial class MUnitListViewControl : UserControl, IDisposable
 	}
 
 	/// <summary>
-	/// Helper to find a child element by name in the visual tree.
+	/// Helper to find a child element by type, and optionally by name, in the visual tree.
 	/// </summary>
-	private static T? FindVisualChild<T>(DependencyObject parent, string childName) where T : FrameworkElement
+	internal static T? FindVisualChild<T>(DependencyObject parent, string? childName = null) where T : FrameworkElement
 	{
 		int childCount = VisualTreeHelper.GetChildrenCount(parent);
 		for (int i = 0; i < childCount; i++)
 		{
 			DependencyObject child = VisualTreeHelper.GetChild(parent, i);
-			if (child is T element && element.Name == childName)
+			if (child is T element && (childName is null || string.Equals(element.Name, childName, StringComparison.OrdinalIgnoreCase)))
 			{
 				return element;
 			}

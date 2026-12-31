@@ -23,9 +23,10 @@ using System.Threading.Tasks;
 using AppControlManager.ViewModels;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
+using Microsoft.UI.Xaml.Automation.Peers;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Animation;
-using Microsoft.UI.Xaml.Navigation;
 using Windows.Graphics;
 using WinRT;
 
@@ -63,24 +64,53 @@ internal sealed class NavigationService
 	internal NavigationService(MainWindowVM _MainWindowVM) => mainWindowVM = _MainWindowVM;
 #endif
 
+	/// <summary>
+	/// The Frame of the active tab.
+	/// </summary>
 	private Frame? _frame;
 	private NavigationView? MainNavigation;
 
 	/// <summary>
+	/// Every open page has its own Frame. The Frames of the inactive tabs are only collapsed so their pages stay alive and loaded.
+	/// </summary>
+	private readonly List<(TabViewItem Item, Frame Frame)> _tabs = [];
+	private Grid? _frameHost;
+	private TabView? _tabStrip;
+
+	/// <summary>
+	/// The context menu shared by all of the main navigation items.
+	/// </summary>
+	private MenuFlyout? _navItemContextMenu;
+
+	/// <summary>
 	/// Called once (from MainWindow) to supply the necessary elements.
 	/// </summary>
-	internal void Initialize(Frame frame, NavigationView mainNavigation)
+	internal void Initialize(Grid frameHost, TabView tabStrip, NavigationView mainNavigation, MenuFlyout navItemContextMenu)
 	{
-		_frame = frame;
+		_frameHost = frameHost;
+		_tabStrip = tabStrip;
 		MainNavigation = mainNavigation;
+		_navItemContextMenu = navItemContextMenu;
 
 		if (!NavItemsHaveBeenCollected)
 		{
 			CollectNavigationItems();
 			NavItemsHaveBeenCollected = true;
 		}
-		// frame.CacheSize is 10 by default when printed here -> "Microsoft.WindowsAppSDK.WinUI" Version="2.2.1"
-		frame.CacheSize = 1;
+
+		AddTab();
+	}
+
+	/// <summary>
+	/// Adds the context menu to the Settings item, which the NavigationView only creates once its template is applied.
+	/// </summary>
+	[DynamicWindowsRuntimeCast(typeof(NavigationViewItem))]
+	internal void AddContextMenuToSettingsItem()
+	{
+		if (MainNavigation?.SettingsItem is NavigationViewItem settingsItem)
+		{
+			settingsItem.ContextFlyout = _navItemContextMenu;
+		}
 	}
 
 	/// <summary>
@@ -88,18 +118,144 @@ internal sealed class NavigationService
 	/// </summary>
 	internal void Uninitialize()
 	{
-		if (_frame is not null)
+		foreach ((_, Frame frame) in _tabs)
 		{
-			_frame.BackStack.Clear();
-			_frame.Content = null;
-			_frame = null;
+			frame.BackStack.Clear();
+			frame.Content = null;
 		}
+		_tabs.Clear();
+		_frame = null;
+		_frameHost = null;
+		_tabStrip = null;
+		_navItemContextMenu = null;
 		MainNavigation = null;
 		mainWindowVM.NavViewSelectedItem = null;
 		mainWindowVM.allNavigationItems.Clear();
 		MainWindowVM.PageTypeToNavItem = null;
 		NavItemsHaveBeenCollected = false;
 	}
+
+	#region Tabs
+
+	/// <summary>
+	/// Adds an empty tab and makes it the active one.
+	/// </summary>
+	private void AddTab()
+	{
+		if (_frameHost is null || _tabStrip is null) return;
+
+		Frame frame = new()
+		{
+			// Global margin settings for every page's content
+			Margin = new Thickness(10),
+			// It is 10 by default when printed here -> "Microsoft.WindowsAppSDK.WinUI" Version="2.2.1"
+			CacheSize = 1
+		};
+		AutomationProperties.SetLandmarkType(frame, AutomationLandmarkType.Main);
+		frame.Navigated += (_, _) => UpdateHeaderFromCurrentPage();
+
+		TabViewItem item = new();
+		_tabs.Add((item, frame));
+		_frameHost.Children.Add(frame);
+		_tabStrip.TabItems.Add(item);
+
+		ActivateTab(_tabs.Count - 1);
+	}
+
+	/// <summary>
+	/// Shows the page of a tab and updates the rest of the UI for it. No navigation happens.
+	/// </summary>
+	private void ActivateTab(int index)
+	{
+		if (_tabStrip is null) return;
+
+		(TabViewItem activeItem, _frame) = _tabs[index];
+
+		foreach ((_, Frame frame) in _tabs)
+		{
+			frame.Visibility = ReferenceEquals(frame, _frame) ? Visibility.Visible : Visibility.Collapsed;
+		}
+
+		_tabStrip.SelectedItem = activeItem;
+		_tabStrip.Visibility = _tabs.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
+
+		// A new tab is still empty at this point. The navigation to its page updates the rest of the UI.
+		if (_frame.Content is null) return;
+
+#if APP_CONTROL_MANAGER
+		AffectPagesAnimatedIconsVisibilities(_frame);
+#endif
+		UpdateHeaderFromCurrentPage();
+		SetCrumbBar(_frame.CurrentSourcePageType);
+	}
+
+	/// <summary>
+	/// Switches to the tab that has the page open, if there is one, so that no page is ever open twice.
+	/// </summary>
+	private bool SwitchToOpenPage(Type pageType)
+	{
+		int index = _tabs.FindIndex(tab => Equals(tab.Frame.CurrentSourcePageType, pageType));
+
+		if (index < 0) return false;
+
+		ActivateTab(index);
+		return true;
+	}
+
+	/// <summary>
+	/// Event handler for when the user selects a tab.
+	/// </summary>
+	internal void TabStrip_SelectionChanged(object sender, SelectionChangedEventArgs args)
+	{
+		int index = _tabs.FindIndex(tab => ReferenceEquals(tab.Item, _tabStrip?.SelectedItem));
+
+		// Ignore the selections made by ActivateTab
+		if (index >= 0 && !ReferenceEquals(_tabs[index].Frame, _frame))
+		{
+			ActivateTab(index);
+		}
+	}
+
+	/// <summary>
+	/// Event handler for when the close button of a tab is pressed.
+	/// </summary>
+	internal void TabStrip_TabCloseRequested(TabView sender, TabViewTabCloseRequestedEventArgs args)
+	{
+		int index = _tabs.FindIndex(tab => ReferenceEquals(tab.Item, args.Tab));
+
+		// The only remaining page can't be closed
+		if (index < 0 || _tabs.Count is 1) return;
+
+		(TabViewItem item, Frame frame) = _tabs[index];
+		_tabs.RemoveAt(index);
+
+		// Leave the page the same way as any other navigation, so that its OnNavigatingFrom and OnNavigatedFrom run and it can clean up.
+		_ = frame.Navigate(typeof(Page), null, new SuppressNavigationTransitionInfo());
+		_ = _frameHost?.Children.Remove(frame);
+
+		// Closing the active tab activates the one next to it. Otherwise the active tab remains the same.
+		ActivateTab(ReferenceEquals(frame, _frame) ? Math.Min(index, _tabs.Count - 1) : _tabs.FindIndex(tab => ReferenceEquals(tab.Frame, _frame)));
+
+		_ = sender.TabItems.Remove(item);
+	}
+
+	/// <summary>
+	/// Event handler for the context menu of the main navigation items.
+	/// </summary>
+	internal async void OpenInNewTab_Click(object sender, RoutedEventArgs args)
+	{
+		try
+		{
+			// The target is the navigation item that was right-clicked
+			await Navigate(null, _navItemContextMenu?.Target?.Tag?.ToString(), openInNewTab: true);
+		}
+		catch (Exception ex)
+		{
+			Logger.Write(ex);
+		}
+	}
+
+	#endregion
 
 #if APP_CONTROL_MANAGER
 	/// <summary>
@@ -158,7 +314,8 @@ internal sealed class NavigationService
 	/// And by other methods throughout the app in order to navigate to sub-pages
 	/// </summary>
 	/// <param name="targetId">Optional ID of an item to scroll to on the target page.</param>
-	internal async Task Navigate(Type? navPageType, string? navItemTag = null, Guid? targetId = null)
+	/// <param name="openInNewTab">Whether the page must be opened in a new tab instead of the active one.</param>
+	internal async Task Navigate(Type? navPageType, string? navItemTag = null, Guid? targetId = null, bool openInNewTab = false)
 	{
 		if (_frame is null || MainNavigation is null)
 			throw new InvalidOperationException("NavigationService has not been initialized.");
@@ -192,6 +349,19 @@ internal sealed class NavigationService
 
 		if (nextNavPageType is null)
 		{
+			return;
+		}
+
+		if (SwitchToOpenPage(nextNavPageType))
+		{
+#if HARDEN_SYSTEM_SECURITY
+			// The page is already loaded so it won't look for the item to scroll to by itself
+			if (targetId is not null)
+			{
+				_frame.UpdateLayout();
+				AppControlManager.CustomUIElements.MUnitListViewControl.FindVisualChild<AppControlManager.CustomUIElements.MUnitListViewControl>(_frame)?.CheckForPendingNavigationHighlight();
+			}
+#endif
 			return;
 		}
 
@@ -258,7 +428,8 @@ internal sealed class NavigationService
 
 					return;
 				}
-				else
+				// Opening a page in a new tab doesn't change the selected item so there is nothing to restore
+				else if (!openInNewTab)
 				{
 					// Settings page is not in the MainNavigation by default so we need to explicitly check for it
 					// Casting MainNavigation.SettingsItem to <NavigationViewItem> in order to add it to allNavigationItems wouldn't work because it results in null
@@ -272,8 +443,26 @@ internal sealed class NavigationService
 						// But here we set it back to the last available page to make it a smooth experience
 						mainWindowVM.NavViewSelectedItem = mainWindowVM.allNavigationItems.FirstOrDefault(x => string.Equals(x.Tag.ToString(), mainWindowVM.NavigationPageToItemContentMap.FirstOrDefault(x => Equals(x.Value, preNavPageType)).Key, StringComparison.OrdinalIgnoreCase));
 					}
-					return;
 				}
+
+				return;
+			}
+		}
+
+		if (openInNewTab)
+		{
+			AddTab();
+		}
+		// Sub-pages open in the tab of the section they belong to.
+		// This way when a job that ends in a sub-page finishes in an inactive tab, it doesn't replace the page of the active tab.
+		else if (mainWindowVM.breadCrumbMappingsV2.TryGetValue(nextNavPageType, out PageTitleMap? map) &&
+			!Equals(map.Pages[0], nextNavPageType) && !map.Pages.Contains(preNavPageType))
+		{
+			int sectionTabIndex = _tabs.FindIndex(tab => map.Pages.Contains(tab.Frame.CurrentSourcePageType));
+
+			if (sectionTabIndex >= 0)
+			{
+				ActivateTab(sectionTabIndex);
 			}
 		}
 
@@ -313,6 +502,9 @@ internal sealed class NavigationService
 			{
 				mainWindowVM.Breadcrumbs.Add(new Crumb(info.Titles[i], info.Pages[i]));
 			}
+
+			// The active tab has the same title as the page
+			_tabs.Find(tab => ReferenceEquals(tab.Frame, _frame)).Item.Header = info.Titles[currentPageLocation];
 
 			// Since settings page doesn't have content when it is in Top mode (it only has Tag property)
 			// And also content for the auto-created Settings page varies based on localization, adding an explicit check for it here.
@@ -390,6 +582,8 @@ internal sealed class NavigationService
 
 		if (_frame.CanGoBack)
 		{
+			// The previous page might have been opened in another tab in the meantime
+			if (SwitchToOpenPage(_frame.BackStack[^1].SourcePageType)) return;
 
 			// Don't go back if the nav pane is overlaid.
 			/*
@@ -520,6 +714,7 @@ internal sealed class NavigationService
 			if (tag is not null && mainWindowVM.NavigationPageToItemContentMap.TryGetValue(tag, out Type? pageType))
 			{
 				typeToItem[pageType] = item;
+				item.ContextFlyout = _navItemContextMenu;
 			}
 		}
 
@@ -538,7 +733,7 @@ internal sealed class NavigationService
 	/// <summary>
 	/// Updates ViewModel header props from the current Frame.Content if it implements IPageHeaderProvider.
 	/// </summary>
-	internal void UpdateHeaderFromCurrentPage(object sender, NavigationEventArgs e)
+	private void UpdateHeaderFromCurrentPage()
 	{
 		// Determine provider presence and update header content
 		if (_frame?.Content is CommonCore.UI.IPageHeaderProvider provider)

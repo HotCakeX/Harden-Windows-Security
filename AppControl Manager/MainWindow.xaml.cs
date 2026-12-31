@@ -125,7 +125,7 @@ internal sealed partial class MainWindow : Window, INPCImplant
 
 		Instance = this;
 
-		Nav.Initialize(ContentFrame, MainNavigation);
+		Nav.Initialize(ContentFrames, TabStrip, MainNavigation, NavItemContextMenu);
 
 		RootGridPub = RootGrid;
 		CustomAcrylicWithPictureBackdropHostPub = CustomAcrylicWithPictureBackdropHost;
@@ -680,9 +680,13 @@ internal sealed partial class MainWindow : Window, INPCImplant
 	*/
 
 	/// <summary>
-	/// Restores the persisted NavigationView location once the window visual tree is loaded.
+	/// Restores the persisted NavigationView location and adds the context menu to the Settings item once the window visual tree is loaded.
 	/// </summary>
-	private void RestoreNavigationViewLocation(object sender, RoutedEventArgs e) => OnNavigationViewLocationChanged(null, new(Atlas.Settings.NavViewPaneDisplayMode));
+	private void RestoreNavigationViewLocation(object sender, RoutedEventArgs e)
+	{
+		OnNavigationViewLocationChanged(null, new(Atlas.Settings.NavViewPaneDisplayMode));
+		Nav.AddContextMenuToSettingsItem();
+	}
 
 	/// <summary>
 	/// Event handler for the global NavigationView location change event

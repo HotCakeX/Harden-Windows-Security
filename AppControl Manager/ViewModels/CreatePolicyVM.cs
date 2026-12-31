@@ -1088,17 +1088,45 @@ internal sealed partial class FilePathWildcardRulesSettings : ViewModelBase
 			return;
 		}
 
+		// Remove the wrapping double quotes that pasted paths can have, e.g. from File Explorer's "Copy as path".
+		string newRule = NormalizeFilePathRule(NewRule);
+
+		if (newRule.Length is 0)
+		{
+			NewRule = null;
+			return;
+		}
+
 		foreach (FilePathWildcardRuleItem rule in Rules)
 		{
-			if (string.Equals(rule.Value, NewRule, StringComparison.OrdinalIgnoreCase))
+			if (string.Equals(rule.Value, newRule, StringComparison.OrdinalIgnoreCase))
 			{
 				NewRule = null;
 				return;
 			}
 		}
 
-		Rules.Add(new FilePathWildcardRuleItem(NewRule, this));
+		Rules.Add(new FilePathWildcardRuleItem(newRule, this));
 		NewRule = null;
+	}
+
+	/// <summary>
+	/// Trims the surrounding white spaces of a file path rule and removes one pair of wrapping double quotes if present.
+	/// Pasted paths can be wrapped in double quotes, e.g. when copied via File Explorer's "Copy as path",
+	/// and if they are kept, they become a literal part of the FilePath rule and the rule never matches any file.
+	/// </summary>
+	/// <param name="value">The file path rule entered by the user.</param>
+	/// <returns>The normalized file path rule. Empty if nothing remains after normalization.</returns>
+	internal static string NormalizeFilePathRule(string value)
+	{
+		string trimmed = value.Trim();
+
+		if (trimmed.Length >= 2 && trimmed[0] == '"' && trimmed[^1] == '"')
+		{
+			trimmed = trimmed[1..^1].Trim();
+		}
+
+		return trimmed;
 	}
 
 	internal void RemoveRule(FilePathWildcardRuleItem rule) => _ = Rules.Remove(rule);

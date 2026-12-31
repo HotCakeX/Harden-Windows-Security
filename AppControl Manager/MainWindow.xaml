@@ -1304,7 +1304,7 @@
                                        x:Name="MainBreadcrumbBar"
                                        Visibility="{x:Bind ViewModel.IsCrumbBarVisible, Mode=OneWay}"
                                        HorizontalAlignment="Stretch"
-                                       VerticalAlignment="Top"                                       
+                                       VerticalAlignment="Top"
                                        AutomationProperties.LandmarkType="Custom"
                                        AutomationProperties.LocalizedLandmarkType="Bread Crumb Bar Navigation and Page Title"
                                        Margin="20,5,0,0"

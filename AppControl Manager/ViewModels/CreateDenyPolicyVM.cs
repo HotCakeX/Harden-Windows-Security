@@ -1088,7 +1088,10 @@ internal sealed partial class CreateDenyPolicyVM : ViewModelBase, IDisposable
 
 		CustomFilePathRulesInfoBarActionButtonVisibility = Visibility.Collapsed;
 
-		if (string.IsNullOrWhiteSpace(DenyPolicyCustomPatternBasedCustomPatternTextBox))
+		// Remove the wrapping double quotes that pasted paths can have, e.g. from File Explorer's "Copy as path".
+		string customPattern = FilePathWildcardRulesSettings.NormalizeFilePathRule(DenyPolicyCustomPatternBasedCustomPatternTextBox ?? string.Empty);
+
+		if (customPattern.Length is 0)
 		{
 			CustomFilePathRulesInfoBar.WriteWarning(Atlas.GetStr("EnterCustomPatternSubtitle"),
 				Atlas.GetStr("EnterCustomPatternTitle"));
@@ -1129,7 +1132,7 @@ internal sealed partial class CreateDenyPolicyVM : ViewModelBase, IDisposable
 			await Task.Run(async () =>
 			{
 				// Separate the signed and unsigned data
-				FileBasedInfoPackage DataPackage = SignerAndHashBuilder.BuildSignerAndHashObjects(data: null, level: ScanLevels.CustomFileRulePattern, folderPaths: null, customFileRulePatterns: [DenyPolicyCustomPatternBasedCustomPatternTextBox]);
+				FileBasedInfoPackage DataPackage = SignerAndHashBuilder.BuildSignerAndHashObjects(data: null, level: ScanLevels.CustomFileRulePattern, folderPaths: null, customFileRulePatterns: [customPattern]);
 
 				PatternBasedFileRuleCancellableButton.Cts?.Token.ThrowIfCancellationRequested();
 

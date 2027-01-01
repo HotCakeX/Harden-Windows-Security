@@ -636,7 +636,7 @@
   </data>
   <data name="ProtectCategory_Description_BitLocker" xml:space="preserve">
     <comment>Protection Category Description</comment>
-    <value>Configurez BitLocker pour offrir la sécurité et le chiffrement les plus élevés possibles pour vos données inactives et assurer que vos données restent inaccessibles en cas de vol de l'appareil.</value>
+    <value>Configurez BitLocker pour offrir la sécurité et le chiffrement les plus élevés possibles pour vos données au repos et assurer que vos données restent inaccessibles en cas de vol de l'appareil.</value>
   </data>
   <data name="ProtectCategory_DeviceGuard" xml:space="preserve">
     <comment>Protection Category Title</comment>
@@ -1271,10 +1271,10 @@
     <value>Configurez chaque règle de réduction de la surface d'attaque sur cette page. Elles peuvent prévenir les infections par des logiciels malveillants et l'exploitation de vulnérabilités.</value>
   </data>
   <data name="BitLockerPageTitle" xml:space="preserve">
-    <value>Sur cette page, vous pouvez appliquer des stratégies qui rendront BitLocker plus robuste qu'il ne l'est par défaut et protégeront vos données inactives.</value>
+    <value>Sur cette page, vous pouvez appliquer des stratégies qui rendront BitLocker plus robuste qu'il ne l'est par défaut et protégeront vos données au repos.</value>
   </data>
   <data name="CertificateCheckingPageTitle" xml:space="preserve">
-    <value>Trouvez tous les certificats de votre système qui ne sont pas enracinés dans un certificat de la liste des certificats racines de confiance de Microsoft.</value>
+    <value>Trouvez tous les certificats de votre système dont la chaîne de confiance n’aboutit à aucun certificat racine de la liste de confiance de Microsoft.</value>
   </data>
   <data name="CountryIPBlockingPageTitle" xml:space="preserve">
     <value>Bloquer les plages d'adresses IP des pays figurant dans les listes suivantes : États soutenant le terrorisme - Office of Foreign Assets Control (OFAC)</value>
@@ -1961,10 +1961,10 @@
     <value>Appliquer, vérifier ou supprimer des règles de réduction de la surface d'attaque.</value>
   </data>
   <data name="BitLockerNavItem.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Gérer les paramètres de sécurité BitLocker utilisés pour définir comment sécuriser votre appareil et vos données inactives.</value>
+    <value>Gérer les paramètres de sécurité BitLocker utilisés pour définir comment sécuriser votre appareil et vos données au repos.</value>
   </data>
   <data name="BitLockerNavItem.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Gérer les paramètres de sécurité BitLocker utilisés pour définir comment sécuriser votre appareil et vos données inactives.</value>
+    <value>Gérer les paramètres de sécurité BitLocker utilisés pour définir comment sécuriser votre appareil et vos données au repos.</value>
   </data>
   <data name="TLSSecurityNavItem.ToolTipService.ToolTip" xml:space="preserve">
     <value>Gérer TLS et les suites de chiffrement pour protéger vos données en transit.</value>
@@ -2027,10 +2027,10 @@
     <value>Renforcer le navigateur Edge pour une expérience de navigation plus sûre et plus privée.</value>
   </data>
   <data name="CertificatesNavItem.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Trouver tous les certificats de votre système qui ne sont liés à aucun certificat de la liste des certificats racines de confiance de Microsoft.</value>
+    <value>Trouver tous les certificats de votre système dont la chaîne de confiance n’aboutit à aucun certificat racine de la liste de confiance de Microsoft.</value>
   </data>
   <data name="CertificatesNavItem.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Trouver tous les certificats de votre système qui ne sont liés à aucun certificat de la liste des certificats racines de confiance de Microsoft.</value>
+    <value>Trouver tous les certificats de votre système dont la chaîne de confiance n’aboutit à aucun certificat racine de la liste de confiance de Microsoft.</value>
   </data>
   <data name="CountryIPBlockingNavItem.ToolTipService.ToolTip" xml:space="preserve">
     <value>Bloquer les plages d'adresses IP des pays figurant dans diverses listes officielles de sanctions des États-Unis.</value>
@@ -2192,16 +2192,16 @@
     <value>Lorsqu'activé, affiche un aperçu de la page web pour chaque mesure de sécurité lorsque vous survolez son bouton de lien.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Description" xml:space="preserve">
-    <value>Lorsqu'activé, les vues en liste affichant des éléments par groupes n'ont plus d'en-têtes fixes. Leurs en-têtes défileront avec le reste des éléments.</value>
+    <value>Lorsque cette option est activée, l’en-tête du groupe actuel reste visible en haut de la liste pendant le défilement.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Header" xml:space="preserve">
     <value>Activer les en-têtes fixes pour les vues en liste groupées</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Lorsqu'activé, les vues en liste affichant des éléments par groupes n'ont plus d'en-têtes fixes. Leurs en-têtes défileront avec le reste des éléments.</value>
+    <value>Lorsque cette option est activée, l’en-tête du groupe actuel reste visible en haut de la liste pendant le défilement.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Lorsqu'activé, les vues en liste affichant des éléments par groupes n'ont plus d'en-têtes fixes. Leurs en-têtes défileront avec le reste des éléments.</value>
+    <value>Lorsque cette option est activée, l’en-tête du groupe actuel reste visible en haut de la liste pendant le défilement.</value>
   </data>
   <data name="FileActivationLaunchMessage" xml:space="preserve">
   <value>L'application a été lancée avec l'activation de fichier pour le fichier suivant : '{0}'</value>
@@ -2512,10 +2512,10 @@
     <value>Lancer l'analyse</value>
   </data>
   <data name="StartAnalysisButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Télécharge la liste du programme de certificats racines de confiance de Microsoft et trouve tous les certificats des magasins de certificats de l'ordinateur local et de l'utilisateur actuel qui ne sont liés à aucun certificat de cette liste de confiance. Vous pourrez également supprimer les certificats non fiables de votre système.</value>
+    <value>Télécharge la liste des certificats racines de confiance de Microsoft, puis recherche dans les magasins de certificats de l’ordinateur local et de l’utilisateur actuel tous les certificats dont la chaîne de confiance n’aboutit à aucun certificat racine de cette liste. Vous pourrez également supprimer ces certificats de votre système.</value>
   </data>
   <data name="StartAnalysisButton.AutomationProperties.HelpText" xml:space="preserve">
-   <value>Télécharge la liste du programme de certificats racines de confiance de Microsoft et trouve tous les certificats des magasins de certificats de l'ordinateur local et de l'utilisateur actuel qui ne sont liés à aucun certificat de cette liste de confiance. Vous pourrez également supprimer les certificats non fiables de votre système.</value>
+   <value>Télécharge la liste des certificats racines de confiance de Microsoft, puis recherche dans les magasins de certificats de l’ordinateur local et de l’utilisateur actuel tous les certificats dont la chaîne de confiance n’aboutit à aucun certificat racine de cette liste. Vous pourrez également supprimer ces certificats de votre système.</value>
   </data>
   <data name="GetLocalCertificatesButton.Content" xml:space="preserve">
     <value>Obtenir les certificats locaux</value>
@@ -3169,7 +3169,7 @@ Empreinte : {3}</value>
     <value>Déverrouillage auto</value>
   </data>
   <data name="AutoUnlockSectionDescription.Text" xml:space="preserve">
-    <value>Active le déverrouillage automatique pour un volume ne contenant pas le système d'exploitation protégé par le chiffrement de disque BitLocker.</value>
+    <value>Active le déverrouillage automatique d’un volume de données protégé par BitLocker qui ne contient pas le système d’exploitation.</value>
   </data>
   <data name="AutoUnlockSectionBody.Text" xml:space="preserve">
     <value>BitLocker peut être configuré pour déverrouiller automatiquement les volumes de données qui n'hébergent pas le système d'exploitation. Une fois qu'un utilisateur a déverrouillé le volume du système d'exploitation, BitLocker utilise les informations d'identification chiffrées stockées dans le registre ainsi que les métadonnées du volume pour déverrouiller automatiquement tous les volumes de données configurés pour le déverrouillage automatique.</value>
@@ -4401,97 +4401,97 @@ Empreinte : {3}</value>
     <value>Échec de la création du groupe avec le code d'état : {0} et le contenu : {1}</value>
   </data>
 <data name="DeleteGroupButton.Content" xml:space="preserve">
-  <value>Delete Group</value>
+  <value>Supprimer le groupe</value>
 </data>
   <data name="DeleteGroupButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Delete the selected group(s) from your Entra ID.</value>
+    <value>Supprimer les groupes sélectionnés de votre locataire Microsoft Entra ID.</value>
   </data>
   <data name="DeleteGroupButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Delete the selected group(s) from your Entra ID.</value>
+    <value>Supprimer les groupes sélectionnés de votre locataire Microsoft Entra ID.</value>
   </data>
   <data name="DeleteGroupDialogTitle" xml:space="preserve">
-  <value>Confirm Group Deletion</value>
+  <value>Confirmer la suppression des groupes</value>
 </data>
 <data name="DeleteGroupDialogIntroSingle" xml:space="preserve">
-  <value>Delete group '{0}' ?</value>
+  <value>Supprimer le groupe « {0} » ?</value>
 </data>
 <data name="DeleteGroupDialogIntroMultiple" xml:space="preserve">
-  <value>Delete {0} selected groups ?</value>
+  <value>Supprimer les {0} groupes sélectionnés ?</value>
 </data>
 <data name="DeleteGroupDialogWarning" xml:space="preserve">
-  <value>This action is irreversible. The selected group(s) will be permanently deleted from your tenant.</value>
+  <value>Cette action est irréversible. Les groupes sélectionnés seront définitivement supprimés de votre locataire.</value>
 </data>
 <data name="SuccessfullyDeletedGroupMessage" xml:space="preserve">
-  <value>Deleted group {0} (ID: {1}).</value>
+  <value>Le groupe {0} (ID : {1}) a été supprimé.</value>
 </data>
 <data name="DeleteGroupDeletionErrorLogTemplate" xml:space="preserve">
-  <value>Failed to delete group {0}: {1}</value>
+  <value>Échec de la suppression du groupe {0} : {1}</value>
 </data>
 <data name="ProvideNewGroupDetails" xml:space="preserve">
-  <value>Provide details for the new group.</value>
+  <value>Renseignez les informations du nouveau groupe.</value>
 </data>
 <data name="GroupType" xml:space="preserve">
-  <value>Group Type:</value>
+  <value>Type de groupe :</value>
 </data>
 <data name="IntuneDeploymentDetailsPageTitle" xml:space="preserve">
-  <value>Manage the Entra groups in your tenant and select the groups you want to deploy the policy to.</value>
+  <value>Gérez les groupes Microsoft Entra de votre locataire et sélectionnez ceux auxquels vous souhaitez déployer la stratégie.</value>
 </data>
 <data name="SelectedGroups.Text" xml:space="preserve">
-  <value>Selected Groups:</value>
+  <value>Groupes sélectionnés :</value>
 </data>
   <data name="CreateDummyGroupsMenuFlyoutItem.Text" xml:space="preserve">
-    <value>Create 50 dummy groups</value>
+    <value>Créer 50 groupes de test</value>
   </data>
   <data name="CreateDummyGroupsMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Create 50 dummy groups in your tenant's Entra with random details for testing purposes.</value>
+    <value>Créez dans votre locataire Microsoft Entra 50 groupes de test dont les informations seront générées aléatoirement.</value>
   </data>
   <data name="CreateDummyGroupsMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Create 50 dummy groups in your tenant's Entra with random details for testing purposes.</value>
+    <value>Créez dans votre locataire Microsoft Entra 50 groupes de test dont les informations seront générées aléatoirement.</value>
   </data>
   <data name="ConfirmationTextForDummyGroupsCreation" xml:space="preserve">
-    <value>Are you sure you want to create 50 dummy groups in your tenant's Entra with random details for testing purposes?</value>
+    <value>Voulez-vous créer dans votre locataire Microsoft Entra 50 groupes de test dont les informations seront générées aléatoirement ?</value>
   </data>
   <data name="SignInAuthenticationRequiredMsg" xml:space="preserve">
-    <value>Authentication Required. Please sign into your Microsoft tenant first.</value>
+    <value>Authentification requise. Connectez-vous d’abord à votre locataire Microsoft.</value>
   </data>
   <data name="MicrosoftGraphButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Centralize your Microsoft tenants authentications with ease. From this section, you can choose the account you wish to use on the current page, review all signed-in accounts, log out as needed, and much more.</value>
+    <value>Gérez au même endroit vos connexions à vos locataires Microsoft. Vous pouvez choisir le compte à utiliser sur cette page, consulter la liste des comptes connectés ou vous déconnecter.</value>
   </data>
   <data name="MicrosoftGraphButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Centralize your Microsoft tenants authentications with ease. From this section, you can choose the account you wish to use on the current page, review all signed-in accounts, log out as needed, and much more.</value>
+    <value>Gérez au même endroit vos connexions à vos locataires Microsoft. Vous pouvez choisir le compte à utiliser sur cette page, consulter la liste des comptes connectés ou vous déconnecter.</value>
   </data>
     <data name="ActiveAccountSegmentedItem.Content" xml:space="preserve">
-    <value>Active Account</value>
+    <value>Compte actif</value>
   </data>
     <data name="SignInSegmentedItem.Content" xml:space="preserve">
-    <value>Sign In</value>
+    <value>Se connecter</value>
   </data>
     <data name="SignedInAccountsSegmentedItem.Content" xml:space="preserve">
-    <value>Signed In Accounts</value>
+    <value>Comptes connectés</value>
   </data>
     <data name="CurrentlyInUseAccountDetailsTextBlock.Text" xml:space="preserve">
-    <value>Details of the account that's currently in use</value>
+    <value>Informations sur le compte actuellement utilisé</value>
   </data>
     <data name="SignInButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Sign into your Microsoft tenant. After successful sign in, the account's information will be saved in memory of the application until the app is closed or remove it from the &quot;Signed In Accounts&quot; section.</value>
+    <value>Connectez-vous à votre locataire Microsoft. Une fois la connexion établie, les informations de votre compte seront conservées en mémoire jusqu’à la fermeture de l’application ou jusqu’à ce que vous retiriez ce compte de la section « Comptes connectés ».</value>
   </data>
   <data name="SignInButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Sign into your Microsoft tenant. After successful sign in, the account's information will be saved in memory of the application until the app is closed or remove it from the &quot;Signed In Accounts&quot; section.</value>
+    <value>Connectez-vous à votre locataire Microsoft. Une fois la connexion établie, les informations de votre compte seront conservées en mémoire jusqu’à la fermeture de l’application ou jusqu’à ce que vous retiriez ce compte de la section « Comptes connectés ».</value>
   </data>
     <data name="SignInTextBlock.Text" xml:space="preserve">
-    <value>Sign In</value>
+    <value>Se connecter</value>
   </data>
   <data name="CancelSigningInTextBlock.Text" xml:space="preserve">
     <value>Annuler la connexion</value>
   </data>
   <data name="PolicyEditorSuccessfulSaveMessage" xml:space="preserve">
-    <value>Successfully saved the changes to the policy file.</value>
+    <value>Les modifications ont été enregistrées dans le fichier de stratégie.</value>
   </data>
     <data name="CancelSigningInButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Cancel the current sign in process that is in progress.</value>
+    <value>Annuler la connexion en cours.</value>
   </data>
   <data name="CancelSigningInButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Cancel the current sign in process that is in progress.</value>
+    <value>Annuler la connexion en cours.</value>
   </data>
     <data name="SignInMethodsComboBox.Header" xml:space="preserve">
     <value>Méthode de connexion</value>
@@ -4506,10 +4506,10 @@ Empreinte : {3}</value>
     <value>Contexte d'authentification</value>
   </data>
   <data name="AuthenticationContextComboBox.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Sélectionnez le contexte d'authentification à utiliser pour l'opération de connexion. Chaque contexte est un ensemble d'autorisations Microsoft Graph requises pour mener à bien les tâches proposées dans AppControl Manager.</value>
+    <value>Sélectionnez le contexte d'authentification à utiliser pour l'opération de connexion. Chaque contexte est un ensemble d'autorisations Microsoft Graph requises pour mener à bien les tâches proposées dans Harden System Security.</value>
   </data>
   <data name="AuthenticationContextComboBox.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Sélectionnez le contexte d'authentification à utiliser pour l'opération de connexion. Chaque contexte est un ensemble d'autorisations Microsoft Graph requises pour mener à bien les tâches proposées dans AppControl Manager.</value>
+    <value>Sélectionnez le contexte d'authentification à utiliser pour l'opération de connexion. Chaque contexte est un ensemble d'autorisations Microsoft Graph requises pour mener à bien les tâches proposées dans Harden System Security.</value>
   </data>
     <data name="RemoveAccountButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Supprimez le compte de la liste. Il sera complètement supprimé de la mémoire de l'application et du cache de la bibliothèque d'authentification Microsoft.</value>
@@ -6276,7 +6276,7 @@ Empreinte : {3}</value>
   <value>Est en mode développement</value>
 </data>
 <data name="PFNNonRemovableLabel.Text" xml:space="preserve">
-  <value>Non amovible</value>
+  <value>Désinstallation impossible</value>
 </data>
 <data name="PFNDependenciesLabel.Text" xml:space="preserve">
   <value>Dépendances</value>
@@ -9513,10 +9513,10 @@ Empreinte : {3}</value>
     <value>Copier les privilèges requis</value>
   </data>
   <data name="ServicePreShutdownTimeoutLabel.Text" xml:space="preserve">
-    <value>Délai avant l’arrêt</value>
+    <value>Délai maximal après notification de préarrêt</value>
   </data>
   <data name="CopyPreShutdownTimeoutButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Copier le délai avant l’arrêt</value>
+    <value>Copier le délai maximal après notification de préarrêt</value>
   </data>
   <data name="ServiceExitCodesLabel.Text" xml:space="preserve">
     <value>Codes de sortie</value>

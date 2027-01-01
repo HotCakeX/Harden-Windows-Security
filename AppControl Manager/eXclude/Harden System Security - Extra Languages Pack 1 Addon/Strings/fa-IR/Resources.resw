@@ -1997,10 +1997,10 @@
     <value>تنظیمات فایروال Windows را پیکربندی و تأیید کنید.</value>
   </data>
   <data name="OptionalWindowsFeaturesNavItem.ToolTipService.ToolTip" xml:space="preserve">
-    <value>وضعیت همه ویژگی‌ها و قابلیت‌های اختیاری Windows را اضافه، حذف و مشاهده کنید.</value>
+    <value>ویژگی‌ها و قابلیت‌های اختیاری Windows را اضافه یا حذف کنید و وضعیت آن‌ها را ببینید.</value>
   </data>
   <data name="OptionalWindowsFeaturesNavItem.AutomationProperties.HelpText" xml:space="preserve">
-    <value>وضعیت همه ویژگی‌ها و قابلیت‌های اختیاری Windows را اضافه، حذف و مشاهده کنید.</value>
+    <value>ویژگی‌ها و قابلیت‌های اختیاری Windows را اضافه یا حذف کنید و وضعیت آن‌ها را ببینید.</value>
   </data>
   <data name="WindowsNetworkingNavItem.ToolTipService.ToolTip" xml:space="preserve">
     <value>سیستم‌عامل خود را در شبکه‌ای که به آن متصل است ایمن کنید.</value>
@@ -2192,16 +2192,16 @@
     <value>در صورت فعال بودن، هنگام قرار دادن نشانگر روی دکمه پیوند هر اقدام امنیتی، پیش‌نمایشی از صفحه وب نمایش داده می‌شود.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Description" xml:space="preserve">
-    <value>در صورت فعال بودن، نماهای فهرستی که موارد را به‌صورت گروهی نمایش می‌دهند دیگر سرصفحه‌های چسبان نخواهند داشت. سرصفحه‌های آن‌ها همراه با سایر موارد پیمایش خواهند شد.</value>
+    <value>با فعال کردن این گزینه، هنگام پیمایش فهرست، سرصفحهٔ گروه فعلی در بالای فهرست نمایان می‌ماند.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Header" xml:space="preserve">
     <value>فعال کردن سرصفحه‌های چسبان برای نماهای فهرستی گروه‌بندی‌شده</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>در صورت فعال بودن، نماهای فهرستی که موارد را به‌صورت گروهی نمایش می‌دهند دیگر سرصفحه‌های چسبان نخواهند داشت. سرصفحه‌های آن‌ها همراه با سایر موارد پیمایش خواهند شد.</value>
+    <value>با فعال کردن این گزینه، هنگام پیمایش فهرست، سرصفحهٔ گروه فعلی در بالای فهرست نمایان می‌ماند.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>در صورت فعال بودن، نماهای فهرستی که موارد را به‌صورت گروهی نمایش می‌دهند دیگر سرصفحه‌های چسبان نخواهند داشت. سرصفحه‌های آن‌ها همراه با سایر موارد پیمایش خواهند شد.</value>
+    <value>با فعال کردن این گزینه، هنگام پیمایش فهرست، سرصفحهٔ گروه فعلی در بالای فهرست نمایان می‌ماند.</value>
   </data>
   <data name="FileActivationLaunchMessage" xml:space="preserve">
   <value>برنامه با فعال‌سازی فایل برای فایل زیر اجرا شد: '{0}'</value>
@@ -2512,10 +2512,10 @@
     <value>شروع تحلیل</value>
   </data>
   <data name="StartAnalysisButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>فهرست Microsoft's Trusted Root Certificate Program را دانلود می‌کند و همه گواهی‌های موجود در مخازن گواهی Local Machine و Current User را که به هیچ‌یک از گواهی‌های آن فهرست مورد اعتماد ریشه نمی‌شوند پیدا می‌کند. همچنین می‌توانید گواهی‌های نامعتبر را از سیستم خود حذف کنید.</value>
+    <value>فهرست Microsoft's Trusted Root Certificate Program را دانلود می‌کند و همه گواهی‌های موجود در مخازن گواهی Local Machine و Current User را که به هیچ‌یک از گواهی‌های آن فهرست مورد اعتماد ریشه نمی‌شوند پیدا می‌کند. همچنین می‌توانید گواهی‌هایی را که زنجیرهٔ آن‌ها به هیچ گواهی ریشه‌ای در این فهرست نمی‌رسد، از سیستم خود حذف کنید.</value>
   </data>
   <data name="StartAnalysisButton.AutomationProperties.HelpText" xml:space="preserve">
-   <value>فهرست Microsoft's Trusted Root Certificate Program را دانلود می‌کند و همه گواهی‌های موجود در مخازن گواهی Local Machine و Current User را که به هیچ‌یک از گواهی‌های آن فهرست مورد اعتماد ریشه نمی‌شوند پیدا می‌کند. همچنین می‌توانید گواهی‌های نامعتبر را از سیستم خود حذف کنید.</value>
+   <value>فهرست Microsoft's Trusted Root Certificate Program را دانلود می‌کند و همه گواهی‌های موجود در مخازن گواهی Local Machine و Current User را که به هیچ‌یک از گواهی‌های آن فهرست مورد اعتماد ریشه نمی‌شوند پیدا می‌کند. همچنین می‌توانید گواهی‌هایی را که زنجیرهٔ آن‌ها به هیچ گواهی ریشه‌ای در این فهرست نمی‌رسد، از سیستم خود حذف کنید.</value>
   </data>
   <data name="GetLocalCertificatesButton.Content" xml:space="preserve">
     <value>دریافت گواهی‌های محلی</value>
@@ -3367,7 +3367,7 @@ Thumbprint: {3}</value>
     <value>ازسرگیری رمزگذاری BitLocker برای درایو {0}</value>
   </data>
   <data name="BitLockerResumeSelectedVolumeBody" xml:space="preserve">
-    <value>رمزگذاری درایو یا ولومی را که قبلاً تعلیق شده بود بازیابی کنید.</value>
+    <value>حفاظتِ تعلیق‌شده را برای درایو یا ولوم انتخاب‌شده از سر بگیرید.</value>
   </data>
   <data name="NoPINEnteredError" xml:space="preserve">
     <value>هیچ PIN برای راه‌اندازی وارد نشده است. لطفاً یک مورد وارد کنید و دوباره تلاش کنید.</value>
@@ -3720,7 +3720,7 @@ Thumbprint: {3}</value>
   <value>نام</value>
 </data>
   <data name="CBOMNavItem.Content" xml:space="preserve">
-    <value>صورت‌حساب مواد رمزنگاری</value>
+    <value>فهرست اجزای رمزنگاری</value>
   </data>
     <data name="CBOMNavItem.ToolTipService.ToolTip" xml:space="preserve">
     <value>Cryptographic Bill of Materials (CBOM) یک موجودی در سطح سیستم از رمزنگاری سیستم‌عامل، الگوریتم‌ها، منحنی‌ها، مجموعه‌های رمز و ارائه‌دهندگان فراهم می‌کند و وضعیت رمزنگاری پلتفرم را ثبت می‌کند.</value>
@@ -3883,13 +3883,13 @@ Thumbprint: {3}</value>
   </data>
   <!--Microsoft Defender Exclusions ListView Headers Buttons End-->
   <data name="RetrieveAllExclusionsButton.Content" xml:space="preserve">
-    <value>بازیابی همه</value>
+    <value>دریافت همه</value>
   </data>
   <data name="RetrieveAllExclusionsButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>همه استثناها را از همه شاخه‌های Microsoft Defender بازیابی کنید.</value>
+    <value>همهٔ استثناها را از تمام بخش‌های Microsoft Defender دریافت کنید.</value>
   </data>
   <data name="RetrieveAllExclusionsButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>همه استثناها را از همه شاخه‌های Microsoft Defender بازیابی کنید.</value>
+    <value>همهٔ استثناها را از تمام بخش‌های Microsoft Defender دریافت کنید.</value>
   </data>
   <data name="AddExclusionsButton.Content" xml:space="preserve">
     <value>افزودن استثناها</value>
@@ -3958,7 +3958,7 @@ Thumbprint: {3}</value>
     <value>استثنا برای این مورد اضافه شد: {0}</value>
   </data>
   <data name="RetrievedExclusionsSuccessfullyMsg" xml:space="preserve">
-    <value>همه استثناهای Microsoft Defender با موفقیت بازیابی شدند.</value>
+    <value>همهٔ استثناهای Microsoft Defender با موفقیت دریافت شدند.</value>
   </data>
   <data name="AddToExclusionsText" xml:space="preserve">
     <value>افزودن به استثناها</value>
@@ -4419,7 +4419,7 @@ Thumbprint: {3}</value>
   <value>{0} گروه انتخاب‌شده حذف شوند ؟</value>
 </data>
 <data name="DeleteGroupDialogWarning" xml:space="preserve">
-  <value>این اقدام برگشت‌ناپذیر است. گروه‌های انتخاب‌شده برای همیشه از مستأجر شما حذف خواهند شد.</value>
+  <value>این اقدام برگشت‌ناپذیر است. گروه‌های انتخاب‌شده برای همیشه از تِننت شما حذف خواهند شد.</value>
 </data>
 <data name="SuccessfullyDeletedGroupMessage" xml:space="preserve">
   <value>گروه {0} حذف شد (ID: {1}).</value>
@@ -4434,7 +4434,7 @@ Thumbprint: {3}</value>
   <value>نوع گروه:</value>
 </data>
 <data name="IntuneDeploymentDetailsPageTitle" xml:space="preserve">
-  <value>گروه‌های Entra را در مستأجر خود مدیریت کنید و گروه‌هایی را که می‌خواهید سیاست روی آن‌ها مستقر شود انتخاب کنید.</value>
+  <value>گروه‌های Entra را در تِننت خود مدیریت کنید و گروه‌هایی را که می‌خواهید سیاست روی آن‌ها مستقر شود انتخاب کنید.</value>
 </data>
 <data name="SelectedGroups.Text" xml:space="preserve">
   <value>گروه‌های انتخاب‌شده:</value>
@@ -4443,22 +4443,22 @@ Thumbprint: {3}</value>
     <value>ایجاد 50 گروه ساختگی</value>
   </data>
   <data name="CreateDummyGroupsMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
-    <value>50 گروه ساختگی با جزئیات تصادفی برای اهداف آزمایشی در Entra مستأجر خود ایجاد کنید.</value>
+    <value>50 گروه ساختگی با جزئیات تصادفی برای اهداف آزمایشی در Entra تِننت خود ایجاد کنید.</value>
   </data>
   <data name="CreateDummyGroupsMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
-    <value>50 گروه ساختگی با جزئیات تصادفی برای اهداف آزمایشی در Entra مستأجر خود ایجاد کنید.</value>
+    <value>50 گروه ساختگی با جزئیات تصادفی برای اهداف آزمایشی در Entra تِننت خود ایجاد کنید.</value>
   </data>
   <data name="ConfirmationTextForDummyGroupsCreation" xml:space="preserve">
-    <value>آیا مطمئن هستید که می‌خواهید 50 گروه ساختگی با جزئیات تصادفی برای اهداف آزمایشی در Entra مستأجر خود ایجاد کنید؟</value>
+    <value>آیا مطمئن هستید که می‌خواهید 50 گروه ساختگی با جزئیات تصادفی برای اهداف آزمایشی در Entra تِننت خود ایجاد کنید؟</value>
   </data>
   <data name="SignInAuthenticationRequiredMsg" xml:space="preserve">
-    <value>احراز هویت لازم است. لطفاً ابتدا وارد مستأجر Microsoft خود شوید.</value>
+    <value>احراز هویت لازم است. لطفاً ابتدا وارد تِننت Microsoft خود شوید.</value>
   </data>
   <data name="MicrosoftGraphButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>احراز هویت مستأجرهای Microsoft خود را به‌سادگی متمرکز کنید. از این بخش می‌توانید حسابی را که می‌خواهید در صفحه فعلی استفاده کنید انتخاب کنید، همه حساب‌های واردشده را بررسی کنید، در صورت نیاز خارج شوید و کارهای بسیار بیشتری انجام دهید.</value>
+    <value>احراز هویت تِننتهای Microsoft خود را به‌سادگی متمرکز کنید. از این بخش می‌توانید حسابی را که می‌خواهید در صفحه فعلی استفاده کنید انتخاب کنید، همه حساب‌های واردشده را بررسی کنید، در صورت نیاز خارج شوید و کارهای بسیار بیشتری انجام دهید.</value>
   </data>
   <data name="MicrosoftGraphButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>احراز هویت مستأجرهای Microsoft خود را به‌سادگی متمرکز کنید. از این بخش می‌توانید حسابی را که می‌خواهید در صفحه فعلی استفاده کنید انتخاب کنید، همه حساب‌های واردشده را بررسی کنید، در صورت نیاز خارج شوید و کارهای بسیار بیشتری انجام دهید.</value>
+    <value>احراز هویت تِننتهای Microsoft خود را به‌سادگی متمرکز کنید. از این بخش می‌توانید حسابی را که می‌خواهید در صفحه فعلی استفاده کنید انتخاب کنید، همه حساب‌های واردشده را بررسی کنید، در صورت نیاز خارج شوید و کارهای بسیار بیشتری انجام دهید.</value>
   </data>
     <data name="ActiveAccountSegmentedItem.Content" xml:space="preserve">
     <value>حساب فعال</value>
@@ -4473,10 +4473,10 @@ Thumbprint: {3}</value>
     <value>جزئیات حسابی که در حال حاضر استفاده می‌شود</value>
   </data>
     <data name="SignInButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>وارد مستأجر Microsoft خود شوید. پس از ورود موفق، اطلاعات حساب تا زمانی که برنامه بسته شود یا آن را از بخش &quot;Signed In Accounts&quot; حذف کنید، در حافظه برنامه ذخیره خواهد شد.</value>
+    <value>وارد تِننت Microsoft خود شوید. پس از ورود موفق، اطلاعات حساب تا زمانی که برنامه بسته شود یا آن را از بخش "Signed In Accounts" حذف کنید، در حافظه برنامه ذخیره خواهد شد.</value>
   </data>
   <data name="SignInButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>وارد مستأجر Microsoft خود شوید. پس از ورود موفق، اطلاعات حساب تا زمانی که برنامه بسته شود یا آن را از بخش &quot;Signed In Accounts&quot; حذف کنید، در حافظه برنامه ذخیره خواهد شد.</value>
+    <value>وارد تِننت Microsoft خود شوید. پس از ورود موفق، اطلاعات حساب تا زمانی که برنامه بسته شود یا آن را از بخش "Signed In Accounts" حذف کنید، در حافظه برنامه ذخیره خواهد شد.</value>
   </data>
     <data name="SignInTextBlock.Text" xml:space="preserve">
     <value>ورود</value>
@@ -4506,10 +4506,10 @@ Thumbprint: {3}</value>
     <value>زمینه احراز هویت</value>
   </data>
   <data name="AuthenticationContextComboBox.ToolTipService.ToolTip" xml:space="preserve">
-    <value>زمینه احراز هویت مورد استفاده برای عملیات ورود را انتخاب کنید. هر زمینه مجموعه‌ای از مجوزهای Microsoft Graph است که برای تکمیل موفقیت‌آمیز وظایف ارائه‌شده در AppControl Manager لازم است.</value>
+    <value>زمینه احراز هویت مورد استفاده برای عملیات ورود را انتخاب کنید. هر زمینه مجموعه‌ای از مجوزهای Microsoft Graph است که برای تکمیل موفقیت‌آمیز وظایف ارائه‌شده در Harden System Security لازم است.</value>
   </data>
   <data name="AuthenticationContextComboBox.AutomationProperties.HelpText" xml:space="preserve">
-    <value>زمینه احراز هویت مورد استفاده برای عملیات ورود را انتخاب کنید. هر زمینه مجموعه‌ای از مجوزهای Microsoft Graph است که برای تکمیل موفقیت‌آمیز وظایف ارائه‌شده در AppControl Manager لازم است.</value>
+    <value>زمینه احراز هویت مورد استفاده برای عملیات ورود را انتخاب کنید. هر زمینه مجموعه‌ای از مجوزهای Microsoft Graph است که برای تکمیل موفقیت‌آمیز وظایف ارائه‌شده در Harden System Security لازم است.</value>
   </data>
     <data name="RemoveAccountButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>حساب را از فهرست حذف کنید. این حساب به‌طور کامل از حافظه برنامه و کش Microsoft Authentication Library حذف خواهد شد.</value>
@@ -4721,10 +4721,10 @@ Thumbprint: {3}</value>
     <value>بازیابی داده‌ها</value>
   </data>
   <data name="LoadAndProcessDDFDataButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>داده‌های Configuration System Provider را از سیستم بازیابی کنید.</value>
+    <value>داده‌های Configuration Service Provider را از سیستم بازیابی کنید.</value>
   </data>
   <data name="LoadAndProcessDDFDataButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>داده‌های Configuration System Provider را از سیستم بازیابی کنید.</value>
+    <value>داده‌های Configuration Service Provider را از سیستم بازیابی کنید.</value>
   </data>
   <data name="SuccessfullyExportedCSPData" xml:space="preserve">
     <value>{0} داده CSP با موفقیت به {1} صادر شد</value>
@@ -5634,28 +5634,28 @@ Thumbprint: {3}</value>
     <value>فرایند استخراج محتوای فایل ISO انتخاب‌شده به پوشه‌ای که انتخاب کرده‌اید را آغاز کنید.</value>
   </data>
     <data name="AcrylicThinLuminosityOpacitySettingsCard.Description" xml:space="preserve">
-    <value>شفافیت درخشندگی پس‌زمینه نازک Acrylic را تنظیم کنید.</value>
+    <value>کدری درخشندگی پس‌زمینه نازک Acrylic را تنظیم کنید.</value>
   </data>
   <data name="AcrylicThinLuminosityOpacitySettingsCard.Header" xml:space="preserve">
-    <value>شفافیت درخشندگی</value>
+    <value>کدری درخشندگی</value>
   </data>
   <data name="AcrylicThinLuminosityOpacitySettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>شفافیت درخشندگی پس‌زمینه نازک Acrylic را تنظیم کنید.</value>
+    <value>کدری درخشندگی پس‌زمینه نازک Acrylic را تنظیم کنید.</value>
   </data>
   <data name="AcrylicThinLuminosityOpacitySettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>شفافیت درخشندگی پس‌زمینه نازک Acrylic را تنظیم کنید.</value>
+    <value>کدری درخشندگی پس‌زمینه نازک Acrylic را تنظیم کنید.</value>
   </data>
   <data name="AcrylicThinTintOpacitySettingsCard.Description" xml:space="preserve">
-    <value>شفافیت ته‌رنگ پس‌زمینه نازک Acrylic را تنظیم کنید.</value>
+    <value>کدری ته‌رنگ پس‌زمینه نازک Acrylic را تنظیم کنید.</value>
   </data>
   <data name="AcrylicThinTintOpacitySettingsCard.Header" xml:space="preserve">
-    <value>شفافیت ته‌رنگ</value>
+    <value>کدری ته‌رنگ</value>
   </data>
   <data name="AcrylicThinTintOpacitySettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>شفافیت ته‌رنگ پس‌زمینه نازک Acrylic را تنظیم کنید.</value>
+    <value>کدری ته‌رنگ پس‌زمینه نازک Acrylic را تنظیم کنید.</value>
   </data>
   <data name="AcrylicThinTintOpacitySettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>شفافیت ته‌رنگ پس‌زمینه نازک Acrylic را تنظیم کنید.</value>
+    <value>کدری ته‌رنگ پس‌زمینه نازک Acrylic را تنظیم کنید.</value>
   </data>
   <data name="AcrylicThinTintColorSettingsCard.Description" xml:space="preserve">
     <value>رنگ ته‌رنگ پس‌زمینه نازک Acrylic را تنظیم کنید.</value>
@@ -5697,28 +5697,28 @@ Thumbprint: {3}</value>
     <value>مسیر انتخاب‌شده را به خاطر بسپارید تا دفعه بعد به‌صورت خودکار تکمیل شود.</value>
   </data>
     <data name="BackdropMicaBrushLuminosityOpacitySettingsCard.Description" xml:space="preserve">
-    <value>شفافیت درخشندگی پس‌زمینه سفارشی Mica را تنظیم کنید.</value>
+    <value>کدری درخشندگی پس‌زمینه سفارشی Mica را تنظیم کنید.</value>
   </data>
   <data name="BackdropMicaBrushLuminosityOpacitySettingsCard.Header" xml:space="preserve">
-    <value>شفافیت درخشندگی</value>
+    <value>کدری درخشندگی</value>
   </data>
   <data name="BackdropMicaBrushLuminosityOpacitySettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>شفافیت درخشندگی پس‌زمینه سفارشی Mica را تنظیم کنید.</value>
+    <value>کدری درخشندگی پس‌زمینه سفارشی Mica را تنظیم کنید.</value>
   </data>
   <data name="BackdropMicaBrushLuminosityOpacitySettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>شفافیت درخشندگی پس‌زمینه سفارشی Mica را تنظیم کنید.</value>
+    <value>کدری درخشندگی پس‌زمینه سفارشی Mica را تنظیم کنید.</value>
   </data>
   <data name="BackdropMicaBrushTintOpacitySettingsCard.Description" xml:space="preserve">
-    <value>شفافیت ته‌رنگ پس‌زمینه سفارشی Mica را تنظیم کنید.</value>
+    <value>کدری ته‌رنگ پس‌زمینه سفارشی Mica را تنظیم کنید.</value>
   </data>
   <data name="BackdropMicaBrushTintOpacitySettingsCard.Header" xml:space="preserve">
-    <value>شفافیت ته‌رنگ</value>
+    <value>کدری ته‌رنگ</value>
   </data>
   <data name="BackdropMicaBrushTintOpacitySettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>شفافیت ته‌رنگ پس‌زمینه سفارشی Mica را تنظیم کنید.</value>
+    <value>کدری ته‌رنگ پس‌زمینه سفارشی Mica را تنظیم کنید.</value>
   </data>
   <data name="BackdropMicaBrushTintOpacitySettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>شفافیت ته‌رنگ پس‌زمینه سفارشی Mica را تنظیم کنید.</value>
+    <value>کدری ته‌رنگ پس‌زمینه سفارشی Mica را تنظیم کنید.</value>
   </data>
   <data name="BackdropMicaBrushTintColorSettingsCard.Description" xml:space="preserve">
     <value>رنگ ته‌رنگ پس‌زمینه سفارشی Mica را تنظیم کنید.</value>
@@ -5745,16 +5745,16 @@ Thumbprint: {3}</value>
     <value>میزان Blur پس‌زمینه سفارشی Mica را تنظیم کنید.</value>
   </data>
   <data name="BackdropBlurBrushTintOpacitySettingsCard.Description" xml:space="preserve">
-    <value>شفافیت ته‌رنگ پس‌زمینه سفارشی Blur را تنظیم کنید.</value>
+    <value>کدری ته‌رنگ پس‌زمینه سفارشی Blur را تنظیم کنید.</value>
   </data>
   <data name="BackdropBlurBrushTintOpacitySettingsCard.Header" xml:space="preserve">
-    <value>شفافیت ته‌رنگ</value>
+    <value>کدری ته‌رنگ</value>
   </data>
   <data name="BackdropBlurBrushTintOpacitySettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>شفافیت ته‌رنگ پس‌زمینه سفارشی Blur را تنظیم کنید.</value>
+    <value>کدری ته‌رنگ پس‌زمینه سفارشی Blur را تنظیم کنید.</value>
   </data>
   <data name="BackdropBlurBrushTintOpacitySettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>شفافیت ته‌رنگ پس‌زمینه سفارشی Blur را تنظیم کنید.</value>
+    <value>کدری ته‌رنگ پس‌زمینه سفارشی Blur را تنظیم کنید.</value>
   </data>
   <data name="BackdropBlurBrushBlurAmountSettingsCard.Description" xml:space="preserve">
     <value>میزان Blur پس‌زمینه سفارشی Blur را تنظیم کنید.</value>
@@ -5928,7 +5928,7 @@ Thumbprint: {3}</value>
     <value>کاهش‌دهنده‌های بهره‌برداری همه فرایندها را اعمال یا اصلاح کنید، کاهش‌دهنده‌های موجود فرایندهای در حال اجرا را مشاهده کنید، و پشتیبان‌گیری و بازیابی انجام دهید.</value>
   </data>
   <data name="ExploitMitigationsNavItem.Content" xml:space="preserve">
-    <value>کاهش‌دهنده‌های بهره‌برداری</value>
+    <value>اقدامات محافظتی در برابر سوءاستفاده از آسیب‌پذیری‌ها</value>
   </data>
   <data name="ExploitMitigationsNavItem.ToolTipService.ToolTip" xml:space="preserve">
     <value>کاهش‌دهنده‌های بهره‌برداری همه فرایندها را اعمال یا اصلاح کنید، کاهش‌دهنده‌های موجود فرایندهای در حال اجرا را مشاهده کنید، و پشتیبان‌گیری و بازیابی انجام دهید.</value>
@@ -5997,10 +5997,10 @@ Thumbprint: {3}</value>
     <value>باز کردن مکان Registry</value>
   </data>
   <data name="OpenRegistryLocationButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>ویرایشگر رجیستری را در مکانی باز کنید که گزینه‌های اجرای فایل تصویر در آن ذخیره شده‌اند.</value>
+    <value>ویرایشگر رجیستری را در محل ذخیرهٔ تنظیمات اجرای فایل‌های اجرایی باز کنید.</value>
   </data>
   <data name="OpenRegistryLocationButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>ویرایشگر رجیستری را در مکانی باز کنید که گزینه‌های اجرای فایل تصویر در آن ذخیره شده‌اند.</value>
+    <value>ویرایشگر رجیستری را در محل ذخیرهٔ تنظیمات اجرای فایل‌های اجرایی باز کنید.</value>
   </data>
   <data name="ViewFullDetailsMenuFlyoutItem.Text" xml:space="preserve">
     <value>مشاهده جزئیات کامل</value>
@@ -6090,16 +6090,16 @@ Thumbprint: {3}</value>
     <value>همه کاهش‌دهنده‌ها را حذف کنید.</value>
   </data>
   <data name="RemoveAllMitigationsButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>حذف همه کاهش‌های امنیتی.</value>
+    <value>همهٔ اقدامات محافظتی را حذف کنید.</value>
   </data>
   <data name="ModifySystemMitigationsButton.Content" xml:space="preserve">
     <value>تغییر</value>
   </data>
   <data name="ModifySystemMitigationsButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>تغییر کاهش‌های امنیتی در سطح سیستم.</value>
+    <value>اقدامات محافظتی سراسری سیستم را تغییر دهید.</value>
   </data>
   <data name="ModifySystemMitigationsButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>تغییر کاهش‌های امنیتی در سطح سیستم.</value>
+    <value>اقدامات محافظتی سراسری سیستم را تغییر دهید.</value>
   </data>
   <data name="InstalledAppsManagementCurrentAppUninstallWarning" xml:space="preserve">
     <value>شما Harden System Security را انتخاب کرده‌اید، که همین برنامه است. آیا مطمئن هستید که می‌خواهید حذف نصب آن را ادامه دهید؟</value>
@@ -6552,13 +6552,13 @@ Thumbprint: {3}</value>
     <value>پس از پایان دانلودها</value>
   </data>
   <data name="DownloadManagerAfterFinishSettingsCard.Description" xml:space="preserve">
-    <value>انتخاب کنید پس از تکمیل هر دانلود فعال و صف‌شده، دستگاه روشن بماند، به حالت sleep برود، hibernate شود یا خاموش شود.</value>
+    <value>انتخاب کنید پس از پایان همهٔ دانلودهای فعال و در صف، دستگاه روشن بماند، به حالت خواب یا خواب زمستانی برود، یا خاموش شود.</value>
   </data>
   <data name="DownloadManagerAfterFinishSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>انتخاب کنید پس از تکمیل هر دانلود فعال و صف‌شده، دستگاه روشن بماند، به حالت sleep برود، hibernate شود یا خاموش شود.</value>
+    <value>انتخاب کنید پس از پایان همهٔ دانلودهای فعال و در صف، دستگاه روشن بماند، به حالت خواب یا خواب زمستانی برود، یا خاموش شود.</value>
   </data>
   <data name="DownloadManagerAfterFinishSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>انتخاب کنید پس از تکمیل هر دانلود فعال و صف‌شده، دستگاه روشن بماند، به حالت sleep برود، hibernate شود یا خاموش شود.</value>
+    <value>انتخاب کنید پس از پایان همهٔ دانلودهای فعال و در صف، دستگاه روشن بماند، به حالت خواب یا خواب زمستانی برود، یا خاموش شود.</value>
   </data>
   <data name="DownloadManagerExistingBehaviorSettingsCard.Header" xml:space="preserve">
     <value>رفتار دانلود موجود</value>
@@ -7086,7 +7086,7 @@ Thumbprint: {3}</value>
     <value>نصب یا به‌روزرسانی</value>
   </data>
   <data name="WinGetSilentMenuFlyoutItem.Text" xml:space="preserve">
-    <value>بی‌صدا</value>
+    <value>بدون تعامل کاربر</value>
   </data>
   <data name="WinGetCurrentUserMenuFlyoutItem.Text" xml:space="preserve">
     <value>کاربر فعلی</value>
@@ -7980,7 +7980,7 @@ Thumbprint: {3}</value>
     <value>محیط بازیابی Windows را فعال یا غیرفعال می‌کند و پیکربندی کنونی آن را نشان می‌دهد.</value>
   </data>
   <data name="LiveSystemIntelligenceToggleButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>باز کردن هوشمندی زندهٔ سیستم</value>
+    <value>باز کردن اطلاعات زندهٔ سیستم</value>
   </data>
   <data name="ClipboardMonitorButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>مدیریت پایش کلیپ‌بورد</value>
@@ -8079,10 +8079,10 @@ Thumbprint: {3}</value>
     <value>DNS</value>
   </data>
   <data name="DNSNavigationViewItem.AutomationProperties.HelpText" xml:space="preserve">
-    <value>برای اشتراک‌گذاری اتصال‌های VPN و اتصال‌های امن با دستگاه‌های دیگر از Smart DNS، برای پرس‌وجوی رمزگذاری‌شدهٔ نشانی وب‌سایت‌ها از DNS روی HTTPS، یا برای ثبت دامنه‌های وب‌سایت‌ها یا استفاده از DNS از طریق Tor از DNS معمولی استفاده کنید.</value>
+    <value>از Smart DNS برای اشتراک‌گذاری اتصال‌های VPN و اتصال‌های امن با دستگاه‌های دیگر، از DNS روی HTTPS برای پرس‌وجوی رمزگذاری‌شدهٔ نام دامنه‌ها، از DNS معمولی برای ثبت دامنه‌های پرس‌وجوشده، یا از DNS روی Tor استفاده کنید.</value>
   </data>
   <data name="DNSNavigationViewItem.ToolTipService.ToolTip" xml:space="preserve">
-    <value>برای اشتراک‌گذاری اتصال‌های VPN و اتصال‌های امن با دستگاه‌های دیگر از Smart DNS، برای پرس‌وجوی رمزگذاری‌شدهٔ نشانی وب‌سایت‌ها از DNS روی HTTPS، یا برای ثبت دامنه‌های وب‌سایت‌ها یا استفاده از DNS از طریق Tor از DNS معمولی استفاده کنید.</value>
+    <value>از Smart DNS برای اشتراک‌گذاری اتصال‌های VPN و اتصال‌های امن با دستگاه‌های دیگر، از DNS روی HTTPS برای پرس‌وجوی رمزگذاری‌شدهٔ نام دامنه‌ها، از DNS معمولی برای ثبت دامنه‌های پرس‌وجوشده، یا از DNS روی Tor استفاده کنید.</value>
   </data>
   <data name="DNSStopButton.Content" xml:space="preserve">
     <value>توقف</value>
@@ -8811,7 +8811,7 @@ Thumbprint: {3}</value>
     <value>فایل‌ها و پوشه‌ها را به اینجا بکشید و رها کنید (فقط هنگام اجرای برنامه بدون دسترسی ارتقایافته کار می‌کند) یا از دکمهٔ «افزودن فایل‌ها» استفاده کنید.</value>
   </data>
   <data name="FileHandleHeading.Text" xml:space="preserve">
-    <value>شناسه</value>
+    <value>هَندل فایل</value>
   </data>
   <data name="SidebarSplitView.AutomationProperties.LocalizedLandmarkType" xml:space="preserve">
     <value>نوار کناری</value>
@@ -9192,7 +9192,7 @@ Thumbprint: {3}</value>
     <value>نیاز به منبع</value>
   </data>
   <data name="UpdateAutoSelectLabel.Text" xml:space="preserve">
-    <value>انتخاب خودکار در وب‌سایت‌ها</value>
+    <value>انتخاب خودکار</value>
   </data>
   <data name="UpdateSeverityLabel.Text" xml:space="preserve">
     <value>شدت</value>
@@ -9834,10 +9834,10 @@ Thumbprint: {3}</value>
     <value>حذف بایگانی محلی داده‌های IP</value>
   </data>
   <data name="ResolveDomainNamesText.Text" xml:space="preserve">
-    <value>یافتن نام دامنه‌ها</value>
+    <value>یافتن نام دامنه از روی نشانی آی‌پی</value>
   </data>
   <data name="ResolveDomainNamesDescriptionText.Text" xml:space="preserve">
-    <value>جستجوی نشانی‌های IP راه دور با DNS رمزگذاری‌شدهٔ Cloudflare و Google</value>
+    <value>نام دامنهٔ مرتبط با نشانی‌های IP راه دور را با استفاده از DNS رمزگذاری‌شدهٔ Cloudflare و Google پیدا کنید.</value>
   </data>
   <data name="HideLocalConnectionsText.Text" xml:space="preserve">
     <value>پنهان کردن اتصال‌های محلی</value>
@@ -9942,10 +9942,10 @@ Thumbprint: {3}</value>
     <value>گزینه‌ها</value>
   </data>
   <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.Name" xml:space="preserve">
-    <value>یافتن نام دامنه‌ها</value>
+    <value>یافتن نام دامنه از روی نشانی آی‌پی</value>
   </data>
   <data name="ResolveDomainNamesToggleSwitch.AutomationProperties.HelpText" xml:space="preserve">
-    <value>جستجوی نشانی‌های IP راه دور با DNS رمزگذاری‌شدهٔ Cloudflare و Google</value>
+    <value>نام دامنهٔ مرتبط با نشانی‌های IP راه دور را با استفاده از DNS رمزگذاری‌شدهٔ Cloudflare و Google پیدا کنید.</value>
   </data>
   <data name="HideLocalConnectionsToggleSwitch.AutomationProperties.Name" xml:space="preserve">
     <value>پنهان کردن اتصال‌های محلی</value>

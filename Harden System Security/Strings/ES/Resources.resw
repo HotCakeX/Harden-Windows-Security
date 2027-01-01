@@ -2192,16 +2192,16 @@
     <value>Cuando está habilitado, muestra una vista previa de la página web para cada medida de seguridad cuando pasas el cursor sobre su botón de enlace.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Description" xml:space="preserve">
-    <value>Cuando está habilitado, las vistas de lista que muestran elementos en grupos ya no tendrán encabezados pegajosos. Sus encabezados se desplazarán junto con el resto de los elementos.</value>
+    <value>Al activar esta opción, el encabezado del grupo actual permanece visible en la parte superior de la lista al desplazarte.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Header" xml:space="preserve">
     <value>Habilitar encabezados pegajosos para vistas de lista agrupadas</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Cuando está habilitado, las vistas de lista que muestran elementos en grupos ya no tendrán encabezados pegajosos. Sus encabezados se desplazarán junto con el resto de los elementos.</value>
+    <value>Al activar esta opción, el encabezado del grupo actual permanece visible en la parte superior de la lista al desplazarte.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Cuando está habilitado, las vistas de lista que muestran elementos en grupos ya no tendrán encabezados pegajosos. Sus encabezados se desplazarán junto con el resto de los elementos.</value>
+    <value>Al activar esta opción, el encabezado del grupo actual permanece visible en la parte superior de la lista al desplazarte.</value>
   </data>
   <data name="FileActivationLaunchMessage" xml:space="preserve">
   <value>La aplicación se inició con activación de archivo para el siguiente archivo: '{0}'</value>
@@ -4506,10 +4506,10 @@ Huella Digital: {3}</value>
     <value>Contexto de autenticación</value>
   </data>
   <data name="AuthenticationContextComboBox.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Seleccione el contexto de autenticación que se usará para la operación de inicio de sesión. Cada contexto es un conjunto de permisos de Microsoft Graph necesarios para completar correctamente las tareas que ofrece AppControl Manager.</value>
+    <value>Seleccione el contexto de autenticación que se usará para la operación de inicio de sesión. Cada contexto es un conjunto de permisos de Microsoft Graph necesarios para completar correctamente las tareas que ofrece Harden System Security.</value>
   </data>
   <data name="AuthenticationContextComboBox.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Seleccione el contexto de autenticación que se usará para la operación de inicio de sesión. Cada contexto es un conjunto de permisos de Microsoft Graph necesarios para completar correctamente las tareas que ofrece AppControl Manager.</value>
+    <value>Seleccione el contexto de autenticación que se usará para la operación de inicio de sesión. Cada contexto es un conjunto de permisos de Microsoft Graph necesarios para completar correctamente las tareas que ofrece Harden System Security.</value>
   </data>
     <data name="RemoveAccountButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Quite la cuenta de la lista. Se eliminará por completo de la memoria de la aplicación y de la caché de Microsoft Authentication Library.</value>

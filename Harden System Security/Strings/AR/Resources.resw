@@ -636,7 +636,7 @@
   </data>
   <data name="ProtectCategory_Description_BitLocker" xml:space="preserve">
     <comment>Protection Category Description</comment>
-    <value>تكوين BitLocker لتوفير أعلى أمان وتشفير ممكن لبياناتك الثابتة وضمان بقاء بياناتك غير قابلة للوصول في حالة سرقة الجهاز.</value>
+    <value>تكوين BitLocker لتوفير أعلى أمان وتشفير ممكن لبياناتك المخزّنة وضمان بقاء بياناتك غير قابلة للوصول في حالة سرقة الجهاز.</value>
   </data>
   <data name="ProtectCategory_DeviceGuard" xml:space="preserve">
     <comment>Protection Category Title</comment>
@@ -1271,7 +1271,7 @@
     <value>تكوين كل قاعدة من قواعد تقليل سطح الهجوم في هذه الصفحة. يمكنها منع عدوى البرامج الضارة واستغلال الثغرات.</value>
   </data>
   <data name="BitLockerPageTitle" xml:space="preserve">
-    <value>في هذه الصفحة يمكنك تطبيق سياسات ستجعل BitLocker أكثر قوة مما هو عليه افتراضياً وحماية بياناتك الثابتة.</value>
+    <value>في هذه الصفحة يمكنك تطبيق سياسات ستجعل BitLocker أكثر قوة مما هو عليه افتراضياً وحماية بياناتك المخزّنة.</value>
   </data>
   <data name="CertificateCheckingPageTitle" xml:space="preserve">
     <value>العثور على جميع الشهادات في نظامك التي لا تتجذر في أي شهادة في قائمة شهادات Microsoft الجذرية الموثوقة.</value>
@@ -1757,7 +1757,7 @@
     <value>فشل</value>
   </data>
   <data name="FailedToOpenBCDSystemStore" xml:space="preserve">
-    <value>فشل في فتح متجر نظام BCD</value>
+    <value>تعذّر فتح مخزن بيانات تكوين التمهيد (BCD) الخاص بالنظام.</value>
   </data>
   <data name="FailedToParseCurrentEntryGUID" xml:space="preserve">
     <value>فشل في تحليل GUID المدخل الحالي</value>
@@ -1961,10 +1961,10 @@
     <value>طبق أو تحقق من أو أزل قواعد تقليل سطح الهجوم.</value>
   </data>
   <data name="BitLockerNavItem.ToolTipService.ToolTip" xml:space="preserve">
-    <value>إدارة إعدادات أمان BitLocker المستخدمة لتحديد كيفية تأمين جهازك وبياناتك في حالة السكون.</value>
+    <value>أدر إعدادات أمان BitLocker لتحديد كيفية حماية جهازك والبيانات المخزّنة عليه.</value>
   </data>
   <data name="BitLockerNavItem.AutomationProperties.HelpText" xml:space="preserve">
-    <value>إدارة إعدادات أمان BitLocker المستخدمة لتحديد كيفية تأمين جهازك وبياناتك في حالة السكون.</value>
+    <value>أدر إعدادات أمان BitLocker لتحديد كيفية حماية جهازك والبيانات المخزّنة عليه.</value>
   </data>
   <data name="TLSSecurityNavItem.ToolTipService.ToolTip" xml:space="preserve">
     <value>إدارة TLS ومجموعات التشفير لحماية بياناتك أثناء النقل.</value>
@@ -1997,10 +1997,10 @@
     <value>تكوين والتحقق من إعدادات جدار حماية Windows.</value>
   </data>
   <data name="OptionalWindowsFeaturesNavItem.ToolTipService.ToolTip" xml:space="preserve">
-    <value>إضافة وإزالة وعرض حالات جميع ميزات وإمكانيات Windows الاختيارية.</value>
+    <value>أضف ميزات وإمكانات Windows الاختيارية أو أزلها، واعرض حالاتها.</value>
   </data>
   <data name="OptionalWindowsFeaturesNavItem.AutomationProperties.HelpText" xml:space="preserve">
-    <value>إضافة وإزالة وعرض حالات جميع ميزات وإمكانيات Windows الاختيارية.</value>
+    <value>أضف ميزات وإمكانات Windows الاختيارية أو أزلها، واعرض حالاتها.</value>
   </data>
   <data name="WindowsNetworkingNavItem.ToolTipService.ToolTip" xml:space="preserve">
     <value>تأمين نظام التشغيل الخاص بك في الشبكة المتصل بها.</value>
@@ -2192,16 +2192,16 @@
     <value>عند التمكين، يعرض معاينة لصفحة الويب لكل إجراء أمني عندما تحوم فوق زر الرابط الخاص به.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Description" xml:space="preserve">
-    <value>عند التمكين، عروض القوائم التي تظهر العناصر في مجموعات لن تعود تحتوي على رؤوس ثابتة. ستتحرك رؤوسها مع باقي العناصر.</value>
+    <value>عند تفعيل هذا الخيار، يظل عنوان المجموعة الحالية ظاهرًا في أعلى القائمة أثناء التمرير.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Header" xml:space="preserve">
     <value>تمكين الرؤوس الثابتة لعروض القوائم المجمعة</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>عند التمكين، عروض القوائم التي تظهر العناصر في مجموعات لن تعود تحتوي على رؤوس ثابتة. ستتحرك رؤوسها مع باقي العناصر.</value>
+    <value>عند تفعيل هذا الخيار، يظل عنوان المجموعة الحالية ظاهرًا في أعلى القائمة أثناء التمرير.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>عند التمكين، عروض القوائم التي تظهر العناصر في مجموعات لن تعود تحتوي على رؤوس ثابتة. ستتحرك رؤوسها مع باقي العناصر.</value>
+    <value>عند تفعيل هذا الخيار، يظل عنوان المجموعة الحالية ظاهرًا في أعلى القائمة أثناء التمرير.</value>
   </data>
   <data name="FileActivationLaunchMessage" xml:space="preserve">
   <value>تم تشغيل التطبيق مع تفعيل الملف للملف التالي: '{0}'</value>
@@ -2307,7 +2307,7 @@
   <value>ملف CSV غير موجود: {0}</value>
 </data>
 <data name="CsvFileMustContainHeaderAndDataError" xml:space="preserve">
-  <value>يجب أن يحتوي ملف CSV على عنوان وصف بيانات واحد على الأقل</value>
+  <value>يجب أن يحتوي ملف CSV على صف للعناوين، وعلى صف واحد على الأقل للبيانات.</value>
 </data>
 <data name="ErrorParsingCsvLineError" xml:space="preserve">
   <value>خطأ في تحليل سطر CSV {0}: {1}</value>
@@ -2624,7 +2624,7 @@
   <value>عمليات إعادة توجيه كثيرة جداً.</value>
 </data>
 <data name="RedirectResponseMissingLocationError" xml:space="preserve">
-  <value>استجابة إعادة التوجيه تفتقر إلى رأس الموقع.</value>
+  <value>لا تحتوي استجابة إعادة التوجيه على ترويسة HTTP المسماة Location.</value>
 </data>
 <data name="SignatureVerificationFailedError" xml:space="preserve">
   <value>فشل التحقق من التوقيع لـ SignedCms.</value>
@@ -2854,7 +2854,7 @@
   </data>
         <!--BitLocker Volumes ListView Headers Start-->
   <data name="MountPointHeader.Text" xml:space="preserve">
-    <value>نقطة التحميل</value>
+    <value>نقطة إرفاق وحدة التخزين</value>
   </data>
   <data name="ProtectionStatusHeader.Text" xml:space="preserve">
     <value>حالة الحماية</value>
@@ -2889,7 +2889,7 @@
   <!--BitLocker Volumes ListView Headers End-->
   <!--BitLocker Volumes ListView Headers Buttons Start-->
 <data name="MountPointColumnHeaderBtn.Content" xml:space="preserve">
-    <value>نقطة التحميل</value>
+    <value>نقطة إرفاق وحدة التخزين</value>
   </data>
   <data name="ProtectionStatusColumnHeaderBtn.Content" xml:space="preserve">
     <value>حالة الحماية</value>
@@ -4119,7 +4119,7 @@
   <value>جارٍ تكوين المحاكاة الافتراضية المتداخلة لجميع آلات Hyper-V الافتراضية.</value>
 </data>
 <data name="NestedVirtSuccessFormat" xml:space="preserve">
-  <value>تم {0} المحاكاة الافتراضية المتداخلة بنجاح لجميع آلات Hyper-V الافتراضية.</value>
+  <value>{0} المحاكاة الافتراضية المتداخلة بنجاح لجميع آلات Hyper-V الافتراضية.</value>
 </data>
 <data name="EnabledLowercase" xml:space="preserve">
   <value>تم تمكين</value>
@@ -4506,10 +4506,10 @@
     <value>سياق المصادقة</value>
   </data>
   <data name="AuthenticationContextComboBox.ToolTipService.ToolTip" xml:space="preserve">
-    <value>حدّد سياق المصادقة لاستخدامه في عملية تسجيل الدخول. كل سياق هو مجموعة من أذونات Microsoft Graph المطلوبة لإكمال المهام التي يقدّمها AppControl Manager بنجاح.</value>
+    <value>حدّد سياق المصادقة لاستخدامه في عملية تسجيل الدخول. كل سياق هو مجموعة من أذونات Microsoft Graph المطلوبة لإكمال المهام التي يقدّمها Harden System Security بنجاح.</value>
   </data>
   <data name="AuthenticationContextComboBox.AutomationProperties.HelpText" xml:space="preserve">
-    <value>حدّد سياق المصادقة لاستخدامه في عملية تسجيل الدخول. كل سياق هو مجموعة من أذونات Microsoft Graph المطلوبة لإكمال المهام التي يقدّمها AppControl Manager بنجاح.</value>
+    <value>حدّد سياق المصادقة لاستخدامه في عملية تسجيل الدخول. كل سياق هو مجموعة من أذونات Microsoft Graph المطلوبة لإكمال المهام التي يقدّمها Harden System Security بنجاح.</value>
   </data>
     <data name="RemoveAccountButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>أزل الحساب من القائمة. سيتم إزالته بالكامل من ذاكرة التطبيق ومن ذاكرة التخزين المؤقت لـ Microsoft Authentication Library.</value>
@@ -4739,7 +4739,7 @@
     <value>لم تحتوي الملفات المحلية على سياسات صالحة. العودة إلى ذاكرة التخزين المؤقت/عبر الإنترنت...</value>
   </data>
   <data name="UsingCachedDefinitions" xml:space="preserve">
-    <value>استخدام التعريفات المخزنة مؤقتًا عبر الإنترنت...</value>
+    <value>جارٍ استخدام النسخة المخزّنة مؤقتًا من التعريفات المتاحة عبر الإنترنت...</value>
   </data>
   <data name="DownloadingDDFDefinitions" xml:space="preserve">
     <value>جارٍ تنزيل تعريفات DDF من Microsoft...</value>
@@ -4892,10 +4892,10 @@
     <value>تحديد المجلدات</value>
   </data>
   <data name="FirewallSelectFoldersMenuFlyoutItem.ToolTipService.ToolTip" xml:space="preserve">
-    <value>استعرض المجلدات التي سيتم فحصها بشكل متكرر للعثور على ملفات تنفيذية لإنشاء قواعد جدار حماية لها.</value>
+    <value>اختر المجلدات التي تريد فحصها، بما فيها مجلداتها الفرعية، للعثور على الملفات التنفيذية وإنشاء قواعد جدار حماية لها.</value>
   </data>
   <data name="FirewallSelectFoldersMenuFlyoutItem.AutomationProperties.HelpText" xml:space="preserve">
-    <value>استعرض المجلدات التي سيتم فحصها بشكل متكرر للعثور على ملفات تنفيذية لإنشاء قواعد جدار حماية لها.</value>
+    <value>اختر المجلدات التي تريد فحصها، بما فيها مجلداتها الفرعية، للعثور على الملفات التنفيذية وإنشاء قواعد جدار حماية لها.</value>
   </data>
   <data name="FirewallCreateSplitButton.Content" xml:space="preserve">
     <value>إنشاء</value>
@@ -5634,28 +5634,28 @@
     <value>ابدأ عملية استخراج محتوى ملف ISO المحدد إلى المجلد الذي اخترته.</value>
   </data>
    <data name="AcrylicThinLuminosityOpacitySettingsCard.Description" xml:space="preserve">
-    <value>اضبط شفافية الإضاءة للخلفية الأكريليك الرقيقة.</value>
+    <value>اضبط عتامة الإضاءة للخلفية الأكريليك الرقيقة.</value>
   </data>
   <data name="AcrylicThinLuminosityOpacitySettingsCard.Header" xml:space="preserve">
-    <value>شفافية الإضاءة</value>
+    <value>عتامة الإضاءة</value>
   </data>
   <data name="AcrylicThinLuminosityOpacitySettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>اضبط شفافية الإضاءة للخلفية الأكريليك الرقيقة.</value>
+    <value>اضبط عتامة الإضاءة للخلفية الأكريليك الرقيقة.</value>
   </data>
   <data name="AcrylicThinLuminosityOpacitySettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>اضبط شفافية الإضاءة للخلفية الأكريليك الرقيقة.</value>
+    <value>اضبط عتامة الإضاءة للخلفية الأكريليك الرقيقة.</value>
   </data>
   <data name="AcrylicThinTintOpacitySettingsCard.Description" xml:space="preserve">
-    <value>اضبط شفافية درجة اللون للخلفية الأكريليك الرقيقة.</value>
+    <value>اضبط عتامة درجة اللون للخلفية الأكريليك الرقيقة.</value>
   </data>
   <data name="AcrylicThinTintOpacitySettingsCard.Header" xml:space="preserve">
-    <value>شفافية درجة اللون</value>
+    <value>عتامة درجة اللون</value>
   </data>
   <data name="AcrylicThinTintOpacitySettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>اضبط شفافية درجة اللون للخلفية الأكريليك الرقيقة.</value>
+    <value>اضبط عتامة درجة اللون للخلفية الأكريليك الرقيقة.</value>
   </data>
   <data name="AcrylicThinTintOpacitySettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>اضبط شفافية درجة اللون للخلفية الأكريليك الرقيقة.</value>
+    <value>اضبط عتامة درجة اللون للخلفية الأكريليك الرقيقة.</value>
   </data>
   <data name="AcrylicThinTintColorSettingsCard.Description" xml:space="preserve">
     <value>اضبط لون الدرجة للخلفية الأكريليك الرقيقة.</value>
@@ -5997,10 +5997,10 @@
     <value>فتح موقع السجل</value>
   </data>
   <data name="OpenRegistryLocationButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>فتح محرر السجل في الموقع الذي تُحفظ فيه خيارات تنفيذ ملف الصورة.</value>
+    <value>افتح محرر السجل في الموقع الذي تُحفظ فيه خيارات تشغيل الملفات التنفيذية.</value>
   </data>
   <data name="OpenRegistryLocationButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>فتح محرر السجل في الموقع الذي تُحفظ فيه خيارات تنفيذ ملف الصورة.</value>
+    <value>افتح محرر السجل في الموقع الذي تُحفظ فيه خيارات تشغيل الملفات التنفيذية.</value>
   </data>
   <data name="ViewFullDetailsMenuFlyoutItem.Text" xml:space="preserve">
     <value>عرض التفاصيل الكاملة</value>
@@ -8802,7 +8802,7 @@
     <value>عرض كشبكة</value>
   </data>
   <data name="MoveUpOneLevelText.Text" xml:space="preserve">
-    <value>نقل إلى المستوى الأعلى</value>
+    <value>انتقال إلى المجلد الأصل</value>
   </data>
   <data name="EmptyFolderText.Text" xml:space="preserve">
     <value>هذا المجلد فارغ</value>
@@ -8811,7 +8811,7 @@
     <value>اسحب الملفات والمجلدات وأفلتها هنا (يعمل هذا فقط عند تشغيل التطبيق دون امتيازات مرتفعة)، أو استخدم زر «إضافة ملفات».</value>
   </data>
   <data name="FileHandleHeading.Text" xml:space="preserve">
-    <value>المعرّف</value>
+    <value>مقبض الملف</value>
   </data>
   <data name="SidebarSplitView.AutomationProperties.LocalizedLandmarkType" xml:space="preserve">
     <value>الشريط الجانبي</value>
@@ -9597,16 +9597,16 @@
     <value>نسخ التعليقات</value>
   </data>
   <data name="ServicePrivateBuildLabel.Text" xml:space="preserve">
-    <value>بنية خاصة</value>
+    <value>إصدار خاص</value>
   </data>
   <data name="CopyPrivateBuildButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>نسخ معلومات البنية الخاصة</value>
+    <value>نسخ معلومات الإصدار الخاص</value>
   </data>
   <data name="ServiceSpecialBuildLabel.Text" xml:space="preserve">
-    <value>بنية مخصّصة</value>
+    <value>إصدار مميّز</value>
   </data>
   <data name="CopySpecialBuildButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>نسخ معلومات البنية المخصّصة</value>
+    <value>نسخ معلومات الإصدار المميّز</value>
   </data>
   <data name="NoServicesLoadedText.Text" xml:space="preserve">
     <value>لم يتم تحميل أي خدمات</value>

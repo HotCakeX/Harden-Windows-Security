@@ -995,7 +995,7 @@ NOTE: This option is always enforced if any App Control UMCI policy enables it. 
     <value>A policy with the same PolicyID </value>
   </data>
   <data name="RemovingPolicy" xml:space="preserve">
-    <value> is already deployed on the system in Unsigned version. Removing it before deployed the signed version to prevent boot failures.</value>
+    <value> is already deployed on the system in Unsigned version. Removing it before deploying the signed version to prevent boot failures.</value>
   </data>
   <data name="SignedDeploymentSuccess" xml:space="preserve">
     <value>Successfully deployed all of the selected XML files as Signed policies</value>
@@ -1737,10 +1737,10 @@ NOTE: This option is always enforced if any App Control UMCI policy enables it. 
     <value>Centralize your Microsoft tenants authentications with ease. From this section, you can choose the account you wish to use on the current page, review all signed-in accounts, log out as needed, and much more.</value>
   </data>
   <data name="SignInButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Sign into your Microsoft tenant. After successful sign in, the account's information will be saved in memory of the application until the app is closed or remove it from the &quot;Signed In Accounts&quot; section.</value>
+    <value>Sign into your Microsoft tenant. After successful sign in, the account's information will be saved in memory of the application until the app is closed or you remove it from the &quot;Signed In Accounts&quot; section.</value>
   </data>
   <data name="SignInButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Sign into your Microsoft tenant. After successful sign in, the account's information will be saved in memory of the application until the app is closed or remove it from the &quot;Signed In Accounts&quot; section.</value>
+    <value>Sign into your Microsoft tenant. After successful sign in, the account's information will be saved in memory of the application until the app is closed or you remove it from the &quot;Signed In Accounts&quot; section.</value>
   </data>
   <data name="CancelSigningInButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Cancel the current sign in process that is in progress.</value>
@@ -1965,7 +1965,7 @@ NOTE: This option is always enforced if any App Control UMCI policy enables it. 
     <value>Configure App Control for Business policy rule options. Detailed info is provided next to each rule and you can use the Guide button or open a discussion on GitHub if you need more information.</value>
   </data>
   <data name="BuildNewCertificatePageTitle" xml:space="preserve">
-    <value>Securely Build Code Signing Certificates that are suitable for signing App Control polices.</value>
+    <value>Securely Build Code Signing Certificates that are suitable for signing App Control policies.</value>
   </data>
   <data name="SystemInformationPageTitle" xml:space="preserve">
     <value>View detailed information about the Deployed policies and Code Integrity on the local or remote systems.</value>
@@ -2364,16 +2364,16 @@ NOTE: This option is always enforced if any App Control UMCI policy enables it. 
     <value>Once the updates are downloaded and installed, the next time you open the AppControl Manager you will use the new version.</value>
   </data>
   <data name="AutoUpdateCheckSettingsCard.Description" xml:space="preserve">
-    <value>Automatically checks for update when the app launches and notify you if a new version is available so you can use this page to install it.</value>
+    <value>Automatically checks for updates when the app launches and notifies you if a new version is available so you can use this page to install it.</value>
   </data>
   <data name="AutoUpdateCheckSettingsCard.Header" xml:space="preserve">
     <value>Auto Update Check</value>
   </data>
   <data name="AutoUpdateCheckSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Automatically checks for update when the app launches and notify you if a new version is available so you can use this page to install it.</value>
+    <value>Automatically checks for updates when the app launches and notifies you if a new version is available so you can use this page to install it.</value>
   </data>
   <data name="AutoUpdateCheckSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Automatically checks for update when the app launches and notify you if a new version is available so you can use this page to install it.</value>
+    <value>Automatically checks for updates when the app launches and notifies you if a new version is available so you can use this page to install it.</value>
   </data>
   <data name="HardenedUpdateProcedureSettingsCard.Description" xml:space="preserve">
     <value>When this option is enabled, the temporary private key of the on-device generated certificate will be linked to the user's account, requiring confirmation of prompts before it can be used for signing.</value>
@@ -2946,15 +2946,15 @@ NOTE: This option is always enforced if any App Control UMCI policy enables it. 
     <comment>Policy Validation Page</comment>
   </data>
     <data name="BinaryValidationSettingsCard.Description" xml:space="preserve">
-    <value>Performs final tests and attempt to generate a temporary CIP binary based on the policy to make sure it can be done successfully.</value>
+    <value>Performs final tests and attempts to generate a temporary CIP binary based on the policy to make sure it can be done successfully.</value>
     <comment>Policy Validation Page</comment>
   </data>
   <data name="BinaryValidationSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Performs final tests and attempt to generate a temporary CIP binary based on the policy to make sure it can be done successfully.</value>
+    <value>Performs final tests and attempts to generate a temporary CIP binary based on the policy to make sure it can be done successfully.</value>
     <comment>Policy Validation Page</comment>
   </data>
   <data name="BinaryValidationSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Performs final tests and attempt to generate a temporary CIP binary based on the policy to make sure it can be done successfully.</value>
+    <value>Performs final tests and attempts to generate a temporary CIP binary based on the policy to make sure it can be done successfully.</value>
     <comment>Policy Validation Page</comment>
   </data>
   <data name="NeedBothIDsValidationError" xml:space="preserve">
@@ -3094,7 +3094,7 @@ NOTE: This option is always enforced if any App Control UMCI policy enables it. 
     <value>Scanning a total of {0} AppControl compatible files...</value>
   </data>
   <data name="SelectedScanLevelMessage" xml:space="preserve">
-    <value>The selected scan level is {0}, adding 'Disabled: Runtime FilePath Rule Protection' rule option to the Supplemental policy so non-admin protected file paths will work.'</value>
+    <value>The selected scan level is {0}, adding 'Disabled: Runtime FilePath Rule Protection' rule option to the Supplemental policy so non-admin protected file paths will work.</value>
   </data>
   <data name="SuccessfullyCreatedSupplementalPolicyMessage" xml:space="preserve">
     <value>Successfully created a Supplemental policy named '{0}'</value>
@@ -3349,7 +3349,7 @@ NOTE: This option is always enforced if any App Control UMCI policy enables it. 
     <value>The Signer with the ID {0} has a CertEKU with the ID {1} that doesn't point to any specified EKU in the policy.</value>
   </data>
   <data name="SignerFileAttribRefNotFoundError" xml:space="preserve">
-    <value>The Signer with the ID {0} references a nonexistent FileAttribRef with the ID rule ID {1}.</value>
+    <value>The Signer with the ID {0} references a nonexistent FileAttribRef with the rule ID {1}.</value>
   </data>
   <data name="FileAttribRefTypeInvalidError" xml:space="preserve">
     <value>The FileAttribRef with the RuleID {0} is invalid. A FileAttribRef must reference a 'fileattrib' or 'attribute'.</value>
@@ -4114,7 +4114,7 @@ NOTE: This option is always enforced if any App Control UMCI policy enables it. 
   <value>The CIP binary has been successfully converted to XML and the file has been saved to:</value>
 </data>
 <data name="NoSimulationOutputToExport" xml:space="preserve">
-  <value>There are no simulation output to export.</value>
+  <value>There is no simulation output to export.</value>
 </data>
 <data name="FailedToOpenRating" xml:space="preserve">
   <value>Failed to open rating page in the Microsoft Store.</value>
@@ -4687,16 +4687,16 @@ NOTE: This option is always enforced if any App Control UMCI policy enables it. 
     <value>Successfully created the RMM Blocking policy</value>
   </data>
   <data name="ScreenShieldSettingsCard.Description" xml:space="preserve">
-    <value>Prevent other apps such as screen recorders (including Recall) to record or take screenshots of the AppControl Manager's window.</value>
+    <value>Prevent other apps such as screen recorders (including Recall) from recording or taking screenshots of the AppControl Manager's window.</value>
   </data>
   <data name="ScreenShieldSettingsCard.Header" xml:space="preserve">
     <value>Screen Shield</value>
   </data>
   <data name="ScreenShieldSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Prevent other apps such as screen recorders (including Recall) to record or take screenshots of the AppControl Manager's window.</value>
+    <value>Prevent other apps such as screen recorders (including Recall) from recording or taking screenshots of the AppControl Manager's window.</value>
   </data>
   <data name="ScreenShieldSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Prevent other apps such as screen recorders (including Recall) to record or take screenshots of the AppControl Manager's window.</value>
+    <value>Prevent other apps such as screen recorders (including Recall) from recording or taking screenshots of the AppControl Manager's window.</value>
   </data>
   <data name="ToggleSwitchGeneral.OnContent" xml:space="preserve">
     <value>On</value>
@@ -6017,10 +6017,10 @@ NOTE: This option is always enforced if any App Control UMCI policy enables it. 
     <value>Create Managed Installer</value>
   </data>
   <data name="CreateManagedInstallerButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Created and upload a Managed Installer policy in your tenant that will allow apps deployed via Intune to be automatically allowed on devices that utilize App Control policies.</value>
+    <value>Create and upload a Managed Installer policy in your tenant that will allow apps deployed via Intune to be automatically allowed on devices that utilize App Control policies.</value>
   </data>
   <data name="CreateManagedInstallerButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Created and upload a Managed Installer policy in your tenant that will allow apps deployed via Intune to be automatically allowed on devices that utilize App Control policies.</value>
+    <value>Create and upload a Managed Installer policy in your tenant that will allow apps deployed via Intune to be automatically allowed on devices that utilize App Control policies.</value>
   </data>
   <data name="InstallAppPackagesSettingsCard.Header" xml:space="preserve">
     <value>Install App Packages</value>

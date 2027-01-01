@@ -326,16 +326,16 @@
     <value>If this is enabled, Harden System Security will prompt for elevation to run with Administrator privileges on startup.</value>
   </data>
     <data name="ScreenShieldSettingsCard.Description" xml:space="preserve">
-    <value>Prevent other apps such as screen recorders (including Recall) to record or take screenshots of the Harden System Security's window.</value>
+    <value>Prevent other apps such as screen recorders (including Recall) from recording or taking screenshots of the Harden System Security's window.</value>
   </data>
   <data name="ScreenShieldSettingsCard.Header" xml:space="preserve">
     <value>Screen Shield</value>
   </data>
   <data name="ScreenShieldSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Prevent other apps such as screen recorders (including Recall) to record or take screenshots of the Harden System Security's window.</value>
+    <value>Prevent other apps such as screen recorders (including Recall) from recording or taking screenshots of the Harden System Security's window.</value>
   </data>
   <data name="ScreenShieldSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Prevent other apps such as screen recorders (including Recall) to record or take screenshots of the Harden System Security's window.</value>
+    <value>Prevent other apps such as screen recorders (including Recall) from recording or taking screenshots of the Harden System Security's window.</value>
   </data>
    <data name="PublishUserActivityInTheOSSettingsCard.Description" xml:space="preserve">
     <value>Publish various activities that you perform in the Harden System Security to the OS, allowing them to appear and be available to you in Microsoft Recall so you can re-trace your actions.</value>
@@ -506,16 +506,16 @@
     <value>Will download and install the latest version from the GitHub repository. The time it takes depends on your network connection. Approximate download size is 65 MB.</value>
   </data>
     <data name="AutoUpdateCheckSettingsCard.Description" xml:space="preserve">
-    <value>Automatically checks for update when the app launches and notify you if a new version is available so you can use this page to install it.</value>
+    <value>Automatically checks for updates when the app launches and notifies you if a new version is available so you can use this page to install it.</value>
   </data>
   <data name="AutoUpdateCheckSettingsCard.Header" xml:space="preserve">
     <value>Auto Update Check</value>
   </data>
   <data name="AutoUpdateCheckSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Automatically checks for update when the app launches and notify you if a new version is available so you can use this page to install it.</value>
+    <value>Automatically checks for updates when the app launches and notifies you if a new version is available so you can use this page to install it.</value>
   </data>
   <data name="AutoUpdateCheckSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Automatically checks for update when the app launches and notify you if a new version is available so you can use this page to install it.</value>
+    <value>Automatically checks for updates when the app launches and notifies you if a new version is available so you can use this page to install it.</value>
   </data>
     <data name="HardenedUpdateProcedureSettingsCard.Description" xml:space="preserve">
     <value>When this option is enabled, the temporary private key of the on-device generated certificate will be linked to the user's account, requiring confirmation of prompts before it can be used for signing.</value>
@@ -2192,16 +2192,16 @@
     <value>When enabled, shows a preview of the web page for each security measure when you hover over its link button.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Description" xml:space="preserve">
-    <value>When enabled, list views that show items in groups no longer have sticky headers. Their headers will scroll with the rest of the items.</value>
+    <value>When enabled, list views that show items in groups have sticky headers. Their headers will not scroll with the rest of the items.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Header" xml:space="preserve">
     <value>Enable Sticky Headers for Grouped List Views</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>When enabled, list views that show items in groups no longer have sticky headers. Their headers will scroll with the rest of the items.</value>
+    <value>When enabled, list views that show items in groups have sticky headers. Their headers will not scroll with the rest of the items.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>When enabled, list views that show items in groups no longer have sticky headers. Their headers will scroll with the rest of the items.</value>
+    <value>When enabled, list views that show items in groups have sticky headers. Their headers will not scroll with the rest of the items.</value>
   </data>
   <data name="FileActivationLaunchMessage" xml:space="preserve">
   <value>The app was launched with file activation for the following file: '{0}'</value>
@@ -3109,7 +3109,7 @@ Thumbprint: {3}</value>
     <value>Startup key</value>
   </data>
   <data name="StartupKeySectionDescription.Text" xml:space="preserve">
-    <value>BitLocker uses input from of a USB flash drive that contains the external key. The USB device must be connected before the system can boot.</value>
+    <value>BitLocker uses input from a USB flash drive that contains the external key. The USB device must be connected before the system can boot.</value>
   </data>
   <data name="RetrievingBitLockerVolumesEllipsis" xml:space="preserve">
   <value>Retrieving BitLocker volumes...</value>
@@ -4473,10 +4473,10 @@ Thumbprint: {3}</value>
     <value>Details of the account that's currently in use</value>
   </data>
     <data name="SignInButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Sign into your Microsoft tenant. After successful sign in, the account's information will be saved in memory of the application until the app is closed or remove it from the &quot;Signed In Accounts&quot; section.</value>
+    <value>Sign into your Microsoft tenant. After successful sign in, the account's information will be saved in memory of the application until the app is closed or you remove it from the &quot;Signed In Accounts&quot; section.</value>
   </data>
   <data name="SignInButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Sign into your Microsoft tenant. After successful sign in, the account's information will be saved in memory of the application until the app is closed or remove it from the &quot;Signed In Accounts&quot; section.</value>
+    <value>Sign into your Microsoft tenant. After successful sign in, the account's information will be saved in memory of the application until the app is closed or you remove it from the &quot;Signed In Accounts&quot; section.</value>
   </data>
     <data name="SignInTextBlock.Text" xml:space="preserve">
     <value>Sign In</value>
@@ -4506,10 +4506,10 @@ Thumbprint: {3}</value>
     <value>Authentication Context</value>
   </data>
   <data name="AuthenticationContextComboBox.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Select the authentication context to use for the Sign in operation. Each context is a set of Microsoft Graph permissions required to successfully complete the tasks offered in the AppControl Manager.</value>
+    <value>Select the authentication context to use for the Sign in operation. Each context is a set of Microsoft Graph permissions required to successfully complete the tasks offered in the Harden System Security.</value>
   </data>
   <data name="AuthenticationContextComboBox.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Select the authentication context to use for the Sign in operation. Each context is a set of Microsoft Graph permissions required to successfully complete the tasks offered in the AppControl Manager.</value>
+    <value>Select the authentication context to use for the Sign in operation. Each context is a set of Microsoft Graph permissions required to successfully complete the tasks offered in the Harden System Security.</value>
   </data>
     <data name="RemoveAccountButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Remove the account from the list. It will be completely removed from the app's memory and the Microsoft Authentication Library's cache.</value>
@@ -4694,7 +4694,7 @@ Thumbprint: {3}</value>
     <value>This page allows you to inspect and query Windows Configuration Service Provider (CSP) policies.</value>
   </data>
   <data name="CSPNavItem.Content" xml:space="preserve">
-    <value>Configuration System Provider</value>
+    <value>Configuration Service Provider</value>
   </data>
     <data name="CSPNavItem.ToolTipService.ToolTip" xml:space="preserve">
     <value>This page allows you to inspect and query Windows Configuration Service Provider (CSP) policies.</value>
@@ -4721,10 +4721,10 @@ Thumbprint: {3}</value>
     <value>Retrieve Data</value>
   </data>
   <data name="LoadAndProcessDDFDataButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Retrieve the Configuration System Provider data from the system.</value>
+    <value>Retrieve the Configuration Service Provider data from the system.</value>
   </data>
   <data name="LoadAndProcessDDFDataButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Retrieve the Configuration System Provider data from the system.</value>
+    <value>Retrieve the Configuration Service Provider data from the system.</value>
   </data>
   <data name="SuccessfullyExportedCSPData" xml:space="preserve">
     <value>Successfully exported {0} CSP data to {1}</value>
@@ -7395,13 +7395,13 @@ Thumbprint: {3}</value>
     <value>Wi-Fi Profiles</value>
   </data>
   <data name="WifiProfilesFeature.ToolTipService.ToolTip" xml:space="preserve">
-    <value>View the history of all of the WIFI hotsots you've connected to in the past.</value>
+    <value>View the history of all of the WIFI hotspots you've connected to in the past.</value>
   </data>
   <data name="PhysicalOrientationFeature.Text" xml:space="preserve">
     <value>Physical Orientation</value>
   </data>
   <data name="PhysicalOrientationFeature.ToolTipService.ToolTip" xml:space="preserve">
-    <value>On supported hardware, you can view the physical orientation of youe device.</value>
+    <value>On supported hardware, you can view the physical orientation of your device.</value>
   </data>
   <data name="CompassFeature.Text" xml:space="preserve">
     <value>Compass</value>

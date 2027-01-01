@@ -2192,16 +2192,16 @@
     <value>Bila diaktifkan, menampilkan pratilik halaman web untuk setiap ukuran keamanan ketika Anda hover atas tombol link nya.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Description" xml:space="preserve">
-    <value>Ketika diaktifkan, tampilan daftar yang menampilkan butir dalam grup tidak lagi memiliki tajuk lengket. Header mereka akan menggulung dengan sisa item.</value>
+    <value>Saat opsi ini diaktifkan, tajuk grup saat ini tetap terlihat di bagian atas daftar saat Anda menggulir.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Header" xml:space="preserve">
     <value>Aktifkan Header Sticky bagi Tampilan Daftar Dikelompokkan</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Ketika diaktifkan, tampilan daftar yang menampilkan butir dalam grup tidak lagi memiliki tajuk lengket. Header mereka akan menggulung dengan sisa item.</value>
+    <value>Saat opsi ini diaktifkan, tajuk grup saat ini tetap terlihat di bagian atas daftar saat Anda menggulir.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Ketika diaktifkan, tampilan daftar yang menampilkan butir dalam grup tidak lagi memiliki tajuk lengket. Header mereka akan menggulung dengan sisa item.</value>
+    <value>Saat opsi ini diaktifkan, tajuk grup saat ini tetap terlihat di bagian atas daftar saat Anda menggulir.</value>
   </data>
   <data name="FileActivationLaunchMessage" xml:space="preserve">
   <value>Aplikasi ini diluncurkan dengan berkas aktivasi untuk berkas berikut: '{0}'</value>

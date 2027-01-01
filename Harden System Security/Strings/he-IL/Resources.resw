@@ -684,7 +684,7 @@
   </data>
   <data name="ProtectCategory_Description_OptionalWinFeatures" xml:space="preserve">
     <comment>Protection Category Description</comment>
-    <value>הסרת תכונות ויכולות ישנות ומסויימות מהמערכת, צמצום משטח התקיפה, שימוש בדיסק ושיפור האבטחה הכוללת.</value>
+    <value>הסר ממערכת ההפעלה תכונות ויכולות ישנות שהוצאו משימוש, כדי לצמצם את משטח התקיפה ואת השימוש בדיסק ולשפר את אבטחת המערכת.</value>
   </data>
   <data name="ProtectCategory_WindowsNetworking" xml:space="preserve">
     <comment>Protection Category Title</comment>
@@ -1997,10 +1997,10 @@
     <value>הגדר ואמת את הגדרות חומת האש של Windows.</value>
   </data>
   <data name="OptionalWindowsFeaturesNavItem.ToolTipService.ToolTip" xml:space="preserve">
-    <value>הוסף, הסר והצג את המצבים של כל התכונות והיכולות האופציונליות של Windows.</value>
+    <value>הוסף או הסר תכונות ויכולות אופציונליות של Windows, והצג את מצבן.</value>
   </data>
   <data name="OptionalWindowsFeaturesNavItem.AutomationProperties.HelpText" xml:space="preserve">
-    <value>הוסף, הסר והצג את המצבים של כל התכונות והיכולות האופציונליות של Windows.</value>
+    <value>הוסף או הסר תכונות ויכולות אופציונליות של Windows, והצג את מצבן.</value>
   </data>
   <data name="WindowsNetworkingNavItem.ToolTipService.ToolTip" xml:space="preserve">
     <value>אבטח את מערכת ההפעלה ברשת אליה היא מחוברת.</value>
@@ -2192,16 +2192,16 @@
     <value>כאשר מופעל, מוצגת תצוגה מקדימה של דף האינטרנט עבור כל אמצעי אבטחה בעת ריחוף מעל כפתור הקישור שלו.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Description" xml:space="preserve">
-    <value>כאשר מופעל, תצוגות רשימה המציגות פריטים בקבוצות לא יכללו עוד כותרות דביקות. הכותרות יגללו יחד עם יתר הפריטים.</value>
+    <value>כאשר אפשרות זו מופעלת, כותרת הקבוצה הנוכחית נשארת גלויה בראש הרשימה בזמן הגלילה.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Header" xml:space="preserve">
     <value>אפשר כותרות דביקות לתצוגות רשימה מקובצות</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>כאשר מופעל, תצוגות רשימה המציגות פריטים בקבוצות לא יכללו עוד כותרות דביקות. הכותרות יגללו יחד עם יתר הפריטים.</value>
+    <value>כאשר אפשרות זו מופעלת, כותרת הקבוצה הנוכחית נשארת גלויה בראש הרשימה בזמן הגלילה.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>כאשר מופעל, תצוגות רשימה המציגות פריטים בקבוצות לא יכללו עוד כותרות דביקות. הכותרות יגללו יחד עם יתר הפריטים.</value>
+    <value>כאשר אפשרות זו מופעלת, כותרת הקבוצה הנוכחית נשארת גלויה בראש הרשימה בזמן הגלילה.</value>
   </data>
   <data name="FileActivationLaunchMessage" xml:space="preserve">
   <value>האפליקציה הופעלה באמצעות הפעלת קובץ עבור הקובץ הבא: '{0}'</value>
@@ -2615,7 +2615,7 @@
   <value>לא נמצא קובץ STL בארכיון CAB.</value>
 </data>
 <data name="CABFileEmptyError" xml:space="preserve">
-  <value>קובץ CAB ריק או מכיל קבצים שאינם ניתנים לחילוץ.</value>
+  <value>קובץ ה-CAB ריק או שאינו מכיל קבצים שניתן לחלץ.</value>
 </data>
 <data name="TooManyRedirectsError" xml:space="preserve">
   <value>יותר מדי הפניות.</value>
@@ -2720,10 +2720,10 @@
   <value>יצירת GroupPolicyObject ב-STA נכשלה. HRESULT: 0x{0:X8}</value>
 </data>
 <data name="FailedToInitializeCOMInSTAError" xml:space="preserve">
-  <value>אתחול COM בתרד STA נכשל. HRESULT: 0x{0:X8}</value>
+  <value>אתחול COM בתהליכון STA נכשל. HRESULT: 0x{0:X8}</value>
 </data>
 <data name="FailedToCreateGroupPolicyObjectNullPointerError" xml:space="preserve">
-  <value>יצירת GroupPolicyObject נכשלה - הוחזר מצביע null מתרד STA</value>
+  <value>יצירת GroupPolicyObject נכשלה - הוחזר מצביע null מתהליכון STA</value>
 </data>
 <data name="FailedToInitializeCOMError" xml:space="preserve">
   <value>אתחול COM נכשל. HRESULT: 0x{0:X8}</value>
@@ -3172,7 +3172,7 @@
     <value>מפעיל פתיחה אוטומטית לכונן שאינו כונן מערכת המוגן באמצעות הצפנת כונן BitLocker.</value>
   </data>
   <data name="AutoUnlockSectionBody.Text" xml:space="preserve">
-    <value>ניתן להגדיר את BitLocker לפתוח אוטומטית כונני נתונים שאינם מארחים את מערכת ההפעלה. לאחר שמשתמש פותח את כונן מערכת ההפעלה, BitLocker משתמש במזהים מוצפנים המאוחסנים ברישום יחד עם נתוני מטא של הכונן כדי לפתוח אוטומטית כל כונן נתונים שהוגדר לפתיחה אוטומטית.</value>
+    <value>ניתן להגדיר את BitLocker לפתוח אוטומטית כונני נתונים שאינם מארחים את מערכת ההפעלה. לאחר שמשתמש פותח את כונן מערכת ההפעלה, BitLocker משתמש בפרטי אימות מוצפנים השמורים ברישום יחד עם נתוני מטא של הכונן כדי לפתוח אוטומטית כל כונן נתונים שהוגדר לפתיחה אוטומטית.</value>
   </data>
   <data name="PasswordSectionTitle.Text" xml:space="preserve">
     <value>סיסמה</value>
@@ -4506,10 +4506,10 @@
     <value>הקשר אימות</value>
   </data>
   <data name="AuthenticationContextComboBox.ToolTipService.ToolTip" xml:space="preserve">
-    <value>בחר את הקשר האימות לשימוש בפעולת ההתחברות. כל הקשר הוא קבוצת הרשאות של Microsoft Graph הנדרשות להשלמת המשימות שמציע AppControl Manager.</value>
+    <value>בחר את הקשר האימות לשימוש בפעולת ההתחברות. כל הקשר הוא קבוצת הרשאות של Microsoft Graph הנדרשות להשלמת המשימות שמציע Harden System Security.</value>
   </data>
   <data name="AuthenticationContextComboBox.AutomationProperties.HelpText" xml:space="preserve">
-    <value>בחר את הקשר האימות לשימוש בפעולת ההתחברות. כל הקשר הוא קבוצת הרשאות של Microsoft Graph הנדרשות להשלמת המשימות שמציע AppControl Manager.</value>
+    <value>בחר את הקשר האימות לשימוש בפעולת ההתחברות. כל הקשר הוא קבוצת הרשאות של Microsoft Graph הנדרשות להשלמת המשימות שמציע Harden System Security.</value>
   </data>
     <data name="RemoveAccountButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>הסר את החשבון מהרשימה. הוא יוסר לחלוטין מזיכרון האפליקציה וממטמון ספריית האימות של Microsoft.</value>
@@ -4727,7 +4727,7 @@
     <value>אחזר את נתוני ספק שירות התצורה מהמערכת.</value>
   </data>
   <data name="SuccessfullyExportedCSPData" xml:space="preserve">
-    <value>נתוני CSP של {0} יוצאו בהצלחה אל {1}</value>
+    <value>הייצוא של {0} רשומות CSP אל {1} הושלם בהצלחה.</value>
   </data>
   <data name="SelectedLocalFilesReady" xml:space="preserve">
     <value>נבחרו {0} קבצים מקומיים. מוכן לטעינה ותשאול.</value>
@@ -5541,7 +5541,7 @@
     <value>השבתת שירות זה מומלצת על ידי Microsoft כדי לשפר את האבטחה.</value>
   </data>
   <data name="StiSvcServiceDescription" xml:space="preserve">
-    <value>השבת שירות זה רק אם אינך משתמש בסורק, במצלמה דיגיטלית או בפונקציות רכישת התמונות שלהם.</value>
+    <value>השבת שירות זה רק אם אינך משתמש בסורק, במצלמה דיגיטלית או בתכונות שלהם לסריקה ולייבוא תמונות.</value>
   </data>
   <data name="DusmSvcServiceDescription" xml:space="preserve">
     <value>השבת שירות זה רק אם אינך מודאג ממכסות נתונים, אינך מגביל את השימוש שלך ברשת ואינך משתמש ברשתות לפי שימוש.</value>
@@ -5697,28 +5697,28 @@
     <value>זכור את הנתיב הנבחר כדי למלא אותו אוטומטית בפעם הבאה.</value>
   </data>
   <data name="BackdropMicaBrushLuminosityOpacitySettingsCard.Description" xml:space="preserve">
-    <value>התאם את שקיפות הבהירות של רקע Mica המותאם אישית.</value>
+    <value>התאם את אטימות הבהירות של רקע Mica המותאם אישית.</value>
   </data>
   <data name="BackdropMicaBrushLuminosityOpacitySettingsCard.Header" xml:space="preserve">
-    <value>שקיפות בהירות</value>
+    <value>אטימות בהירות</value>
   </data>
   <data name="BackdropMicaBrushLuminosityOpacitySettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>התאם את שקיפות הבהירות של רקע Mica המותאם אישית.</value>
+    <value>התאם את אטימות הבהירות של רקע Mica המותאם אישית.</value>
   </data>
   <data name="BackdropMicaBrushLuminosityOpacitySettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>התאם את שקיפות הבהירות של רקע Mica המותאם אישית.</value>
+    <value>התאם את אטימות הבהירות של רקע Mica המותאם אישית.</value>
   </data>
   <data name="BackdropMicaBrushTintOpacitySettingsCard.Description" xml:space="preserve">
-    <value>התאם את שקיפות הגוון של רקע Mica המותאם אישית.</value>
+    <value>התאם את אטימות הגוון של רקע Mica המותאם אישית.</value>
   </data>
   <data name="BackdropMicaBrushTintOpacitySettingsCard.Header" xml:space="preserve">
-    <value>שקיפות גוון</value>
+    <value>אטימות גוון</value>
   </data>
   <data name="BackdropMicaBrushTintOpacitySettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>התאם את שקיפות הגוון של רקע Mica המותאם אישית.</value>
+    <value>התאם את אטימות הגוון של רקע Mica המותאם אישית.</value>
   </data>
   <data name="BackdropMicaBrushTintOpacitySettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>התאם את שקיפות הגוון של רקע Mica המותאם אישית.</value>
+    <value>התאם את אטימות הגוון של רקע Mica המותאם אישית.</value>
   </data>
   <data name="BackdropMicaBrushTintColorSettingsCard.Description" xml:space="preserve">
     <value>התאם את צבע הגוון של רקע Mica המותאם אישית.</value>
@@ -5745,16 +5745,16 @@
     <value>התאם את עוצמת הטשטוש של רקע Mica המותאם אישית.</value>
   </data>
   <data name="BackdropBlurBrushTintOpacitySettingsCard.Description" xml:space="preserve">
-    <value>התאם את שקיפות הגוון של רקע Blur המותאם אישית.</value>
+    <value>התאם את אטימות הגוון של רקע Blur המותאם אישית.</value>
   </data>
   <data name="BackdropBlurBrushTintOpacitySettingsCard.Header" xml:space="preserve">
-    <value>שקיפות גוון</value>
+    <value>אטימות גוון</value>
   </data>
   <data name="BackdropBlurBrushTintOpacitySettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>התאם את שקיפות הגוון של רקע Blur המותאם אישית.</value>
+    <value>התאם את אטימות הגוון של רקע Blur המותאם אישית.</value>
   </data>
   <data name="BackdropBlurBrushTintOpacitySettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>התאם את שקיפות הגוון של רקע Blur המותאם אישית.</value>
+    <value>התאם את אטימות הגוון של רקע Blur המותאם אישית.</value>
   </data>
   <data name="BackdropBlurBrushBlurAmountSettingsCard.Description" xml:space="preserve">
     <value>התאם את עוצמת הטשטוש של רקע Blur המותאם אישית.</value>
@@ -6282,7 +6282,7 @@
   <value>יחסי תלות</value>
 </data>
 <data name="PFNIsPartiallyStagedLabel.Text" xml:space="preserve">
-  <value>הותקן חלקית בשלבים</value>
+  <value>הוכן חלקית להתקנה</value>
 </data>
 <data name="PFNSignatureKindLabel.Text" xml:space="preserve">
   <value>סוג חתימה</value>
@@ -7347,7 +7347,7 @@
     <value>סוג רקע</value>
   </data>
   <data name="BackgroundOpacitySlider.Header" xml:space="preserve">
-    <value>שקיפות רקע</value>
+    <value>אטימות רקע</value>
   </data>
   <data name="GraphSizeComboBox.Header" xml:space="preserve">
     <value>גודל תרשים</value>
@@ -7989,7 +7989,7 @@
     <value>מנטר הלוח</value>
   </data>
   <data name="ClipboardMonitorTeachingTipDescriptionTextBlock.Text" xml:space="preserve">
-    <value>נטר וסרוק תוכן שהועתק באמצעות Microsoft Defender וקבל התראה כאשר מזוהה תוכן חשוד.</value>
+    <value>נטר תוכן שהועתק וסרוק אותו באמצעות Microsoft Defender. אם יזוהה תוכן חשוד, תתקבל התראה.</value>
   </data>
   <data name="ClipboardMonitorCurrentStatusTextBox.Header" xml:space="preserve">
     <value>מצב נוכחי</value>
@@ -8811,7 +8811,7 @@
     <value>גרור ושחרר כאן קבצים ותיקיות (אפשרי רק כשהיישום פועל ללא הרשאות מוגברות), או השתמש בלחצן „הוסף קבצים”.</value>
   </data>
   <data name="FileHandleHeading.Text" xml:space="preserve">
-    <value>מזהה ייחודי</value>
+    <value>ידית קובץ</value>
   </data>
   <data name="SidebarSplitView.AutomationProperties.LocalizedLandmarkType" xml:space="preserve">
     <value>סרגל צד</value>
@@ -9252,7 +9252,7 @@
     <value>מזהה המטפל</value>
   </data>
   <data name="UpdateReleaseNotesLabel.Text" xml:space="preserve">
-    <value>הערות מוצר</value>
+    <value>הערות שחרור</value>
   </data>
   <data name="UpdateUninstallNotesLabel.Text" xml:space="preserve">
     <value>הערות להסרה</value>
@@ -9696,7 +9696,7 @@
     <value>הסר חתימות חבילה</value>
   </data>
   <data name="RemovePackageSignaturesExpander.Description" xml:space="preserve">
-    <value>צור עותק לא חתום עם אפשרות להסיר את החתימות של חבילות מוטבעות.</value>
+    <value>צור עותק לא חתום, עם אפשרות להסיר את החתימות של החבילות הכלולות במאגד.</value>
   </data>
   <data name="RemovePackageSignaturesExpander.AutomationProperties.Name" xml:space="preserve">
     <value>הסר חתימות חבילה</value>

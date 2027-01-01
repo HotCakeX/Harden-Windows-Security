@@ -2192,16 +2192,16 @@
     <value>Якщо ввімкнено, показує попередній перегляд вебсторінки для кожного заходу безпеки, коли ви наводите вказівник на його кнопку посилання.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Description" xml:space="preserve">
-    <value>Якщо ввімкнено, подання списків, що показують елементи в групах, більше не матимуть закріплених заголовків. Їхні заголовки прокручуватимуться разом з іншими елементами.</value>
+    <value>Якщо ввімкнути цей параметр, заголовок поточної групи залишатиметься видимим угорі списку під час прокручування.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.Header" xml:space="preserve">
     <value>Увімкнути закріплені заголовки для згрупованих подань списків</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Якщо ввімкнено, подання списків, що показують елементи в групах, більше не матимуть закріплених заголовків. Їхні заголовки прокручуватимуться разом з іншими елементами.</value>
+    <value>Якщо ввімкнути цей параметр, заголовок поточної групи залишатиметься видимим угорі списку під час прокручування.</value>
   </data>
   <data name="StickyHeadersForListViewsSettingsCard.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Якщо ввімкнено, подання списків, що показують елементи в групах, більше не матимуть закріплених заголовків. Їхні заголовки прокручуватимуться разом з іншими елементами.</value>
+    <value>Якщо ввімкнути цей параметр, заголовок поточної групи залишатиметься видимим угорі списку під час прокручування.</value>
   </data>
   <data name="FileActivationLaunchMessage" xml:space="preserve">
   <value>Програму запущено з активацією файлу для такого файлу: '{0}'</value>
@@ -4506,10 +4506,10 @@
     <value>Контекст автентифікації</value>
   </data>
   <data name="AuthenticationContextComboBox.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Виберіть контекст автентифікації для операції входу. Кожен контекст є набором дозволів Microsoft Graph, потрібних для успішного виконання завдань, доступних в AppControl Manager.</value>
+    <value>Виберіть контекст автентифікації для операції входу. Кожен контекст є набором дозволів Microsoft Graph, потрібних для успішного виконання завдань, доступних в Harden System Security.</value>
   </data>
   <data name="AuthenticationContextComboBox.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Виберіть контекст автентифікації для операції входу. Кожен контекст є набором дозволів Microsoft Graph, потрібних для успішного виконання завдань, доступних в AppControl Manager.</value>
+    <value>Виберіть контекст автентифікації для операції входу. Кожен контекст є набором дозволів Microsoft Graph, потрібних для успішного виконання завдань, доступних в Harden System Security.</value>
   </data>
     <data name="RemoveAccountButton.ToolTipService.ToolTip" xml:space="preserve">
     <value>Видалити обліковий запис зі списку. Його буде повністю видалено з пам'яті програми та кешу Microsoft Authentication Library.</value>
@@ -4721,10 +4721,10 @@
     <value>Отримати дані</value>
   </data>
   <data name="LoadAndProcessDDFDataButton.ToolTipService.ToolTip" xml:space="preserve">
-    <value>Отримати дані Configuration System Provider із системи.</value>
+    <value>Отримати дані Configuration Service Provider із системи.</value>
   </data>
   <data name="LoadAndProcessDDFDataButton.AutomationProperties.HelpText" xml:space="preserve">
-    <value>Отримати дані Configuration System Provider із системи.</value>
+    <value>Отримати дані Configuration Service Provider із системи.</value>
   </data>
   <data name="SuccessfullyExportedCSPData" xml:space="preserve">
     <value>Успішно експортовано {0} даних CSP до {1}</value>

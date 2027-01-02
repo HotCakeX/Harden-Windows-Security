@@ -698,31 +698,31 @@
     <value>禁止浏览器进程生成动态代码。</value>
 </data>
 <data name="HideFileExt-NonAdmin" xml:space="preserve">
-    <value>启用在文件浏览器中显示文件扩展名</value>
+    <value>在文件资源管理器中显示文件扩展名</value>
 </data>
 <data name="Hidden-NonAdmin" xml:space="preserve">
-    <value>启用在文件浏览器中显示隐藏文件</value>
+    <value>在文件资源管理器中显示隐藏文件</value>
 </data>
 <data name="HttpAcceptLanguageOptOut-NonAdmin" xml:space="preserve">
-    <value>禁用访问本地语言列表的网站</value>
+    <value>禁止网站访问本地语言列表</value>
 </data>
 <data name="SafeSearchMode-NonAdmin" xml:space="preserve">
     <value>在 Windows 搜索中关闭安全搜索</value>
 </data>
 <data name="EnableClipboardHistory-NonAdmin" xml:space="preserve">
-    <value>启用剪贴板历史</value>
+    <value>启用剪贴板历史记录</value>
 </data>
 <data name="EnableHwkbTextPrediction-NonAdmin" xml:space="preserve">
-    <value>输入物理键盘时打开显示文本建议</value>
+    <value>使用物理键盘输入时显示文本建议</value>
 </data>
 <data name="MultilingualEnabled-NonAdmin" xml:space="preserve">
-    <value>打开多语言文本建议</value>
+    <value>启用多语言文本建议</value>
 </data>
 <data name="Flags-NonAdmin" xml:space="preserve">
-    <value>关闭粘接键快捷键按下 5 次键快速</value>
+    <value>禁用连续按 5 次 Shift 键启用粘滞键的快捷方式</value>
 </data>
 <data name="NOC_GLOBAL_SETTING_ALLOW_CRITICAL_TOASTS_ABOVE_LOCK-NonAdmin" xml:space="preserve">
-    <value>禁用在锁屏幕上显示提醒和输入的 VoIP 调用</value>
+    <value>禁止在锁屏界面显示提醒和 VoIP 来电</value>
 </data>
 <data name="LocalAccountTokenFilterPolicy-OptionalOverrides" xml:space="preserve">
     <value>对网络登录的本地账户应用 UAC 限制</value>

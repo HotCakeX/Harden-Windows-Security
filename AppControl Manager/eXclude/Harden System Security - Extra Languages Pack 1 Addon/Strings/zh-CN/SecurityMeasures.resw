@@ -695,7 +695,7 @@
     <value>默认拒绝所有站点的窗口管理权限</value>
 </data>
 <data name="DynamicCodeSettings-Edge" xml:space="preserve">
-    <value>防止浏览器进程创建动态代码</value>
+    <value>禁止浏览器进程生成动态代码。</value>
 </data>
 <data name="HideFileExt-NonAdmin" xml:space="preserve">
     <value>启用在文件浏览器中显示文件扩展名</value>
@@ -770,49 +770,49 @@
     <value>让操作系统写入未被 BitLocker 加密的可移动驱动器</value>
 </data>
 <data name="BlockThirdPartyCookiesRecommended-Edge" xml:space="preserve">
-    <value>建议禁用第3个缔约方的饼干</value>
+    <value>建议阻止第三方 Cookie</value>
 </data>
 <data name="DnsOverHttpsModeEdge-Edge" xml:space="preserve">
-    <value>设定边用系统的 DNS over HTTPS. 这使得MDAG也能正常工作</value>
+    <value>将 Microsoft Edge 配置为使用系统的 DNS over HTTPS（DoH），同时确保 Microsoft Defender 应用程序防护（MDAG）正常运行。</value>
 </data>
 <data name="EncryptedClientHelloEnabledEdge-Edge" xml:space="preserve">
-    <value>启用加密客户端 Hello</value>
+    <value>启用 TLS 加密的 ClientHello。</value>
 </data>
 <data name="BasicAuthOverHttpEnabledEdge-Edge" xml:space="preserve">
-    <value>块 HTTP 基本认证</value>
+    <value>禁止 HTTP 的基本身份验证。</value>
 </data>
 <data name="ExperimentationAndConfigurationServiceControlEdge-Edge" xml:space="preserve">
-    <value>允许使用边缘类别保护的设备接收像普通设备这样的新特性和实验</value>
+    <value>允许应用了 Microsoft Edge 防护策略的设备与普通设备一样接收新功能和实验性功能。</value>
 </data>
 <data name="AudioSandboxEnabledEdge-Edge" xml:space="preserve">
-    <value>执行音频进程以运行沙盒</value>
+    <value>强制音频进程在沙盒中运行。</value>
 </data>
 <data name="DefaultShareAdditionalOSRegionSettingEdge-Edge" xml:space="preserve">
-    <value>建议将共享附加操作系统区域设置设为永不.</value>
+    <value>建议将“共享其他操作系统区域信息”设置为“从不”。</value>
 </data>
 <data name="TLSCipherSuiteDenyList1-Edge" xml:space="preserve">
-    <value>禁用 TLS ECDHE RSA WITH AES 128 CBC SHA - (CBC - SHA1)</value>
+    <value>禁用 TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA（使用 CBC 模式和 SHA-1）。</value>
 </data>
 <data name="TLSCipherSuiteDenyList2-Edge" xml:space="preserve">
-    <value>禁用 TLS ECDHE RSA WITH AES 256 CBC SHA - (CBC-SHA1)</value>
+    <value>禁用 TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA（使用 CBC 模式和 SHA-1）。</value>
 </data>
 <data name="TLSCipherSuiteDenyList3-Edge" xml:space="preserve">
-    <value>禁用 TLS RSA WITH AES 256 CBC SHA - (NO PFS - CBC - SHA1)</value>
+    <value>禁用 TLS_RSA_WITH_AES_256_CBC_SHA（不支持前向保密，使用 CBC 模式和 SHA-1）。</value>
 </data>
 <data name="TLSCipherSuiteDenyList4-Edge" xml:space="preserve">
-    <value>禁用 TLS RSA WITH AES 128 CBC SHA - (NO PFS - CBC - SHA1)</value>
+    <value>禁用 TLS_RSA_WITH_AES_128_CBC_SHA（不支持前向保密，使用 CBC 模式和 SHA-1）。</value>
 </data>
 <data name="TLSCipherSuiteDenyList5-Edge" xml:space="preserve">
-    <value>禁用 TLS  RSA  WITH  AES  128  GCM  SHA256 - (无 PFS)</value>
+    <value>禁用 TLS_RSA_WITH_AES_128_GCM_SHA256（不支持前向保密）。</value>
 </data>
 <data name="TLSCipherSuiteDenyList6-Edge" xml:space="preserve">
-    <value>禁用 TLS  RSA  WITH  AES  256  GCM  SHA384 - (NO PFS)</value>
+    <value>禁用 TLS_RSA_WITH_AES_256_GCM_SHA384（不支持前向保密）。</value>
 </data>
 <data name="DefaultWebUsbGuardSettingEdge-Edge" xml:space="preserve">
-    <value>绝不让网站要求访问本地的 USB 连接设备</value>
+    <value>禁止网站请求访问到本机的 USB 设备。</value>
 </data>
 <data name="DefaultWindowManagementSettingEdge-Edge" xml:space="preserve">
-    <value>默认拒绝所有站点的窗口管理权限</value>
+    <value>默认拒绝所有网站的窗口管理权限。</value>
 </data>
 <data name="DisableNULL-TLS" xml:space="preserve">
     <value>禁用弱的 Cipher 频道: NULL</value>
@@ -986,25 +986,25 @@
     <value>设定 Windows PowerShell 的执行策略限制,以便允许单个命令,但不允许运行脚本.</value>
 </data>
   <data name="EnhanceSecurityMode-Edge" xml:space="preserve">
-    <value>微软Edge增强的安全模式通过使正时(JIT)JavaScript编译功能失效并允许为浏览器提供额外的操作系统保护来减轻与内存相关的弱点.</value>
+    <value>Microsoft Edge 的增强安全模式通过禁用 JavaScript 即时编译（JIT）并启用额外的操作系统防护措施，降低内存相关漏洞被利用的风险。</value>
   </data>
 <data name="DefaultLocalFontsSetting-Edge" xml:space="preserve">
-    <value>防止网站访问本地安装的字体信息.</value>
+    <value>禁止网站获取本机已安装的字体信息。</value>
 </data>
 <data name="BrowserCodeIntegritySetting-Edge" xml:space="preserve">
-    <value>Microsoft Edge的浏览器代码完整性确保只允许微软在Edge进程中加载所签名的二进制,增强了浏览器的安全性.</value>
+    <value>Microsoft Edge 的浏览器代码完整性保护确保 Edge 进程仅加载由 Microsoft 签名的二进制文件，从而增强浏览器的安全性。</value>
 </data>
 <data name="RestrictCoreSharingOnRenderer-HardcoreMode-Edge" xml:space="preserve">
-    <value>为渲染器进程限制CPU核心共享. 通过将渲染器进程隔离到专用CPU核心来帮助缓解侧道跨进程内存攻击,使其他进程无法被安排在同一核心上.</value>
+    <value>限制渲染器进程共享 CPU 核心。将渲染器进程隔离到专用 CPU 核心上，防止其他进程被调度到同一核心，从而降低跨进程内存侧信道攻击的风险。</value>
 </data>
 <data name="RendererAppContainerEnabled-HardcoreMode-Edge" xml:space="preserve">
-    <value>将放入App Control的发货人流程,以获得更多的安全利益。</value>
+    <value>在应用容器（AppContainer）中启动渲染器进程，以增强进程隔离和安全性。</value>
 </data>
 <data name="PreferSlowKexAlgorithms-HardcoreMode-Edge" xml:space="preserve">
-    <value>微软Edge将更喜欢为TLS 1.3和QUIC连接的"商业国家安全算法"(Commercial National Security Algorithm Suite 2.0 (CNSA 2.0))所需的算法.</value>
+    <value>Microsoft Edge 将在 TLS 1.3 和 QUIC 连接中优先使用符合商用国家安全算法套件 2.0（CNSA 2.0）要求的密钥交换算法。</value>
 </data>
 <data name="PreferSlowCiphers-HardcoreMode-Edge" xml:space="preserve">
-    <value>配置Microsoft Edge来取用符合"商业国家安全算法"的1.0和2.0版本(CNSA 1.0和2.0)所需的密码. 只影响TLS 1.3和QUIC.</value>
+    <value>将 Microsoft Edge 配置为优先使用符合商用国家安全算法套件（CNSA 1.0 和 2.0）要求的密码套件。此设置仅适用于 TLS 1.3 和 QUIC 连接。</value>
 </data>
 <data name="EnforceDirectoryChangeNotificationPermissionCheck-Miscellaneous" xml:space="preserve">
     <value>在报告目录更改通知之前，要求具有列出目录内容的权限，以防止未经授权泄露 NTFS 和 ReFS 卷上的文件及文件夹路径.</value>
